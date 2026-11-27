@@ -96,3 +96,12 @@ nav:
       - Desarrollo responsive con Bootstrap: up03/09-bootstrap.md
       - Organización y compilación de estilos con Sass: up03/10-sass.md
       - A03.03. Bootstrap y Sass en FestWeb: up03/11-actividad-a0303.md
+  - UP04:
+      - Relación Curricular: up04/01-index.md
+      - Licencias y derechos de autor: up04/02-licencias-y-derechos-de-autor.md
+      - Preparación de imágenes: up04/03-preparacion-imagenes.md
+      - Preparación de archivos de audio: up04/04-preparacion-de-archivos-de-audio.md
+      - Preparación de archivos de vídeo: up04/05-preparacion-de-archivos-de-video.md
+      - Creación de animaciones: up04/06-creacion-de-animaciones.md
+      - Importación, exportación y conversión: up04/07-importacion-exportacion-conversion.md
+      - Aplicación de la guía de estilo: up04/08-aplicacion-guia-estilo.md
