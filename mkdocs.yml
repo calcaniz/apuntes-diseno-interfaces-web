@@ -1,20 +1,22 @@
-site_name: Diseño de Interfaces Web
+site_name: AlcaProfe - Diseño de Interfaces Web
 site_description: Apuntes del módulo de Diseño de Interfaces Web de 2.º DAW
 site_author: Carlos Alcañiz Carbonell
 
 theme:
   name: material
   language: es
+  logo: assets/images/logo-ap.svg
+  favicon: assets/images/favicon-ap.svg
   palette:
     - scheme: default
-      primary: orange
-      accent: light green
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-night
         name: Activar modo oscuro
     - scheme: slate
-      primary: orange
-      accent: light green
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-sunny
         name: Activar modo claro
@@ -50,6 +52,7 @@ extra:
   generator: false
   
 extra_css:
+  - https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap
   - assets/stylesheets/extra.css
 
 nav:
