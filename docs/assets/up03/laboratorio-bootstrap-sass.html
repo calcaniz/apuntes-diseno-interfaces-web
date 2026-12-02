@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de Bootstrap y Sass · A03.03</title>
+<script type="importmap">{"imports":{"immutable":"https://cdn.jsdelivr.net/npm/immutable@4.3.7/dist/immutable.es.js","sass":"https://cdn.jsdelivr.net/npm/sass@1.83.4/sass.default.js"}}</script>
+<style>
+:root{
+  --principal:#ff9944; --secundario:#81501c; --claro:#fdf4e9; --borde:#d9c9b6;
+  --ok:#2e7d32; --okbg:#e8f5e9; --ko:#b3261e; --kobg:#fdecea; --texto:#2b2118; --gris:#6b6258;
+  --azul:#1565c0; --mono:Consolas,"Cascadia Code",Menlo,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:#fff;font-size:15px;line-height:1.45}
+header.lab{background:var(--secundario);color:#fff;padding:8px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header.lab h1{font-size:16px;margin:0;font-weight:600}
+.prog{font-size:14px;display:flex;gap:10px;align-items:center}
+.barra{width:140px;height:8px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--principal);width:0;transition:width .3s}
+.aviso{background:#fff3cd;border-bottom:1px solid #e0b100;color:#5a4300;padding:5px 14px;font-size:13px}
+main.lab{display:grid;grid-template-columns:minmax(340px,46%) 1fr;gap:12px;padding:12px;align-items:start}
+@media (max-width:900px){main.lab{grid-template-columns:1fr}}
+.col-izq{position:sticky;top:8px;display:flex;flex-direction:column;gap:10px}
+@media (max-width:900px){.col-izq{position:static}}
+.panel{border:1px solid var(--borde);border-radius:8px;background:#fff;overflow:hidden}
+.panel>h2,.panel>summary{margin:0;padding:6px 10px;font-size:13px;font-weight:600;background:var(--claro);color:var(--secundario);border-bottom:1px solid var(--borde);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.panel>summary{cursor:pointer;list-style:none}
+.disp{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 10px;border-bottom:1px solid var(--borde);background:#faf7f3;font-size:13px}
+.disp input[type=range]{flex:1;min-width:140px}
+.ancho{font-family:var(--mono);font-weight:700;min-width:64px;text-align:right}
+.bp{font-family:var(--mono);font-size:12px;background:#1f1b16;color:#ffd27a;border-radius:4px;padding:1px 6px}
+.vista{overflow:auto;max-height:58vh;background:#d9d4cc}
+.sizer{position:relative;width:100%}
+.lienzo{position:absolute;top:0;left:0;transform-origin:0 0}
+.lienzo iframe{display:block;border:0;background:#fff;box-shadow:0 0 0 2px #555}
+.css-gen{max-height:22vh;overflow:auto;font-family:var(--mono);font-size:12px;padding:6px 8px;background:#1f1b16;color:#e8dfd2;margin:0;white-space:pre}
+.estado-sass{font-size:12.5px;padding:4px 10px;border-bottom:1px solid var(--borde)}
+.estado-sass.ok{background:var(--okbg);color:#1b5e20}.estado-sass.ko{background:var(--kobg);color:#7a1a14}
+.btn{font:inherit;border:1px solid #b9ad9f;background:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;color:var(--texto)}
+.btn:hover{background:#f8f1e8}
+.btn.pri{background:var(--principal);border-color:var(--secundario);font-weight:700;color:#2b1a05}
+.btn.mini{font-size:12px;padding:2px 8px}
+.btn.sel{background:var(--secundario);color:#fff;border-color:var(--secundario)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.tabs button{font:inherit;font-size:13.5px;border:1px solid var(--borde);background:#f6eee2;color:var(--secundario);padding:6px 10px;border-radius:6px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--secundario);color:#fff;border-color:var(--secundario);font-weight:600}
+.tabs button .c{font-size:12px;opacity:.85}
+.intro{background:var(--claro);border-left:4px solid var(--principal);padding:8px 12px;border-radius:4px;margin:0 0 10px;font-size:14px}
+code{font-family:var(--mono);background:#f1e9dd;padding:0 4px;border-radius:3px}
+.reto{border:1px solid var(--borde);border-radius:8px;padding:10px;margin-bottom:10px}
+.reto.ok{border-color:var(--ok);background:#fafdf9}
+.reto h3{margin:0 0 6px;font-size:14.5px;display:flex;justify-content:space-between;gap:8px}
+.reto h3 small{font-weight:400;color:var(--gris);font-size:12.5px;white-space:nowrap}
+.req{background:#eef6ee;border:1px solid #9ccc9f;border-left:4px solid var(--ok);border-radius:6px;padding:6px 10px;margin:0 0 8px;font-size:13.5px}
+.req ul,.req ol{margin:4px 0 2px;padding-left:20px}.req li{margin:2px 0}
+.req code{background:#dcebdc}
+.req details{margin-top:4px}.req summary{cursor:pointer;color:#1b5e20;font-weight:600}
+.codigo{font-family:var(--mono);font-size:13px;background:#1f1b16;color:#e8dfd2;border-radius:6px;padding:8px 10px;line-height:1.8;overflow-x:auto}
+.codigo .l{display:block;white-space:pre}
+.codigo .at{color:#9c9184}
+.codigo .k{color:#f0a868}
+.codigo input{font-family:var(--mono);font-size:13px;background:#fff;color:#1f1b16;border:2px solid var(--principal);border-radius:4px;padding:1px 6px;width:46ch;max-width:100%}
+.codigo input.corto{width:18ch}
+.acc{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.fb{margin-top:8px;font-size:13.5px;border-radius:6px;padding:7px 10px}
+.fb.ok{background:var(--okbg);color:#1b5e20;border:1px solid var(--ok)}
+.fb.ko{background:var(--kobg);color:#7a1a14;border:1px solid var(--ko)}
+.fb.neutro{background:#f4f4f4;border:1px solid #ccc}
+.fb p{margin:4px 0}
+.fb pre{white-space:pre-wrap;font-family:var(--mono);font-size:12.5px;background:#fff;border:1px solid #e6b3ae;border-radius:4px;padding:6px;margin:6px 0 0}
+table.casos{border-collapse:collapse;width:100%;margin-top:6px;font-size:13px;background:#fff;color:var(--texto)}
+table.casos td{border-top:1px solid #e8e2da;padding:4px 6px;vertical-align:top}
+table.casos td:first-child{width:1.6em;font-weight:700}
+table.casos .bien{color:var(--ok)} table.casos .mal{color:var(--ko)}
+table.casos .obt{display:block;font-family:var(--mono);font-size:12.5px;color:#5c4f43;margin-top:2px}
+.pista{margin-top:8px;font-size:13.5px;background:#fff8e1;border:1px solid #e0b100;border-radius:6px;padding:7px 10px}
+.ficheros{display:flex;gap:2px;flex-wrap:wrap}
+.ficheros button{font-family:var(--mono);font-size:12.5px;border:1px solid #6b6258;border-bottom:0;background:#3a342d;color:#cfc4b6;padding:4px 10px;border-radius:6px 6px 0 0;cursor:pointer}
+.ficheros button.act{background:#1f1b16;color:#ffd27a;font-weight:700}
+.editor textarea{display:block;width:100%;min-height:300px;font-family:var(--mono);font-size:13px;line-height:1.5;background:#1f1b16;color:#f3eadf;border:0;border-radius:0 6px 6px 6px;padding:8px 10px;resize:vertical;tab-size:4;white-space:pre}
+.editor textarea:focus{outline:2px solid var(--principal)}
+.juego{border:2px solid var(--principal);border-radius:10px;padding:10px 12px;background:#fffaf3}
+.juego .pregunta{font-size:16px;font-weight:600;margin:4px 0 8px}
+.juego .marcador{font-size:22px;font-weight:800;color:var(--secundario)}
+.rondas{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.rondas span{border:1px solid #ccc;border-radius:99px;padding:2px 10px;font-size:13px;background:#fff}
+.rondas span.hecha{border-color:var(--ok);background:var(--okbg)}
+.rondas span.act{border-color:var(--secundario);font-weight:700}
+.opc{display:flex;flex-direction:column;gap:6px}
+.opc button{font:inherit;text-align:left;border:1px solid #b9ad9f;background:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+.opc button.bien{border-color:var(--ok);background:var(--okbg);font-weight:600}
+.opc button.mal{border-color:var(--ko);background:var(--kobg)}
+.informe label{display:block;font-weight:600;margin:8px 0 4px}
+.informe input[type=text]{font:inherit;padding:6px 8px;border:1px solid #b9ad9f;border-radius:6px;width:100%;max-width:420px}
+table.res{border-collapse:collapse;width:100%;font-size:13.5px;margin:8px 0}
+table.res th,table.res td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+.nombre-pdf{font-family:var(--mono);background:#f4f4f4;border:1px solid #ccc;border-radius:6px;padding:6px 10px;margin:6px 0;font-size:13.5px}
+.nota{font-size:13px;color:#6b6258;margin:0 0 10px}
+.cargando{padding:30px;text-align:center;color:var(--gris)}
+.consulta h4{margin:14px 0 6px;font-size:15px;color:var(--secundario)}
+.consulta h4 a{font-size:12.5px;font-weight:400}
+.consulta ul{margin:4px 0;padding-left:20px;font-size:14px}.consulta li{margin:3px 0}
+.consulta a{color:var(--azul)}
+</style>
+</head>
+<body>
+<header class="lab">
+  <h1>🧪 Laboratorio de Bootstrap 6 y Sass · A03.03 · FestWeb</h1>
+  <div class="prog"><span id="progTxt">0 retos</span><div class="barra"><i id="progBar"></i></div></div>
+</header>
+<div class="aviso" id="avisoSto" hidden>El navegador no permite guardar el progreso. No cierres esta página hasta descargar el informe.</div>
+<div class="aviso" id="avisoRed" hidden>No se ha podido cargar Bootstrap o Sass desde Internet. Comprueba la conexión y recarga la página.</div>
+<main class="lab">
+  <div class="col-izq">
+    <div class="panel">
+      <h2>FestWeb <span class="bp" id="bp">xs</span></h2>
+      <div class="disp">
+        <button class="btn mini" data-w="390">📱 390</button>
+        <button class="btn mini" data-w="768">📟 768</button>
+        <button class="btn mini" data-w="1280">🖥️ 1280</button>
+        <input type="range" id="rango" min="320" max="1600" step="1" value="390" aria-label="Anchura de la ventana">
+        <span class="ancho" id="anchoTxt">390 px</span>
+      </div>
+      <div class="vista" id="vista"><div class="sizer" id="sizer"><div class="lienzo" id="lienzo"><iframe id="fw" title="Vista previa de FestWeb"></iframe></div></div></div>
+    </div>
+    <details class="panel" id="panelCss">
+      <summary>css/estilos.css <span style="font-weight:400">(generado por Sass: no se edita) ▾</span></summary>
+      <div class="estado-sass" id="estadoSass">Todavía no se ha compilado.</div>
+      <pre class="css-gen" id="cssGen"></pre>
+    </details>
+  </div>
+  <div class="col-der">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div id="contenido"><div class="cargando">Cargando Bootstrap y Sass…</div></div>
+  </div>
+</main>
+
+<script type="module">
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+let sass=null;
+try{ sass=await import("sass"); }catch(e){ $("avisoRed").hidden=false; }
+
+/* ================= Estado ================= */
+const KEY="diw-a0303-lab-bs6";
+let stoOk=true, mem=null;
+function cargar(){
+  let o=null; try{const s=localStorage.getItem(KEY); if(s)o=JSON.parse(s);}catch(e){stoOk=false;}
+  o=o||mem||{}; o.alumno=o.alumno||""; o.retos=o.retos||{}; o.juego=o.juego||{}; o.sass=o.sass||null; o.quiz=o.quiz||{};
+  return o;
+}
+function guardar(o){mem=o; try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){stoOk=false; $("avisoSto").hidden=false;}}
+function upd(fn){const o=cargar(); fn(o); guardar(o); return o;}
+function estado(o,id){return o.retos[id]||{n:0,ok:false,resp:"",ultima:"",pista:false};}
+function tocar(id,fn){return upd(o=>{const e=o.retos[id]||(o.retos[id]={n:0,ok:false,resp:"",ultima:"",pista:false}); fn(e);});}
+function ahora(){const d=new Date(),z=n=>(n<10?"0":"")+n; return z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+" "+z(d.getHours())+":"+z(d.getMinutes());}
+
+/* ================= FestWeb ================= */
+function svg(c1,c2,txt,ico){return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><circle cx="640" cy="110" r="60" fill="#fff" opacity=".35"/><text x="50" y="390" font-family="Arial" font-size="64" font-weight="700" fill="#fff">'+txt+'</text><text x="560" y="300" font-size="150">'+ico+'</text></svg>');}
+const EVENTOS=[
+ {cat:"Música",tit:"Festival Mediterráneo",datos:"Valencia · 20 de junio",desc:"Una jornada de música en directo junto al mar.",img:svg("#ff7b54","#7a2e8c","MÚSICA","🎸")},
+ {cat:"Deporte",tit:"Carrera solidaria",datos:"Gandia · 4 de mayo",desc:"Un recorrido de 10 km por la playa y el paseo marítimo para todas las edades. La inscripción incluye camiseta, avituallamiento y una medalla de recuerdo.",img:svg("#2bb673","#0d5c63","DEPORTE","🏃")},
+ {cat:"Cultura",tit:"Noche de teatro",datos:"Xàtiva · 12 de julio",desc:"Teatro al aire libre en el castillo.",img:svg("#3b82e6","#213fc2","CULTURA","🎭")}
+];
+const H="\u0000";
+/* huecos de clases del HTML: valor de referencia de cada uno */
+const REF_H={cab:"d-flex flex-column lg:flex-row align-items-stretch lg:align-items-center gap-5 py-5",nav:"d-flex flex-column md:flex-row justify-content-center flex-grow-1 gap-3",link:"nav-link justify-content-center",
+  pres:"py-12",badge:"badge mb-5",titulo:"text-5xl fw-bold mb-5",row:"row row-cols-1 md:row-cols-2 lg:row-cols-3 g-7",col:"col",card:"card h-100",body:"card-body d-flex flex-column",acc:"d-flex flex-column sm:flex-row gap-3 mt-auto"};
+function htmlFestWeb(c){
+  const tarjeta=e=>'<div class="'+c.col+'"><article class="tarjeta-evento '+c.card+'"><img class="tarjeta-evento__imagen card-img-top" src="'+e.img+'" alt="'+esc(e.tit)+'" width="800" height="450">'+
+    '<div class="tarjeta-evento__contenido '+c.body+'"><p class="etiqueta badge align-self-start mb-5">'+e.cat+'</p><h3 class="tarjeta-evento__titulo h5">'+e.tit+'</h3>'+
+    '<p class="tarjeta-evento__datos small mb-3">'+e.datos+'</p><p class="tarjeta-evento__descripcion">'+e.desc+'</p>'+
+    '<div class="tarjeta-evento__acciones '+c.acc+'"><a class="btn btn-festweb" href="#">Ver evento</a><button class="btn btn-outline-festweb" type="button">Guardar</button></div></div></article></div>';
+  return '<header class="cabecera"><div class="container cabecera__contenido '+c.cab+'"><a class="logotipo navbar-brand m-0" href="#">FestWeb</a>'+
+    '<nav class="navegacion '+c.nav+'" aria-label="Navegación principal">'+["Inicio","Eventos","Categorías","Contacto"].map(t=>'<a class="'+c.link+'" href="#">'+t+'</a>').join("")+'</nav>'+
+    '<a class="btn btn-festweb" href="#">Acceder</a></div></header>'+
+    '<main><section class="presentacion '+c.pres+'"><div class="container"><p class="etiqueta '+c.badge+'">Agenda de eventos</p>'+
+    '<h1 class="presentacion__titulo '+c.titulo+'">Encuentra tu próximo plan</h1><p class="presentacion__descripcion text-lg mb-0">Descubre propuestas musicales, deportivas y culturales cerca de ti.</p></div></section>'+
+    '<section class="eventos py-12"><div class="container"><div class="eventos__cabecera d-flex flex-column sm:flex-row justify-content-between sm:align-items-center gap-3 mb-7"><h2 class="h3 m-0">Próximos eventos</h2><a href="#">Ver todos</a></div>'+
+    '<div class="listado-eventos '+c.row+'">'+EVENTOS.map(tarjeta).join("")+'</div></div></section></main>'+
+    '<footer class="pie"><div class="container"><p class="m-0">FestWeb · Diseño de Interfaces Web</p></div></footer>';
+}
+
+/* ================= Sass ================= */
+const FICHEROS=["_variables.scss","_mixins.scss","_componentes.scss","estilos.scss"];
+const REF_S={
+"_variables.scss":`$color-principal: #50c9e9;
+$color-secundario: #3b82e6;
+$color-fondo: #c6d8ff;
+$color-acento: #a3a313;
+$color-texto: #213fc2;
+$color-advertencia: #e8b718;
+$color-superficie: #ffffff;
+
+$espacio-md: 1rem;
+$espacio-lg: 1.5rem;
+
+$radio-md: 0.75rem;
+`,
+"_mixins.scss":`@mixin foco-visible($color) {
+    &:focus-visible {
+        outline: 3px solid $color;
+        outline-offset: 3px;
+    }
+}
+`,
+"_componentes.scss":`@use "variables" as v;
+@use "mixins" as m;
+
+.logotipo {
+    padding: 0.5rem 1rem;
+    color: v.$color-texto;
+    background-color: v.$color-principal;
+    border-radius: v.$radio-md;
+    font-weight: 700;
+}
+
+.etiqueta {
+    color: v.$color-texto;
+    background-color: v.$color-fondo;
+    border-left: 4px solid v.$color-acento;
+}
+
+.btn-festweb {
+    --bs-btn-color: #{v.$color-superficie};
+    --bs-btn-bg: #{v.$color-texto};
+    --bs-btn-border-color: #{v.$color-texto};
+    --bs-btn-hover-color: #{v.$color-superficie};
+    --bs-btn-hover-bg: #{v.$color-secundario};
+    --bs-btn-hover-border-color: #{v.$color-secundario};
+
+    @include m.foco-visible(v.$color-principal);
+}
+
+.btn-outline-festweb {
+    --bs-btn-color: #{v.$color-texto};
+    --bs-btn-border-color: #{v.$color-texto};
+    --bs-btn-hover-color: #{v.$color-superficie};
+    --bs-btn-hover-bg: #{v.$color-texto};
+    --bs-btn-hover-border-color: #{v.$color-texto};
+
+    @include m.foco-visible(v.$color-principal);
+}
+
+.tarjeta-evento {
+    border-color: v.$color-principal;
+    border-radius: v.$radio-md;
+    overflow: hidden;
+}
+
+.tarjeta-evento__imagen {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+`,
+"estilos.scss":`@use "variables" as v;
+@use "componentes";
+
+body {
+    color: v.$color-texto;
+    background-color: v.$color-fondo;
+}
+
+.cabecera,
+.presentacion,
+.tarjeta-evento {
+    background-color: v.$color-superficie;
+}
+
+.presentacion__descripcion {
+    max-width: 42rem;
+}
+
+.pie {
+    padding-block: 2rem;
+    color: v.$color-superficie;
+    background-color: v.$color-texto;
+}
+`};
+const INI_S={
+"_variables.scss":"// Variables de FestWeb: colores, espaciado y radio (apartado 10.11).\n// Ejemplo: $color-principal: #50c9e9;\n\n",
+"_mixins.scss":"// Mixin foco-visible($color) (apartado 10.12).\n\n",
+"_componentes.scss":'@use "variables" as v;\n@use "mixins" as m;\n\n// .logotipo\n\n// .etiqueta\n\n// .btn-festweb\n\n// .btn-outline-festweb\n\n// .tarjeta-evento y .tarjeta-evento__imagen\n',
+"estilos.scss":"// Carga aquí los módulos con @use (apartado 10.14).\n\n"+REF_S["estilos.scss"].split("\n").slice(3).join("\n")
+};
+function ficherosAlumno(){const o=cargar(); return o.sass||Object.assign({},INI_S);}
+function compilar(files,entrada,codigo){
+  if(!sass)return {ok:false,err:"Sass no está disponible: revisa la conexión a Internet."};
+  const imp={canonicalize(url){const n=url.replace(/^mem:/,"").replace(/^_/,"").replace(/\.scss$/,""); return files["_"+n+".scss"]!==undefined?new URL("mem:"+n):null;},
+             load(u){return {contents:files["_"+u.pathname+".scss"],syntax:"scss"};}};
+  const t0=performance.now();
+  try{const r=sass.compileString(codigo!==undefined?codigo:files[entrada],{importers:[imp],style:"expanded"}); return {ok:true,css:r.css,ms:Math.round(performance.now()-t0)};}
+  catch(e){return {ok:false,err:String(e.message||e)};}
+}
+let CSS_REF="";
+
+/* ================= Vista previa ================= */
+const frame=$("fw");
+let anchoAct=390, cssVista="", clasesVista=Object.assign({},REF_H);
+function nombreBp(w){return w>=1536?"2xl":w>=1280?"xl":w>=1024?"lg":w>=768?"md":w>=576?"sm":"xs";}
+function pintarAncho(){ $("anchoTxt").textContent=anchoAct+" px"; $("rango").value=anchoAct; $("bp").textContent=pestana==="breakpoint"?"¿?":nombreBp(anchoAct)+" · "+anchoAct+"px"; ajustar(); }
+function montar(clases,css){
+  clasesVista=clases; cssVista=css;
+  return new Promise(res=>{
+    frame.onload=()=>{ajustar(); res();};
+    frame.srcdoc='<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+
+      '<link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet">'+
+      '<style id="estilos">'+css+'</style></head><body>'+htmlFestWeb(clases)+'</body></html>';
+  });
+}
+function doc(){return frame.contentDocument;}
+function ajustar(){
+  const d=doc(); frame.style.width=anchoAct+"px";
+  if(!d||!d.documentElement)return;
+  frame.style.height="400px";
+  const h=Math.max(d.documentElement.scrollHeight,d.body?d.body.scrollHeight:0);
+  frame.style.height=h+"px";
+  const s=Math.min(1,$("vista").clientWidth/anchoAct);
+  $("lienzo").style.transform="scale("+s+")";
+  $("sizer").style.height=(h*s)+"px";
+}
+const fotograma=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+async function aAncho(w){anchoAct=w; frame.style.width=w+"px"; void frame.offsetWidth; await fotograma(); return doc();}
+const q=(s,i)=>{const d=doc(); return i===undefined?d.querySelector(s):d.querySelectorAll(s)[i];};
+const cs=el=>frame.contentWindow.getComputedStyle(el);
+const rect=el=>el.getBoundingClientRect();
+function filas(lista){ /* cuántos elementos hay en la primera fila */
+  const t=lista.map(e=>Math.round(rect(e).top)); return t.filter(x=>Math.abs(x-t[0])<3).length; }
+
+/* ================= Retos ================= */
+const BLOQUES=[
+ {id:"bootstrap",titulo:"1. Cabecera y presentación",intro:"Completa las clases de Bootstrap. El laboratorio pone la página a distintas anchuras y <b>mide</b> el resultado: no importa el orden de las clases. (Apartados 10.6 y 10.7.)"},
+ {id:"breakpoint",titulo:"2. Caza el breakpoint 🎯",intro:"Mueve el deslizador de la vista previa hasta la anchura exacta en la que cambia la interfaz y márcala. Cuanto más cerca, más puntos. ¡Sin mirar el indicador, que está oculto!"},
+ {id:"cuadricula",titulo:"3. Cuadrícula y tarjetas",intro:"Convierte el listado en una fila responsive de Bootstrap y adapta las tarjetas. Se mide el número de tarjetas por fila, la altura y la posición de los botones. (Apartados 10.8 y 10.9.)"},
+ {id:"sass",titulo:"4. Taller Sass",intro:"Escribe los parciales en el editor. Se compila con <b>Sass de verdad</b> cada vez que escribes, como con <code>--watch</code>: si hay un error, verás el mensaje real. (Apartados 10.11 a 10.15.)"},
+ {id:"final",titulo:"5. Comprobaciones finales",intro:"Las comprobaciones del apartado 10.16 sobre <b>tu</b> código y la puesta en común del apartado 10.17."}
+];
+const RETOS=[
+ {id:"h1",b:"bootstrap",tipo:"huecos",t:"Contenedor de la cabecera",huecos:["cab"],
+  lineas:['<header class="cabecera">','  <div class="container cabecera__contenido '+H+'">','    <a class="logotipo navbar-brand m-0" href="#">FestWeb</a>','    <nav class="navegacion …">…</nav>','    <a class="btn btn-festweb" href="#">Acceder</a>','  </div>','</header>'],
+  req:["En móvil, el logotipo, la navegación y el botón van <b>uno debajo de otro</b> y ocupan todo el ancho.","Desde el breakpoint <code>lg</code> (<b>1024 px</b> en Bootstrap 6) van <b>en una fila</b>, centrados verticalmente.","Separación entre ellos de <code>1rem</code> y relleno vertical de <code>1rem</code>. Ojo: en Bootstrap 6, <code>1rem</code> es el nivel <code>5</code> de la escala (<code>gap-5</code>, <code>py-5</code>).","Las clases responsive llevan el breakpoint <b>delante</b>: <code>lg:flex-row</code>, no <code>flex-lg-row</code>."],
+  pista:"Necesitas: activar Flexbox, una dirección en columna para móvil, otra en fila desde <code>lg</code> (<code>lg:flex-row</code>), dos alineaciones (una general y otra desde <code>lg</code>), el espacio entre elementos y el relleno vertical.",
+  async probar(){const r=[];
+    let d=await aAncho(390), c=q(".cabecera__contenido"), s=cs(c);
+    r.push({desc:"390 px → en columna",ok:s.display==="flex"&&s.flexDirection==="column",obt:"display: "+s.display+" · flex-direction: "+s.flexDirection});
+    r.push({desc:"390 px → ocupan todo el ancho (estiradas)",ok:["stretch","normal"].includes(s.alignItems),obt:"align-items: "+s.alignItems});
+    r.push({desc:"390 px → separación de 16 px y relleno vertical de 16 px",ok:s.rowGap==="16px"&&s.paddingTop==="16px",obt:"gap: "+s.rowGap+" · padding-top: "+s.paddingTop});
+    d=await aAncho(1000); s=cs(q(".cabecera__contenido"));
+    r.push({desc:"1000 px → todavía en columna (lg empieza en 1024 px)",ok:s.flexDirection==="column",obt:"flex-direction: "+s.flexDirection});
+    d=await aAncho(1280); s=cs(q(".cabecera__contenido"));
+    r.push({desc:"1280 px → en fila y centrados verticalmente",ok:s.flexDirection==="row"&&s.alignItems==="center",obt:"flex-direction: "+s.flexDirection+" · align-items: "+s.alignItems});
+    return r;},
+  extra(l){ if(l[2].ok===false&&/8px/.test(l[2].obt))return "Has usado el nivel 3 de espaciado, que en Bootstrap 6 son <code>0.5rem</code>. Para <code>1rem</code>, el nivel es el <code>5</code>."; if(l[0].ok&&!l[3].ok)return "A 1000 px ya está en fila: has usado un breakpoint más pequeño. El encargo pide la fila <b>desde <code>lg</code></b>, que en Bootstrap 6 empieza en 1024 px."; if(!l[0].ok&&/block/.test(l[0].obt))return "Sin <code>d-flex</code> no es un contenedor Flexbox: las clases <code>flex-*</code> no tienen efecto."; return ""; }},
+ {id:"h2",b:"bootstrap",tipo:"huecos",t:"Navegación y enlaces",huecos:["nav","link"],
+  lineas:['<nav class="navegacion '+H+'" aria-label="Navegación principal">','  <a class="'+H+'" href="#">Inicio</a>','  <!-- Eventos, Categorías y Contacto: las mismas clases -->','</nav>'],
+  req:["En móvil, los enlaces van en <b>columna</b>; desde <code>md</code> (768 px), en <b>fila</b>.","Los enlaces están <b>centrados</b> y la navegación <b>ocupa el espacio libre</b> de la cabecera.","Separación de <code>0.5rem</code> entre enlaces (en Bootstrap 6, nivel <code>3</code>: <code>gap-3</code>).","Cada enlace es un <code>nav-link</code> de Bootstrap. En Bootstrap 6, <code>nav-link</code> es un contenedor <b>flex</b>: su texto se centra con <code>justify-content-center</code>."],
+  pista:"La navegación sigue el mismo esquema que la cabecera, pero cambia en <code>md</code>. Para centrar en el eje principal se usa <code>justify-content-*</code>; para crecer, <code>flex-grow-1</code>. Los enlaces: <code>nav-link</code>, que en Bootstrap 6 es flex, y <code>justify-content-center</code> para centrar su texto.",
+  async probar(){const r=[];
+    let d=await aAncho(700), n=q(".navegacion"), s=cs(n);
+    r.push({desc:"700 px → enlaces en columna",ok:s.display==="flex"&&s.flexDirection==="column",obt:"display: "+s.display+" · flex-direction: "+s.flexDirection});
+    d=await aAncho(800); n=q(".navegacion"); s=cs(n);
+    r.push({desc:"800 px → enlaces en fila y centrados",ok:s.flexDirection==="row"&&s.justifyContent==="center",obt:"flex-direction: "+s.flexDirection+" · justify-content: "+s.justifyContent});
+    d=await aAncho(1280); n=q(".navegacion"); s=cs(n); const a=q(".navegacion a"), sa=cs(a);
+    r.push({desc:"1280 px → la navegación crece y la separación es de 8 px",ok:s.flexGrow==="1"&&s.columnGap==="8px",obt:"flex-grow: "+s.flexGrow+" · gap: "+s.columnGap});
+    r.push({desc:"Enlaces: nav-link (flex) con el contenido centrado",ok:sa.display==="flex"&&sa.justifyContent==="center",obt:"display: "+sa.display+" · justify-content: "+sa.justifyContent});
+    return r;},
+  extra(l){ if(l[0].ok&&!l[1].ok&&/column/.test(l[1].obt))return "A 800 px sigue en columna: el cambio a fila es desde <code>md</code>, no desde <code>lg</code>."; return ""; }},
+ {id:"h3",b:"bootstrap",tipo:"huecos",t:"Presentación",huecos:["pres","badge","titulo"],
+  lineas:['<section class="presentacion '+H+'">','  <div class="container">','    <p class="etiqueta '+H+'">Agenda de eventos</p>','    <h1 class="presentacion__titulo '+H+'">Encuentra tu próximo plan</h1>','    <p class="presentacion__descripcion text-lg mb-0">…</p>','  </div>','</section>'],
+  req:["La sección tiene un relleno vertical de <code>3rem</code> (en Bootstrap 6, el nivel más alto: <code>12</code>).","La categoría es una <b>insignia</b> de Bootstrap con margen inferior de <code>1rem</code>.","El título usa el tamaño de texto <code>5xl</code> (<code>text-5xl</code>: tamaño y altura de línea), en <b>negrita</b> y con margen inferior de <code>1rem</code>. Bootstrap 6 ya no tiene <code>display-*</code>."],
+  pista:"Relleno vertical: <code>py-*</code>. Insignia: <code>badge</code>. Margen inferior: <code>mb-*</code>. Tamaños de texto: <code>text-xs</code> … <code>text-6xl</code>. Negrita: <code>fw-bold</code>. Recuerda la escala nueva: 5 = 1rem y 12 = 3rem.",
+  async probar(){const r=[]; await aAncho(1280);
+    const sp=cs(q(".presentacion")), sb=cs(q(".presentacion .etiqueta")), st=cs(q(".presentacion__titulo"));
+    r.push({desc:"Sección con relleno vertical de 48 px",ok:sp.paddingTop==="48px"&&sp.paddingBottom==="48px",obt:"padding: "+sp.paddingTop+" / "+sp.paddingBottom});
+    r.push({desc:"Insignia (badge) con margen inferior de 16 px",ok:sb.display==="inline-flex"&&sb.marginBottom==="16px",obt:"display: "+sb.display+" · margin-bottom: "+sb.marginBottom});
+    r.push({desc:"Título text-5xl en negrita con margen inferior de 16 px",ok:parseFloat(st.fontSize)>=48&&+st.fontWeight>=700&&st.marginBottom==="16px",obt:"font-size: "+st.fontSize+" · font-weight: "+st.fontWeight+" · margin-bottom: "+st.marginBottom});
+    return r;}},
+ ...[["b1","¿Desde qué anchura los enlaces de la navegación se ponen en fila?",768,"md"],
+     ["b2","¿Desde qué anchura la cabecera (logotipo, navegación y botón) se pone en una fila?",1024,"lg"],
+     ["b3","¿Desde qué anchura aparecen dos tarjetas por fila?",768,"md"],
+     ["b4","¿Desde qué anchura aparecen tres tarjetas por fila?",1024,"lg"],
+     ["b5","¿Desde qué anchura los botones de cada tarjeta («Ver evento» y «Guardar») se ponen uno al lado del otro?",576,"sm"]]
+   .map(([id,preg,bp,nom])=>({id,b:"breakpoint",tipo:"juego",t:preg,bp,nom})),
+ {id:"g1",b:"cuadricula",tipo:"huecos",t:"Fila responsive del listado",huecos:["row"],
+  lineas:['<div class="listado-eventos '+H+'">','  <div class="col">…tarjeta 1…</div>','  <div class="col">…tarjeta 2…</div>','  <div class="col">…tarjeta 3…</div>','</div>'],
+  req:["El listado es una <b>fila</b> de la cuadrícula de Bootstrap.","<b>1</b> tarjeta por fila en móvil, <b>2</b> desde <code>md</code> y <b>3</b> desde <code>lg</code>.","Separación entre tarjetas de <code>1.5rem</code> (24 px) en las dos direcciones. En Bootstrap 6, <code>1.5rem</code> es el nivel <code>7</code>.","Las clases responsive llevan el breakpoint delante: <code>md:row-cols-2</code>."],
+  pista:"Sin la clase <code>row</code>, las clases <code>row-cols-*</code> no tienen efecto. Después: cuántas columnas por defecto (<code>row-cols-1</code>), desde <code>md</code> (<code>md:row-cols-…</code>) y desde <code>lg</code>, y el espaciado <code>g-*</code>.",
+  async probar(){const r=[]; const tj=()=>Array.from(doc().querySelectorAll(".tarjeta-evento"));
+    for(const [w,n] of [[390,1],[800,2],[1280,3]]){await aAncho(w); const f=filas(tj()); r.push({desc:w+" px → "+n+" tarjeta"+(n>1?"s":"")+" por fila",ok:f===n,obt:f+" por fila"});}
+    await aAncho(1280); const a=tj(), g=Math.round(rect(a[1]).left-rect(a[0]).right);
+    r.push({desc:"Separación horizontal de 24 px entre tarjetas",ok:Math.abs(g-24)<=1,obt:g+" px"});
+    return r;},
+  extra(l){ if(!l[0].ok&&!l[2].ok&&/3 por fila/.test(l[0].obt))return "¿Has puesto la clase <code>row</code>? Sin ella, las columnas no se reparten."; return ""; }},
+ {id:"g2",b:"cuadricula",tipo:"huecos",t:"Columna y tarjeta",huecos:["col","card"],
+  lineas:['<div class="'+H+'">','  <article class="tarjeta-evento '+H+'">','    <img class="tarjeta-evento__imagen card-img-top" …>','    <div class="tarjeta-evento__contenido card-body …">…</div>','  </article>','</div>'],
+  req:["Cada tarjeta va dentro de una <b>columna</b> de la fila: el contenedor exterior es la columna.","El <code>&lt;article&gt;</code> es un componente <b>tarjeta</b> de Bootstrap.","Las tres tarjetas tienen <b>la misma altura</b>, aunque sus textos sean distintos: cada tarjeta ocupa el 100 % de la altura de su columna."],
+  pista:"La columna es <code>col</code>. La tarjeta: <code>card</code>. Para que ocupe toda la altura de la columna: <code>h-100</code>.",
+  async probar(){const r=[]; await aAncho(1280); const a=Array.from(doc().querySelectorAll(".tarjeta-evento")), h=a.map(x=>Math.round(rect(x).height));
+    const col=a[0].parentElement, sc=cs(col), sa=cs(a[0]);
+    r.push({desc:"El contenedor de la tarjeta es una columna (.col) de la fila",ok:Array.from(col.classList).some(x=>/^((sm|md|lg|xl|2xl):)?col(-\d+|-auto)?$/.test(x)),obt:"clases: "+(col.className||"(ninguna)")});
+    r.push({desc:"El article es una tarjeta (.card): flex en columna y con borde",ok:sa.display==="flex"&&sa.flexDirection==="column"&&sa.borderTopStyle!=="none",obt:"display: "+sa.display+" · flex-direction: "+sa.flexDirection+" · borde: "+sa.borderTopStyle});
+    r.push({desc:"1280 px → las tres tarjetas miden lo mismo de alto",ok:Math.max(...h)-Math.min(...h)<=1,obt:h.join(" · ")+" px"});
+    return r;}},
+ {id:"g3",b:"cuadricula",tipo:"huecos",t:"Cuerpo y acciones de la tarjeta",huecos:["body","acc"],
+  lineas:['<div class="tarjeta-evento__contenido '+H+'">','  <p class="etiqueta badge align-self-start mb-5">Música</p>','  <h3 …>…</h3> <p …>…</p> <p …>…</p>','  <div class="tarjeta-evento__acciones '+H+'">','    <a class="btn btn-festweb" href="#">Ver evento</a>','    <button class="btn btn-outline-festweb" type="button">Guardar</button>','  </div>','</div>'],
+  req:["El contenido es el <b>cuerpo de la tarjeta</b> (<code>card-body</code>) y un contenedor Flexbox <b>en columna</b>.","Los botones van <b>uno encima del otro</b> en móvil y <b>uno al lado del otro</b> desde <code>sm</code> (576 px), separados <code>0.5rem</code> (nivel <code>3</code> en Bootstrap 6).","Los botones quedan <b>pegados abajo</b>: en las tres tarjetas, a la misma altura, aunque los textos sean distintos."],
+  pista:"Para empujar un elemento al final de un contenedor flex en columna se usa un margen automático arriba: <code>mt-auto</code>. Pero solo funciona si el cuerpo es flex en columna.",
+  async probar(){const r=[];
+    await aAncho(390); let b1=q(".tarjeta-evento__acciones .btn",0), b2=q(".tarjeta-evento__acciones .btn",1);
+    r.push({desc:"390 px → botones uno encima del otro",ok:rect(b2).top>=rect(b1).bottom-1,obt:"«Guardar» empieza "+Math.round(rect(b2).top-rect(b1).bottom)+" px por debajo de «Ver evento»"});
+    await aAncho(800); b1=q(".tarjeta-evento__acciones .btn",0); b2=q(".tarjeta-evento__acciones .btn",1); const sac=cs(q(".tarjeta-evento__acciones"));
+    r.push({desc:"800 px → botones uno al lado del otro, separados 8 px",ok:Math.abs(rect(b1).top-rect(b2).top)<2&&sac.columnGap==="8px",obt:"diferencia de altura: "+Math.round(rect(b2).top-rect(b1).top)+" px · gap: "+sac.columnGap});
+    await aAncho(1280); const bs=Array.from(doc().querySelectorAll(".tarjeta-evento__acciones")).map(x=>Math.round(rect(x).bottom)), sb=cs(q(".tarjeta-evento__contenido"));
+    r.push({desc:"El cuerpo es card-body y flex en columna",ok:sb.display==="flex"&&sb.flexDirection==="column"&&parseFloat(sb.paddingLeft)>=15,obt:"display: "+sb.display+" · flex-direction: "+sb.flexDirection+" · padding: "+sb.paddingLeft});
+    r.push({desc:"1280 px → los botones de las tres tarjetas, alineados abajo",ok:Math.max(...bs)-Math.min(...bs)<=1,obt:"parte inferior de las acciones: "+bs.join(" · ")+" px"});
+    return r;},
+  extra(l){ if(l[2].ok&&!l[3].ok)return "El cuerpo ya es flex en columna, pero falta empujar las acciones al final con un margen automático."; return ""; }},
+ {id:"s1",b:"sass",tipo:"sass",t:"_variables.scss",fichero:"_variables.scss",
+  req:["Define las variables del apartado 10.11 con sus valores: <code>$color-principal</code>, <code>$color-secundario</code>, <code>$color-fondo</code>, <code>$color-acento</code>, <code>$color-texto</code>, <code>$color-advertencia</code>, <code>$color-superficie</code>, <code>$espacio-md</code>, <code>$espacio-lg</code> y <code>$radio-md</code>.","Es un <b>parcial</b>: no genera CSS por sí mismo."],
+  pista:"Una variable Sass se escribe <code>$nombre: valor;</code>. Copia los valores del apartado 10.11.",
+  probar(f){const vars=[["color-principal","#50c9e9"],["color-secundario","#3b82e6"],["color-fondo","#c6d8ff"],["color-acento","#a3a313"],["color-texto","#213fc2"],["color-advertencia","#e8b718"],["color-superficie","#ffffff","#fff"],["espacio-md","1rem"],["espacio-lg","1.5rem"],["radio-md","0.75rem",".75rem"]];
+    return vars.map(([n,val,alt])=>{const c=compilar(f,null,'@use "variables" as v;\n.p{x:v.$'+n+';}');
+      if(!c.ok)return {desc:"$"+n+" = "+val,ok:false,obt:/Undefined variable/.test(c.err)?"no está definida":c.err.split("\n")[0]};
+      const m=c.css.match(/x:\s*([^;]+);/), v=m?m[1].trim().toLowerCase():"";
+      return {desc:"$"+n+" = "+val,ok:v===val||v===alt,obt:v};});}},
+ {id:"s2",b:"sass",tipo:"sass",t:"_mixins.scss",fichero:"_mixins.scss",
+  req:["Define el mixin <code>foco-visible</code>, que recibe un parámetro <code>$color</code>.","Genera una regla para el <b>propio elemento</b> en el estado <code>:focus-visible</code> (usa <code>&amp;</code>).","Esa regla pone un <code>outline</code> de <code>3px solid</code> con el color recibido y un <code>outline-offset</code> de <code>3px</code>."],
+  pista:"Dentro del mixin, <code>&amp;:focus-visible { … }</code> se refiere al elemento que incluye el mixin. Sin el <code>&amp;</code>, Sass genera un selector descendiente (con un espacio).",
+  probar(f){const c=compilar(f,null,'@use "mixins" as m;\n.prueba{@include m.foco-visible(#ff0000);}');
+    if(!c.ok)return [{desc:"@include m.foco-visible(#ff0000) compila",ok:false,obt:/Undefined mixin/.test(c.err)?"el mixin foco-visible no existe":c.err.split("\n")[0]}];
+    const css=c.css.replace(/\s+/g," ");
+    return [{desc:"@include m.foco-visible(#ff0000) compila",ok:true,obt:""},
+      {desc:"Genera el selector .prueba:focus-visible (sin espacio)",ok:/\.prueba:focus-visible\s*\{/.test(css),obt:(css.match(/\.prueba[^{]*\{/)||["(no genera ninguna regla)"])[0].replace("{","").trim()},
+      {desc:"outline: 3px solid con el color recibido",ok:/outline:\s*3px solid (#ff0000|red|#f00)/.test(css),obt:(css.match(/outline:[^;]*;/)||["sin outline"])[0]},
+      {desc:"outline-offset: 3px",ok:/outline-offset:\s*3px/.test(css),obt:(css.match(/outline-offset:[^;]*;/)||["sin outline-offset"])[0]}];}},
+ {id:"s3",b:"sass",tipo:"sass",t:"_componentes.scss · botones",fichero:"_componentes.scss",
+  req:["<code>.btn-festweb</code> redefine las variables de Bootstrap del botón con los colores de FestWeb: fondo <code>$color-texto</code>, texto <code>$color-superficie</code>, y al pasar el ratón, fondo <code>$color-secundario</code>.","<code>.btn-outline-festweb</code>: texto y borde <code>$color-texto</code>; al pasar el ratón, fondo <code>$color-texto</code> y texto <code>$color-superficie</code>.","En las propiedades personalizadas (<code>--bs-…</code>) las variables Sass van <b>interpoladas</b>: <code>#{v.$color-texto}</code>.","Los dos botones incluyen <code>m.foco-visible(v.$color-principal)</code>.","Necesita <code>_variables.scss</code> y <code>_mixins.scss</code> correctos."],
+  pista:"Sass no evalúa lo que va dentro de una propiedad personalizada: <code>--bs-btn-bg: v.$color-texto;</code> llegaría al CSS tal cual. Escribe <code>--bs-btn-bg: #{v.$color-texto};</code>.",
+  async probar(f){const c=compilar(f,null,'@use "componentes";');
+    if(!c.ok)return [{desc:"_componentes.scss compila",ok:false,obt:c.err.split("\n")[0]}];
+    const r=[{desc:"_componentes.scss compila",ok:true,obt:""}];
+    if(/\$color/.test(c.css))r.push({desc:"No quedan variables Sass sin interpolar en el CSS",ok:false,obt:(c.css.match(/[^\n]*\$color[^\n]*/)||[""])[0].trim()});
+    await montar(REF_H,c.css); await aAncho(1280);
+    const b=q(".cabecera .btn-festweb"), sb=cs(b), o=q(".btn-outline-festweb"), so=cs(o);
+    r.push({desc:".btn-festweb: fondo #213fc2 y texto blanco",ok:sb.backgroundColor==="rgb(33, 63, 194)"&&sb.color==="rgb(255, 255, 255)",obt:"fondo "+sb.backgroundColor+" · texto "+sb.color});
+    r.push({desc:".btn-festweb: al pasar el ratón, fondo #3b82e6",ok:sb.getPropertyValue("--bs-btn-hover-bg").trim().toLowerCase()==="#3b82e6",obt:"--bs-btn-hover-bg: "+(sb.getPropertyValue("--bs-btn-hover-bg").trim()||"(sin definir)")});
+    r.push({desc:".btn-outline-festweb: texto y borde #213fc2",ok:so.color==="rgb(33, 63, 194)"&&so.borderTopColor==="rgb(33, 63, 194)",obt:"texto "+so.color+" · borde "+so.borderTopColor});
+    r.push({desc:".btn-outline-festweb: al pasar el ratón, fondo #213fc2",ok:so.getPropertyValue("--bs-btn-hover-bg").trim().toLowerCase()==="#213fc2",obt:"--bs-btn-hover-bg: "+(so.getPropertyValue("--bs-btn-hover-bg").trim()||"(sin definir)")});
+    const css=c.css.replace(/\s+/g," ");
+    r.push({desc:"Los dos botones tienen foco visible con #50c9e9",ok:/\.btn-festweb:focus-visible\s*\{[^}]*outline:\s*3px solid #50c9e9/.test(css)&&/\.btn-outline-festweb:focus-visible\s*\{[^}]*outline:\s*3px solid #50c9e9/.test(css),obt:(css.match(/\.btn[-\w]*:focus-visible[^}]*\}/g)||["sin reglas de foco"]).join(" ")});
+    return r;}},
+ {id:"s4",b:"sass",tipo:"sass",t:"_componentes.scss · logotipo, etiqueta y tarjeta",fichero:"_componentes.scss",
+  req:["<code>.logotipo</code>: relleno <code>0.5rem 1rem</code>, texto <code>$color-texto</code>, fondo <code>$color-principal</code>, esquinas <code>$radio-md</code> y negrita (700).","<code>.etiqueta</code>: texto <code>$color-texto</code>, fondo <code>$color-fondo</code> y borde izquierdo de <code>4px</code> sólido <code>$color-acento</code>.","<code>.tarjeta-evento</code>: borde <code>$color-principal</code>, esquinas <code>$radio-md</code> y <code>overflow: hidden</code>.","<code>.tarjeta-evento__imagen</code>: <code>height: auto</code> (el atributo <code>height=\"450\"</code> del HTML fija la altura y anularía la proporción), proporción <code>16 / 10</code> y sin deformarse (<code>object-fit: cover</code>)."],
+  pista:"Usa las variables con su espacio de nombres: <code>v.$color-principal</code>. La proporción se fija con <code>aspect-ratio</code>, pero solo funciona si la altura es automática: el <code>&lt;img&gt;</code> tiene <code>height=\"450\"</code> en el HTML.",
+  async probar(f){const c=compilar(f,null,'@use "componentes";');
+    if(!c.ok)return [{desc:"_componentes.scss compila",ok:false,obt:c.err.split("\n")[0]}];
+    await montar(REF_H,c.css); await aAncho(1280);
+    const l=cs(q(".logotipo")), e=cs(q(".presentacion .etiqueta")), t=cs(q(".tarjeta-evento")), im=q(".tarjeta-evento__imagen"), si=cs(im), ri=rect(im);
+    return [{desc:"_componentes.scss compila",ok:true,obt:""},
+      {desc:"Logotipo: fondo #50c9e9, texto #213fc2, esquinas 12 px, negrita y relleno 8 px 16 px",ok:l.backgroundColor==="rgb(80, 201, 233)"&&l.color==="rgb(33, 63, 194)"&&l.borderTopLeftRadius==="12px"&&+l.fontWeight>=700&&l.paddingTop==="8px"&&l.paddingLeft==="16px",obt:"fondo "+l.backgroundColor+" · texto "+l.color+" · radio "+l.borderTopLeftRadius+" · peso "+l.fontWeight+" · relleno "+l.paddingTop+" "+l.paddingLeft},
+      {desc:"Etiqueta: fondo #c6d8ff y borde izquierdo 4px solid #a3a313",ok:e.backgroundColor==="rgb(198, 216, 255)"&&e.borderLeftWidth==="4px"&&e.borderLeftStyle==="solid"&&e.borderLeftColor==="rgb(163, 163, 19)",obt:"fondo "+e.backgroundColor+" · borde izquierdo "+e.borderLeftWidth+" "+e.borderLeftStyle+" "+e.borderLeftColor},
+      {desc:"Tarjeta: borde #50c9e9, esquinas 12 px y overflow hidden",ok:t.borderTopColor==="rgb(80, 201, 233)"&&t.borderTopLeftRadius==="12px"&&t.overflow==="hidden",obt:"borde "+t.borderTopColor+" · radio "+t.borderTopLeftRadius+" · overflow "+t.overflow},
+      {desc:"Imagen: proporción 16/10 con object-fit cover",ok:Math.abs(ri.width/ri.height-1.6)<0.03&&si.objectFit==="cover",obt:"proporción "+(ri.width/ri.height).toFixed(2)+" · object-fit "+si.objectFit}];}},
+ {id:"s5",b:"sass",tipo:"sass",t:"estilos.scss",fichero:"estilos.scss",
+  req:["Carga las variables con el espacio de nombres <code>v</code> y el módulo de componentes con <code>@use</code>.","El fondo de la página es <code>$color-fondo</code> y el texto, <code>$color-texto</code>.","El pie tiene fondo <code>$color-texto</code> y texto <code>$color-superficie</code>.","Al compilar, <code>css/estilos.css</code> contiene también los estilos de los componentes."],
+  pista:"Las dos primeras líneas: <code>@use \"variables\" as v;</code> y <code>@use \"componentes\";</code>. Sin la primera, Sass no sabe qué es <code>v.$color-texto</code>.",
+  async probar(f){const c=compilar(f,"estilos.scss");
+    if(!c.ok)return [{desc:"estilos.scss compila",ok:false,obt:c.err.split("\n")[0]}];
+    await montar(REF_H,c.css); await aAncho(1280);
+    const b=cs(doc().body), p=cs(q(".pie")), l=cs(q(".logotipo"));
+    return [{desc:"estilos.scss compila",ok:true,obt:""},
+      {desc:"Página: fondo #c6d8ff y texto #213fc2",ok:b.backgroundColor==="rgb(198, 216, 255)"&&b.color==="rgb(33, 63, 194)",obt:"fondo "+b.backgroundColor+" · texto "+b.color},
+      {desc:"Pie: fondo #213fc2 y texto blanco",ok:p.backgroundColor==="rgb(33, 63, 194)"&&p.color==="rgb(255, 255, 255)",obt:"fondo "+p.backgroundColor+" · texto "+p.color},
+      {desc:"Incluye los componentes (el logotipo tiene su fondo)",ok:l.backgroundColor==="rgb(80, 201, 233)",obt:"fondo del logotipo "+l.backgroundColor}];}},
+ {id:"fin",b:"final",tipo:"auto",t:"Comprobaciones del apartado 10.16",
+  req:["Se ejecutan sobre <b>tu</b> HTML de los bloques 1 y 3 y <b>tus</b> ficheros Sass compilados, sin ninguna parte de referencia.","Solo se activan cuando has resuelto los retos de los bloques 1, 3 y 4."]},
+ {id:"quiz",b:"final",tipo:"quiz",t:"Puesta en común",
+  req:["Responde las siete preguntas del apartado 10.17. Todas deben quedar correctas."]}
+];
+const porId=Object.fromEntries(RETOS.map(r=>[r.id,r]));
+const PREVIOS=RETOS.filter(r=>["bootstrap","cuadricula","sass"].includes(r.b)).map(r=>r.id);
+const QUIZ=[
+ ["¿Qué partes de la interfaz resuelve Bootstrap en FestWeb?",["La cuadrícula, las utilidades de espaciado y Flexbox y los componentes base (tarjetas, botones, insignias)","Los colores y la identidad visual de FestWeb","Toda la interfaz: ya no hace falta CSS propio"],0],
+ ["¿Qué estilos siguen siendo responsabilidad de FestWeb?",["Ninguno","La identidad visual: colores, radios, logotipo y variantes propias como .btn-festweb","Solo el tamaño de las tarjetas"],1],
+ ["¿Qué significan row-cols-1, md:row-cols-2 y lg:row-cols-3?",["Una fila con 1, 2 o 3 filas de alto","1 columna por fila en móvil, 2 desde md (768 px) y 3 desde lg (1024 px)","Que las tarjetas miden 1, 2 o 3 rem"],1],
+ ["¿Por qué se usa un contenedor .col alrededor de cada tarjeta?",["Porque row-cols reparte el ancho de la fila entre sus columnas y la separación (g-*) es el gap de la fila; la tarjeta ocupa su columna","Para cambiar el color de la tarjeta","No hace falta: es decorativo"],0],
+ ["¿Qué hace el mixin foco-visible?",["Oculta el foco del teclado","Genera la regla :focus-visible del elemento con un contorno visible del color indicado","Cambia el color de fondo al pasar el ratón"],1],
+ ["¿Qué archivo se modifica y cuál se genera?",["Se modifica css/estilos.css y se genera scss/estilos.scss","Se modifican los .scss y Sass genera css/estilos.css, que no se edita a mano","Los dos se editan a mano"],1],
+ ["¿Por qué nuestras reglas ganan a las de Bootstrap 6?",["Porque Bootstrap 6 declara sus estilos dentro de capas (@layer) y los estilos sin capa tienen prioridad; además, cargamos nuestra hoja después","Porque Bootstrap tarda más en cargar","Porque usamos !important en todas las reglas"],0]
+];
+
+/* ================= Programa del alumnado ================= */
+function respuesta(o,id){const e=estado(o,id); if(!e.ok)return null; try{return JSON.parse(e.resp);}catch(x){return null;}}
+function clasesAlumno(o,sobre,soloAlumno){
+  const c=Object.assign({},soloAlumno?{}:REF_H);
+  RETOS.filter(r=>r.tipo==="huecos").forEach(r=>{
+    const v=(sobre&&sobre[r.id])||respuesta(o,r.id);
+    if(v)r.huecos.forEach((k,i)=>{c[k]=v[i];});
+  });
+  return c;
+}
+function cssAlumno(){const c=compilar(ficherosAlumno(),"estilos.scss"); return c.ok?c.css:null;}
+
+/* ================= Interfaz ================= */
+let pestana="bootstrap", fichAct="_variables.scss", temporizador=null;
+function progreso(){
+  const o=cargar(), hechos=RETOS.filter(r=>estado(o,r.id).ok).length;
+  $("progTxt").textContent=hechos+" de "+RETOS.length+" retos"+(puntosJuego(o)?" · 🎯 "+puntosJuego(o)+" pts":"");
+  $("progBar").style.width=(hechos/RETOS.length*100)+"%"; return o;
+}
+function puntosJuego(o){return Object.values(o.juego).reduce((s,j)=>s+(j.pts||0),0);}
+function pintarTabs(o){
+  let h=BLOQUES.map(b=>{const rs=RETOS.filter(r=>r.b===b.id), ok=rs.filter(r=>estado(o,r.id).ok).length;
+    return '<button role="tab" data-tab="'+b.id+'" aria-selected="'+(pestana===b.id)+'">'+b.titulo+' <span class="c">'+ok+'/'+rs.length+'</span></button>';}).join("");
+  h+='<button role="tab" data-tab="consulta" aria-selected="'+(pestana==="consulta")+'">📘 Bootstrap 6</button>';
+  h+='<button role="tab" data-tab="informe" aria-selected="'+(pestana==="informe")+'">Informe</button>';
+  $("tabs").innerHTML=h;
+}
+const colorH=s=>esc(s).replace(/(&lt;\/?)([a-z0-9]+)/g,'$1<span class="k">$2</span>');
+function cajaReq(r){
+  return r.req?'<div class="req"><b>✅ Para superar este reto</b><ul>'+r.req.map(x=>'<li>'+x+'</li>').join("")+'</ul></div>':'';
+}
+function cabeza(r,e){return '<h3><span>'+(e.ok?"✔ ":"")+esc(r.t)+'</span><small>'+(e.n?e.n+" intento"+(e.n===1?"":"s"):"sin intentar")+'</small></h3>';}
+function botones(r,e,txt){
+  let h='<div class="acc">'+(txt||'<button class="btn pri" data-probar="'+r.id+'">Probar</button>');
+  if(!e.ok&&e.n>=2&&!e.pista&&r.pista)h+='<button class="btn" data-pista="'+r.id+'">Ver una pista</button>';
+  h+='</div><div id="fb-'+r.id+'"></div>';
+  if(e.pista&&!e.ok)h+='<div class="pista">💡 '+r.pista+'</div>';
+  return h;
+}
+function htmlReto(r,o){
+  const e=estado(o,r.id);
+  let h='<div class="reto'+(e.ok?" ok":"")+'" id="reto-'+r.id+'">'+cabeza(r,e)+cajaReq(r);
+  if(r.tipo==="huecos"){
+    let vals=[]; try{vals=JSON.parse(e.ok?e.resp:e.ultima)||[];}catch(x){}
+    let k=0;
+    h+='<div class="codigo">'+r.lineas.map(l=>{const p=l.split(H); let s=colorH(p[0]);
+      for(let i=1;i<p.length;i++){const n=k++; s+='<input type="text" spellcheck="false" autocomplete="off" data-reto="'+r.id+'" data-n="'+n+'" value="'+esc(vals[n]||"")+'" aria-label="Clases del hueco '+(n+1)+'">'+colorH(p[i]);}
+      return '<span class="l'+(/^\s*<!--/.test(l)?" at":"")+'">'+(s||" ")+'</span>';}).join("")+'</div>'+botones(r,e);
+  }else if(r.tipo==="sass"){
+    h+='<p class="nota">Edita <code>'+r.fichero+'</code> en el editor de arriba.</p>'+botones(r,e);
+  }else if(r.tipo==="juego"){
+    const j=o.juego[r.id]||{};
+    h+='<p class="nota">'+(j.pts!==undefined?"Puntos: <b>"+j.pts+"</b> (respuesta: "+j.w+" px · "+j.nom+")":"Sin jugar")+'</p>';
+  }else if(r.tipo==="auto"){
+    const faltan=PREVIOS.filter(id=>!estado(o,id).ok);
+    if(faltan.length)h+='<div class="fb neutro">Resuelve antes: '+faltan.map(id=>esc(porId[id].t)).join(", ")+'.</div>';
+    h+=botones(r,e,'<button class="btn pri" data-probar="fin"'+(faltan.length?" disabled":"")+'>Ejecutar las comprobaciones</button>');
+  }else if(r.tipo==="quiz"){
+    h+=QUIZ.map((qq,i)=>{const v=o.quiz[i]; return '<div style="margin:8px 0"><b style="font-size:14px">'+(i+1)+'. '+esc(qq[0])+'</b><div class="opc" style="margin-top:4px">'+qq[1].map((t,k)=>'<button data-quiz="'+i+'" data-v="'+k+'" class="'+(v===k?(k===qq[2]?"bien":"mal"):"")+'">'+(v===k?(k===qq[2]?"✔ ":"✖ "):"")+esc(t)+'</button>').join("")+'</div></div>';}).join("");
+  }
+  return h+'</div>';
+}
+function htmlJuego(o){
+  const rs=RETOS.filter(r=>r.tipo==="juego"), act=rs.find(r=>!(o.juego[r.id]&&o.juego[r.id].ok))||null;
+  let h='<div class="juego"><div style="display:flex;justify-content:space-between;align-items:center"><b>🎯 Caza el breakpoint</b><span class="marcador">'+puntosJuego(o)+' <small style="font-size:14px">/ '+rs.length*150+' pts</small></span></div>';
+  h+='<div class="rondas">'+rs.map((r,i)=>'<span class="'+(o.juego[r.id]&&o.juego[r.id].ok?"hecha":"")+(act===r?" act":"")+'">Ronda '+(i+1)+(o.juego[r.id]?" · "+o.juego[r.id].pts:"")+'</span>').join("")+'</div>';
+  if(!act){h+='<p class="pregunta">🏁 ¡Has terminado las cinco rondas!</p><p class="nota">Los breakpoints de Bootstrap: <code>sm</code> 576 px · <code>md</code> 768 px · <code>lg</code> 1024 px · <code>xl</code> 1280 px · <code>2xl</code> 1536 px (Bootstrap 6).</p><button class="btn" data-act="reiniciar-juego">Volver a jugar</button>';}
+  else{
+    h+='<p class="pregunta">'+esc(act.t)+'</p><p class="nota">Mueve el deslizador de la vista previa (también con las flechas del teclado, de 1 en 1 px). Cuando estés en la <b>primera anchura</b> en la que ocurre el cambio, elige el nombre del breakpoint y marca.</p>';
+    h+='<div class="acc"><span>Breakpoint:</span>'+["sm","md","lg","xl"].map(n=>'<button class="btn mini'+(juegoNom===n?" sel":"")+'" data-nom="'+n+'">'+n+'</button>').join("")+'</div>';
+    h+='<div class="acc"><button class="btn pri" data-marcar="'+act.id+'"'+(juegoNom?"":" disabled")+'>🎯 ¡Es aquí! (<span id="wJuego">'+anchoAct+'</span> px)</button></div><div id="fbJuego"></div>';
+  }
+  return h+'</div>';
+}
+let juegoNom=null;
+function editorSass(){
+  const f=ficherosAlumno();
+  return '<div class="editor"><div class="ficheros">'+FICHEROS.map(n=>'<button data-fich="'+n+'" class="'+(n===fichAct?"act":"")+'">scss/'+n+'</button>').join("")+'</div>'+
+    '<textarea id="edSass" spellcheck="false" autocomplete="off" aria-label="Contenido de scss/'+fichAct+'">'+esc(f[fichAct])+'</textarea></div>'+
+    '<p class="nota" style="margin-top:6px">Se compila automáticamente al escribir. Despliega <b>css/estilos.css</b> en la columna izquierda para ver el CSS generado. <button class="btn mini" data-act="restaurar-sass">Restaurar los ficheros iniciales</button></p>';
+}
+function pintar(){
+  const o=progreso(); pintarTabs(o); const c=$("contenido");
+  if(pestana==="informe"){pintarInforme(); return;}
+  if(pestana==="consulta"){c.innerHTML=CONSULTA; return;}
+  const b=BLOQUES.find(x=>x.id===pestana);
+  let h='<p class="intro">'+b.intro+'</p>';
+  if(pestana==="breakpoint")h+=htmlJuego(o);
+  if(pestana==="sass")h+=editorSass();
+  if(pestana==="bootstrap"||pestana==="cuadricula")h+='<p class="nota">Los retos que aún no hayas resuelto se completan por dentro con las clases de referencia, para que puedas probar cada uno por separado.</p>';
+  h+=RETOS.filter(r=>r.b===b.id&&r.tipo!=="juego").map(r=>htmlReto(r,o)).join("");
+  if(pestana==="breakpoint")h+=RETOS.filter(r=>r.tipo==="juego").map(r=>htmlReto(r,o)).join("");
+  c.innerHTML=h;
+}
+async function prepararVista(){
+  const o=cargar();
+  if(pestana==="sass"){await vistaSass(); return;}
+  const css=(pestana==="final"&&PREVIOS.every(id=>estado(o,id).ok))?(cssAlumno()||CSS_REF):CSS_REF;
+  const cl=pestana==="breakpoint"?REF_H:clasesAlumno(o);
+  await montar(cl,css); pintarAncho();
+}
+async function vistaSass(){
+  const f=ficherosAlumno(), c=compilar(f,"estilos.scss");
+  const e=$("estadoSass");
+  if(c.ok){e.className="estado-sass ok"; e.textContent="✔ css/estilos.css compilado en "+c.ms+" ms"; $("cssGen").textContent=c.css||"/* (vacío) */"; await montar(clasesAlumno(cargar()),c.css);}
+  else{e.className="estado-sass ko"; e.textContent="✖ Error de Sass: "+c.err.split("\n")[0]; $("cssGen").textContent=c.err; }
+  pintarAncho();
+}
+
+const DOC="https://getbootstrap.com/docs/6.0/";
+const enlace=(ruta,txt)=>'<a href="'+DOC+ruta+'" target="_blank" rel="noopener">'+txt+' ↗</a>';
+const CONSULTA='<div class="consulta">'+
+ '<p class="intro">Consulta rápida de <b>Bootstrap 6.0.0-alpha.2</b>, la versión que carga la actividad. Documentación oficial: '+enlace("layout/breakpoints/","Bootstrap 6")+' · '+enlace("migration/","cambios respecto a la versión 5")+'. Aquí ves qué hace cada clase, no qué hay que poner en cada hueco.</p>'+
+ '<h4>Clases responsive: el breakpoint va delante '+enlace("layout/breakpoints/","documentación")+'</h4>'+
+ '<table class="res"><tr><th>Prefijo</th><th>Desde</th><th>Ejemplo</th></tr>'+
+ '<tr><td>(ninguno)</td><td>0 px</td><td><code>flex-column</code>: siempre, también en móvil</td></tr>'+
+ '<tr><td><code>sm:</code></td><td>576 px</td><td><code>sm:flex-row</code></td></tr>'+
+ '<tr><td><code>md:</code></td><td>768 px</td><td><code>md:row-cols-2</code></td></tr>'+
+ '<tr><td><code>lg:</code></td><td>1024 px</td><td><code>lg:flex-row</code></td></tr>'+
+ '<tr><td><code>xl:</code></td><td>1280 px</td><td><code>xl:col-4</code></td></tr>'+
+ '<tr><td><code>2xl:</code></td><td>1536 px</td><td><code>2xl:d-none</code></td></tr></table>'+
+ '<p class="nota">Mobile first: una clase con prefijo se aplica <b>desde</b> esa anchura hacia arriba. En Bootstrap 5 se escribía <code>flex-lg-row</code>; en Bootstrap 6, <code>lg:flex-row</code>.</p>'+
+ '<h4>Escala de espaciado '+enlace("utilities/margin","margen")+' · '+enlace("utilities/padding","relleno")+' · '+enlace("utilities/gap","gap")+'</h4>'+
+ '<table class="res"><tr><th>Nivel</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr>'+
+ '<tr><td>rem</td><td>0</td><td>.25</td><td>.375</td><td>.5</td><td>.75</td><td>1</td><td>1.25</td><td>1.5</td><td>1.75</td><td>2</td><td>2.25</td><td>2.5</td><td>3</td></tr></table>'+
+ '<p class="nota">¡Cambia respecto a Bootstrap 5! Ahora <code>3</code> = 0.5rem, <code>5</code> = 1rem y <code>12</code> = 3rem. <code>m</code> margen · <code>p</code> relleno · <code>t b s e x y</code>: arriba, abajo, inicio, final, horizontal, vertical. Ejemplos: <code>py-5</code>, <code>mb-7</code>, <code>mt-auto</code>. <code>gap-*</code> y <code>g-*</code> usan la misma escala.</p>'+
+ '<h4>Flexbox '+enlace("utilities/flex","documentación")+'</h4>'+
+ '<ul><li><code>d-flex</code>: convierte el elemento en contenedor flex.</li>'+
+ '<li><code>flex-row</code> / <code>flex-column</code>: dirección; con breakpoint, <code>md:flex-row</code>.</li>'+
+ '<li><code>justify-content-start|center|end|between</code>: alineación en el eje principal.</li>'+
+ '<li><code>align-items-start|center|end|stretch</code>: alineación en el eje cruzado (<code>lg:align-items-center</code>).</li>'+
+ '<li><code>flex-grow-1</code>: el elemento ocupa el espacio libre · <code>gap-*</code>: separación entre hijos.</li></ul>'+
+ '<h4>Cuadrícula '+enlace("layout/grid/","documentación")+' · '+enlace("layout/gutters/","gutters")+'</h4>'+
+ '<ul><li><code>container</code>: contenedor centrado con ancho máximo por breakpoint.</li>'+
+ '<li><code>row</code>: fila de la cuadrícula (flex con <code>gap</code>); sin ella no funcionan las columnas.</li>'+
+ '<li><code>col</code>: columna. <code>col-6</code>, <code>md:col-4</code>: columna de 6 o 4 de 12.</li>'+
+ '<li><code>row-cols-N</code>: N columnas por fila, se pone en la fila (<code>lg:row-cols-3</code>).</li>'+
+ '<li><code>g-*</code>, <code>gx-*</code>, <code>gy-*</code>: separación entre columnas. En Bootstrap 6 es el <code>gap</code> de la fila: las columnas ya no tienen relleno lateral.</li></ul>'+
+ '<h4>Componentes '+enlace("components/card/","tarjetas")+' · '+enlace("components/buttons/","botones")+' · '+enlace("components/badge/","insignias")+' · '+enlace("components/nav/","navegación")+'</h4>'+
+ '<ul><li><code>card</code>, <code>card-body</code>, <code>card-img-top</code>: estructura de una tarjeta.</li>'+
+ '<li><code>h-100</code>: altura del 100 % del contenedor ('+enlace("utilities/height","altura")+').</li>'+
+ '<li>Botones: <code>btn-solid</code> o <code>btn-outline</code> + un color <code>theme-*</code> (<code>btn-solid theme-primary</code>). Ya no existe <code>btn-primary</code>. Se personalizan con variables CSS: <code>--bs-btn-bg</code>, <code>--bs-btn-color</code>, <code>--bs-btn-border-color</code>, <code>--bs-btn-hover-bg</code>…</li>'+
+ '<li><code>badge</code>: insignia (<code>inline-flex</code>). Color: <code>badge theme-primary</code>.</li>'+
+ '<li><code>nav-link</code>: enlace de navegación. Es un contenedor <b>flex</b>: su contenido se alinea con <code>justify-content-*</code>.</li></ul>'+
+ '<h4>Texto '+enlace("content/typography/","tipografía")+' · '+enlace("utilities/font-size/","tamaños")+' · '+enlace("utilities/text-alignment/","alineación")+'</h4>'+
+ '<ul><li><code>text-xs</code> … <code>text-6xl</code>: tamaño y altura de línea (<code>text-5xl</code> para un titular). <code>fs-*</code>: solo el tamaño. Sustituyen a <code>display-*</code> y <code>lead</code>.</li>'+
+ '<li><code>fw-bold</code>, <code>fw-normal</code>: peso · <code>text-center</code>, <code>text-start</code>, <code>text-end</code>: alineación.</li></ul>'+
+ '<h4>Capas CSS</h4>'+
+ '<ul><li>Bootstrap 6 declara sus estilos dentro de <code>@layer</code>. Los estilos <b>sin capa</b>, como nuestro <code>css/estilos.css</code>, tienen prioridad sobre cualquier capa.</li></ul>'+
+ '<h4>Sass '+enlace("customize/sass/","Bootstrap y Sass")+' · <a href="https://sass-lang.com/documentation/" target="_blank" rel="noopener">documentación de Sass ↗</a></h4>'+
+ '<ul><li><code>$variable: valor;</code> · parciales con <code>_</code> · <code>@use "archivo" as alias;</code> y uso con <code>alias.$variable</code>.</li>'+
+ '<li><code>@mixin nombre($parametro) { … }</code> y <code>@include alias.nombre(valor);</code> · <code>&amp;</code> se refiere al selector actual.</li>'+
+ '<li>Dentro de una propiedad personalizada (<code>--…</code>), interpola: <code>#{alias.$variable}</code>.</li></ul>'+
+ '</div>';
+/* detecta clases escritas como en Bootstrap 5 y propone la forma de Bootstrap 6 */
+function aviso5(vals){
+  const t=vals.join(" ").split(" ").filter(Boolean), m=[];
+  t.forEach(c=>{
+    if(c.includes(":")||/^(btn|badge|card|nav|navbar)-/.test(c))return;
+    const x=c.match(/^(.+?)-(sm|md|lg|xl|xxl)(?:-(.+))?$/);
+    if(x)m.push("<code>"+c+"</code> → <code>"+(x[2]==="xxl"?"2xl":x[2])+":"+x[1]+(x[3]?"-"+x[3]:"")+"</code>");
+    else if(/^display-\d$/.test(c))m.push("<code>"+c+"</code> → <code>text-5xl</code> (o el tamaño <code>text-*</code> que necesites)");
+    else if(c==="lead")m.push("<code>lead</code> → <code>text-lg</code>");
+  });
+  return m.length?"⚠️ Estás escribiendo como en <b>Bootstrap 5</b>. En Bootstrap 6: "+m.join(" · ")+".":"";
+}
+/* ================= Probar ================= */
+function tablaCasos(lista){return '<table class="casos">'+lista.map(x=>'<tr><td class="'+(x.ok?"bien":"mal")+'">'+(x.ok?"✔":"✖")+'</td><td>'+esc(x.desc)+(x.ok||!x.obt?"":'<span class="obt">obtenido: '+esc(x.obt)+'</span>')+'</td></tr>').join("")+'</table>';}
+async function probar(id){
+  const r=porId[id], o=cargar(), fb=$("fb-"+id); let lista=[], texto="";
+  fb.innerHTML='<div class="fb neutro">Comprobando…</div>';
+  if(r.tipo==="huecos"){
+    const v=Array.from(document.querySelectorAll('input[data-reto="'+id+'"]')).sort((a,b)=>a.dataset.n-b.dataset.n).map(i=>i.value.trim().replace(/\s+/g," "));
+    if(v.some(x=>!x)){fb.innerHTML='<div class="fb neutro">Completa todos los huecos antes de probar.</div>'; return;}
+    if(v.some(x=>/["<>=]/.test(x))){fb.innerHTML='<div class="fb ko">Escribe solo los nombres de las clases, separados por espacios, sin comillas.</div>'; return;}
+    const sobre={}; sobre[id]=v; texto=JSON.stringify(v);
+    await montar(clasesAlumno(o,sobre),CSS_REF); lista=await r.probar();
+    tocar(id,e=>{if(!e.ok){e.n++;e.ultima=texto;}});
+  }else if(r.tipo==="sass"){
+    const f=ficherosAlumno(); texto=f[r.fichero]; lista=await r.probar(f);
+    tocar(id,e=>{if(!e.ok){e.n++;e.ultima=texto;}});
+  }else if(r.tipo==="auto"){
+    lista=await pruebasFinales(); texto=lista.filter(x=>x.ok).length+" de "+lista.length+" comprobaciones superadas";
+    tocar(id,e=>{if(!e.ok){e.n++;e.ultima=texto;}});
+  }
+  const ok=lista.length&&lista.every(x=>x.ok), av=!ok&&r.tipo==="huecos"?aviso5(JSON.parse(texto)):"", extra=[av,!ok&&r.extra?r.extra(lista):""].filter(Boolean).join("</p><p>");
+  if(ok)tocar(id,e=>{if(!e.ok){e.ok=true;e.resp=texto;e.t=ahora();}});
+  pintar(); await prepararVista();
+  if(r.tipo==="huecos"&&!ok)document.querySelectorAll('input[data-reto="'+id+'"]').forEach(i=>{i.value=JSON.parse(texto)[+i.dataset.n];});
+  $("fb-"+id).innerHTML='<div class="fb '+(ok?"ok":"ko")+'">'+(ok?"Correcto: supera todas las comprobaciones.":"Todavía no supera todas las comprobaciones.")+(extra?"<p>"+extra+"</p>":"")+tablaCasos(lista)+'</div>';
+  document.getElementById("reto-"+id).scrollIntoView({block:"nearest"});
+}
+async function pruebasFinales(){
+  const o=cargar(), css=cssAlumno(), r=[];
+  if(!css)return [{desc:"Los ficheros Sass compilan",ok:false,obt:"error de compilación"}];
+  await montar(clasesAlumno(o,null,true),css);
+  const tj=()=>Array.from(doc().querySelectorAll(".tarjeta-evento"));
+  let d=await aAncho(390);
+  r.push({desc:"390 px · cabecera vertical",ok:cs(q(".cabecera__contenido")).flexDirection==="column",obt:cs(q(".cabecera__contenido")).flexDirection});
+  r.push({desc:"390 px · una tarjeta por fila",ok:filas(tj())===1,obt:filas(tj())+" por fila"});
+  let b1=q(".tarjeta-evento__acciones .btn",0), b2=q(".tarjeta-evento__acciones .btn",1);
+  r.push({desc:"390 px · botones apilados",ok:rect(b2).top>=rect(b1).bottom-1,obt:""});
+  r.push({desc:"390 px · sin desplazamiento horizontal",ok:d.documentElement.scrollWidth<=391,obt:"ancho del contenido: "+d.documentElement.scrollWidth+" px"});
+  d=await aAncho(768);
+  r.push({desc:"768 px · navegación horizontal",ok:cs(q(".navegacion")).flexDirection==="row",obt:cs(q(".navegacion")).flexDirection});
+  r.push({desc:"768 px · dos tarjetas por fila",ok:filas(tj())===2,obt:filas(tj())+" por fila"});
+  d=await aAncho(1280);
+  r.push({desc:"1280 px · cabecera horizontal",ok:cs(q(".cabecera__contenido")).flexDirection==="row",obt:cs(q(".cabecera__contenido")).flexDirection});
+  r.push({desc:"1280 px · tres tarjetas por fila",ok:filas(tj())===3,obt:filas(tj())+" por fila"});
+  const h=tj().map(x=>Math.round(rect(x).height));
+  r.push({desc:"Las tarjetas mantienen la misma altura",ok:Math.max(...h)-Math.min(...h)<=1,obt:h.join(" · ")});
+  const im=rect(q(".tarjeta-evento__imagen"));
+  r.push({desc:"Las imágenes no se deforman (16/10)",ok:Math.abs(im.width/im.height-1.6)<0.03,obt:(im.width/im.height).toFixed(2)});
+  r.push({desc:"Los botones usan los colores de FestWeb",ok:cs(q(".btn-festweb")).backgroundColor==="rgb(33, 63, 194)",obt:cs(q(".btn-festweb")).backgroundColor});
+  r.push({desc:"El foco de teclado es visible (:focus-visible con contorno)",ok:/\.btn-festweb:focus-visible\s*\{[^}]*outline/.test(css.replace(/\s+/g," ")),obt:""});
+  return r;
+}
+
+/* ================= Juego ================= */
+async function marcar(id){
+  const r=porId[id], w=anchoAct, nom=juegoNom, dist=Math.abs(w-r.bp);
+  let pts=dist===0?100:dist<=8?90:dist<=24?70:dist<=48?50:0; if(nom===r.nom)pts+=50;
+  const o=cargar(), ant=o.juego[id]||{n:0}; const n=(ant.n||0)+1; pts=Math.max(0,pts-20*(n-1));
+  const ok=dist<=48&&nom===r.nom;
+  upd(x=>{x.juego[id]={n,pts:Math.max(pts,ant.pts||0),w,nom,ok:ok||!!ant.ok};});
+  tocar(id,e=>{e.n=n; if(ok&&!e.ok){e.ok=true;e.resp=w+" px · "+nom;e.t=ahora();}});
+  const msgTxt=ok?"✔ "+(dist===0?"¡Exacto!":"Muy cerca: el cambio es en <b>"+r.bp+" px</b>.")+" El breakpoint es <b>"+r.nom+"</b>. +"+pts+" puntos":
+    "✖ "+(dist>48?"Lejos: estás a "+dist+" px del cambio. Busca la anchura en la que cambia y prueba otra vez.":"La anchura está cerca, pero el nombre del breakpoint no es ese.")+" (cada intento extra resta 20 puntos)";
+  juegoNom=null; pintar();
+  const fb=$("fbJuego"); if(fb)fb.innerHTML='<div class="fb '+(ok?"ok":"ko")+'">'+msgTxt+'</div>';
+}
+
+/* ================= Informe ================= */
+function norm(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9]/g,"");}
+function nombrePDF(a){const p=a.trim().split(/\s+/).filter(Boolean); return p.length<2?null:"A03.03_Laboratorio_"+norm(p[0])+"_"+norm(p.slice(1).join(""))+".pdf";}
+function pintarInforme(){
+  const o=cargar(), f=nombrePDF(o.alumno), hechos=RETOS.filter(r=>estado(o,r.id).ok).length;
+  let h='<div class="informe"><p class="intro">El informe recoge lo que has escrito en cada reto, los intentos, las pistas, los puntos del juego y la puesta en común. Puedes descargarlo aunque no hayas terminado.</p>';
+  h+='<table class="res"><tr><th>Bloque</th><th>Resueltos</th><th>Intentos</th></tr>'+BLOQUES.map(b=>{const rs=RETOS.filter(r=>r.b===b.id); return '<tr><td>'+b.titulo+'</td><td>'+rs.filter(r=>estado(o,r.id).ok).length+' de '+rs.length+'</td><td>'+rs.reduce((s,r)=>s+estado(o,r.id).n+((o.juego[r.id]||{}).n||0),0)+'</td></tr>';}).join("")+
+     '<tr><th>Total</th><th>'+hechos+' de '+RETOS.length+'</th><th></th></tr></table><p>🎯 Puntos de «Caza el breakpoint»: <b>'+puntosJuego(o)+'</b> de 750</p>';
+  h+='<label for="inAlumno">Nombre y apellidos</label><input type="text" id="inAlumno" value="'+esc(o.alumno)+'" placeholder="Nombre Apellido1 Apellido2">';
+  h+='<div class="nombre-pdf" id="nomPdf">'+esc(f||"A03.03_Laboratorio_Nombre_Apellido.pdf")+'</div><div class="acc"><button class="btn pri" id="btnPdf"'+(f?"":" disabled")+'>Descargar informe (PDF)</button> <button class="btn" id="btnBorrar">Borrar mi progreso</button></div><div id="fbInf"></div></div>';
+  $("contenido").innerHTML=h;
+}
+function cp1252(s){const map={"—":"\x97","–":"\x96","“":"\x93","”":"\x94","‘":"\x91","’":"\x92","•":"\x95","…":"\x85","€":"\x80","→":"->","✔":"[x]","«":"\xab","»":"\xbb","🎯":""};
+  s=String(s).normalize("NFC"); let out=""; for(const ch of s){const c=ch.codePointAt(0); if(Object.prototype.hasOwnProperty.call(map,ch))out+=map[ch]; else if(c<32)out+=" "; else if(c<127||(c>=160&&c<256))out+=ch; else out+="?";} return out;}
+function pdfEsc(s){return s.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");}
+function envolver(texto,size,sangria,mono){const max=Math.floor(495/((mono?0.6:0.53)*size))-(sangria||0);
+  if(mono){const t=cp1252(texto),l=[];for(let i=0;i<Math.max(1,t.length);i+=max)l.push(t.slice(i,i+max));return l;}
+  const pal=cp1252(texto).split(" "),l=[];let act="";pal.forEach(w=>{while(w.length>max){if(act){l.push(act);act="";}l.push(w.slice(0,max));w=w.slice(max);}if((act+" "+w).trim().length>max){l.push(act);act=w;}else act=(act?act+" ":"")+w;});l.push(act);return l;}
+function construyePDF(lineas){
+  const pags=[[]];let y=792;const M=50;
+  lineas.forEach(L=>{const size=L.s||10,lh=size*1.45,sang=L.i||0,fuente=L.m?"F3":(L.b?"F2":"F1");const partes=L.t===""?[""]:envolver(L.t,size,sang,L.m);
+    partes.forEach(txt=>{if(y-lh<M){pags.push([]);y=792;}y-=lh;pags[pags.length-1].push("BT /"+fuente+" "+size+" Tf "+(M+sang*size*0.53).toFixed(1)+" "+y.toFixed(1)+" Td ("+pdfEsc(txt)+") Tj ET");});});
+  const n=pags.length,total=5+n*2;
+  const lista=[null,"<< /Type /Catalog /Pages 2 0 R >>",null,"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>","<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>"];
+  const kids=[];pags.forEach((p,i)=>{const idc=6+i*2,idp=7+i*2,cont=p.join("\n");lista[idc]="<< /Length "+cont.length+" >>\nstream\n"+cont+"\nendstream";lista[idp]="<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents "+idc+" 0 R >>";kids.push(idp+" 0 R");});
+  lista[2]="<< /Type /Pages /Kids ["+kids.join(" ")+"] /Count "+n+" >>";
+  let pdf="%PDF-1.4\n";const offs=[];for(let k=1;k<=total;k++){offs[k]=pdf.length;pdf+=k+" 0 obj\n"+lista[k]+"\nendobj\n";}
+  const xref=pdf.length;pdf+="xref\n0 "+(total+1)+"\n0000000000 65535 f \n";for(let k=1;k<=total;k++)pdf+=("0000000000"+offs[k]).slice(-10)+" 00000 n \n";
+  pdf+="trailer\n<< /Size "+(total+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+  const bytes=new Uint8Array(pdf.length);for(let b=0;b<pdf.length;b++)bytes[b]=pdf.charCodeAt(b)&255;return bytes;
+}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return ("00000000"+(h>>>0).toString(16)).slice(-8).toUpperCase();}
+function informe(o){
+  const L=[],canon=[];const t=(x,s,b,i,m)=>{L.push({t:x,s,b,i,m});canon.push(x);};
+  const hechos=RETOS.filter(r=>estado(o,r.id).ok).length;
+  t("A03.03 · Laboratorio de Bootstrap y Sass · FestWeb",14,true);t("Diseño de Interfaces Web · UP03",10);t("");
+  t("Alumno/a: "+o.alumno.trim(),11,true);t("Fecha del informe: "+ahora(),10);
+  t("Retos resueltos: "+hechos+" de "+RETOS.length+"   ·   Puntos de Caza el breakpoint: "+puntosJuego(o)+" de 750",10);t("");
+  BLOQUES.forEach(b=>{
+    const rs=RETOS.filter(r=>r.b===b.id); t(b.titulo.replace(" 🎯","")+" ("+rs.filter(r=>estado(o,r.id).ok).length+"/"+rs.length+")",11,true);
+    rs.forEach(r=>{const e=estado(o,r.id);
+      if(r.tipo==="juego"){const j=o.juego[r.id]||{}; t((j.ok?"[x] ":"[ ] ")+r.t,10,false,1); t(j.pts!==undefined?"respuesta: "+j.w+" px · "+j.nom+" · "+j.pts+" puntos · "+j.n+" intento"+(j.n===1?"":"s")+" (cambio real: "+r.bp+" px, "+r.nom+")":"(sin jugar)",9,false,4); return;}
+      if(r.tipo==="quiz"){const c=QUIZ.filter((qq,i)=>o.quiz[i]===qq[2]).length; t((e.ok?"[x] ":"[ ] ")+r.t+" — "+c+" de "+QUIZ.length+" correctas · fallos: "+(o.quizFallos||0),10,false,1); return;}
+      t((e.ok?"[x] ":"[ ] ")+r.t+" — "+(e.ok?"resuelto":"pendiente")+", "+e.n+" intento"+(e.n===1?"":"s")+(e.pista?", con pista":""),10,false,1);
+      const resp=e.ok?e.resp:e.ultima; if(!resp){t("(sin respuesta)",9,false,4,true);return;}
+      if(!e.ok)t("último intento:",9,false,4);
+      if(r.tipo==="huecos"){let a=[];try{a=JSON.parse(resp);}catch(x){} a.forEach((v,k)=>t(r.huecos[k]+": "+v,9,false,4,true));}
+      else if(r.tipo==="sass")String(resp).split("\n").forEach(l=>t(l||" ",8,false,4,true));
+      else t(resp,9,false,4);
+    });t("");
+  });
+  t("Código de comprobación: "+hash(canon.join("|")),9,true);return L;
+}
+function descargar(){const o=cargar(),f=nombrePDF(o.alumno);if(!f)return;
+  const blob=new Blob([construyePDF(informe(o))],{type:"application/pdf"}),url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download=f;document.body.appendChild(a);a.click();
+  setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url);},500);
+  $("fbInf").innerHTML='<div class="fb ok">Informe descargado como <code>'+esc(f)+'</code>. Súbelo a Aules.</div>';}
+
+/* ================= Eventos ================= */
+document.addEventListener("click",async ev=>{
+  const b=ev.target.closest("button"); if(!b)return;
+  if(b.dataset.tab){pestana=b.dataset.tab; juegoNom=null; pintar(); if(pestana!=="informe"&&pestana!=="consulta")await prepararVista(); return;}
+  if(b.dataset.w){anchoAct=+b.dataset.w; pintarAncho(); return;}
+  if(b.dataset.probar){await probar(b.dataset.probar); return;}
+  if(b.dataset.pista){const id=b.dataset.pista; const vals=Array.from(document.querySelectorAll('input[data-reto="'+id+'"]')).map(i=>i.value); tocar(id,e=>{e.pista=true;}); pintar(); document.querySelectorAll('input[data-reto="'+id+'"]').forEach((i,k)=>{i.value=vals[k];}); return;}
+  if(b.dataset.fich){guardarEditor(); fichAct=b.dataset.fich; pintar(); return;}
+  if(b.dataset.nom){juegoNom=b.dataset.nom; document.querySelectorAll("[data-nom]").forEach(x=>x.classList.toggle("sel",x===b)); const m=document.querySelector("[data-marcar]"); if(m)m.disabled=false; return;}
+  if(b.dataset.marcar){await marcar(b.dataset.marcar); return;}
+  if(b.dataset.quiz!==undefined){const i=+b.dataset.quiz,v=+b.dataset.v; upd(o=>{o.quiz[i]=v; if(v!==QUIZ[i][2])o.quizFallos=(o.quizFallos||0)+1;});
+    const o=cargar(), todo=QUIZ.every((qq,k)=>o.quiz[k]===qq[2]); tocar("quiz",e=>{if(v!==QUIZ[i][2])e.n++; if(todo&&!e.ok){e.ok=true;e.t=ahora();}}); pintar(); return;}
+  if(b.dataset.act==="reiniciar-juego"){upd(o=>{o.juego={}; RETOS.filter(r=>r.tipo==="juego").forEach(r=>{delete o.retos[r.id];});}); pintar(); return;}
+  if(b.dataset.act==="restaurar-sass"){if(b.dataset.seguro){upd(o=>{o.sass=null;}); pintar(); await vistaSass();} else {b.dataset.seguro="1"; b.textContent="Pulsa otra vez para confirmar";} return;}
+  if(b.id==="btnPdf"){descargar(); return;}
+  if(b.id==="btnBorrar"){if(b.dataset.seguro){guardar({alumno:cargar().alumno,retos:{},juego:{},sass:null,quiz:{}}); pintar();} else {b.dataset.seguro="1"; b.textContent="Pulsa otra vez para confirmar";} return;}
+});
+function guardarEditor(){const t=$("edSass"); if(!t)return; const v=t.value; upd(o=>{o.sass=o.sass||Object.assign({},INI_S); o.sass[fichAct]=v;});}
+document.addEventListener("input",ev=>{
+  const t=ev.target;
+  if(t.id==="edSass"){guardarEditor(); clearTimeout(temporizador); temporizador=setTimeout(vistaSass,450); return;}
+  if(t.id==="inAlumno"){const v=t.value; upd(o=>{o.alumno=v;}); const f=nombrePDF(v); $("nomPdf").textContent=f||"A03.03_Laboratorio_Nombre_Apellido.pdf"; $("btnPdf").disabled=!f; return;}
+  if(t.id==="rango"){anchoAct=+t.value; pintarAncho(); const wj=$("wJuego"); if(wj)wj.textContent=anchoAct;}
+});
+document.addEventListener("keydown",ev=>{
+  const t=ev.target;
+  if(t.id==="edSass"&&ev.key==="Tab"){ev.preventDefault(); const s=t.selectionStart; t.value=t.value.slice(0,s)+"    "+t.value.slice(t.selectionEnd); t.selectionStart=t.selectionEnd=s+4; guardarEditor(); clearTimeout(temporizador); temporizador=setTimeout(vistaSass,450); return;}
+  if(ev.key==="Enter"&&t.dataset&&t.dataset.reto){ev.preventDefault(); probar(t.dataset.reto);}
+});
+window.addEventListener("resize",ajustar);
+/* lectura del estado para pruebas automáticas */
+window.__lab={probar,pruebasFinales,marcar,ancho:w=>{anchoAct=w;pintarAncho();},cargar,REF_H,REF_S};
+
+/* ================= Arranque ================= */
+if(!stoOk)$("avisoSto").hidden=false;
+if(sass){const c=compilar(REF_S,"estilos.scss"); CSS_REF=c.ok?c.css:"";}
+pintar(); await prepararVista(); setTimeout(ajustar,400);
+</script>
+</body>
+</html>

@@ -482,7 +482,7 @@ El orden será:
 ```html
 <link
     rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
 >
 
 <link rel="stylesheet" href="./css/estilos.css">
