@@ -44,6 +44,9 @@ main.lab{display:grid;grid-template-columns:minmax(340px,46%) 1fr;gap:12px;paddi
 .btn.pri{background:var(--principal);border-color:var(--secundario);font-weight:700;color:#2b1a05}
 .btn.mini{font-size:12px;padding:2px 8px}
 .btn.sel{background:var(--secundario);color:#fff;border-color:var(--secundario)}
+.ajuste{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:8px}
+.ajuste .btn{min-width:46px;font-weight:700;font-variant-numeric:tabular-nums;padding:5px 8px}
+.ajuste .w{min-width:84px;text-align:center;font-size:18px;font-weight:800;color:var(--secundario);font-variant-numeric:tabular-nums}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
 .tabs button{font:inherit;font-size:13.5px;border:1px solid var(--borde);background:#f6eee2;color:var(--secundario);padding:6px 10px;border-radius:6px;cursor:pointer}
@@ -122,7 +125,7 @@ table.res th,table.res td{border-bottom:1px solid #eee;padding:4px 6px;text-alig
         <button class="btn mini" data-w="390">📱 390</button>
         <button class="btn mini" data-w="768">📟 768</button>
         <button class="btn mini" data-w="1280">🖥️ 1280</button>
-        <input type="range" id="rango" min="320" max="1600" step="1" value="390" aria-label="Anchura de la ventana">
+        <button class="btn mini" data-d="-1" title="1 px menos" aria-label="1 px menos">−</button><input type="range" id="rango" min="320" max="1600" step="1" value="390" aria-label="Anchura de la ventana"><button class="btn mini" data-d="1" title="1 px más" aria-label="1 px más">+</button>
         <span class="ancho" id="anchoTxt">390 px</span>
       </div>
       <div class="vista" id="vista"><div class="sizer" id="sizer"><div class="lienzo" id="lienzo"><iframe id="fw" title="Vista previa de FestWeb"></iframe></div></div></div>
@@ -304,7 +307,7 @@ let CSS_REF="";
 const frame=$("fw");
 let anchoAct=390, cssVista="", clasesVista=Object.assign({},REF_H);
 function nombreBp(w){return w>=1536?"2xl":w>=1280?"xl":w>=1024?"lg":w>=768?"md":w>=576?"sm":"xs";}
-function pintarAncho(){ $("anchoTxt").textContent=anchoAct+" px"; $("rango").value=anchoAct; $("bp").textContent=pestana==="breakpoint"?"¿?":nombreBp(anchoAct)+" · "+anchoAct+"px"; ajustar(); }
+function pintarAncho(){ $("anchoTxt").textContent=anchoAct+" px"; document.querySelectorAll(".wJuego").forEach(x=>{x.textContent=anchoAct;}); $("rango").value=anchoAct; $("bp").textContent=pestana==="breakpoint"?"¿?":nombreBp(anchoAct)+" · "+anchoAct+"px"; ajustar(); }
 function montar(clases,css){
   clasesVista=clases; cssVista=css;
   return new Promise(res=>{
@@ -563,9 +566,11 @@ function htmlJuego(o){
   h+='<div class="rondas">'+rs.map((r,i)=>'<span class="'+(o.juego[r.id]&&o.juego[r.id].ok?"hecha":"")+(act===r?" act":"")+'">Ronda '+(i+1)+(o.juego[r.id]?" · "+o.juego[r.id].pts:"")+'</span>').join("")+'</div>';
   if(!act){h+='<p class="pregunta">🏁 ¡Has terminado las cinco rondas!</p><p class="nota">Los breakpoints de Bootstrap: <code>sm</code> 576 px · <code>md</code> 768 px · <code>lg</code> 1024 px · <code>xl</code> 1280 px · <code>2xl</code> 1536 px (Bootstrap 6).</p><button class="btn" data-act="reiniciar-juego">Volver a jugar</button>';}
   else{
-    h+='<p class="pregunta">'+esc(act.t)+'</p><p class="nota">Mueve el deslizador de la vista previa (también con las flechas del teclado, de 1 en 1 px). Cuando estés en la <b>primera anchura</b> en la que ocurre el cambio, elige el nombre del breakpoint y marca.</p>';
+    h+='<p class="pregunta">'+esc(act.t)+'</p><p class="nota">Acércate con el deslizador de la vista previa y afina con los botones: <b>−10 / +10</b> para acercarte y <b>−1 / +1</b> para encontrar el píxel exacto. También con el teclado: <kbd>←</kbd> <kbd>→</kbd> de 1 en 1 px y, con <kbd>Mayús</kbd>, de 10 en 10. Cuando estés en la <b>primera anchura</b> en la que ocurre el cambio, elige el nombre del breakpoint y marca.</p>';
+    h+='<div class="ajuste" role="group" aria-label="Ajuste fino de la anchura">'+[-50,-10,-1].map(d=>'<button class="btn" data-d="'+d+'">'+String(d).replace("-","−")+'</button>').join("")+
+       '<span class="w"><span class="wJuego">'+anchoAct+'</span> px</span>'+[1,10,50].map(d=>'<button class="btn" data-d="'+d+'">+'+d+'</button>').join("")+'</div>';
     h+='<div class="acc"><span>Breakpoint:</span>'+["sm","md","lg","xl"].map(n=>'<button class="btn mini'+(juegoNom===n?" sel":"")+'" data-nom="'+n+'">'+n+'</button>').join("")+'</div>';
-    h+='<div class="acc"><button class="btn pri" data-marcar="'+act.id+'"'+(juegoNom?"":" disabled")+'>🎯 ¡Es aquí! (<span id="wJuego">'+anchoAct+'</span> px)</button></div><div id="fbJuego"></div>';
+    h+='<div class="acc"><button class="btn pri" data-marcar="'+act.id+'"'+(juegoNom?"":" disabled")+'>🎯 ¡Es aquí! (<span class="wJuego">'+anchoAct+'</span> px)</button></div><div id="fbJuego"></div>';
   }
   return h+'</div>';
 }
@@ -791,6 +796,7 @@ document.addEventListener("click",async ev=>{
   const b=ev.target.closest("button"); if(!b)return;
   if(b.dataset.tab){pestana=b.dataset.tab; juegoNom=null; pintar(); if(pestana!=="informe"&&pestana!=="consulta")await prepararVista(); return;}
   if(b.dataset.w){anchoAct=+b.dataset.w; pintarAncho(); return;}
+  if(b.dataset.d){moverAncho(+b.dataset.d); return;}
   if(b.dataset.probar){await probar(b.dataset.probar); return;}
   if(b.dataset.pista){const id=b.dataset.pista; const vals=Array.from(document.querySelectorAll('input[data-reto="'+id+'"]')).map(i=>i.value); tocar(id,e=>{e.pista=true;}); pintar(); document.querySelectorAll('input[data-reto="'+id+'"]').forEach((i,k)=>{i.value=vals[k];}); return;}
   if(b.dataset.fich){guardarEditor(); fichAct=b.dataset.fich; pintar(); return;}
@@ -808,13 +814,16 @@ document.addEventListener("input",ev=>{
   const t=ev.target;
   if(t.id==="edSass"){guardarEditor(); clearTimeout(temporizador); temporizador=setTimeout(vistaSass,450); return;}
   if(t.id==="inAlumno"){const v=t.value; upd(o=>{o.alumno=v;}); const f=nombrePDF(v); $("nomPdf").textContent=f||"A03.03_Laboratorio_Nombre_Apellido.pdf"; $("btnPdf").disabled=!f; return;}
-  if(t.id==="rango"){anchoAct=+t.value; pintarAncho(); const wj=$("wJuego"); if(wj)wj.textContent=anchoAct;}
+  if(t.id==="rango"){anchoAct=+t.value; pintarAncho();}
 });
 document.addEventListener("keydown",ev=>{
   const t=ev.target;
   if(t.id==="edSass"&&ev.key==="Tab"){ev.preventDefault(); const s=t.selectionStart; t.value=t.value.slice(0,s)+"    "+t.value.slice(t.selectionEnd); t.selectionStart=t.selectionEnd=s+4; guardarEditor(); clearTimeout(temporizador); temporizador=setTimeout(vistaSass,450); return;}
   if(ev.key==="Enter"&&t.dataset&&t.dataset.reto){ev.preventDefault(); probar(t.dataset.reto);}
+  if(pestana==="breakpoint"&&(ev.key==="ArrowLeft"||ev.key==="ArrowRight")&&!/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)){
+    ev.preventDefault(); moverAncho((ev.key==="ArrowLeft"?-1:1)*(ev.shiftKey?10:1));}
 });
+function moverAncho(d){anchoAct=Math.min(1600,Math.max(320,anchoAct+d)); pintarAncho();}
 window.addEventListener("resize",ajustar);
 /* lectura del estado para pruebas automáticas */
 window.__lab={probar,pruebasFinales,marcar,ancho:w=>{anchoAct=w;pintarAncho();},cargar,REF_H,REF_S};
