@@ -1,72 +1,58 @@
 ---
-title: UP04 · Preparación y optimización de contenidos multimedia
+title: UP04. Preparación y optimización de contenidos multimedia
 ---
 
-# UP04 · Preparación y optimización de contenidos multimedia
+# UP04. Preparación y optimización de contenidos multimedia
 
-En esta unidad aprenderemos a preparar imágenes, audio, vídeo y animaciones para utilizarlos correctamente en una aplicación web.
+FestWeb ya tiene una interfaz responsive y un sistema de estilos organizado. Ahora necesita contenidos: fotografías de los eventos, logotipos, iconos, entrevistas, vídeos promocionales y pequeñas animaciones.
 
-No solo tendremos en cuenta la calidad visual o sonora. También será necesario controlar el formato, el peso, la compatibilidad, la licencia y la coherencia con la identidad visual de FestWeb.
+Estos recursos no pueden publicarse tal como llegan. Una fotografía recién sacada de la cámara puede pesar varios megas, un vídeo puede no reproducirse en algunos navegadores y una imagen descargada de Internet puede no tener permiso para usarse.
+
+> **Pregunta de partida:**  
+> ¿Cómo podemos preparar imágenes, audio, vídeo y animaciones para que se vean bien, carguen rápido y puedan publicarse legalmente en FestWeb?
 
 ## ¿Qué aprenderemos?
 
-- Identificar los principales formatos multimedia.
-- Seleccionar herramientas de edición y conversión.
-- Preparar y optimizar imágenes, audio y vídeo.
-- Crear animaciones sencillas.
-- Exportar cada recurso en el formato adecuado.
-- Aplicar la guía de estilo de FestWeb.
-- Respetar las licencias y los derechos de autor.
+A lo largo de esta unidad aprenderemos a:
 
----
+- Reconocer las licencias y los derechos de autor de los recursos multimedia.
+- Identificar los principales formatos de imagen, audio, vídeo y animación.
+- Distinguir entre compresión con pérdida y sin pérdida.
+- Preparar y optimizar imágenes, audio y vídeo según su finalidad.
+- Crear animaciones sencillas a partir de imágenes fijas.
+- Importar, exportar y convertir recursos al formato adecuado.
+- Aplicar la guía de estilo de FestWeb a los recursos multimedia.
 
-## 1. Contenidos multimedia para la web
+!!! info "Idea clave"
 
-Los contenidos multimedia son recursos que combinan información visual o sonora para comunicar algo dentro de una página web.
+    Preparar un recurso multimedia es buscar el equilibrio entre **calidad**, **peso**, **compatibilidad** y **finalidad**, sin olvidar que debemos tener **permiso** para utilizarlo.
 
-Los más habituales son:
+!!! salto-pagina-pdf ""
 
-- Imágenes.
-- Audio.
-- Vídeo.
-- Animaciones.
+## Resultado de aprendizaje
 
-Cada recurso debe prepararse según su finalidad. No se utilizará el mismo formato ni el mismo nivel de calidad para una imagen destacada que para un icono pequeño.
+**RA03. Prepara archivos multimedia para la web, analizando sus características y manejando herramientas específicas.**
 
-### 1.1. Calidad y peso
+En esta unidad se trabajarán los siguientes criterios de evaluación:
 
-Un recurso debe mantener una calidad suficiente, pero sin ocupar más espacio del necesario.
+| Criterio { .table-full-container .table-cl-secundario .table-bg-principal } | Descripción { .table-cl-secundario .table-bg-principal } |
+|---|---|
+| **CE03-a** | Se han reconocido las implicaciones de las licencias y los derechos de autor en el uso de material multimedia. |
+| **CE03-b** | Se han identificado los formatos de imagen, audio y vídeo a utilizar. |
+| **CE03-c** | Se han analizado las herramientas disponibles para generar contenido multimedia. |
+| **CE03-d** | Se han empleado herramientas para el tratamiento digital de la imagen. |
+| **CE03-e** | Se han utilizado herramientas para manipular audio y vídeo. |
+| **CE03-f** | Se han realizado animaciones a partir de imágenes fijas. |
+| **CE03-g** | Se han importado y exportado imágenes, audio, vídeo y animaciones en diversos formatos según su finalidad. |
+| **CE03-h** | Se ha aplicado la guía de estilo. |
 
-Un archivo demasiado pesado puede:
+## Punto de partida
 
-- Aumentar el tiempo de carga.
-- Consumir más datos.
-- Empeorar la experiencia desde dispositivos móviles.
-- Perjudicar el rendimiento de la página.
+Para comenzar esta unidad deberás recordar los contenidos trabajados anteriormente:
 
-Por este motivo, la preparación multimedia busca un equilibrio entre:
+- La guía de estilo de FestWeb: colores, tipografías y tono visual (UP01).
+- Las tarjetas de eventos y sus proporciones (UP02 y UP03).
+- Las imágenes adaptables: `max-width`, `aspect-ratio` y `object-fit` (UP03).
+- Las herramientas de desarrollo del navegador.
 
-- Calidad.
-- Peso.
-- Compatibilidad.
-- Finalidad del recurso.
-
-### 1.2. Ejemplo en FestWeb
-
-Una fotografía principal de un festival puede necesitar una buena resolución para mostrarse como imagen destacada.
-
-En cambio, un icono de una categoría debe tener unas dimensiones mucho menores y un formato adecuado para evitar un archivo innecesariamente pesado.
-
-### 1.3. Flujo de preparación
-
-Antes de utilizar un recurso multimedia conviene seguir este proceso:
-
-1. Seleccionar o crear el recurso.
-2. Comprobar su licencia.
-3. Editarlo y adaptarlo a su finalidad.
-4. Elegir el formato adecuado.
-5. Optimizar su peso.
-6. Revisar el resultado final.
-7. Guardarlo con un nombre organizado.
-
-Este proceso permite mantener una web más rápida, coherente y fácil de mantener.
+!!! salto-pagina-pdf ""

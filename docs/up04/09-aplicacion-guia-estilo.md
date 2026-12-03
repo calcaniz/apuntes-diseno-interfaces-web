@@ -1,10 +1,14 @@
-## 8. Aplicación de la guía de estilo
+---
+title: Aplicación de la guía de estilo
+---
+
+# 8. Aplicación de la guía de estilo
 
 Los recursos multimedia de FestWeb deben mantener una apariencia coherente con las decisiones tomadas en la UP01.
 
 No se trata de utilizar siempre los mismos recursos, sino de aplicar unos criterios visuales comunes.
 
-### 8.1. Imágenes
+## 8.1. Imágenes
 
 Las imágenes deben:
 
@@ -14,9 +18,9 @@ Las imágenes deben:
 - Respetar los colores y el tono general de FestWeb.
 - Incluir una calidad suficiente para su finalidad.
 
-Por ejemplo, las imágenes de las tarjetas de eventos deben tener unas proporciones similares para que todas mantengan la misma estructura.
+Por ejemplo, todas las imágenes de las tarjetas de eventos usan la proporción `16 / 10` para que las tarjetas mantengan la misma estructura.
 
-### 8.2. Audio y vídeo
+## 8.2. Audio y vídeo
 
 Los recursos audiovisuales deben respetar:
 
@@ -26,9 +30,9 @@ Los recursos audiovisuales deben respetar:
 - Un volumen homogéneo.
 - Una presentación visual coherente.
 
-Un vídeo promocional puede utilizar los colores de la marca en sus títulos, transiciones o elementos gráficos.
+Un vídeo promocional puede utilizar los colores de la marca en sus títulos, transiciones o elementos gráficos: el azul cian `#50C9E9`, que es el color principal, y el azul `#213FC2` del texto (UP02).
 
-### 8.3. Animaciones
+## 8.3. Animaciones
 
 Las animaciones deben ser sencillas y tener una función clara.
 
@@ -41,7 +45,7 @@ Pueden utilizarse para:
 
 No deben distraer ni dificultar la lectura del contenido.
 
-### 8.4. Revisión de coherencia
+## 8.4. Revisión de coherencia
 
 Antes de utilizar un recurso multimedia debemos comprobar:
 

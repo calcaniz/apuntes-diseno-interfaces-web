@@ -1,27 +1,31 @@
-## 7. Importación, exportación y conversión
+---
+title: Importación, exportación y conversión
+---
+
+# 7. Importación, exportación y conversión
 
 Un mismo recurso puede existir en varios formatos. La elección dependerá de su finalidad, del programa utilizado y del entorno donde se publicará.
 
-### 7.1. Importar y exportar
+## 7.1. Importar y exportar
 
 - **Importar:** abrir o incorporar un recurso en una herramienta.
 - **Exportar:** guardar el recurso desde una herramienta en un formato determinado.
 - **Convertir:** cambiar un recurso de un formato a otro.
 
-La conversión puede modificar la calidad, la transparencia, el tamaño o las características del archivo.
+La conversión puede modificar la calidad, la transparencia, el tamaño o las características del archivo. Convertir un formato con pérdida en otro sin pérdida no recupera la calidad perdida: siempre que se pueda, se exporta desde el original (apartado 1.2).
 
-### 7.2. Selección del formato
+## 7.2. Selección del formato
 
 | Recurso { .table-full-container .table-cl-secundario .table-bg-principal } | Formato habitual { .table-cl-secundario .table-bg-principal } | Motivo { .table-cl-secundario .table-bg-principal } |
 |---|---|---|
-| Fotografía | WebP o JPEG | Buena relación entre calidad y peso. |
-| Logotipo | SVG | Escalable sin pérdida de calidad. |
-| Imagen transparente | PNG o WebP | Permite conservar la transparencia. |
+| Fotografía | WebP, AVIF o JPEG | Buena relación entre calidad y peso. |
+| Logotipo e iconos | SVG | Escalable sin pérdida de calidad. |
+| Imagen transparente | PNG, WebP o AVIF | Permite conservar la transparencia. |
 | Audio para la web | MP3, AAC u Opus | Tamaño reducido y buena compatibilidad. |
 | Vídeo para la web | MP4 o WebM | Compatibilidad y compresión. |
 | Animación sencilla | WebP animado o GIF | Reproducción sencilla en la web. |
 
-### 7.3. Nombres y organización
+## 7.3. Nombres y organización
 
 Los archivos deben utilizar nombres claros y consistentes.
 
@@ -38,11 +42,11 @@ Es recomendable:
 
 - Utilizar minúsculas.
 - Separar las palabras con guiones.
-- Evitar espacios y caracteres especiales.
+- Evitar espacios, tildes, la letra ñ y otros caracteres especiales.
 - Indicar el contenido del archivo.
 - Mantener una estructura de carpetas organizada.
 
-### 7.4. Comprobación final
+## 7.4. Comprobación final
 
 Después de exportar o convertir un recurso debemos comprobar:
 
