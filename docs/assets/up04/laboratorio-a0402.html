@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de audio y vídeo · A04.02</title>
+<style>
+:root{
+  --principal:#ff9944; --secundario:#81501c; --claro:#fdf4e9; --borde:#d9c9b6;
+  --ok:#2e7d32; --okbg:#e8f5e9; --ko:#b3261e; --kobg:#fdecea; --texto:#2b2118; --gris:#6b6258;
+  --azul:#1565c0; --mono:Consolas,"Cascadia Code",Menlo,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:#fff;font-size:15px;line-height:1.45}
+header.lab{background:var(--secundario);color:#fff;padding:8px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header.lab h1{font-size:16px;margin:0;font-weight:600}
+.prog{font-size:14px;display:flex;gap:10px;align-items:center}
+.barra{width:140px;height:8px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--principal);width:0;transition:width .3s}
+.aviso{background:#fff3cd;border-bottom:1px solid #e0b100;color:#5a4300;padding:5px 14px;font-size:13px}
+main.lab{max-width:1100px;margin:0 auto;padding:12px}
+.btn{font:inherit;border:1px solid #b9ad9f;background:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;color:var(--texto)}
+.btn:hover{background:#f8f1e8}
+.btn.pri{background:var(--principal);border-color:var(--secundario);font-weight:700;color:#2b1a05}
+.btn.mini{font-size:12px;padding:2px 8px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.tabs button{font:inherit;font-size:13.5px;border:1px solid var(--borde);background:#f6eee2;color:var(--secundario);padding:6px 10px;border-radius:6px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--secundario);color:#fff;border-color:var(--secundario);font-weight:600}
+.tabs button .c{font-size:12px;opacity:.85}
+.intro{background:var(--claro);border-left:4px solid var(--principal);padding:8px 12px;border-radius:4px;margin:0 0 10px;font-size:14px}
+code{font-family:var(--mono);background:#f1e9dd;padding:0 4px;border-radius:3px}
+.reto{border:1px solid var(--borde);border-radius:8px;padding:10px;margin-bottom:10px}
+.reto.ok{border-color:var(--ok);background:#fafdf9}
+.reto h3{margin:0 0 6px;font-size:14.5px;display:flex;justify-content:space-between;gap:8px}
+.reto h3 small{font-weight:400;color:var(--gris);font-size:12.5px;white-space:nowrap}
+.etq{display:inline-block;font-size:11.5px;font-weight:700;background:#e3f2fd;color:#0d47a1;border-radius:99px;padding:0 8px;margin-left:6px;vertical-align:middle}
+.req{background:#eef6ee;border:1px solid #9ccc9f;border-left:4px solid var(--ok);border-radius:6px;padding:6px 10px;margin:0 0 8px;font-size:13.5px}
+.req ul{margin:4px 0 2px;padding-left:20px}.req li{margin:2px 0}
+.req code{background:#dcebdc}
+.acc{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.fb{margin-top:8px;font-size:13.5px;border-radius:6px;padding:7px 10px}
+.fb.ok{background:var(--okbg);color:#1b5e20;border:1px solid var(--ok)}
+.fb.ko{background:var(--kobg);color:#7a1a14;border:1px solid var(--ko)}
+.fb.neutro{background:#f4f4f4;border:1px solid #ccc}
+table.casos{border-collapse:collapse;width:100%;margin-top:6px;font-size:13px;background:#fff;color:var(--texto)}
+table.casos td{border-top:1px solid #e8e2da;padding:4px 6px;vertical-align:top}
+table.casos td:first-child{width:1.6em;font-weight:700}
+table.casos .bien{color:var(--ok)} table.casos .mal{color:var(--ko)}
+table.casos .obt{display:block;font-family:var(--mono);font-size:12.5px;color:#5c4f43;margin-top:2px}
+.pista{margin-top:8px;font-size:13.5px;background:#fff8e1;border:1px solid #e0b100;border-radius:6px;padding:7px 10px}
+.opc{display:flex;gap:6px;flex-wrap:wrap}
+.opc button{font:inherit;font-size:13.5px;text-align:left;border:1px solid #b9ad9f;background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer}
+.opc button.bien{border-color:var(--ok);background:var(--okbg);font-weight:600}
+.opc button.mal{border-color:var(--ko);background:var(--kobg)}
+.caso{border:1px solid #e8e2da;border-radius:8px;padding:8px 10px;margin:8px 0;display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:start}
+@media (max-width:640px){.caso{grid-template-columns:1fr}}
+.mini-img{width:110px;height:70px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:30px}
+.lic{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:700;border:1px solid #333;border-radius:4px;padding:0 6px;background:#fff}
+.caso p{margin:2px 0;font-size:13.5px}
+.caso .explica{font-size:13px;color:#1b5e20;margin-top:4px}
+.caso .explica.mal{color:#7a1a14}
+.ficha{border:1px dashed #b9ad9f;border-radius:8px;padding:8px 12px;background:#fffdf9;font-size:13.5px;margin:6px 0 8px}
+.ficha dt{font-weight:700;float:left;clear:left;width:150px}
+.ficha dd{margin:0 0 3px 150px}
+textarea.txt{display:block;width:100%;min-height:90px;font-family:var(--mono);font-size:13px;line-height:1.5;border:1px solid #b9ad9f;border-radius:6px;padding:6px 8px;resize:vertical}
+textarea.txt:focus,input:focus,select:focus{outline:2px solid var(--principal)}
+.campos{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0;font-size:13.5px;align-items:center}
+.campos label{font-weight:600}
+.campos select,.campos input{font:inherit;font-size:13.5px;padding:3px 6px;border:1px solid #b9ad9f;border-radius:6px}
+.campos input[type=number]{width:90px}
+.subir{border:2px dashed #c9b9a6;border-radius:8px;padding:10px;background:#fcf9f5;font-size:13.5px}
+.subir input[type=file]{font:inherit;font-size:13px}
+.fichas-arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:8px}
+.arch{border:1px solid #e2d6c8;border-radius:8px;overflow:hidden;background:#fff;font-size:12.5px}
+.arch .vista{height:120px;background:repeating-conic-gradient(#e6e6e6 0 25%,#fff 0 50%) 0 0/16px 16px;display:flex;align-items:center;justify-content:center}
+.arch .vista img{max-width:100%;max-height:120px}
+.arch .datos{padding:6px 8px}
+.arch .datos b{font-family:var(--mono);font-size:12px;word-break:break-all}
+.barras{margin:8px 0}
+.barras .fila{display:grid;grid-template-columns:70px 1fr 90px;gap:8px;align-items:center;font-size:13px;margin:3px 0}
+.barras .fila i{display:block;height:14px;background:var(--principal);border-radius:3px}
+.juego{border:2px solid var(--principal);border-radius:10px;padding:10px 12px;background:#fffaf3}
+.juego .pregunta{font-size:16px;font-weight:600;margin:4px 0 8px}
+.juego .marcador{font-size:22px;font-weight:800;color:var(--secundario)}
+.rondas{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.rondas span{border:1px solid #ccc;border-radius:99px;padding:2px 10px;font-size:13px;background:#fff}
+.rondas span.hecha{border-color:var(--ok);background:var(--okbg)}
+.rondas span.act{border-color:var(--secundario);font-weight:700}
+.exif{background:#fff;border:1px solid #e2d6c8;border-radius:8px;padding:8px 10px;font-size:13.5px;margin:8px 0}
+.exif .alerta{color:var(--ko);font-weight:700}
+.lupa{max-height:340px;overflow:auto;border:1px solid #ccc;border-radius:6px;margin-top:8px;background:#eee}
+.lupa img{display:block;max-width:none}
+.informe label{display:block;font-weight:600;margin:8px 0 4px}
+.informe input[type=text]{font:inherit;padding:6px 8px;border:1px solid #b9ad9f;border-radius:6px;width:100%;max-width:420px}
+table.res{border-collapse:collapse;width:100%;font-size:13.5px;margin:8px 0}
+table.res th,table.res td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+.nombre-pdf{font-family:var(--mono);background:#f4f4f4;border:1px solid #ccc;border-radius:6px;padding:6px 10px;margin:6px 0;font-size:13.5px}
+.nota{font-size:13px;color:#6b6258;margin:0 0 10px}
+</style>
+</head>
+<body>
+<header class="lab">
+  <h1>🧪 Laboratorio de audio y vídeo · A04.02 · FestWeb</h1>
+  <div class="prog"><span id="progTxt">0 retos</span><div class="barra"><i id="progBar"></i></div></div>
+</header>
+<div class="aviso" id="avisoSto" hidden>El navegador no permite guardar el progreso. No cierres esta página hasta descargar el informe.</div>
+<main class="lab">
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div id="contenido"></div>
+</main>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const num=(x,d)=>Number(x).toLocaleString("es-ES",{maximumFractionDigits:d==null?1:d});
+const KB=b=>num(b/1024,b<10240?1:0)+" KB";
+const TAM=b=>b>=1048576?num(b/1048576)+" MB":KB(b);
+const sinTildes=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const leerNum=v=>{const n=parseFloat(String(v==null?"":v).replace(",","."));return isNaN(n)?null:n;};
+
+/* ================= Estado ================= */
+const KEY="diw-a0402-lab";
+let stoOk=true, mem=null;
+function vacio(){return {alumno:"",retos:{},orig:{},ficha:{},archivos:{},textos:{},juego:{}};}
+function cargar(){
+  let o=null; try{const s=localStorage.getItem(KEY); if(s)o=JSON.parse(s);}catch(e){stoOk=false;}
+  if(!o)o=mem||vacio(); const v=vacio(); for(const k in v)if(o[k]===undefined)o[k]=v[k]; return o;
+}
+function guardar(o){mem=o; try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){stoOk=false; $("avisoSto").hidden=false;}}
+function upd(fn){const o=cargar(); fn(o); guardar(o); return o;}
+function estado(o,id){return o.retos[id]||{n:0,ok:false,pista:false};}
+function tocar(id,fn){return upd(o=>{const e=o.retos[id]||(o.retos[id]={n:0,ok:false,pista:false}); fn(e);});}
+function ahora(){const d=new Date(),z=n=>(n<10?"0":"")+n; return z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+" "+z(d.getHours())+":"+z(d.getMinutes());}
+
+/* ================= Contenido ================= */
+const BLOQUES=[
+  {id:"ficha",titulo:"1. Ficha técnica",intro:"Antes de preparar un recurso hay que conocer sus características. Selecciona los dos originales del material: el laboratorio los analiza para comprobar tu ficha técnica, pero no te muestra los valores. Búscalos tú con Audacity, HandBrake o las propiedades del archivo (apartados 4.1 y 5.1)."},
+  {id:"entrevista",titulo:"2. Entrevista",intro:"Prepara la entrevista con Audacity siguiendo la práctica guiada del apartado 4.4 y exporta las dos versiones para la web. Después escribe su transcripción."},
+  {id:"trailer",titulo:"3. Tráiler",intro:"Comprime el tráiler con HandBrake siguiendo la práctica guiada del apartado 5.6. Después escribe sus subtítulos y prepara su póster."},
+  {id:"juego",titulo:"4. Calculadora 🎯",intro:"Cinco problemas de peso y tasa de bits como los de los apartados 4.1 y 5.1. Cada problema tiene sus propios datos. Cuanto más exacto, más puntos."}
+];
+const RETOS=[
+  {id:"ficha",b:"ficha",t:"1.1. Ficha técnica de los originales",tipo:"ficha",
+   req:["Selecciona <code>entrevista-original.wav</code> y <code>trailer-original.mp4</code>.","Completa todos los datos. Se admite un pequeño margen de error en la duración y la tasa de bits."],
+   pista:"En Audacity, la frecuencia aparece en la parte inferior izquierda y los canales en el panel de la pista. En HandBrake, al abrir el vídeo se muestran su resolución, sus FPS y su duración. La tasa de bits media es el peso en bits dividido entre la duración: MB × 8 ÷ segundos = Mbps."},
+  {id:"audio",b:"entrevista",t:"2.1. Entrevista para la web",tipo:"audio",
+   req:["Dos archivos: uno en <b>Opus</b> (<code>.opus</code> u <code>.ogg</code>) y otro en <b>MP3</b>.","Los dos en <b>mono</b>.","Tasa de bits media: Opus entre 48 y 80 kbps; MP3 entre 80 y 112 kbps.","Sin silencios de más de medio segundo al principio ni al final.","Volumen <b>normalizado</b>: el pico entre −2 dB y 0 dB.","Más corta que el original, pero sin perder contenido: al menos el 70 % de su duración.","Nombres correctos, por ejemplo <code>entrevista-organizacion.opus</code>."],
+   pista:"Si el pico es demasiado bajo, aplica Efecto › Volumen y compresión › Normalizar a −1 dB. Si sigue en estéreo, usa Pistas › Mezclar › Mezclar estéreo a mono antes de exportar. Para los silencios, selecciónalos con el ratón y pulsa Supr."},
+  {id:"transcripcion",b:"entrevista",t:"2.2. Transcripción",tipo:"texto",
+   req:["El texto completo de lo que se dice en la entrevista.","Una extensión acorde con su duración (unas 80 palabras por minuto como mínimo)."],
+   pista:"Reproduce la entrevista por fragmentos y escribe lo que oyes. Una transcripción no resume: recoge todo lo que se dice."},
+  {id:"trailer",b:"trailer",t:"3.1. Tráiler para la web",tipo:"video",
+   req:["Un archivo <b>MP4</b> con vídeo <b>H.264</b> y audio <b>AAC</b>.","Resolución <code>1280 × 720 px</code>.","Tasa de bits total de <b>3,5 Mbps</b> como máximo.","Opción <b>optimizado para web</b> activada.","Nombre correcto, por ejemplo <code>festival-mediterraneo-trailer.mp4</code>."],
+   pista:"En HandBrake, el ajuste General › Fast 720p30 ya usa H.264, AAC y 1280 × 720. Marca «Optimizado para web» en la pestaña Resumen. Si la tasa de bits es muy alta, sube el valor de RF (por ejemplo, de 22 a 25)."},
+  {id:"subtitulos",b:"trailer",t:"3.2. Subtítulos",tipo:"vtt",
+   req:["Un archivo <b>WebVTT</b> (<code>.vtt</code>) con el mismo nombre que el vídeo: <code>festival-mediterraneo-trailer.vtt</code>.","Empieza por <code>WEBVTT</code>.","Al menos 3 bloques, con tiempos válidos, ordenados y sin solaparse.","Ninguno termina después del final del vídeo.","Como máximo 2 líneas por bloque y 42 caracteres por línea."],
+   pista:"Formato de cada bloque: una línea con <code>00:00:01.000 --> 00:00:04.000</code>, otra con el texto y una línea en blanco. Los milisegundos van después de un punto, no de una coma."},
+  {id:"poster",b:"trailer",t:"3.3. Póster del vídeo",tipo:"poster",
+   req:["Un archivo <b>WebP</b> de <code>1280 × 720 px</code>.","De <b>100 KB</b> como máximo.","Sin datos EXIF.","Nombre correcto, por ejemplo <code>festival-mediterraneo-trailer-poster.webp</code>."],
+   pista:"Usa el botón «Capturar fotograma» bajo el vídeo para obtener un PNG del momento que elijas. Después ábrelo en Squoosh, elige WebP y ajusta la calidad hasta bajar de 100 KB."},
+  {id:"webm",b:"trailer",t:"3.4. Versión WebM",tipo:"webm",ampliacion:true,
+   req:["El mismo tráiler en <b>WebM</b> con vídeo <b>VP9</b> o <b>AV1</b>.","Resolución <code>1280 × 720 px</code>.","Compara su peso con el del MP4."],
+   pista:"En HandBrake, en la pestaña Resumen elige el formato WebM; en la pestaña Vídeo, el códec VP9."},
+  {id:"juego",b:"juego",t:"4. Calculadora",tipo:"juego"}
+];
+const porId={}; RETOS.forEach(r=>porId[r.id]=r);
+
+/* ================= Análisis ================= */
+const ascii=(u8,o,n)=>{let s="";for(let i=0;i<n&&o+i<u8.length;i++)s+=String.fromCharCode(u8[o+i]);return s;};
+function buscar(u8,txt,desde,hasta){const n=txt.length,c0=txt.charCodeAt(0);hasta=Math.min(hasta||u8.length,u8.length);for(let i=desde||0;i<=hasta-n;i++){if(u8[i]!==c0)continue;let k=1;while(k<n&&u8[i+k]===txt.charCodeAt(k))k++;if(k===n)return i;}return -1;}
+function huella(u8){let h=2166136261; const n=Math.min(u8.length,65536); for(let i=0;i<n;i++){h^=u8[i];h=Math.imul(h,16777619);} return ((h>>>0).toString(16))+"-"+u8.length;}
+function formatoAudio(u8){
+  if(ascii(u8,0,4)==="RIFF"&&ascii(u8,8,4)==="WAVE")return "WAV";
+  if(ascii(u8,0,4)==="OggS"){if(buscar(u8,"OpusHead",0,4096)>=0)return "Opus"; if(buscar(u8,"vorbis",0,4096)>=0)return "Vorbis"; return "OGG";}
+  if(ascii(u8,0,4)==="fLaC")return "FLAC";
+  if(ascii(u8,0,3)==="ID3"||(u8[0]===0xFF&&(u8[1]&0xE0)===0xE0))return "MP3";
+  if(ascii(u8,4,4)==="ftyp")return "AAC/M4A";
+  return "desconocido";
+}
+function wavInfo(u8){
+  const dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength); let o=12, fmt=null, datos=0;
+  while(o+8<=u8.length){const id=ascii(u8,o,4), len=dv.getUint32(o+4,true);
+    if(id==="fmt "){fmt={canales:dv.getUint16(o+10,true),frecuencia:dv.getUint32(o+12,true),bits:dv.getUint16(o+22,true)};}
+    if(id==="data"){datos=Math.min(len,u8.length-o-8);}
+    o+=8+len+(len&1);}
+  if(!fmt)return null; fmt.duracion=datos/(fmt.frecuencia*fmt.canales*fmt.bits/8); return fmt;
+}
+function canalesCabecera(u8,fmt){
+  if(fmt==="Opus"){const i=buscar(u8,"OpusHead",0,4096); return i>=0?u8[i+9]:null;}
+  if(fmt==="MP3"){let o=0; if(ascii(u8,0,3)==="ID3"){o=10+((u8[6]&127)<<21|(u8[7]&127)<<14|(u8[8]&127)<<7|(u8[9]&127));}
+    for(let i=o;i<Math.min(u8.length-4,o+65536);i++){if(u8[i]===0xFF&&(u8[i+1]&0xE6)===0xE2&&(u8[i+2]&0xF0)!==0xF0){return ((u8[i+3]>>6)===3)?1:2;}} return null;}
+  return null;
+}
+async function decodificar(file){
+  const buf=await file.arrayBuffer(); const ctx=new OfflineAudioContext(1,1,48000);
+  return await ctx.decodeAudioData(buf);
+}
+function nivelAudio(ab){
+  const sr=ab.sampleRate, ch=[]; for(let c=0;c<ab.numberOfChannels;c++)ch.push(ab.getChannelData(c));
+  let pico=0; ch.forEach(d=>{for(let i=0;i<d.length;i++){const v=Math.abs(d[i]); if(v>pico)pico=v;}});
+  const win=Math.round(sr*0.05), rms=[];
+  for(let i=0;i+win<=ch[0].length;i+=win){let s=0; for(let k=i;k<i+win;k++){let v=0; for(const d of ch)v+=d[k]; v/=ch.length; s+=v*v;} rms.push(Math.sqrt(s/win));}
+  const db=rms.map(r=>20*Math.log10(r+1e-9)), ord=db.slice().sort((a,b)=>a-b);
+  const alto=ord[Math.floor(ord.length*0.95)]||-90, umbral=Math.max(alto-30,-60);
+  let ini=0; while(ini<db.length&&db[ini]<umbral)ini++;
+  let fin=0; while(fin<db.length&&db[db.length-1-fin]<umbral)fin++;
+  const ruido=ord[Math.floor(ord.length*0.1)]||-90;
+  return {pico,picoDb:20*Math.log10(pico+1e-9),silIni:ini*0.05,silFin:fin*0.05,ruidoDb:ruido,vozDb:alto};
+}
+/* ---- MP4 / MOV ---- */
+function cajas(u8,ini,fin){
+  const dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength), L=[]; let o=ini;
+  while(o+8<=fin){let tam=dv.getUint32(o), tipo=ascii(u8,o+4,4), cab=8;
+    if(tam===1){tam=Number(dv.getBigUint64(o+8)); cab=16;} else if(tam===0)tam=fin-o;
+    if(tam<cab)break; L.push({tipo,ini:o,cab:o+cab,fin:Math.min(o+tam,fin)}); o+=tam;}
+  return L;
+}
+function hijo(u8,c,tipo){return cajas(u8,c.cab,c.fin).find(x=>x.tipo===tipo);}
+function mp4Info(u8){
+  const dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength);
+  const top=cajas(u8,0,u8.length); const ftyp=top.find(c=>c.tipo==="ftyp"); if(!ftyp)return null;
+  const info={marca:ascii(u8,ftyp.cab,4),orden:top.map(c=>c.tipo).filter(t=>t==="moov"||t==="mdat")};
+  info.faststart=info.orden[0]==="moov";
+  const moov=top.find(c=>c.tipo==="moov"); if(!moov)return info;
+  cajas(u8,moov.cab,moov.fin).filter(c=>c.tipo==="trak").forEach(tr=>{
+    const mdia=hijo(u8,tr,"mdia"); if(!mdia)return; const hdlr=hijo(u8,mdia,"hdlr"), mdhd=hijo(u8,mdia,"mdhd"); if(!hdlr||!mdhd)return;
+    const h=ascii(u8,hdlr.cab+8,4); const v=u8[mdhd.cab];
+    const ts=v===1?dv.getUint32(mdhd.cab+20):dv.getUint32(mdhd.cab+12), du=v===1?Number(dv.getBigUint64(mdhd.cab+24)):dv.getUint32(mdhd.cab+16);
+    const stbl=hijo(u8,hijo(u8,mdia,"minf")||mdia,"stbl"); const stsd=stbl&&hijo(u8,stbl,"stsd"); const e=stsd?stsd.cab+8:0;
+    if(h==="vide"&&!info.video){
+      let muestras=0; const stts=stbl&&hijo(u8,stbl,"stts"); if(stts){const n=dv.getUint32(stts.cab+4); for(let i=0;i<n;i++)muestras+=dv.getUint32(stts.cab+8+i*8);}
+      info.video={codec:e?ascii(u8,e+4,4):"?",w:e?dv.getUint16(e+32):0,h:e?dv.getUint16(e+34):0,duracion:du/ts,fps:muestras/(du/ts)};
+    }
+    if(h==="soun"&&!info.audio){info.audio={codec:e?ascii(u8,e+4,4):"?",canales:e?dv.getUint16(e+24):0,frecuencia:e?dv.getUint32(e+32)>>>16:0};}
+  });
+  return info;
+}
+const CODEC={avc1:"H.264",avc3:"H.264",hvc1:"H.265 (HEVC)",hev1:"H.265 (HEVC)",av01:"AV1",vp09:"VP9",mp4a:"AAC",Opus:"Opus","ac-3":"AC-3"};
+function metaVideo(url){return new Promise(res=>{const v=document.createElement("video"); v.preload="metadata"; v.muted=true;
+  v.onloadedmetadata=()=>res({w:v.videoWidth,h:v.videoHeight,duracion:v.duration}); v.onerror=()=>res(null); v.src=url;});}
+function formatoImagen(u8){
+  if(u8[0]===0xFF&&u8[1]===0xD8)return "JPEG"; if(u8[0]===0x89&&ascii(u8,1,3)==="PNG")return "PNG";
+  if(ascii(u8,0,4)==="RIFF"&&ascii(u8,8,4)==="WEBP")return "WebP"; if(ascii(u8,4,4)==="ftyp"&&/avif|avis/.test(ascii(u8,8,32)))return "AVIF"; return "desconocido";}
+function exifImagen(u8,f){
+  if(f==="JPEG"){let o=2; while(o+4<u8.length&&u8[o]===0xFF){const m=u8[o+1]; if(m===0xDA)break; const len=(u8[o+2]<<8)|u8[o+3]; if(m===0xE1&&ascii(u8,o+4,4)==="Exif")return true; o+=2+len;} return false;}
+  if(f==="WebP"){let o=12; while(o+8<=u8.length){const cc=ascii(u8,o,4), len=u8[o+4]|(u8[o+5]<<8)|(u8[o+6]<<16)|(u8[o+7]<<24); if(cc==="EXIF")return true; o+=8+len+(len&1);} return false;}
+  if(f==="PNG")return buscar(u8,"eXIf",8)>=0; if(f==="AVIF")return buscar(u8,"Exif",0,262144)>=0; return false;
+}
+const EXT={Opus:["opus","ogg"],MP3:["mp3"],MP4:["mp4"],WebM:["webm"],VTT:["vtt"],WebP:["webp"]};
+function problemasNombre(nombre,fmt){
+  const p=[]; const i=nombre.lastIndexOf("."), base=i>0?nombre.slice(0,i):nombre, ext=i>0?nombre.slice(i+1):"";
+  if(/\s/.test(nombre))p.push("tiene espacios");
+  if(/[A-Z]/.test(nombre))p.push("tiene mayúsculas");
+  if(/[^\x00-\x7F]/.test(nombre))p.push("tiene tildes, ñ u otros caracteres especiales");
+  else if(/[^a-z0-9-]/i.test(base))p.push("usa caracteres que no son letras, números o guiones");
+  if(base.split("-").filter(Boolean).length<2)p.push("no es descriptivo: usa al menos dos palabras separadas por guiones");
+  if(/(^|-)(original|copia|final|nuevo|audio|video|grabacion|untitled|sin-titulo)(\d*)(-|$)/i.test(base)||/^(vid|img|rec|aud)_?\d/i.test(base))p.push("contiene palabras como original, copia o un nombre automático");
+  if(EXT[fmt]&&!EXT[fmt].includes(ext.toLowerCase()))p.push("la extensión ."+ext+" no corresponde al formato real ("+fmt+")");
+  return p;
+}
+function baseNombre(n){const i=n.lastIndexOf("."); return i>0?n.slice(0,i):n;}
+
+/* ================= Comprobaciones ================= */
+const cerca=(a,b,tol)=>a!=null&&b!=null&&Math.abs(a-b)<=tol;
+function comprobarFicha(o){
+  const L=[]; const a=o.orig.audio, v=o.orig.video, f=o.ficha;
+  if(!a||!v)return [{ok:false,desc:"Los dos originales seleccionados",obt:(a?"":"falta el audio ")+(v?"":"falta el vídeo")}];
+  const n=k=>leerNum(f[k]);
+  L.push({ok:n("aFrec")===a.frecuencia,desc:"Audio · frecuencia de muestreo (Hz)",obt:f.aFrec?"respuesta: "+f.aFrec:"sin responder"});
+  L.push({ok:n("aCan")===a.canales,desc:"Audio · canales",obt:f.aCan?"respuesta: "+f.aCan:"sin responder"});
+  L.push({ok:n("aBits")===a.bits,desc:"Audio · profundidad de bits",obt:f.aBits?"respuesta: "+f.aBits:"sin responder"});
+  L.push({ok:cerca(n("aDur"),a.duracion,1.5),desc:"Audio · duración (s), con un margen de 1,5 s",obt:f.aDur?"respuesta: "+f.aDur:"sin responder"});
+  L.push({ok:n("vW")===v.w&&n("vH")===v.h,desc:"Vídeo · resolución (px)",obt:(f.vW||"?")+" × "+(f.vH||"?")});
+  L.push({ok:cerca(n("vFps"),v.fps,1),desc:"Vídeo · fotogramas por segundo, con un margen de 1",obt:f.vFps?"respuesta: "+f.vFps:"sin responder"});
+  L.push({ok:cerca(n("vDur"),v.duracion,1.5),desc:"Vídeo · duración (s), con un margen de 1,5 s",obt:f.vDur?"respuesta: "+f.vDur:"sin responder"});
+  const mbps=v.bytes*8/v.duracion/1e6; L.push({ok:n("vMbps")!=null&&Math.abs(n("vMbps")-mbps)/mbps<=0.12,desc:"Vídeo · tasa de bits media total (Mbps), con un margen del 12 %",obt:f.vMbps?"respuesta: "+f.vMbps:"sin responder"});
+  return L;
+}
+function comprobarAudio(metas,o){
+  const L=[]; const add=(ok,desc,obt)=>L.push({ok,desc,obt:obt||""});
+  if(metas.length!==2)return [{ok:false,desc:"Dos archivos",obt:metas.length+" archivo"+(metas.length===1?"":"s")}];
+  const fm=metas.map(m=>m.formato).sort().join(",");
+  add(fm==="MP3,Opus","Un archivo Opus y otro MP3",metas.map(m=>m.formato).join(", "));
+  const od=o.orig.audio&&o.orig.audio.duracion;
+  metas.forEach(m=>{
+    const P=m.formato+" · ";
+    if(m.error){add(false,P+"El navegador puede reproducirlo",m.error);return;}
+    add(m.canales===1,P+"Mono",m.canales+" canales");
+    const r=m.formato==="Opus"?[48,80]:[80,112]; add(m.kbps>=r[0]&&m.kbps<=r[1],P+"Tasa de bits media entre "+r[0]+" y "+r[1]+" kbps",num(m.kbps,0)+" kbps");
+    add(m.silIni<=0.5&&m.silFin<=0.5,P+"Sin silencios largos al principio ni al final","principio "+num(m.silIni)+" s · final "+num(m.silFin)+" s");
+    add(m.picoDb>=-2&&m.picoDb<=0.5,P+"Volumen normalizado (pico entre −2 y 0 dB)","pico "+num(m.picoDb)+" dB");
+    if(od)add(m.duracion<od-0.2&&m.duracion>=od*0.7,P+"Recortada sin perder contenido (entre el 70 % y el 100 % del original)",num(m.duracion)+" s de "+num(od)+" s");
+    const pn=problemasNombre(m.nombre,m.formato); add(!pn.length,P+"Nombre correcto",pn.length?m.nombre+": "+pn.join("; "):"");
+  });
+  if(!od)add(false,"Original analizado en el bloque 1 (para comparar la duración)","selecciona el original en la ficha técnica");
+  return L;
+}
+function comprobarTranscripcion(txt,o){
+  const pal=(String(txt).match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]+/g)||[]).length; const m=(o.archivos.audio||[]).find(x=>x.duracion);
+  const dur=m?m.duracion:(o.orig.audio&&o.orig.audio.duracion); const min=dur?Math.round(dur/60*80):null;
+  return [{ok:min!=null,desc:"Duración de la entrevista conocida",obt:"sube antes la entrevista (reto 2.1) o el original"},
+          {ok:min!=null&&pal>=min,desc:"Extensión suficiente"+(min?" (al menos "+min+" palabras)":""),obt:pal+" palabras"}];
+}
+function comprobarVideo(m,o){
+  const L=[]; const add=(ok,desc,obt)=>L.push({ok,desc,obt:obt||""});
+  add(m.contenedor==="MP4","Contenedor MP4",m.contenedor);
+  add(m.vcodec==="H.264","Vídeo H.264",m.vcodec||"sin pista de vídeo");
+  add(m.acodec==="AAC","Audio AAC",m.acodec||"sin pista de audio");
+  add(m.w===1280&&m.h===720,"Resolución 1280 × 720 px",m.w+" × "+m.h+" px");
+  add(m.mbps<=3.5,"Tasa de bits total de 3,5 Mbps como máximo",num(m.mbps,2)+" Mbps");
+  add(m.faststart,"Optimizado para web (la información del vídeo va al principio)","la información está al final del archivo");
+  const pn=problemasNombre(m.nombre,"MP4"); add(!pn.length,"Nombre correcto",pn.length?m.nombre+": "+pn.join("; "):"");
+  return L;
+}
+function parseVTT(txt){
+  const res={cab:/^﻿?WEBVTT/.test(txt),bloques:[],errores:[]};
+  const t2s=t=>{const p=t.split(":").map(Number); return p.length===3?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1];};
+  String(txt).replace(/\r/g,"").split(/\n\s*\n/).forEach(bl=>{
+    const ls=bl.split("\n").filter(l=>l.trim()!==""); const i=ls.findIndex(l=>l.includes("-->")); if(i<0)return;
+    const m=ls[i].match(/^\s*((?:\d{2,}:)?\d{2}:\d{2}\.\d{3})\s+-->\s+((?:\d{2,}:)?\d{2}:\d{2}\.\d{3})/);
+    if(!m){res.errores.push("tiempo mal escrito: «"+ls[i].trim()+"»");return;}
+    res.bloques.push({ini:t2s(m[1]),fin:t2s(m[2]),lineas:ls.slice(i+1)});
+  });
+  return res;
+}
+function comprobarVTT(m,txt,o){
+  const L=[]; const add=(ok,desc,obt)=>L.push({ok,desc,obt:obt||""}); const v=(o.archivos.trailer||[])[0]; const p=parseVTT(txt);
+  add(p.cab,"Empieza por WEBVTT","primera línea: «"+String(txt).split("\n")[0].slice(0,30)+"»");
+  add(!p.errores.length,"Tiempos con el formato correcto (00:00:00.000)",p.errores.slice(0,2).join(" · "));
+  add(p.bloques.length>=3,"Al menos 3 bloques",p.bloques.length+" bloques");
+  let orden=true; p.bloques.forEach((b,i)=>{if(b.fin<=b.ini)orden=false; if(i&&b.ini<p.bloques[i-1].fin-0.001)orden=false;});
+  add(orden,"Tiempos ordenados y sin solaparse","algún bloque empieza antes de que termine el anterior o termina antes de empezar");
+  if(v)add(p.bloques.every(b=>b.fin<=v.duracion+0.5),"Ningún bloque termina después del final del vídeo","el vídeo dura "+num(v.duracion)+" s");
+  else add(false,"Tráiler comprobado en el reto 3.1 (para conocer su duración)","sube antes el tráiler");
+  const largo=p.bloques.find(b=>b.lineas.length>2||b.lineas.some(l=>l.length>42));
+  add(!largo,"Máximo 2 líneas por bloque y 42 caracteres por línea",largo?"«"+largo.lineas.join(" / ").slice(0,60)+"…»":"");
+  if(v)add(baseNombre(m.nombre)===baseNombre(v.nombre)&&/\.vtt$/.test(m.nombre),"Mismo nombre que el vídeo, con extensión .vtt",m.nombre);
+  return L;
+}
+function comprobarPoster(m){
+  const L=[]; const add=(ok,desc,obt)=>L.push({ok,desc,obt:obt||""});
+  add(m.formato==="WebP","Formato real WebP",m.formato); add(m.w===1280&&m.h===720,"Dimensiones 1280 × 720 px",m.w+" × "+m.h+" px");
+  add(m.bytes<=100*1024,"Peso máximo 100 KB",KB(m.bytes)); add(!m.exif,"Sin datos EXIF","contiene EXIF");
+  const pn=problemasNombre(m.nombre,"WebP"); add(!pn.length,"Nombre correcto",pn.length?m.nombre+": "+pn.join("; "):"");
+  return L;
+}
+function comprobarWebm(m,o){
+  const L=[]; const add=(ok,desc,obt)=>L.push({ok,desc,obt:obt||""});
+  add(m.contenedor==="WebM","Contenedor WebM",m.contenedor); add(m.vcodec==="VP9"||m.vcodec==="AV1","Vídeo VP9 o AV1",m.vcodec||"desconocido");
+  add(m.w===1280&&m.h===720,"Resolución 1280 × 720 px",m.w+" × "+m.h+" px");
+  const mp4=(o.archivos.trailer||[])[0]; if(mp4)m.comparacion=Math.round((m.bytes/mp4.bytes-1)*100);
+  const pn=problemasNombre(m.nombre,"WebM"); add(!pn.length,"Nombre correcto",pn.length?m.nombre+": "+pn.join("; "):"");
+  return L;
+}
+
+/* ================= Análisis por tipo ================= */
+async function analizarAudio(file){
+  const u8=new Uint8Array(await file.arrayBuffer());
+  const m={nombre:file.name,bytes:file.size,formato:formatoAudio(u8),huella:huella(u8)};
+  try{const ab=await decodificar(file); m.duracion=ab.duration; m.kbps=file.size*8/ab.duration/1000; Object.assign(m,nivelAudio(ab)); m.canales=canalesCabecera(u8,m.formato)||ab.numberOfChannels;}
+  catch(e){m.error="no se ha podido decodificar";}
+  return m;
+}
+async function analizarVideo(file){
+  const u8=new Uint8Array(await file.arrayBuffer()); const m={nombre:file.name,bytes:file.size,huella:huella(u8)};
+  if(ascii(u8,4,4)==="ftyp"){const i=mp4Info(u8); m.contenedor=i&&i.marca==="qt  "?"MOV":"MP4"; if(i){m.faststart=i.faststart; if(i.video){m.vcodec=CODEC[i.video.codec]||i.video.codec; m.w=i.video.w; m.h=i.video.h; m.fps=i.video.fps; m.duracion=i.video.duracion;} if(i.audio){m.acodec=CODEC[i.audio.codec]||i.audio.codec;}}}
+  else if(u8[0]===0x1A&&u8[1]===0x45&&u8[2]===0xDF&&u8[3]===0xA3){m.contenedor=buscar(u8,"webm",0,256)>=0?"WebM":"MKV"; const lim=Math.min(u8.length,1<<20);
+    m.vcodec=buscar(u8,"V_VP9",0,lim)>=0?"VP9":buscar(u8,"V_AV1",0,lim)>=0?"AV1":buscar(u8,"V_VP8",0,lim)>=0?"VP8":null; m.acodec=buscar(u8,"A_OPUS",0,lim)>=0?"Opus":buscar(u8,"A_VORBIS",0,lim)>=0?"Vorbis":null;}
+  else m.contenedor="desconocido";
+  if(!m.w||!m.duracion){const url=URL.createObjectURL(file); const mv=await metaVideo(url); URL.revokeObjectURL(url); if(mv){m.w=m.w||mv.w; m.h=m.h||mv.h; m.duracion=m.duracion||mv.duracion;}}
+  if(m.duracion)m.mbps=file.size*8/m.duracion/1e6;
+  return m;
+}
+async function analizarImagen(file){
+  const u8=new Uint8Array(await file.arrayBuffer()); const m={nombre:file.name,bytes:file.size,formato:formatoImagen(u8)}; m.exif=exifImagen(u8,m.formato);
+  try{const bm=await createImageBitmap(file); m.w=bm.width; m.h=bm.height; bm.close();}catch(e){m.w=0;m.h=0;}
+  return m;
+}
+
+/* ================= Juego ================= */
+const r1=(a,b,p)=>{const k=Math.pow(10,p||0);return Math.round((a+Math.random()*(b-a))*k)/k;};
+const elige=a=>a[Math.floor(Math.random()*a.length)];
+const PROBLEMAS=[
+  ()=>{const d=r1(2,6),k=elige([48,64,96]);return {t:"Una entrevista de "+d+" minutos en Opus a "+k+" kbps. ¿Cuánto pesa?",u:"MB",sol:k*d*60/8/1000,exp:k+" kbps × "+(d*60)+" s ÷ 8 = "+num(k*d*60/8)+" KB ≈ "+num(k*d*60/8/1000,2)+" MB"};},
+  ()=>{const s=r1(20,90),v=elige([1.5,2.5,4]);return {t:"Un vídeo de "+s+" segundos con vídeo a "+num(v)+" Mbps y audio a 128 kbps. ¿Cuánto pesa?",u:"MB",sol:(v*1000+128)*s/8/1000,exp:"("+(v*1000)+" + 128) kbps × "+s+" s ÷ 8 = "+num((v*1000+128)*s/8)+" KB ≈ "+num((v*1000+128)*s/8/1000,1)+" MB"};},
+  ()=>{const mb=r1(10,25),s=r1(30,60);const sol=mb*8000/s-128;return {t:"El tráiler de "+s+" segundos no puede pasar de "+mb+" MB. El audio va a 128 kbps. ¿Qué tasa de bits máxima puede tener el vídeo?",u:"kbps",sol,exp:mb+" MB × 8000 ÷ "+s+" s = "+num(mb*8000/s,0)+" kbps en total; menos 128 kbps del audio = "+num(sol,0)+" kbps"};},
+  ()=>{const mb=elige([3,5,8]),k=elige([48,64]);const sol=mb*8000/k/60;return {t:"El servidor admite archivos de "+mb+" MB como máximo. ¿Cuántos minutos de entrevista caben en Opus a "+k+" kbps?",u:"min",sol,exp:mb+" MB × 8000 ÷ "+k+" kbps = "+num(mb*8000/k,0)+" s ≈ "+num(sol,1)+" min"};},
+  ()=>{const s=r1(30,120),c=elige([1,2]);const sol=44100*2*c*s/1e6;return {t:"Una grabación en WAV de "+s+" segundos a 44,1 kHz, 16 bits y "+(c===1?"mono":"estéreo")+". ¿Cuánto pesa?",u:"MB",sol,exp:"44 100 muestras × 2 bytes × "+c+" canal"+(c===1?"":"es")+" × "+s+" s = "+num(44100*2*c*s,0)+" bytes ≈ "+num(sol,1)+" MB"};}
+];
+
+/* ================= Interfaz ================= */
+let pestana="ficha"; const fichs={}, urls={};
+function retosOblig(){return RETOS.filter(r=>!r.ampliacion);}
+function puntos(o){return Object.values(o.juego).reduce((s,j)=>s+(j.pts||0),0);}
+function progreso(){
+  const o=cargar(), rs=retosOblig(), hechos=rs.filter(r=>estado(o,r.id).ok).length;
+  $("progTxt").textContent=hechos+" de "+rs.length+" retos"+(puntos(o)?" · 🎯 "+puntos(o)+" pts":"");
+  $("progBar").style.width=(hechos/rs.length*100)+"%"; return o;
+}
+function pintarTabs(o){
+  let h=BLOQUES.map(b=>{const rs=RETOS.filter(r=>r.b===b.id&&!r.ampliacion), ok=rs.filter(r=>estado(o,r.id).ok).length;
+    return '<button role="tab" data-tab="'+b.id+'" aria-selected="'+(pestana===b.id)+'">'+b.titulo+' <span class="c">'+ok+'/'+rs.length+'</span></button>';}).join("");
+  $("tabs").innerHTML=h+'<button role="tab" data-tab="informe" aria-selected="'+(pestana==="informe")+'">Informe</button>';
+}
+function cajaReq(r){return r.req?'<div class="req"><b>✅ Para superar este reto</b><ul>'+r.req.map(x=>'<li>'+x+'</li>').join("")+'</ul></div>':'';}
+function cabeza(r,e){return '<h3><span>'+(e.ok?"✔ ":"")+esc(r.t)+(r.ampliacion?'<span class="etq">Ampliación</span>':'')+'</span><small>'+(e.n?e.n+" intento"+(e.n===1?"":"s"):"sin intentar")+'</small></h3>';}
+function botones(r,e,extra){
+  let h='<div class="acc"><button class="btn pri" data-probar="'+r.id+'">Comprobar</button>'+(extra||"");
+  if(!e.ok&&e.n>=2&&!e.pista&&r.pista)h+='<button class="btn" data-pista="'+r.id+'">Ver una pista</button>';
+  h+='</div><div id="fb-'+r.id+'"></div>'; if(e.pista&&!e.ok)h+='<div class="pista">💡 '+r.pista+'</div>'; return h;
+}
+function tablaCasos(L){return '<table class="casos">'+L.map(x=>'<tr><td class="'+(x.ok?"bien":"mal")+'">'+(x.ok?"✔":"✖")+'</td><td>'+esc(x.desc)+(x.ok||!x.obt?"":'<span class="obt">'+esc(x.obt)+'</span>')+'</td></tr>').join("")+'</table>';}
+function selector(id,txt,accept,multiple){return '<div class="subir"><label for="in-'+id+'"><b>'+txt+'</b></label> <input type="file" id="in-'+id+'" data-subir="'+id+'" accept="'+accept+'"'+(multiple?" multiple":"")+'></div>';}
+function lineaMeta(m){
+  if(!m)return "";
+  const p=[]; if(m.formato)p.push(m.formato); if(m.contenedor)p.push(m.contenedor+(m.vcodec?" · "+m.vcodec:"")+(m.acodec?" + "+m.acodec:""));
+  if(m.w)p.push(m.w+" × "+m.h+" px"); if(m.duracion)p.push(num(m.duracion)+" s"); if(m.canales)p.push(m.canales===1?"mono":m.canales+" canales");
+  if(m.kbps)p.push(num(m.kbps,0)+" kbps"); if(m.mbps)p.push(num(m.mbps,2)+" Mbps"); if(m.picoDb!=null)p.push("pico "+num(m.picoDb)+" dB");
+  if(m.silIni!=null)p.push("silencios "+num(m.silIni)+" s / "+num(m.silFin)+" s"); if(m.faststart!=null)p.push(m.faststart?"optimizado para web":"no optimizado para web");
+  if(m.exif)p.push("con EXIF"); if(m.comparacion!=null)p.push((m.comparacion>0?"+":"")+m.comparacion+" % respecto al MP4");
+  p.push(TAM(m.bytes)); return m.nombre+" · "+p.join(" · ");
+}
+function htmlFicha(r,o){
+  const f=o.ficha, campo=(k,et,ph)=>'<label>'+et+' <input type="text" inputmode="decimal" data-ficha="'+k+'" value="'+esc(f[k]||"")+'" placeholder="'+(ph||"")+'" style="width:90px"></label>';
+  let h=selector("origAudio","Audio original:",".wav,audio/wav")+(o.orig.audio?'<p class="nota" style="margin:4px 0 8px">✔ '+esc(o.orig.audio.nombre)+' analizado · '+TAM(o.orig.audio.bytes)+'</p>':'');
+  h+='<div class="campos">'+campo("aFrec","Frecuencia (Hz)","44100")+campo("aCan","Canales")+campo("aBits","Bits")+campo("aDur","Duración (s)")+'</div>';
+  h+=selector("origVideo","Vídeo original:",".mp4,.mov,video/*")+(o.orig.video?'<p class="nota" style="margin:4px 0 8px">✔ '+esc(o.orig.video.nombre)+' analizado · '+TAM(o.orig.video.bytes)+'</p>':'');
+  h+='<div class="campos">'+campo("vW","Anchura (px)")+campo("vH","Altura (px)")+campo("vFps","FPS")+campo("vDur","Duración (s)")+campo("vMbps","Tasa de bits (Mbps)")+'</div>';
+  return h;
+}
+function htmlReto(r,o){
+  const e=estado(o,r.id); let h='<div class="reto'+(e.ok?" ok":"")+'" id="reto-'+r.id+'">'+cabeza(r,e)+cajaReq(r);
+  const metas=o.archivos[r.id]||[]; const lista=metas.length?'<ul class="nota" style="margin:6px 0">'+metas.map(m=>'<li><code>'+esc(lineaMeta(m))+'</code></li>').join("")+'</ul>':'';
+  if(r.tipo==="ficha")h+=htmlFicha(r,o)+botones(r,e);
+  else if(r.tipo==="audio")h+=selector("audio","Selecciona los 2 archivos:",".opus,.ogg,.mp3,audio/*",true)+lista+(metas.length?metas.map((m,k)=>(urls.audio&&urls.audio[k])?'<audio controls src="'+urls.audio[k]+'" style="width:100%;margin:2px 0"></audio>':'').join(""):"")+botones(r,e);
+  else if(r.tipo==="texto")h+='<textarea class="txt" id="txTrans" data-texto="transcripcion" style="min-height:140px" aria-label="Transcripción">'+esc(o.textos.transcripcion||"")+'</textarea><p class="nota">'+((String(o.textos.transcripcion||"").match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]+/g)||[]).length)+' palabras</p>'+botones(r,e,' <button class="btn" data-act="bajar-trans">Descargar como .txt</button>');
+  else if(r.tipo==="video"){h+=selector("trailer","Selecciona el vídeo:",".mp4,video/mp4")+lista;
+    if(urls.trailer)h+='<video id="vidPrev" controls src="'+urls.trailer+'" style="width:100%;max-width:640px;display:block;margin:6px 0;background:#000">'+(urls.vtt?'<track kind="subtitles" src="'+urls.vtt+'" srclang="es" label="Español" default>':'')+'</video><div class="acc"><button class="btn" data-act="capturar">📷 Capturar fotograma para el póster</button><span class="nota" style="margin:0">Pausa el vídeo en el momento elegido y pulsa el botón.</span></div>';
+    h+=botones(r,e);}
+  else if(r.tipo==="vtt")h+=selector("subtitulos","Selecciona el archivo .vtt:",".vtt,text/vtt")+lista+(urls.vtt&&urls.trailer?'<p class="nota">Los subtítulos se muestran en el vídeo del reto 3.1.</p>':'')+botones(r,e);
+  else if(r.tipo==="poster")h+=selector("poster","Selecciona el póster:",".webp,image/*")+lista+(urls.poster?'<img src="'+urls.poster+'" alt="Póster seleccionado" style="max-width:320px;display:block;margin:6px 0;border-radius:6px">':'')+botones(r,e);
+  else if(r.tipo==="webm")h+=selector("webm","Selecciona el vídeo WebM:",".webm,video/webm")+lista+botones(r,e);
+  return h+'</div>';
+}
+function htmlJuego(o){
+  let h='<div class="juego"><div style="display:flex;justify-content:space-between;align-items:center"><b>🎯 Calculadora</b><span class="marcador">'+puntos(o)+' <small style="font-size:14px">/ 500 pts</small></span></div>';
+  h+='<div class="rondas">'+PROBLEMAS.map((p,i)=>{const j=o.juego["p"+i]; return '<span class="'+(j&&j.resp!=null?"hecha":"")+(rondaAct(o)===i?" act":"")+'">Problema '+(i+1)+(j&&j.resp!=null?" · "+j.pts:"")+'</span>';}).join("")+'</div>';
+  const i=rondaAct(o);
+  if(i===null){h+='<p class="pregunta">🏁 ¡Has resuelto los cinco problemas!</p>'+tablaJuego(o)+'<button class="btn" data-act="reiniciar-juego">Volver a jugar con otros datos</button>';}
+  else{let j=o.juego["p"+i]; if(!j){j=PROBLEMAS[i](); upd(x=>{x.juego["p"+i]=j;});}
+    h+='<p class="pregunta">'+(i+1)+'. '+esc(j.t)+'</p><p class="nota">Responde en <b>'+j.u+'</b>. Usa la calculadora si la necesitas. 100 puntos con un error de hasta el 5 %.</p>';
+    h+='<div class="campos"><label for="inRes">Resultado</label><input type="text" inputmode="decimal" id="inRes"> '+j.u+' <button class="btn pri" data-act="responder">Comprobar</button></div><div id="fbJuego"></div>';}
+  return h+'</div>';
+}
+function tablaJuego(o){return '<table class="res"><tr><th>Problema</th><th>Tu resultado</th><th>Solución</th><th>Puntos</th></tr>'+PROBLEMAS.map((p,i)=>{const j=o.juego["p"+i]||{}; return '<tr><td>'+esc(j.t||"")+'</td><td>'+(j.resp!=null?num(j.resp,2)+" "+j.u:"—")+'</td><td>'+(j.sol!=null?num(j.sol,2)+" "+j.u:"—")+'</td><td>'+(j.pts!=null?j.pts:"—")+'</td></tr>';}).join("")+'</table>';}
+function rondaAct(o){for(let i=0;i<PROBLEMAS.length;i++){const j=o.juego["p"+i]; if(!j||j.resp==null)return i;} return null;}
+function pintar(){
+  const o=progreso(); pintarTabs(o); const c=$("contenido");
+  if(pestana==="informe"){pintarInforme(); return;}
+  const b=BLOQUES.find(x=>x.id===pestana); let h='<p class="intro">'+b.intro+'</p>';
+  h+=pestana==="juego"?htmlJuego(cargar()):RETOS.filter(r=>r.b===b.id).map(r=>htmlReto(r,o)).join("");
+  c.innerHTML=h;
+}
+
+/* ================= Acciones ================= */
+async function subir(id,files){
+  files=Array.from(files); fichs[id]=files;
+  const fijar=(k,f)=>{if(urls[k]&&!Array.isArray(urls[k]))URL.revokeObjectURL(urls[k]); urls[k]=f?URL.createObjectURL(f):null;};
+  const fb=$("fb-"+(id.startsWith("orig")?"ficha":id)); if(fb)fb.innerHTML='<div class="fb neutro">Analizando…</div>';
+  if(id==="origAudio"){const u8=new Uint8Array(await files[0].arrayBuffer()); const w=wavInfo(u8); upd(o=>{o.orig.audio=w?Object.assign({nombre:files[0].name,bytes:files[0].size},w):null;}); if(!w&&fb)fb.innerHTML='<div class="fb ko">No es un archivo WAV válido.</div>';}
+  else if(id==="origVideo"){const m=await analizarVideo(files[0]); upd(o=>{o.orig.video=m.w&&m.duracion?m:null;});}
+  else if(id==="audio"){(urls.audio||[]).forEach(u=>URL.revokeObjectURL(u)); urls.audio=files.map(f=>URL.createObjectURL(f)); const ms=[]; for(const f of files)ms.push(await analizarAudio(f)); upd(o=>{o.archivos.audio=ms;});}
+  else if(id==="trailer"){fijar("trailer",files[0]); const m=await analizarVideo(files[0]); upd(o=>{o.archivos.trailer=[m];});}
+  else if(id==="subtitulos"){fijar("vtt",files[0]); upd(o=>{o.archivos.subtitulos=[{nombre:files[0].name,bytes:files[0].size}];});}
+  else if(id==="poster"){fijar("poster",files[0]); const m=await analizarImagen(files[0]); upd(o=>{o.archivos.poster=[m];});}
+  else if(id==="webm"){const m=await analizarVideo(files[0]); upd(o=>{o.archivos.webm=[m];});}
+  pintar();
+}
+async function probar(id){
+  const o=cargar(); let L;
+  const falta=t=>{$("fb-"+id).innerHTML='<div class="fb ko">'+t+'</div>';};
+  if(id==="ficha")L=comprobarFicha(o);
+  else if(id==="audio"){if(!(o.archivos.audio||[]).length)return falta("Primero selecciona los archivos."); L=comprobarAudio(o.archivos.audio,o);}
+  else if(id==="transcripcion")L=comprobarTranscripcion(o.textos.transcripcion||"",o);
+  else if(id==="trailer"){const m=(o.archivos.trailer||[])[0]; if(!m)return falta("Primero selecciona el vídeo."); L=comprobarVideo(m,o);}
+  else if(id==="subtitulos"){const f=(fichs.subtitulos||[])[0], m=(o.archivos.subtitulos||[])[0]; if(!f)return falta("Selecciona el archivo .vtt"+(m?" otra vez (el navegador no lo guarda entre visitas).":".")); const txt=await f.text(); upd(x=>{x.textos.vtt=txt;}); L=comprobarVTT(m,txt,cargar());}
+  else if(id==="poster"){const m=(o.archivos.poster||[])[0]; if(!m)return falta("Primero selecciona el póster."); L=comprobarPoster(m);}
+  else if(id==="webm"){const m=(o.archivos.webm||[])[0]; if(!m)return falta("Primero selecciona el vídeo WebM."); L=comprobarWebm(m,o); upd(x=>{x.archivos.webm=[m];});}
+  const ok=L.length&&L.every(x=>x.ok);
+  tocar(id,e=>{e.n++; if(ok&&!e.ok){e.ok=true;e.t=ahora();} e.ultimo=L.filter(x=>!x.ok).map(x=>x.desc).join("; ");});
+  pintar();
+  $("fb-"+id).innerHTML='<div class="fb '+(ok?"ok":"ko")+'">'+(ok?"✔ ¡Reto superado!":"✖ Todavía no. Revisa lo marcado en rojo.")+tablaCasos(L)+'</div>';
+}
+function responder(){
+  const o=cargar(), i=rondaAct(o); if(i===null)return; const j=o.juego["p"+i], v=leerNum($("inRes").value);
+  if(v==null){$("fbJuego").innerHTML='<div class="fb ko">Escribe un número.</div>'; return;}
+  const err=Math.abs(v-j.sol)/j.sol, pts=err<=0.05?100:err<=0.12?70:err<=0.25?40:0;
+  upd(x=>{Object.assign(x.juego["p"+i],{resp:v,pts}); if(rondaAct(x)===null){const e=x.retos.juego||(x.retos.juego={n:0,ok:false,pista:false}); e.ok=true; e.n=PROBLEMAS.length; e.t=ahora();}});
+  pintar();
+  const fb=document.createElement("div"); fb.innerHTML='<div class="fb '+(pts>=70?"ok":"neutro")+'"><p>Tu resultado: <b>'+num(v,2)+' '+j.u+'</b> · solución: <b>'+num(j.sol,2)+' '+j.u+'</b> → <b>+'+pts+' puntos</b></p><p>'+esc(j.exp)+'</p></div>';
+  $("contenido").querySelector(".juego").appendChild(fb);
+}
+function capturar(){
+  const v=$("vidPrev"); if(!v||!v.videoWidth)return;
+  const c=document.createElement("canvas"); c.width=v.videoWidth; c.height=v.videoHeight; c.getContext("2d").drawImage(v,0,0);
+  c.toBlob(b=>{const n=baseNombre(((cargar().archivos.trailer||[])[0]||{nombre:"trailer"}).nombre)+"-captura.png"; bajar(b,n);},"image/png");
+}
+
+/* ================= Informe ================= */
+function norm(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]/g,"");}
+function nombrePDF(a){const p=String(a||"").trim().split(/\s+/).filter(Boolean); return p.length<2?null:"A04.02_Laboratorio_"+norm(p[0])+"_"+norm(p.slice(1).join(""))+".pdf";}
+function pintarInforme(){
+  const o=cargar(), f=nombrePDF(o.alumno), rs=retosOblig(), hechos=rs.filter(r=>estado(o,r.id).ok).length;
+  let h='<div class="informe"><p class="intro">El informe recoge tu ficha técnica, los datos de los archivos que has preparado, tus textos, los intentos, las pistas y los puntos de la calculadora. Puedes descargarlo aunque no hayas terminado.</p>';
+  h+='<table class="res"><tr><th>Bloque</th><th>Resueltos</th><th>Intentos</th></tr>'+BLOQUES.map(b=>{const r2=RETOS.filter(r=>r.b===b.id&&!r.ampliacion); return '<tr><td>'+b.titulo+'</td><td>'+r2.filter(r=>estado(o,r.id).ok).length+' de '+r2.length+'</td><td>'+r2.reduce((s,r)=>s+estado(o,r.id).n,0)+'</td></tr>';}).join("")+
+     '<tr><th>Total</th><th>'+hechos+' de '+rs.length+'</th><th></th></tr></table><p>Ampliación «Versión WebM»: <b>'+(estado(o,"webm").ok?"superada":"no superada")+'</b> · 🎯 Puntos de la calculadora: <b>'+puntos(o)+'</b> de 500</p>';
+  h+='<label for="inAlumno">Nombre y apellidos</label><input type="text" id="inAlumno" value="'+esc(o.alumno)+'" placeholder="Nombre Apellido1 Apellido2">';
+  h+='<div class="nombre-pdf" id="nomPdf">'+esc(f||"A04.02_Laboratorio_Nombre_Apellido.pdf")+'</div><div class="acc"><button class="btn pri" id="btnPdf"'+(f?"":" disabled")+'>Descargar informe (PDF)</button> <button class="btn" id="btnBorrar">Borrar mi progreso</button></div><div id="fbInf"></div></div>';
+  $("contenido").innerHTML=h;
+}
+function cp1252(s){const map={"—":"\x97","–":"\x96","“":"\x93","”":"\x94","‘":"\x91","’":"\x92","•":"\x95","…":"\x85","€":"\x80","→":"->","✔":"[x]","✖":"[ ]","«":"\xab","»":"\xbb","×":"\xd7","🎯":""};
+  s=String(s).normalize("NFC"); let out=""; for(const ch of s){const c=ch.codePointAt(0); if(Object.prototype.hasOwnProperty.call(map,ch))out+=map[ch]; else if(c<32)out+=" "; else if(c<127||(c>=160&&c<256))out+=ch; else out+="?";} return out;}
+function pdfEsc(s){return s.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");}
+function envolver(texto,size,sangria,mono){const max=Math.floor(495/((mono?0.6:0.53)*size))-(sangria||0);
+  if(mono){const t=cp1252(texto),l=[];for(let i=0;i<Math.max(1,t.length);i+=max)l.push(t.slice(i,i+max));return l;}
+  const pal=cp1252(texto).split(" "),l=[];let act="";pal.forEach(w=>{while(w.length>max){if(act){l.push(act);act="";}l.push(w.slice(0,max));w=w.slice(max);}if((act+" "+w).trim().length>max){l.push(act);act=w;}else act=(act?act+" ":"")+w;});l.push(act);return l;}
+function construyePDF(lineas){
+  const pags=[[]];let y=792;const M=50;
+  lineas.forEach(L=>{const size=L.s||10,lh=size*1.45,sang=L.i||0,fuente=L.m?"F3":(L.b?"F2":"F1");const partes=L.t===""?[""]:envolver(L.t,size,sang,L.m);
+    partes.forEach(txt=>{if(y-lh<M){pags.push([]);y=792;}y-=lh;pags[pags.length-1].push("BT /"+fuente+" "+size+" Tf "+(M+sang*size*0.53).toFixed(1)+" "+y.toFixed(1)+" Td ("+pdfEsc(txt)+") Tj ET");});});
+  const n=pags.length,total=5+n*2;
+  const lista=[null,"<< /Type /Catalog /Pages 2 0 R >>",null,"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>","<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>"];
+  const kids=[];pags.forEach((p,i)=>{const idc=6+i*2,idp=7+i*2,cont=p.join("\n");lista[idc]="<< /Length "+cont.length+" >>\nstream\n"+cont+"\nendstream";lista[idp]="<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents "+idc+" 0 R >>";kids.push(idp+" 0 R");});
+  lista[2]="<< /Type /Pages /Kids ["+kids.join(" ")+"] /Count "+n+" >>";
+  let pdf="%PDF-1.4\n";const offs=[];for(let k=1;k<=total;k++){offs[k]=pdf.length;pdf+=k+" 0 obj\n"+lista[k]+"\nendobj\n";}
+  const xref=pdf.length;pdf+="xref\n0 "+(total+1)+"\n0000000000 65535 f \n";for(let k=1;k<=total;k++)pdf+=("0000000000"+offs[k]).slice(-10)+" 00000 n \n";
+  pdf+="trailer\n<< /Size "+(total+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+  const bytes=new Uint8Array(pdf.length);for(let b=0;b<pdf.length;b++)bytes[b]=pdf.charCodeAt(b)&255;return bytes;
+}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return ("00000000"+(h>>>0).toString(16)).slice(-8).toUpperCase();}
+function informe(o){
+  const L=[],canon=[];const t=(x,s,b,i,m)=>{L.push({t:x,s,b,i,m});canon.push(x);};
+  const rs=retosOblig(), hechos=rs.filter(r=>estado(o,r.id).ok).length;
+  t("A04.02 · Laboratorio de audio y vídeo · FestWeb",14,true);t("Diseño de Interfaces Web · UP04",10);t("");
+  t("Alumno/a: "+o.alumno.trim(),11,true);t("Fecha del informe: "+ahora(),10);
+  t("Retos resueltos: "+hechos+" de "+rs.length+"   ·   Puntos de la calculadora: "+puntos(o)+" de 500",10);t("");
+  BLOQUES.forEach(b=>{
+    t(b.titulo.replace(" 🎯",""),11,true);
+    RETOS.filter(r=>r.b===b.id).forEach(r=>{const e=estado(o,r.id);
+      t((e.ok?"[x] ":"[ ] ")+r.t+(r.ampliacion?" (ampliación)":"")+" — "+(e.ok?"superado":"pendiente")+", "+e.n+" intento"+(e.n===1?"":"s")+(e.pista?", con pista":""),10,false,1);
+      if(!e.ok&&e.ultimo)t("Falta: "+e.ultimo,9,false,4);
+      if(r.tipo==="ficha"){const f=o.ficha; t("Audio: "+(f.aFrec||"-")+" Hz · "+(f.aCan||"-")+" canales · "+(f.aBits||"-")+" bits · "+(f.aDur||"-")+" s",9,false,4); t("Vídeo: "+(f.vW||"-")+" x "+(f.vH||"-")+" px · "+(f.vFps||"-")+" FPS · "+(f.vDur||"-")+" s · "+(f.vMbps||"-")+" Mbps",9,false,4);}
+      (o.archivos[r.id]||[]).forEach(m=>t(lineaMeta(m),8,false,4,true));
+      if(r.id==="transcripcion"){const tx=o.textos.transcripcion||""; if(!tx.trim())t("(sin respuesta)",9,false,4,true); else tx.split("\n").forEach(l=>t(l||" ",8,false,4,true));}
+      if(r.id==="subtitulos"&&o.textos.vtt)o.textos.vtt.replace(/\r/g,"").split("\n").forEach(l=>t(l||" ",8,false,4,true));
+      if(r.tipo==="juego")PROBLEMAS.forEach((p,i)=>{const j=o.juego["p"+i]||{}; t((i+1)+". "+(j.t||"(sin jugar)")+(j.resp!=null?" — respuesta "+num(j.resp,2)+" "+j.u+" · solución "+num(j.sol,2)+" "+j.u+" · "+j.pts+" puntos":""),9,false,4);});
+    });t("");
+  });
+  t("Código de comprobación: "+hash(canon.join("|")),9,true);return L;
+}
+function descargar(){const o=cargar(),f=nombrePDF(o.alumno);if(!f)return; bajar(new Blob([construyePDF(informe(o))],{type:"application/pdf"}),f); $("fbInf").innerHTML='<div class="fb ok">Informe descargado como <code>'+esc(f)+'</code>. Súbelo a Aules.</div>';}
+function bajar(blob,nombre){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=nombre;document.body.appendChild(a);a.click();setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url);},500);}
+
+/* ================= Eventos ================= */
+document.addEventListener("click",async ev=>{
+  const b=ev.target.closest("button"); if(!b)return;
+  if(b.dataset.tab){pestana=b.dataset.tab; pintar(); return;}
+  if(b.dataset.probar){await probar(b.dataset.probar); return;}
+  if(b.dataset.pista){tocar(b.dataset.pista,e=>{e.pista=true;}); pintar(); return;}
+  if(b.dataset.act==="responder"){responder(); return;}
+  if(b.dataset.act==="reiniciar-juego"){upd(o=>{o.juego={}; delete o.retos.juego;}); pintar(); return;}
+  if(b.dataset.act==="capturar"){capturar(); return;}
+  if(b.dataset.act==="bajar-trans"){const n=baseNombre(((cargar().archivos.audio||[])[0]||{nombre:"entrevista-transcripcion"}).nombre); bajar(new Blob([(cargar().textos.transcripcion||"").replace(/\r?\n/g,"\r\n")],{type:"text/plain;charset=utf-8"}),n+".txt"); return;}
+  if(b.id==="btnPdf"){descargar(); return;}
+  if(b.id==="btnBorrar"){if(b.dataset.seguro){guardar(Object.assign(vacio(),{alumno:cargar().alumno})); pintar();} else {b.dataset.seguro="1"; b.textContent="Pulsa otra vez para confirmar";} return;}
+});
+document.addEventListener("change",async ev=>{const t=ev.target; if(t.dataset&&t.dataset.subir&&t.files.length){await subir(t.dataset.subir,t.files);}});
+document.addEventListener("input",ev=>{
+  const t=ev.target;
+  if(t.dataset&&t.dataset.ficha){const v=t.value; upd(o=>{o.ficha[t.dataset.ficha]=v;}); return;}
+  if(t.dataset&&t.dataset.texto){const v=t.value; upd(o=>{o.textos[t.dataset.texto]=v;}); return;}
+  if(t.id==="inAlumno"){const v=t.value; upd(o=>{o.alumno=v;}); const f=nombrePDF(v); $("nomPdf").textContent=f||"A04.02_Laboratorio_Nombre_Apellido.pdf"; $("btnPdf").disabled=!f;}
+});
+document.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target.id==="inRes"){ev.preventDefault(); responder();}});
+window.__lab={cargar,subir,probar,responder,comprobarFicha,comprobarAudio,comprobarVTT,comprobarVideo,parseVTT,wavInfo,mp4Info,analizarAudio,analizarVideo,problemasNombre};
+
+/* ================= Arranque ================= */
+if(!stoOk)$("avisoSto").hidden=false;
+pintar();
+</script>
+</body>
+</html>
