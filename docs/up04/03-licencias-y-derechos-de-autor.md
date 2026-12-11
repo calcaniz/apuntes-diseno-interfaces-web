@@ -50,6 +50,12 @@ Así se obtienen las seis licencias:
 
 Además existe **CC0**. No es una licencia, sino una **renuncia**: el autor cede la obra al dominio público y puede utilizarse sin condiciones.
 
+!!! question "Piénsalo"
+
+    Quieres recortar una fotografía con licencia **CC BY-ND** para que encaje en una tarjeta de FestWeb. ¿Puedes hacerlo?
+
+    No. Recortar es modificar, y **ND** prohíbe las obras derivadas. Tendrías que usarla completa o buscar otra.
+
 ## 2.2. Atribución
 
 Cuando una licencia exige reconocer la autoría, debemos indicar:
@@ -64,7 +70,15 @@ Ejemplo:
 
 > «Festival nocturno», de Ana López. Licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Recortada y convertida a WebP.
 
-## 2.3. Bancos de recursos
+En una web, la atribución suele colocarse en el pie de foto, junto al recurso, o en una página de **créditos** enlazada desde el pie de página.
+
+## 2.3. Dónde buscar recursos
+
+| Sitio { .table-full-container .table-cl-secundario .table-bg-principal } | Qué ofrece { .table-cl-secundario .table-bg-principal } | Licencia { .table-cl-secundario .table-bg-principal } |
+|---|---|---|
+| **Openverse** | Buscador de imágenes y audio con licencia libre. Permite filtrar por uso comercial y por modificación. | Creative Commons y dominio público. |
+| **Wikimedia Commons** | Archivo de imágenes, audio y vídeo. Cada archivo indica su licencia y cómo atribuirlo. | Creative Commons y dominio público. |
+| **Unsplash, Pexels, Pixabay** | Fotografías y vídeos de gran calidad. | **Licencias propias**: hay que leerlas en cada sitio. |
 
 Antes de descargar un recurso debemos comprobar:
 
@@ -73,11 +87,29 @@ Antes de descargar un recurso debemos comprobar:
 - Si exige atribución.
 - Si permite el uso comercial.
 
-Algunos bancos, como Unsplash, Pexels o Pixabay, no usan Creative Commons, sino **licencias propias**. Hay que leerlas en cada sitio.
+Es recomendable guardar esta información junto al archivo descargado, por ejemplo en un archivo `creditos.txt` dentro de la misma carpeta.
 
-Es recomendable guardar esta información junto al archivo descargado.
+## 2.4. Personas que aparecen en las imágenes
 
-## 2.4. Contenidos generados mediante inteligencia artificial
+Aunque la fotografía sea nuestra, las personas que aparecen en ella tienen **derecho a su propia imagen**. Para publicar una fotografía o un vídeo en el que se reconoce a alguien necesitamos su **consentimiento**.
+
+En un festival esto es muy habitual:
+
+- Si una persona aparece en primer plano, hay que pedirle permiso por escrito.
+- Si es menor de 14 años, el consentimiento lo dan su padre, madre o tutor legal.
+- El público de fondo, difícil de reconocer, no suele plantear problemas, pero es preferible evitar caras nítidas si no hay permiso.
+
+!!! tip "Alternativas sin consentimiento"
+
+    Fotografías del escenario, del recinto o de las personas de espaldas, o caras desenfocadas.
+
+## 2.5. Música en los vídeos
+
+Un error muy frecuente es usar una canción comercial como música de fondo de un vídeo promocional. La canción tiene sus propios derechos, independientes del vídeo: **aunque el vídeo sea nuestro, la música no lo es**.
+
+Para un vídeo de FestWeb utilizaremos música con licencia libre (Openverse, Wikimedia Commons, Free Music Archive) o música creada por el propio equipo, y la atribuiremos igual que una imagen.
+
+## 2.6. Contenidos generados mediante inteligencia artificial
 
 Los recursos generados mediante inteligencia artificial también deben revisarse antes de utilizarlos.
 
@@ -87,5 +119,7 @@ Conviene:
 - Revisar que no aparezcan marcas o logotipos reconocibles.
 - Verificar que el resultado no copie una obra existente.
 - Indicar que el contenido ha sido generado con IA.
+
+El Reglamento europeo de inteligencia artificial obliga a señalar las imágenes, audios y vídeos generados con IA que parezcan reales, sobre todo si muestran personas.
 
 En FestWeb, todos los recursos multimedia deberán tener una procedencia identificada y una licencia o autorización adecuada.

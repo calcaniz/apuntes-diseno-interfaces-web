@@ -43,6 +43,8 @@ markdown_extensions:
   - pymdownx.superfences
   - pymdownx.tabbed:
       alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
 
 copyright: >
   © 2026-2027 Carlos Alcañiz ·
@@ -98,11 +100,14 @@ nav:
       - A03.03. Bootstrap y Sass en FestWeb: up03/11-actividad-a0303.md
   - UP04:
       - Relación Curricular: up04/01-index.md
-      - Contenidos multimedia para la web: up04/02-contenidos-multimedia.md
-      - Licencias y derechos de autor: up04/03-licencias-y-derechos-de-autor.md
-      - Preparación de imágenes: up04/04-preparacion-imagenes.md
-      - Preparación de archivos de audio: up04/05-preparacion-de-archivos-de-audio.md
-      - Preparación de archivos de vídeo: up04/06-preparacion-de-archivos-de-video.md
-      - Creación de animaciones: up04/07-creacion-de-animaciones.md
-      - Importación, exportación y conversión: up04/08-importacion-exportacion-conversion.md
-      - Aplicación de la guía de estilo: up04/09-aplicacion-guia-estilo.md
+      - "Sesión 1 · Imagen y legalidad":
+          - 1. Contenidos multimedia para la web: up04/02-contenidos-multimedia.md
+          - 2. Licencias y derechos de autor: up04/03-licencias-y-derechos-de-autor.md
+          - 3. Preparación de imágenes: up04/04-preparacion-imagenes.md
+      - "Sesión 2 · Audio y vídeo":
+          - 4. Preparación de archivos de audio: up04/05-preparacion-de-archivos-de-audio.md
+          - 5. Preparación de archivos de vídeo: up04/06-preparacion-de-archivos-de-video.md
+      - "Sesión 3 · Animación y entrega":
+          - 6. Creación de animaciones: up04/07-creacion-de-animaciones.md
+          - 7. Importación, exportación e incorporación: up04/08-importacion-exportacion-conversion.md
+          - 8. Aplicación de la guía de estilo: up04/09-aplicacion-guia-estilo.md

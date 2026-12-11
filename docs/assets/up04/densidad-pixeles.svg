@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 370" width="700" height="370" role="img" aria-label="En una pantalla 2x, cada píxel CSS se dibuja con 2 por 2 píxeles físicos">
+<title>En una pantalla 2x, cada píxel CSS se dibuja con 2 por 2 píxeles físicos</title>
+<rect x="0" y="0" width="700" height="370" rx="12" fill="#FDF0E3"/>
+<text x="175" y="40" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0B1120" text-anchor="middle">Pantalla normal (1x)</text>
+<rect x="95" y="70" width="160" height="160" fill="#FF9944" stroke="#0B1120" stroke-width="2"/>
+<text x="175" y="160" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#0B1120" text-anchor="middle">1 píxel físico</text>
+<text x="175" y="265" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="500" fill="#6B7280" text-anchor="middle">1 píxel CSS = 1 píxel físico</text>
+<text x="525" y="40" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0B1120" text-anchor="middle">Pantalla de alta densidad (2x)</text>
+<rect x="445" y="70" width="80" height="80" fill="#FF9944" stroke="#0B1120" stroke-width="2"/>
+<rect x="445" y="150" width="80" height="80" fill="#FF9944" stroke="#0B1120" stroke-width="2"/>
+<rect x="525" y="70" width="80" height="80" fill="#FF9944" stroke="#0B1120" stroke-width="2"/>
+<rect x="525" y="150" width="80" height="80" fill="#FF9944" stroke="#0B1120" stroke-width="2"/>
+<text x="525" y="265" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="500" fill="#6B7280" text-anchor="middle">1 píxel CSS = 4 píxeles físicos (2 × 2)</text>
+<rect x="60" y="295" width="580" height="54" rx="8" fill="#ffffff" stroke="#FF9944" stroke-width="2"/>
+<text x="350" y="328" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#0B1120" text-anchor="middle">Imagen que ocupa 800 px CSS → exportar a 1600 px para verla nítida en 2x</text>
+</svg>

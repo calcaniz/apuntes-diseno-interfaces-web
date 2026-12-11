@@ -4,9 +4,21 @@ title: Contenidos multimedia para la web
 
 # 1. Contenidos multimedia para la web
 
-Los contenidos multimedia son recursos que combinan información visual o sonora para comunicar algo dentro de una página web.
+!!! abstract "Sesión 1 · Imagen y legalidad"
 
-Los más habituales son:
+    **Apartados:** 1. Contenidos multimedia · 2. Licencias y derechos de autor · 3. Preparación de imágenes
+
+    **Al terminar la sesión serás capaz de:**
+
+    - Explicar por qué hay que preparar un recurso antes de publicarlo.
+    - Distinguir la compresión con pérdida de la compresión sin pérdida.
+    - Saber si puedes usar un recurso y cómo atribuirlo.
+    - Elegir el formato, las dimensiones y la calidad de una imagen según su función.
+    - Optimizar una imagen con Squoosh.
+
+    **Tiempo orientativo:** 1 h 30 min de lectura y práctica guiada.
+
+Los contenidos multimedia son recursos que combinan información visual o sonora para comunicar algo dentro de una página web. Los más habituales son:
 
 - Imágenes.
 - Audio.
@@ -26,12 +38,18 @@ Un archivo demasiado pesado puede:
 - Empeorar la experiencia desde dispositivos móviles.
 - Perjudicar el rendimiento de la página.
 
+Por ejemplo, en FestWeb la fotografía principal de un festival necesita buena resolución porque se muestra grande como imagen destacada. En cambio, el icono de una categoría se muestra pequeño: con unas dimensiones mucho menores y el formato adecuado ocupará muy poco.
+
 Por este motivo, la preparación multimedia busca un equilibrio entre:
 
-- Calidad.
-- Peso.
-- Compatibilidad.
-- Finalidad del recurso.
+- **Calidad:** que se vea o se oiga bien.
+- **Peso:** que cargue rápido.
+- **Compatibilidad:** que funcione en todos los navegadores.
+- **Finalidad:** que se ajuste al lugar donde se mostrará.
+
+!!! example "¿Cuánto pesa una fotografía sin preparar?"
+
+    Una fotografía tomada con un móvil actual mide unos `4000 × 3000 px` y pesa entre 3 y 5 MB. Una página de eventos con 12 tarjetas con fotografías así obligaría a descargar más de 40 MB. Preparadas correctamente, esas mismas 12 imágenes pueden ocupar menos de 1,5 MB en total.
 
 ## 1.2. Compresión con pérdida y sin pérdida
 
@@ -42,26 +60,24 @@ Casi todos los formatos multimedia **comprimen** la información para ocupar men
 | **Sin pérdida** | Reduce el peso sin eliminar información. Al descomprimir se recupera el original exacto. | PNG, FLAC, WebP sin pérdida. |
 | **Con pérdida** | Elimina información que apenas se percibe. Consigue archivos mucho más ligeros, pero no se puede recuperar el original. | JPEG, MP3, AAC, H.264, WebP con pérdida. |
 
+En la compresión con pérdida elegimos un **nivel de calidad** (normalmente de 0 a 100). Cuanto más bajo, menos pesa el archivo, pero aparecen **artefactos**: bloques, manchas alrededor de los bordes o colores con escalones. El objetivo es encontrar el valor más bajo en el que todavía no se notan.
+
 !!! warning "Conserva siempre el original"
 
     Cada vez que se vuelve a comprimir con pérdida un archivo que ya la tenía, la calidad empeora. Por eso se guarda el **original** (fotografía de la cámara, `WAV`, proyecto de edición) y se exporta la versión web a partir de él.
 
-## 1.3. Ejemplo en FestWeb
+## 1.3. Flujo de preparación
 
-Una fotografía principal de un festival puede necesitar una buena resolución para mostrarse como imagen destacada.
+Antes de utilizar un recurso multimedia conviene seguir siempre el mismo proceso:
 
-En cambio, un icono de una categoría debe tener unas dimensiones mucho menores y un formato adecuado para evitar un archivo innecesariamente pesado.
+![Flujo de preparación de un recurso multimedia en siete pasos: seleccionar o crear, comprobar licencia, editar y adaptar, elegir formato, optimizar peso, revisar resultado, nombrar y guardar](../assets/up04/flujo-preparacion.svg){ .imagen-contenido }
 
-## 1.4. Flujo de preparación
+1. **Seleccionar o crear** el recurso.
+2. **Comprobar su licencia** (apartado 2).
+3. **Editarlo y adaptarlo** a su finalidad: recortar, redimensionar, ajustar el volumen…
+4. **Elegir el formato** adecuado.
+5. **Optimizar su peso.**
+6. **Revisar el resultado final** (apartado 7.4).
+7. **Guardarlo con un nombre organizado** (apartado 7.3).
 
-Antes de utilizar un recurso multimedia conviene seguir este proceso:
-
-1. Seleccionar o crear el recurso.
-2. Comprobar su licencia.
-3. Editarlo y adaptarlo a su finalidad.
-4. Elegir el formato adecuado.
-5. Optimizar su peso.
-6. Revisar el resultado final.
-7. Guardarlo con un nombre organizado.
-
-Este proceso permite mantener una web más rápida, coherente y fácil de mantener.
+Este proceso permite mantener una web más rápida, coherente y fácil de mantener. En los apartados siguientes lo aplicaremos a cada tipo de recurso.

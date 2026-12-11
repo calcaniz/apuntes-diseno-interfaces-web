@@ -55,4 +55,23 @@ Para comenzar esta unidad deberás recordar los contenidos trabajados anteriorme
 - Las imágenes adaptables: `max-width`, `aspect-ratio` y `object-fit` (UP03).
 - Las herramientas de desarrollo del navegador.
 
+## Organización de la unidad
+
+La unidad se trabaja en **tres sesiones** a través del aula virtual. Cada sesión empieza con sus objetivos y termina con un resumen y una autoevaluación.
+
+| Sesión { .table-full-container .table-cl-secundario .table-bg-principal } | Apartados { .table-cl-secundario .table-bg-principal } | Criterios { .table-cl-secundario .table-bg-principal } |
+|---|---|---|
+| **S1. Imagen y legalidad** | 1. Contenidos multimedia · 2. Licencias y derechos · 3. Imágenes | CE03-a, CE03-b, CE03-c, CE03-d |
+| **S2. Audio y vídeo** | 4. Audio · 5. Vídeo | CE03-b, CE03-c, CE03-e |
+| **S3. Animación y entrega** | 6. Animaciones · 7. Importación, exportación e incorporación · 8. Guía de estilo | CE03-c, CE03-f, CE03-g, CE03-h |
+
+!!! tip "Cómo trabajar cada sesión"
+
+    1. Lee los objetivos de la sesión.
+    2. Estudia los apartados en orden. Los recuadros **Práctica guiada** se hacen con el ordenador delante: son cortos y preparan la actividad de la unidad.
+    3. Repasa el resumen final.
+    4. Responde la autoevaluación **antes** de abrir las soluciones. Si fallas una pregunta, vuelve al apartado indicado.
+
+Todas las herramientas que se utilizan son **gratuitas**. Las que funcionan en el navegador no necesitan instalación.
+
 !!! salto-pagina-pdf ""

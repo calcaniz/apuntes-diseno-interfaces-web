@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 335" width="700" height="335" role="img" aria-label="Animación de tres fotogramas de 2000 ms cada uno que se repite en bucle">
+<title>Animación de tres fotogramas de 2000 ms cada uno que se repite en bucle</title>
+<rect x="0" y="0" width="700" height="335" rx="12" fill="#FDF0E3"/>
+<rect x="50" y="50" width="180" height="112" rx="6" fill="#FF9944" stroke="#0B1120" stroke-width="2"/>
+<text x="140" y="113" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#ffffff" text-anchor="middle">Foto 1</text>
+<text x="140" y="36" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#0B1120" text-anchor="middle">Fotograma 1</text>
+<text x="140" y="190" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="16" font-weight="600" fill="#B45309" text-anchor="middle">2000 ms</text>
+<line x1="234" y1="106" x2="256" y2="106" stroke="#B45309" stroke-width="3"/><polygon points="256,106 247.3,111.0 247.3,101.0" fill="#B45309"/>
+<rect x="260" y="50" width="180" height="112" rx="6" fill="#213FC2" stroke="#0B1120" stroke-width="2"/>
+<text x="350" y="113" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#ffffff" text-anchor="middle">Foto 2</text>
+<text x="350" y="36" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#0B1120" text-anchor="middle">Fotograma 2</text>
+<text x="350" y="190" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="16" font-weight="600" fill="#B45309" text-anchor="middle">2000 ms</text>
+<line x1="444" y1="106" x2="466" y2="106" stroke="#B45309" stroke-width="3"/><polygon points="466,106 457.3,111.0 457.3,101.0" fill="#B45309"/>
+<rect x="470" y="50" width="180" height="112" rx="6" fill="#50C9E9" stroke="#0B1120" stroke-width="2"/>
+<text x="560" y="113" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#ffffff" text-anchor="middle">Foto 3</text>
+<text x="560" y="36" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#0B1120" text-anchor="middle">Fotograma 3</text>
+<text x="560" y="190" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="16" font-weight="600" fill="#B45309" text-anchor="middle">2000 ms</text>
+<line x1="50" y1="210" x2="650" y2="210" stroke="#0B1120" stroke-width="2"/>
+<line x1="50" y1="203" x2="50" y2="217" stroke="#0B1120" stroke-width="2"/>
+<text x="50" y="238" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="600" fill="#6B7280" text-anchor="middle">0 s</text>
+<line x1="250" y1="203" x2="250" y2="217" stroke="#0B1120" stroke-width="2"/>
+<text x="250" y="238" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="600" fill="#6B7280" text-anchor="middle">2 s</text>
+<line x1="450" y1="203" x2="450" y2="217" stroke="#0B1120" stroke-width="2"/>
+<text x="450" y="238" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="600" fill="#6B7280" text-anchor="middle">4 s</text>
+<line x1="650" y1="203" x2="650" y2="217" stroke="#0B1120" stroke-width="2"/>
+<text x="650" y="238" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="600" fill="#6B7280" text-anchor="middle">6 s</text>
+<path d="M 640 250 Q 350 320 60 250" fill="none" stroke="#B45309" stroke-width="3" stroke-dasharray="7 5"/>
+<polygon points="60,250 74,252 66,263" fill="#B45309"/>
+<text x="350" y="312" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#0B1120" text-anchor="middle">Bucle: al terminar vuelve al fotograma 1</text>
+</svg>
