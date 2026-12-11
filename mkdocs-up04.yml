@@ -39,6 +39,7 @@ nav:
           - 6. Creación de animaciones: up04/07-creacion-de-animaciones.md
           - 7. Importación, exportación e incorporación: up04/08-importacion-exportacion-conversion.md
           - 8. Aplicación de la guía de estilo: up04/09-aplicacion-guia-estilo.md
+          - A04.03. Ficha de evento de FestWeb: up04/a04-03-ficha-evento.md
 
 extra:
   generator: false
