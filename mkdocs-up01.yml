@@ -1,0 +1,50 @@
+INHERIT: mkdocs.yml
+
+plugins:
+  - search:
+      lang: es
+
+  - print-site:
+      add_to_navigation: true
+      print_page_title: "Versión imprimible de la UP01"
+      print_page_basename: "imprimir-up01"
+
+      add_table_of_contents: true
+      toc_title: "Índice"
+      toc_depth: 2
+
+      enumerate_headings: false
+      enumerate_figures: false
+
+      add_cover_page: true
+      cover_page_template: "docs/assets/templates/portada-pdf.tpl"
+
+      add_print_site_banner: false
+      add_full_urls: false
+      include_css: true
+
+nav:
+  - UP01. Diseño centrado en el usuario:
+      - Relación Curricular: up01/01-index.md
+      - "Sesión 1 · La interfaz web":
+          - 1. La interfaz web: up01/02-la-interfaz-web.md
+          - 2. Estructura y componentes de una interfaz: up01/03-estructura-y-componentes.md
+      - "Sesión 2 · El usuario y la información":
+          - 3. Diseño centrado en el usuario: up01/04-diseno-centrado-en-el-usuario.md
+          - 4. Arquitectura de la información: up01/05-arquitectura-de-la-informacion.md
+          - 5. Diagrama jerárquico y mapa de navegación: up01/06-diagrama-jerarquico-y-mapa-de-navegacion.md
+      - "Sesión 3 · Diseño visual":
+          - 6. Fundamentos del diseño visual: up01/07-fundamentos-del-diseno-visual.md
+          - 7. Color y tipografía: up01/08-color-y-tipografia.md
+      - "Sesión 4 · Prototipado y guía de estilo":
+          - 8. Wireframes y prototipos: up01/09-wireframes-y-prototipos.md
+          - 9. Guía de estilo, plantillas y componentes: up01/10-guia-de-estilo-plantillas-y-componentes.md
+
+extra:
+  generator: false
+
+  pdf:
+    modulo: "Diseño de Interfaces Web"
+    codigo_up: "UP01"
+    titulo_up: "Diseño centrado en el usuario: arquitectura, identidad visual y prototipado"
+    curso: "2026-2027"

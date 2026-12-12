@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de guía de estilo y plantillas · A01.03</title>
+<style>
+:root{
+  --principal:#ff9944; --secundario:#81501c; --claro:#fdf4e9; --borde:#d9c9b6;
+  --ok:#2e7d32; --okbg:#e8f5e9; --ko:#b3261e; --kobg:#fdecea; --texto:#2b2118; --gris:#6b6258;
+  --azul:#1565c0; --mono:Consolas,"Cascadia Code",Menlo,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:#fff;font-size:15px;line-height:1.45}
+header.lab{background:var(--secundario);color:#fff;padding:8px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header.lab h1{font-size:16px;margin:0;font-weight:600}
+.prog{font-size:14px;display:flex;gap:10px;align-items:center}
+.barra{width:140px;height:8px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--principal);width:0;transition:width .3s}
+.aviso{background:#fff3cd;border-bottom:1px solid #e0b100;color:#5a4300;padding:5px 14px;font-size:13px}
+main.lab{max-width:1100px;margin:0 auto;padding:12px}
+.btn{font:inherit;border:1px solid #b9ad9f;background:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;color:var(--texto)}
+.btn:hover{background:#f8f1e8}
+.btn.pri{background:var(--principal);border-color:var(--secundario);font-weight:700;color:#2b1a05}
+.btn.mini{font-size:12px;padding:2px 8px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.tabs button{font:inherit;font-size:13.5px;border:1px solid var(--borde);background:#f6eee2;color:var(--secundario);padding:6px 10px;border-radius:6px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--secundario);color:#fff;border-color:var(--secundario);font-weight:600}
+.tabs button .c{font-size:12px;opacity:.85}
+.intro{background:var(--claro);border-left:4px solid var(--principal);padding:8px 12px;border-radius:4px;margin:0 0 10px;font-size:14px}
+code{font-family:var(--mono);background:#f1e9dd;padding:0 4px;border-radius:3px}
+.reto{border:1px solid var(--borde);border-radius:8px;padding:10px;margin-bottom:10px}
+.reto.ok{border-color:var(--ok);background:#fafdf9}
+.reto h3{margin:0 0 6px;font-size:14.5px;display:flex;justify-content:space-between;gap:8px}
+.reto h3 small{font-weight:400;color:var(--gris);font-size:12.5px;white-space:nowrap}
+.etq{display:inline-block;font-size:11.5px;font-weight:700;background:#e3f2fd;color:#0d47a1;border-radius:99px;padding:0 8px;margin-left:6px;vertical-align:middle}
+.req{background:#eef6ee;border:1px solid #9ccc9f;border-left:4px solid var(--ok);border-radius:6px;padding:6px 10px;margin:0 0 8px;font-size:13.5px}
+.req ul{margin:4px 0 2px;padding-left:20px}.req li{margin:2px 0}
+.req code{background:#dcebdc}
+.acc{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.fb{margin-top:8px;font-size:13.5px;border-radius:6px;padding:7px 10px}
+.fb.ok{background:var(--okbg);color:#1b5e20;border:1px solid var(--ok)}
+.fb.ko{background:var(--kobg);color:#7a1a14;border:1px solid var(--ko)}
+.fb.neutro{background:#f4f4f4;border:1px solid #ccc}
+table.casos{border-collapse:collapse;width:100%;margin-top:6px;font-size:13px;background:#fff;color:var(--texto)}
+table.casos td{border-top:1px solid #e8e2da;padding:4px 6px;vertical-align:top}
+table.casos td:first-child{width:1.6em;font-weight:700}
+table.casos .bien{color:var(--ok)} table.casos .mal{color:var(--ko)}
+table.casos .obt{display:block;font-family:var(--mono);font-size:12.5px;color:#5c4f43;margin-top:2px}
+.pista{margin-top:8px;font-size:13.5px;background:#fff8e1;border:1px solid #e0b100;border-radius:6px;padding:7px 10px}
+.opc{display:flex;gap:6px;flex-wrap:wrap}
+.opc button{font:inherit;font-size:13.5px;text-align:left;border:1px solid #b9ad9f;background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer}
+.opc button.bien{border-color:var(--ok);background:var(--okbg);font-weight:600}
+.opc button.mal{border-color:var(--ko);background:var(--kobg)}
+.caso{border:1px solid #e8e2da;border-radius:8px;padding:8px 10px;margin:8px 0;display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:start}
+@media (max-width:640px){.caso{grid-template-columns:1fr}}
+.mini-img{width:110px;height:70px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:30px}
+.lic{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:700;border:1px solid #333;border-radius:4px;padding:0 6px;background:#fff}
+.caso p{margin:2px 0;font-size:13.5px}
+.caso .explica{font-size:13px;color:#1b5e20;margin-top:4px}
+.caso .explica.mal{color:#7a1a14}
+.ficha{border:1px dashed #b9ad9f;border-radius:8px;padding:8px 12px;background:#fffdf9;font-size:13.5px;margin:6px 0 8px}
+.ficha dt{font-weight:700;float:left;clear:left;width:150px}
+.ficha dd{margin:0 0 3px 150px}
+textarea.txt{display:block;width:100%;min-height:90px;font-family:var(--mono);font-size:13px;line-height:1.5;border:1px solid #b9ad9f;border-radius:6px;padding:6px 8px;resize:vertical}
+textarea.txt:focus,input:focus,select:focus{outline:2px solid var(--principal)}
+.campos{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0;font-size:13.5px;align-items:center}
+.campos label{font-weight:600}
+.campos select,.campos input{font:inherit;font-size:13.5px;padding:3px 6px;border:1px solid #b9ad9f;border-radius:6px}
+.campos input[type=number]{width:90px}
+.subir{border:2px dashed #c9b9a6;border-radius:8px;padding:10px;background:#fcf9f5;font-size:13.5px}
+.subir input[type=file]{font:inherit;font-size:13px}
+.fichas-arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:8px}
+.arch{border:1px solid #e2d6c8;border-radius:8px;overflow:hidden;background:#fff;font-size:12.5px}
+.arch .vista{height:120px;background:repeating-conic-gradient(#e6e6e6 0 25%,#fff 0 50%) 0 0/16px 16px;display:flex;align-items:center;justify-content:center}
+.arch .vista img{max-width:100%;max-height:120px}
+.arch .datos{padding:6px 8px}
+.arch .datos b{font-family:var(--mono);font-size:12px;word-break:break-all}
+.barras{margin:8px 0}
+.barras .fila{display:grid;grid-template-columns:70px 1fr 90px;gap:8px;align-items:center;font-size:13px;margin:3px 0}
+.barras .fila i{display:block;height:14px;background:var(--principal);border-radius:3px}
+.juego{border:2px solid var(--principal);border-radius:10px;padding:10px 12px;background:#fffaf3}
+.juego .pregunta{font-size:16px;font-weight:600;margin:4px 0 8px}
+.juego .marcador{font-size:22px;font-weight:800;color:var(--secundario)}
+.rondas{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.rondas span{border:1px solid #ccc;border-radius:99px;padding:2px 10px;font-size:13px;background:#fff}
+.rondas span.hecha{border-color:var(--ok);background:var(--okbg)}
+.rondas span.act{border-color:var(--secundario);font-weight:700}
+.exif{background:#fff;border:1px solid #e2d6c8;border-radius:8px;padding:8px 10px;font-size:13.5px;margin:8px 0}
+.exif .alerta{color:var(--ko);font-weight:700}
+.lupa{max-height:340px;overflow:auto;border:1px solid #ccc;border-radius:6px;margin-top:8px;background:#eee}
+.lupa img{display:block;max-width:none}
+.informe label{display:block;font-weight:600;margin:8px 0 4px}
+.informe input[type=text]{font:inherit;padding:6px 8px;border:1px solid #b9ad9f;border-radius:6px;width:100%;max-width:420px}
+table.res{border-collapse:collapse;width:100%;font-size:13.5px;margin:8px 0}
+table.res th,table.res td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+.nombre-pdf{font-family:var(--mono);background:#f4f4f4;border:1px solid #ccc;border-radius:6px;padding:6px 10px;margin:6px 0;font-size:13.5px}
+.nota{font-size:13px;color:#6b6258;margin:0 0 10px}
+.preg{border-top:1px solid #eee3d6;padding:8px 0 4px}
+.preg p{margin:0 0 6px;font-size:14px}
+.explica{font-size:13px;color:#1b5e20;margin-top:4px}
+.explica.mal{color:#7a1a14}
+.form{display:grid;grid-template-columns:170px 1fr;gap:6px 10px;align-items:start;margin:6px 0;font-size:13.5px}
+.form label{font-weight:600;padding-top:5px}
+.form input,.form select,.form textarea,.tabla input,.tabla select{font:inherit;font-size:13.5px;padding:4px 7px;border:1px solid #b9ad9f;border-radius:6px;width:100%}
+.form textarea{min-height:58px;resize:vertical}
+.form .ayuda{grid-column:2;font-size:12.5px;color:var(--gris);margin-top:-3px}
+@media (max-width:640px){.form{grid-template-columns:1fr}.form .ayuda{grid-column:1}}
+table.tabla{border-collapse:collapse;width:100%;font-size:13.5px;margin:6px 0}
+table.tabla th{text-align:left;background:var(--claro);color:var(--secundario);padding:5px 6px;font-size:13px}
+table.tabla td{border-top:1px solid #eee3d6;padding:4px 6px;vertical-align:middle}
+.seg{display:inline-flex;border:1px solid #b9ad9f;border-radius:6px;overflow:hidden}
+.seg button{font:inherit;font-size:12.5px;border:0;border-left:1px solid #b9ad9f;background:#fff;padding:3px 9px;cursor:pointer}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--secundario);color:#fff}
+.seg button.bien{background:var(--okbg);color:#1b5e20;font-weight:600}
+.seg button.mal{background:var(--kobg);color:#7a1a14}
+.grupos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:8px 0}
+.grupo{border:2px solid var(--borde);border-radius:8px;padding:6px 8px;background:#fffdf9}
+.grupo input{font:inherit;font-weight:700;width:100%;border:1px solid #d9c9b6;border-radius:5px;padding:3px 6px}
+.grupo ul{margin:6px 0 0;padding-left:18px;font-size:13px;min-height:20px}
+.chip{display:inline-block;border:1px solid #c9b9a6;border-radius:99px;padding:1px 9px;font-size:12.5px;background:#fff;margin:2px}
+pre.arbol{background:#fffdf9;border:1px dashed #b9ad9f;border-radius:8px;padding:8px 12px;font-family:var(--mono);font-size:13px;line-height:1.5;overflow:auto;margin:6px 0}
+.flujo{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.paso{display:inline-flex;align-items:center;gap:4px;border:2px solid var(--principal);border-radius:8px;padding:3px 6px;background:#fff;font-size:13.5px}
+.paso button{font:inherit;font-size:12px;border:1px solid #c9b9a6;background:#fff;border-radius:4px;padding:0 5px;cursor:pointer}
+.flecha{color:var(--secundario);font-weight:800}
+.panel-cadena{border:2px solid var(--principal);border-radius:10px;padding:10px 12px;background:#fffaf3;margin-bottom:10px}
+.panel-cadena h2{margin:0 0 6px;font-size:15px;color:var(--secundario)}
+.resumen dt{font-weight:700;margin-top:6px;font-size:13.5px}
+.resumen dd{margin:0 0 0 12px;font-size:13.5px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:760px){.dos-col{grid-template-columns:1fr!important}}
+</style>
+</head>
+<body>
+<header class="lab">
+  <h1>🧪 Laboratorio de guía de estilo y plantillas · A01.03 · FestWeb</h1>
+  <div class="prog"><span id="progTxt">0 retos</span><div class="barra"><i id="progBar"></i></div></div>
+</header>
+<div class="aviso" id="avisoSto" hidden>El navegador no permite guardar el progreso. No cierres esta página hasta descargar el informe y el archivo del proyecto.</div>
+<main class="lab">
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div id="contenido"></div>
+</main>
+<script>
+"use strict";
+/* ================= Utilidades ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const sinTildes=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+const palabras=s=>String(s||"").trim().split(/\s+/).filter(Boolean).length;
+function norm(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]/g,"");}
+function ahora(){const d=new Date(),z=n=>(n<10?"0":"")+n; return z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+" "+z(d.getHours())+":"+z(d.getMinutes());}
+let uid=Date.now()%100000; const nuevoId=p=>(p||"n")+(++uid).toString(36);
+
+/* ================= Estado ================= */
+let stoOk=true, mem=null;
+function cargar(){
+  let o=null; try{const s=localStorage.getItem(LAB.KEY); if(s)o=JSON.parse(s);}catch(e){stoOk=false;}
+  if(!o)o=mem||vacio(); const v=vacio(); for(const k in v)if(o[k]===undefined)o[k]=v[k]; return o;
+}
+function guardar(o){mem=o; try{localStorage.setItem(LAB.KEY,JSON.stringify(o));}catch(e){stoOk=false; $("avisoSto").hidden=false;}
+  if(window.parteProyecto){try{const p=leerProyecto()||{}; if(o.proyecto&&LAB.necesita)LAB.necesita.forEach(k=>{if(!p[k]&&o.proyecto[k])p[k]=o.proyecto[k];}); Object.assign(p,parteProyecto(o),{formato:FORMATO,version:1}); localStorage.setItem(PROY_KEY,JSON.stringify(p));}catch(e){}}}
+function upd(fn){const o=cargar(); fn(o); guardar(o); return o;}
+function estado(o,id){return o.retos[id]||{n:0,ok:false,pista:false};}
+function tocar(id,fn){return upd(o=>{const e=o.retos[id]||(o.retos[id]={n:0,ok:false,pista:false}); fn(e);});}
+
+/* ================= Interfaz común ================= */
+let pestana=null;
+function retosOblig(){return RETOS.filter(r=>!r.ampliacion);}
+function progreso(){
+  const o=cargar(), rs=retosOblig(), hechos=rs.filter(r=>estado(o,r.id).ok).length;
+  $("progTxt").textContent=hechos+" de "+rs.length+" retos";
+  $("progBar").style.width=(hechos/rs.length*100)+"%"; return o;
+}
+function pintarTabs(o){
+  let h=BLOQUES.map(b=>{const rs=RETOS.filter(r=>r.b===b.id&&!r.ampliacion), ok=rs.filter(r=>estado(o,r.id).ok).length;
+    return '<button role="tab" data-tab="'+b.id+'" aria-selected="'+(pestana===b.id)+'">'+b.titulo+(rs.length?' <span class="c">'+ok+'/'+rs.length+'</span>':'')+'</button>';}).join("");
+  h+='<button role="tab" data-tab="informe" aria-selected="'+(pestana==="informe")+'">Informe</button>';
+  $("tabs").innerHTML=h;
+}
+function cajaReq(r){return r.req?'<div class="req"><b>✅ Para superar este reto</b><ul>'+r.req.map(x=>'<li>'+x+'</li>').join("")+'</ul></div>':'';}
+function cabeza(r,e){return '<h3><span>'+(e.ok?"✔ ":"")+esc(r.t)+(r.ampliacion?'<span class="etq">Ampliación</span>':'')+'</span><small>'+(e.n?e.n+" intento"+(e.n===1?"":"s"):"sin intentar")+'</small></h3>';}
+function botones(r,e,extra){
+  let h='<div class="acc"><button class="btn pri" data-probar="'+r.id+'">Comprobar</button>'+(extra||"");
+  if(!e.ok&&e.n>=2&&!e.pista&&r.pista)h+='<button class="btn" data-pista="'+r.id+'">Ver una pista</button>';
+  h+='</div><div id="fb-'+r.id+'"></div>';
+  if(e.pista&&!e.ok)h+='<div class="pista">💡 '+r.pista+'</div>';
+  return h;
+}
+function tablaCasos(L){return '<table class="casos">'+L.map(x=>'<tr><td class="'+(x.ok?"bien":"mal")+'">'+(x.ok?"✔":"✖")+'</td><td>'+esc(x.desc)+(x.ok||!x.obt?"":'<span class="obt">'+esc(x.obt)+'</span>')+'</td></tr>').join("")+'</table>';}
+/* Cuestionario genérico: QUIZ[idReto] = [[pregunta, [opciones], correcta, explicación], …] */
+function htmlQuiz(r,o){
+  const Q=QUIZ[r.id], res=o.quiz[r.id]||{}, bien=Q.filter((q,i)=>res[i]===q[2]).length;
+  let h='<p class="nota">Elige una respuesta en cada pregunta. Correctas: <b>'+bien+' de '+Q.length+'</b>.</p>';
+  h+=Q.map((q,i)=>{const v=res[i];
+    return '<div class="preg"><p><b>'+(i+1)+'.</b> '+q[0]+'</p><div class="opc">'+q[1].map((t,k)=>'<button data-quiz="'+r.id+'" data-i="'+i+'" data-v="'+k+'" class="'+(v===k?(k===q[2]?"bien":"mal"):"")+'">'+(v===k?(k===q[2]?"✔ ":"✖ "):"")+t+'</button>').join("")+'</div>'+
+      (v!==undefined?'<div class="explica'+(v===q[2]?"":" mal")+'">'+(v===q[2]?"Correcto. "+(q[3]||""):"Vuelve a pensarlo.")+'</div>':'')+'</div>';}).join("");
+  return h;
+}
+function htmlReto(r,o){
+  const e=estado(o,r.id);
+  let h='<div class="reto'+(e.ok?" ok":"")+'" id="reto-'+r.id+'">'+cabeza(r,e)+cajaReq(r);
+  if(r.tipo==="quiz")h+=htmlQuiz(r,o);
+  else h+=cuerpoReto(r,o,e);
+  return h+'</div>';
+}
+function pintar(){
+  const o=progreso(); pintarTabs(o); const c=$("contenido");
+  if(pestana==="informe"){pintarInforme(); return;}
+  const b=BLOQUES.find(x=>x.id===pestana);
+  let h='<p class="intro">'+b.intro+'</p>';
+  if(LAB.necesita&&!listo(o)&&!b.partida)h+='<div class="fb neutro">Antes de empezar, elige el punto de partida en la pestaña <b>'+BLOQUES.find(x=>x.partida).titulo+'</b>.</div>';
+  else if(b.html)h+=b.html(o); else h+=RETOS.filter(r=>r.b===b.id).map(r=>htmlReto(r,o)).join("");
+  const y=window.scrollY; c.innerHTML=h; window.scrollTo(0,y);
+}
+function registrar(id,L){
+  const ok=L.length>0&&L.every(x=>x.ok);
+  tocar(id,e=>{e.n++; if(ok&&!e.ok){e.ok=true;e.t=ahora();} e.ultimo=L.filter(x=>!x.ok).map(x=>x.desc).join("; ");});
+  pintar();
+  const fb=$("fb-"+id); if(fb){fb.innerHTML='<div class="fb '+(ok?"ok":"ko")+'">'+(ok?"✔ ¡Reto superado!":"✖ Todavía no. Revisa lo marcado en rojo.")+tablaCasos(L)+'</div>'+(window.despuesDeComprobar?despuesDeComprobar(id,ok):"");}
+  return ok;
+}
+
+/* ================= Cadena entre laboratorios ================= */
+/* Formato del archivo que pasa de un laboratorio al siguiente */
+const FORMATO="festweb-up01", PROY_KEY="diw-festweb-up01";
+function leerProyecto(){try{const s=localStorage.getItem(PROY_KEY); return s?JSON.parse(s):null;}catch(e){return null;}}
+function nombreBase(a){const p=String(a||"").trim().split(/\s+/).filter(Boolean); return p.length<2?null:norm(p[0])+"_"+norm(p.slice(1).join(""));}
+function nombreJSON(a){const b=nombreBase(a); return b?"FestWeb_UP01_"+b+".json":null;}
+function leerLab(key){try{const s=localStorage.getItem(key); return s?JSON.parse(s):null;}catch(e){return null;}}
+function validarProyecto(d,necesita){
+  if(!d||d.formato!==FORMATO)return "No es un archivo de proyecto FestWeb de la UP01.";
+  for(const k of necesita)if(!d[k])return "El archivo no contiene los datos de la "+k.replace("a0","A0").replace(/(\d\d)(\d\d)$/,"$1.$2")+". Complétala antes, o parte de la versión del profesorado.";
+  return "";
+}
+function leerArchivo(file){return new Promise((res,rej)=>{const fr=new FileReader(); fr.onload=()=>{try{res(JSON.parse(fr.result));}catch(e){rej(new Error("El archivo no es un JSON válido."));}}; fr.onerror=()=>rej(new Error("No se ha podido leer el archivo.")); fr.readAsText(file);});}
+function bajar(blob,nombre){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=nombre;document.body.appendChild(a);a.click();setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url);},500);}
+function exportarProyecto(){
+  const o=cargar(), f=nombreJSON(o.alumno); if(!f)return false;
+  const d=Object.assign({},o.proyecto||{},parteProyecto(o)); d.formato=FORMATO; d.version=1; d.alumno=o.alumno.trim(); d.generado=ahora(); d.ultimoLab=LAB.id;
+  bajar(new Blob([JSON.stringify(d,null,2)],{type:"application/json"}),f); return f;
+}
+function campoAlumno(o,id){return '<label for="'+id+'" style="display:block;font-weight:600;margin:8px 0 4px">Nombre y apellidos</label><input type="text" class="inp-alumno" id="'+id+'" value="'+esc(o.alumno)+'" placeholder="Nombre Apellido1 Apellido2" style="font:inherit;padding:6px 8px;border:1px solid #b9ad9f;border-radius:6px;width:100%;max-width:420px">';}
+
+/* Punto de partida: LAB.necesita = ["a0101", …]; DEFECTO = datos de la versión del profesorado */
+const NOMBRE_LAB=k=>"A"+k.slice(1,3)+"."+k.slice(3);
+function listo(o){return o.proyecto&&LAB.necesita.every(k=>o.proyecto[k]);}
+function htmlPartida(o){
+  const ant=LAB.necesita.map(NOMBRE_LAB).join(" y la ");
+  if(listo(o)){
+    const inc=LAB.necesita.filter(k=>!o.proyecto[k].completo);
+    return '<div class="panel-cadena"><h2>Punto de partida</h2><p style="margin:0 0 6px">Trabajas con los datos de <b>'+esc(o.origen)+'</b>.</p>'+
+      (inc.length?'<p class="nota" style="color:var(--ko)">La '+inc.map(NOMBRE_LAB).join(" y la ")+' no estaba terminada: algunos datos pueden faltar.</p>':'')+
+      (window.resumenPartida?resumenPartida(o):"")+
+      '<div class="acc"><button class="btn" data-act="p-cambiar">Cambiar el punto de partida</button></div></div>';
+  }
+  const p=leerProyecto(), hay=p&&LAB.necesita.every(k=>p[k]);
+  return '<div class="panel-cadena"><h2>Elige el punto de partida</h2><p style="margin:0 0 8px">Este laboratorio continúa la '+ant+'. Elige de dónde salen los datos:</p>'+
+    '<ol style="margin:0;padding-left:20px;font-size:14px">'+
+    '<li style="margin-bottom:8px"><b>Desde este navegador.</b> '+(hay?'He encontrado tu trabajo'+(p.alumno?' ('+esc(p.alumno)+')':'')+'. <button class="btn pri" data-act="p-navegador">Cargar mi '+ant+'</button>':'<span class="nota">No hay ninguna '+ant+' guardada en este navegador.</span>')+'</li>'+
+    '<li style="margin-bottom:8px"><b>Desde el archivo del proyecto</b> que descargaste al terminar la '+ant+' (<code>FestWeb_UP01_….json</code>): <input type="file" id="pArchivo" accept=".json,application/json" aria-label="Archivo del proyecto"></li>'+
+    '<li><b>Versión del profesorado.</b> Si no hiciste la '+ant+' o has perdido el archivo. Constará en tu informe. <button class="btn" data-act="p-defecto">Partir de la versión del profesorado</button></li></ol><div id="fbPartida"></div></div>';
+}
+function fijarPartida(datos,origen){upd(o=>{o.proyecto={}; LAB.necesita.forEach(k=>o.proyecto[k]=datos[k]); o.origen=origen; if(!o.alumno&&datos.alumno)o.alumno=datos.alumno; if(window.alFijarPartida)alFijarPartida(o);}); pintar();}
+async function accionPartida(b){
+  if(b.dataset.act==="p-navegador"){const p=leerProyecto(); fijarPartida(p,"tu "+LAB.necesita.map(NOMBRE_LAB).join(" y ")+(LAB.necesita.length>1?" (guardadas":" (guardada")+" en este navegador)"); return true;}
+  if(b.dataset.act==="p-defecto"){fijarPartida(DEFECTO,"la versión del profesorado"); return true;}
+  if(b.dataset.act==="p-cambiar"){upd(o=>{o.proyecto=null; o.origen="";}); pintar(); return true;}
+  return false;
+}
+async function archivoPartida(t){
+  if(t.id!=="pArchivo"||!t.files[0])return false;
+  try{const d=await leerArchivo(t.files[0]); const err=validarProyecto(d,LAB.necesita);
+    if(err){$("fbPartida").innerHTML='<div class="fb ko">'+esc(err)+'</div>'; return true;}
+    fijarPartida(d,"el archivo "+t.files[0].name);
+  }catch(e){$("fbPartida").innerHTML='<div class="fb ko">'+esc(e.message)+'</div>';}
+  return true;
+}
+
+/* ================= Informe PDF ================= */
+function nombrePDF(a){const b=nombreBase(a); return b?LAB.id+"_Laboratorio_"+b+".pdf":null;}
+function pintarInforme(){
+  const o=cargar(), f=nombrePDF(o.alumno), rs=retosOblig(), hechos=rs.filter(r=>estado(o,r.id).ok).length;
+  let h='<div class="informe"><p class="intro">El informe recoge tus respuestas, tus decisiones, los intentos y las pistas. Puedes descargarlo aunque no hayas terminado.</p>';
+  h+='<table class="res"><tr><th>Bloque</th><th>Resueltos</th><th>Intentos</th></tr>'+BLOQUES.filter(b=>RETOS.some(r=>r.b===b.id)).map(b=>{const r2=RETOS.filter(r=>r.b===b.id&&!r.ampliacion); return '<tr><td>'+b.titulo+'</td><td>'+r2.filter(r=>estado(o,r.id).ok).length+' de '+r2.length+'</td><td>'+r2.reduce((s,r)=>s+estado(o,r.id).n,0)+'</td></tr>';}).join("")+
+     '<tr><th>Total</th><th>'+hechos+' de '+rs.length+'</th><th></th></tr></table>';
+  if(o.origen)h+='<p class="nota">Datos de partida: <b>'+esc(o.origen)+'</b>.</p>';
+  h+=campoAlumno(o,"inAlumno");
+  h+='<div class="nombre-pdf" id="nomPdf">'+esc(f||LAB.id+"_Laboratorio_Nombre_Apellido.pdf")+'</div><div class="acc"><button class="btn pri" id="btnPdf"'+(f?"":" disabled")+'>Descargar informe (PDF)</button> <button class="btn" id="btnBorrar">Borrar mi progreso</button></div><div id="fbInf"></div></div>';
+  $("contenido").innerHTML=h;
+}
+function cp1252(s){const map={"—":"\x97","–":"\x96","“":"\x93","”":"\x94","‘":"\x91","’":"\x92","•":"\x95","…":"\x85","€":"\x80","→":"->","✔":"[x]","✖":"[ ]","«":"\xab","»":"\xbb","×":"\xd7","🎯":""};
+  s=String(s).normalize("NFC"); let out=""; for(const ch of s){const c=ch.codePointAt(0); if(Object.prototype.hasOwnProperty.call(map,ch))out+=map[ch]; else if(c<32)out+=" "; else if(c<127||(c>=160&&c<256))out+=ch; else out+="?";} return out;}
+function pdfEsc(s){return s.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");}
+function envolver(texto,size,sangria,mono){const max=Math.floor(495/((mono?0.6:0.53)*size))-(sangria||0);
+  if(mono){const t=cp1252(texto),l=[];for(let i=0;i<Math.max(1,t.length);i+=max)l.push(t.slice(i,i+max));return l;}
+  const pal=cp1252(texto).split(" "),l=[];let act="";pal.forEach(w=>{while(w.length>max){if(act){l.push(act);act="";}l.push(w.slice(0,max));w=w.slice(max);}if((act+" "+w).trim().length>max){l.push(act);act=w;}else act=(act?act+" ":"")+w;});l.push(act);return l;}
+function construyePDF(lineas){
+  const pags=[[]];let y=792;const M=50;
+  lineas.forEach(L=>{const size=L.s||10,lh=size*1.45,sang=L.i||0,fuente=L.m?"F3":(L.b?"F2":"F1");const partes=L.t===""?[""]:envolver(L.t,size,sang,L.m);
+    partes.forEach(txt=>{if(y-lh<M){pags.push([]);y=792;}y-=lh;pags[pags.length-1].push("BT /"+fuente+" "+size+" Tf "+(M+sang*size*0.53).toFixed(1)+" "+y.toFixed(1)+" Td ("+pdfEsc(txt)+") Tj ET");});});
+  const n=pags.length,total=5+n*2;
+  const lista=[null,"<< /Type /Catalog /Pages 2 0 R >>",null,"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>","<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>"];
+  const kids=[];pags.forEach((p,i)=>{const idc=6+i*2,idp=7+i*2,cont=p.join("\n");lista[idc]="<< /Length "+cont.length+" >>\nstream\n"+cont+"\nendstream";lista[idp]="<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents "+idc+" 0 R >>";kids.push(idp+" 0 R");});
+  lista[2]="<< /Type /Pages /Kids ["+kids.join(" ")+"] /Count "+n+" >>";
+  let pdf="%PDF-1.4\n";const offs=[];for(let k=1;k<=total;k++){offs[k]=pdf.length;pdf+=k+" 0 obj\n"+lista[k]+"\nendobj\n";}
+  const xref=pdf.length;pdf+="xref\n0 "+(total+1)+"\n0000000000 65535 f \n";for(let k=1;k<=total;k++)pdf+=("0000000000"+offs[k]).slice(-10)+" 00000 n \n";
+  pdf+="trailer\n<< /Size "+(total+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+  const bytes=new Uint8Array(pdf.length);for(let b=0;b<pdf.length;b++)bytes[b]=pdf.charCodeAt(b)&255;return bytes;
+}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return ("00000000"+(h>>>0).toString(16)).slice(-8).toUpperCase();}
+
+function informe(o){
+  const L=[],canon=[];const t=(x,s,b,i,m)=>{L.push({t:x,s,b,i,m});canon.push(x);};
+  const rs=retosOblig(), hechos=rs.filter(r=>estado(o,r.id).ok).length;
+  t(LAB.id+" · "+LAB.titulo+" · FestWeb",14,true);t("Diseño de Interfaces Web · UP01",10);t("");
+  t("Alumno/a: "+o.alumno.trim(),11,true);t("Fecha del informe: "+ahora(),10);
+  if(o.origen)t("Datos de partida: "+o.origen,10);
+  t("Retos resueltos: "+hechos+" de "+rs.length,10);t("");
+  BLOQUES.filter(b=>RETOS.some(r=>r.b===b.id)).forEach(b=>{
+    t(b.titulo,11,true);
+    RETOS.filter(r=>r.b===b.id).forEach(r=>{const e=estado(o,r.id);
+      t((e.ok?"[x] ":"[ ] ")+r.t+(r.ampliacion?" (ampliación)":"")+" — "+(e.ok?"superado":"pendiente")+", "+e.n+" intento"+(e.n===1?"":"s")+(e.pista?", con pista":""),10,false,1);
+      if(!e.ok&&e.ultimo)t("Falta: "+e.ultimo,9,false,4);
+      if(r.tipo==="quiz"){const Q=QUIZ[r.id],res=o.quiz[r.id]||{}; t("Correctas: "+Q.filter((q,i)=>res[i]===q[2]).length+" de "+Q.length+" · respuestas incorrectas: "+((o.quizFallos||{})[r.id]||0),9,false,4);}
+      else informeReto(r,o,(x,s,b,i,m)=>t(x,s||9,b,i==null?4:i,m));
+    });t("");
+  });
+  t("Código de comprobación: "+hash(canon.join("|")),9,true);return L;
+}
+function descargarPDF(){const o=cargar(),f=nombrePDF(o.alumno);if(!f)return;
+  bajar(new Blob([construyePDF(informe(o))],{type:"application/pdf"}),f);
+  $("fbInf").innerHTML='<div class="fb ok">Informe descargado como <code>'+esc(f)+'</code>. Súbelo a Aules.</div>';}
+
+/* ================= Eventos comunes ================= */
+document.addEventListener("click",async ev=>{
+  const b=ev.target.closest("button"); if(!b)return;
+  if(b.dataset.tab){pestana=b.dataset.tab; pintar(); window.scrollTo(0,0); return;}
+  if(b.dataset.probar){const id=b.dataset.probar; registrar(id,await comprobar(id,cargar())); return;}
+  if(b.dataset.pista){tocar(b.dataset.pista,e=>{e.pista=true;}); pintar(); return;}
+  if(b.dataset.quiz){const id=b.dataset.quiz,i=+b.dataset.i,v=+b.dataset.v,Q=QUIZ[id];
+    upd(o=>{(o.quiz[id]=o.quiz[id]||{})[i]=v; if(v!==Q[i][2]){o.quizFallos=o.quizFallos||{}; o.quizFallos[id]=(o.quizFallos[id]||0)+1;}});
+    const o=cargar(), todo=Q.every((q,k)=>(o.quiz[id]||{})[k]===q[2]); tocar(id,e=>{e.n++; if(todo&&!e.ok){e.ok=true;e.t=ahora();}}); pintar(); return;}
+  if(b.id==="btnPdf"){descargarPDF(); return;}
+  if(b.id==="btnBorrar"){if(b.dataset.seguro){guardar(Object.assign(vacio(),{alumno:cargar().alumno})); pintar();} else {b.dataset.seguro="1"; b.textContent="Pulsa otra vez para confirmar";} return;}
+  if(b.dataset.act&&b.dataset.act.startsWith("p-")&&LAB.necesita){await accionPartida(b); return;}
+  if(window.alPulsar)await alPulsar(b);
+});
+document.addEventListener("change",async ev=>{const t=ev.target; if(LAB.necesita&&await archivoPartida(t))return; if(window.alCambiar)await alCambiar(t);});
+document.addEventListener("input",ev=>{
+  const t=ev.target;
+  if(t.classList&&t.classList.contains("inp-alumno")){const v=t.value; upd(o=>{o.alumno=v;});
+    if($("nomPdf")){const f=nombrePDF(v); $("nomPdf").textContent=f||LAB.id+"_Laboratorio_Nombre_Apellido.pdf"; $("btnPdf").disabled=!f;}
+    if($("nomJson")){const f=nombreJSON(v); $("nomJson").textContent=f||"FestWeb_UP01_Nombre_Apellido.json"; $("btnJson").disabled=!f;}
+    return;}
+  if(window.alEscribir)alEscribir(t);
+});
+
+/* ================= A01.03 · Guía de estilo y plantillas ================= */
+const LAB={id:"A01.03",titulo:"Laboratorio de guía de estilo y plantillas",KEY:"diw-a0103-lab",necesita:["a0101","a0102"]};
+const PALETA=[
+  {k:"principal",n:"Principal",hex:"#50C9E9"},{k:"secundario",n:"Secundario",hex:"#3B82E6"},{k:"fondo",n:"Fondo",hex:"#C6D8FF"},
+  {k:"superficie",n:"Superficie",hex:"#FFFFFF"},{k:"texto",n:"Texto",hex:"#213FC2"},{k:"acento",n:"Acento",hex:"#A3A313"},{k:"advertencia",n:"Advertencia",hex:"#E8B718"}];
+const COL=k=>PALETA.find(p=>p.k===k);
+const ORDEN_MUESTRA=["#213FC2","#E8B718","#C6D8FF","#50C9E9","#FFFFFF","#A3A313","#3B82E6"];
+function lum(hex){const n=parseInt(hex.slice(1),16),c=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255; return v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4);}); return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];}
+function contraste(a,b){const x=lum(a),y=lum(b); return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);}
+const fmt=r=>r.toLocaleString("es-ES",{maximumFractionDigits:2,minimumFractionDigits:2})+":1";
+const ESP=[["xs","Muy pequeño"],["sm","Pequeño"],["md","Medio"],["lg","Grande"],["xl","Muy grande"]];
+const COMP=["Cabecera con menú","Migas de pan","Imagen principal (hero)","Eventos destacados","Accesos a las categorías","Barra de filtros","Rejilla de tarjetas","Paginación","Galería de fotos","Datos prácticos (fecha, lugar, precio)","Botón «Comprar entradas»","Eventos similares","Pie"];
+const PLANTILLAS=[["portada","Portada","Descubrir eventos"],["catalogo","Catálogo","Buscar y comparar eventos"],["ficha","Ficha del evento","Comprar la entrada"]];
+const TIPOS_PAG=["Portada","Catálogo","Ficha del evento","Página de texto","Formulario"];
+const DEFECTO={alumno:"",
+  a0101:{completo:true,arquetipo:{nombre:"Lucía",edad:"22",dispositivo:"Móvil",objetivo:"Encontrar conciertos baratos para el fin de semana y comprar la entrada en menos de dos minutos."},menu:["Eventos","Categorías","Mi cuenta","Contacto"],
+    arbol:[{nombre:"Inicio",padre:null},{nombre:"Eventos",padre:"Inicio"},{nombre:"Ficha del evento",padre:"Eventos"},{nombre:"Compra de entradas",padre:"Ficha del evento"},{nombre:"Categorías",padre:"Inicio"},{nombre:"Música",padre:"Categorías"},{nombre:"Deporte",padre:"Categorías"},{nombre:"Cultura",padre:"Categorías"},{nombre:"Mi cuenta",padre:"Inicio"},{nombre:"Mis entradas",padre:"Mi cuenta"},{nombre:"Favoritos",padre:"Mi cuenta"},{nombre:"Contacto",padre:"Inicio"},{nombre:"Preguntas frecuentes",padre:"Contacto"}]},
+  a0102:{completo:true,roles:{pagina:"fondo",textoPagina:"texto",cabecera:"texto",textoCabecera:"superficie",hero:"principal",textoHero:"texto",superficie:"superficie",textoTarjeta:"texto",boton:"texto",textoBoton:"superficie",etiqueta:"fondo",textoEtiqueta:"texto",detalle:"principal"},
+    escala:{h1:{s:"40",w:"700",l:"1.15"},h2:{s:"28",w:"600",l:"1.25"},h3:{s:"22",w:"600",l:"1.35"},p:{s:"16",w:"400",l:"1.55"},small:{s:"14",w:"400",l:"1.45"},btn:{s:"16",w:"600",l:"1.1"}}}};
+const QUIZ={normas:[
+  ["¿Cuántos botones principales debe haber en cada bloque o formulario?",["Uno","Dos, para dar opciones","Todos los que hagan falta"],0,"Así queda claro cuál es la acción importante (apartado 9.1)."],
+  ["Si se modifica el componente principal en Penpot…",["Hay que cambiar cada copia a mano","Todas las copias se actualizan solas","Las copias se desvinculan"],1,"Es la ventaja de los componentes (apartado 9.2)."],
+  ["¿Qué estado del botón es imprescindible para quien navega con el teclado?",["Hover","Foco","Cargando"],1,"Sin un foco visible no sabe dónde está (apartado 9.1)."],
+  ["Una plantilla es…",["Una página concreta con su contenido","La estructura común de un tipo de página","Una imagen de fondo reutilizable"],1,"Con tres plantillas se construyen cientos de páginas (apartado 9.3)."],
+  ["¿Por qué los espaciados siguen una serie fija (4, 8, 16, 24, 32 px)?",["Para que las separaciones encajen entre sí y la página parezca ordenada","Porque CSS no admite otros valores","Para que la página pese menos"],0,"Apartado 9.1, tokens de diseño."]]};
+const BLOQUES=[
+  {id:"partida",titulo:"0. Punto de partida",partida:true,intro:"La guía de estilo recoge todo lo que has decidido: la arquitectura de la A01.01 y el color y la tipografía de la A01.02. Carga tu proyecto.",html:o=>htmlPartida(o)},
+  {id:"tokens",titulo:"1. Tokens",intro:"Los tokens dan nombre a cada decisión visual para que todo el equipo la aplique igual. En la UP02 se convertirán en variables CSS con estos mismos nombres (apartado 9.1)."},
+  {id:"boton",titulo:"2. Componente botón",intro:"Documenta el botón de FestWeb con sus variantes y sus estados. Parte de los colores que elegiste en la A01.02. Prueba los botones de la vista previa con el ratón y con la tecla <kbd>Tab</kbd>."},
+  {id:"plantillas",titulo:"3. Plantillas",intro:"Define qué componentes lleva cada una de las tres plantillas de FestWeb y asigna una plantilla a cada página del árbol que hiciste en la A01.01 (apartado 9.3)."},
+  {id:"guia",titulo:"4. Tu guía de estilo",intro:"Descarga tu guía de estilo y el archivo de tokens. La guía es una página web que puedes abrir en cualquier navegador; los tokens serán el punto de partida de tu hoja de estilos en la UP02.",html:htmlGuia}
+];
+const RETOS=[
+  {id:"nombres",b:"tokens",t:"1.1. Tokens de color",req:["Da a cada color de la paleta el nombre de su función. Cada nombre se usa una sola vez."],pista:"Repasa la tabla de la paleta de FestWeb (apartado 7.3). El color más oscuro es el del texto."},
+  {id:"espacios",b:"tokens",t:"1.2. Espaciado y bordes",req:["Cinco espaciados que son <b>múltiplos de 4 px</b> y crecen de uno a otro.","El espaciado medio (<code>md</code>) es de 16 px: el tamaño del texto.","Dos radios de esquina: el pequeño, entre 4 y 8 px, y el medio, mayor que el pequeño y de 16 px como mucho."],pista:"Una serie habitual: 4, 8, 16, 24 y 32 px."},
+  {id:"boton",b:"boton",t:"2.1. Variantes y estados",req:["Botón principal en reposo y en hover: texto con al menos 4,5:1 sobre su fondo, y el hover se distingue del reposo.","Botón secundario: texto con al menos 4,5:1 sobre su fondo y borde con al menos 3:1 sobre el fondo de la tarjeta.","Las dos variantes se distinguen entre sí.","Contorno de foco con al menos 3:1 sobre el fondo de la tarjeta y sobre el fondo de la página.","Desactivado: opacidad entre 0,4 y 0,6."],pista:"El foco necesita un color oscuro: sobre fondos claros, un contorno cian casi no se ve."},
+  {id:"plantillas",b:"plantillas",t:"3.1. Componentes de cada plantilla",req:["Todas las plantillas tienen cabecera con menú y pie.","La portada sirve para descubrir: imagen principal, eventos destacados y accesos a las categorías.","El catálogo sirve para buscar y comparar: filtros, rejilla de tarjetas y migas de pan.","La ficha sirve para comprar: galería, datos prácticos, botón de compra y migas de pan."],pista:"Desde la ficha del evento debe haber dos formas de volver: el logotipo de la cabecera y las migas de pan (apartado 5.2)."},
+  {id:"paginas",b:"plantillas",t:"3.2. Una plantilla para cada página",req:["Todas las páginas de tu árbol tienen plantilla.","Inicio usa la portada; la ficha del evento, la plantilla de ficha, y la compra de entradas, un formulario.","Al menos una página usa el catálogo."],pista:"Las páginas que muestran una lista de eventos (por categoría, por fecha…) usan el catálogo."},
+  {id:"normas",b:"plantillas",t:"3.3. Normas de uso",tipo:"quiz"}
+];
+function vacio(){return {alumno:"",retos:{},quiz:{},quizFallos:{},proyecto:null,origen:"",nombres:{},esp:{xs:"",sm:"",md:"",lg:"",xl:""},radio:{sm:"",md:""},
+  boton:{pFondo:"",pTexto:"",hFondo:"",hTexto:"",sFondo:"superficie",sTexto:"",sBorde:"",foco:"",opac:"0.5"},plant:{portada:{},catalogo:{},ficha:{}},pags:{}};}
+function alFijarPartida(o){const r=o.proyecto.a0102.roles||{}; if(!o.boton.pFondo){o.boton.pFondo=r.boton||""; o.boton.pTexto=r.textoBoton||"";}}
+
+/* ---------- Datos derivados ---------- */
+const roles=o=>(o.proyecto&&o.proyecto.a0102.roles)||{};
+const fondoPagina=o=>roles(o).pagina?COL(roles(o).pagina).hex:"#FFFFFF";
+const fondoTarjeta=o=>roles(o).superficie?COL(roles(o).superficie).hex:"#FFFFFF";
+const escala=o=>(o.proyecto&&o.proyecto.a0102.escala)||{};
+const paginas=o=>((o.proyecto&&o.proyecto.a0101.arbol)||[]).filter(p=>p.nombre);
+const H=k=>k?COL(k).hex:null;
+function resumenPartida(o){const a=o.proyecto.a0101.arquetipo||{}, r=roles(o);
+  return '<dl class="resumen"><dt>Arquetipo</dt><dd>'+esc(a.nombre||"-")+'</dd><dt>Páginas del árbol</dt><dd>'+paginas(o).length+'</dd><dt>Colores en uso</dt><dd>'+[...new Set(Object.values(r).filter(Boolean))].map(k=>'<span class="chip"><span style="display:inline-block;width:10px;height:10px;background:'+COL(k).hex+';border:1px solid #999;margin-right:4px"></span>'+COL(k).n+'</span>').join(" ")+'</dd></dl>';}
+function selColor(attr,val,label){return '<select '+attr+' aria-label="'+esc(label)+'"><option value="">—</option>'+PALETA.map(p=>'<option value="'+p.k+'"'+(val===p.k?" selected":"")+'>'+p.n+' · '+p.hex+'</option>').join("")+'</select>';}
+const rem=px=>(Math.round(px/16*1000)/1000)+"rem";
+function tokensCSS(o){
+  const L=["/* Tokens de diseño de FestWeb · "+(o.alumno||"")+" · generado en la A01.03 */",":root {","  /* Color */"];
+  PALETA.forEach(p=>L.push("  --color-"+p.k+": "+p.hex.toLowerCase()+";"));
+  const E=escala(o); L.push("","  /* Tipografía (A01.02): Poppins, con Arial y sans-serif como alternativas"); [["h1","h1"],["h2","h2"],["h3","h3"],["p","p "],["small","small"],["btn","botón"]].forEach(([k,n])=>{const v=E[k]||{}; if(v.s)L.push("     "+n.padEnd(6)+rem(+v.s)+" ("+v.s+" px) · peso "+v.w+" · interlineado "+v.l);}); L[L.length-1]+=" */";
+  L.push("","  /* Espaciado */"); ESP.forEach(([k])=>{const v=+o.esp[k]; if(v)L.push("  --espacio-"+k+": "+rem(v)+"; /* "+v+" px */");});
+  L.push("","  /* Bordes */"); ["sm","md"].forEach(k=>{const v=+o.radio[k]; if(v)L.push("  --radio-"+k+": "+rem(v)+"; /* "+v+" px */");});
+  L.push("}"); return L.join("\n");
+}
+
+/* ---------- Botón ---------- */
+function cssBoton(o,sel){const b=o.boton, r=+o.radio.md||12;
+  return sel+' .bt{font:600 16px/1.1 Poppins,system-ui,sans-serif;padding:10px 18px;border-radius:'+r+'px;border:2px solid transparent;cursor:pointer;margin:4px}'+
+    sel+' .bt-p{background:'+(H(b.pFondo)||"#ddd")+';color:'+(H(b.pTexto)||"#555")+';border-color:'+(H(b.pFondo)||"#ddd")+'}'+
+    sel+' .bt-p:hover,'+sel+' .bt-p.f-h{background:'+(H(b.hFondo)||"#ccc")+';color:'+(H(b.hTexto)||"#555")+';border-color:'+(H(b.hTexto)||"#ccc")+'}'+
+    sel+' .bt-s{background:'+(H(b.sFondo)||"#fff")+';color:'+(H(b.sTexto)||"#555")+';border-color:'+(H(b.sBorde)||"#ccc")+'}'+
+    sel+' .bt:focus-visible,'+sel+' .bt.f-f{outline:3px solid '+(H(b.foco)||"#999")+';outline-offset:3px}'+
+    sel+' .bt:disabled{opacity:'+(+b.opac||0.5)+';cursor:not-allowed}';}
+function vistaBoton(o){
+  return '<style>'+cssBoton(o,"#vBoton")+'</style><div id="vBoton"><div style="background:'+fondoTarjeta(o)+';border:1px solid #ccc;border-radius:8px;padding:10px;margin-bottom:8px"><p class="nota" style="margin:0 0 4px">Sobre la tarjeta (interactivos: pasa el ratón y usa <kbd>Tab</kbd>)</p>'+
+    '<button class="bt bt-p" type="button">Comprar entradas</button><button class="bt bt-s" type="button">Ver programa</button><button class="bt bt-p" type="button" disabled>Agotado</button></div>'+
+    '<div style="background:'+fondoTarjeta(o)+';border:1px solid #ccc;border-radius:8px;padding:10px;margin-bottom:8px"><p class="nota" style="margin:0 0 4px">Estados fijos</p>'+
+    '<span class="nota">Reposo</span> <button class="bt bt-p" type="button" tabindex="-1">Comprar</button> <span class="nota">Hover</span> <button class="bt bt-p f-h" type="button" tabindex="-1">Comprar</button> <span class="nota">Foco</span> <button class="bt bt-p f-f" type="button" tabindex="-1">Comprar</button></div>'+
+    '<div style="background:'+fondoPagina(o)+';border:1px solid #ccc;border-radius:8px;padding:10px"><p class="nota" style="margin:0 0 4px">Foco sobre el fondo de la página</p><button class="bt bt-s f-f" type="button" tabindex="-1">Ver todos</button></div></div>';
+}
+
+/* ---------- Plantillas ---------- */
+function wire(o,k){const sel=COMP.filter(c=>o.plant[k][c]);
+  return '<div style="border:2px solid #9ca3af;border-radius:8px;padding:6px;background:#fff;min-height:200px"><b style="font-size:13px">'+PLANTILLAS.find(p=>p[0]===k)[1]+'</b>'+
+    (sel.length?sel.map(c=>{const alto=/hero|Galer/.test(c)?44:/Rejilla|destacados/.test(c)?54:22; return '<div style="background:#e5e7eb;border:1px solid #9ca3af;border-radius:4px;margin-top:4px;height:'+alto+'px;font-size:11.5px;color:#374151;padding:2px 6px;overflow:hidden">'+esc(c)+'</div>';}).join(""):'<p class="nota">Sin componentes.</p>')+'</div>';}
+
+/* ---------- Cuerpos ---------- */
+function cuerpoReto(r,o,e){
+  if(r.id==="nombres")return '<table class="tabla"><tr><th>Color</th><th style="width:240px">Token</th></tr>'+ORDEN_MUESTRA.map(h=>'<tr><td><span style="display:inline-block;width:46px;height:22px;border-radius:4px;border:1px solid #999;background:'+h+';vertical-align:middle;margin-right:8px"></span><code>'+h+'</code></td><td><select data-nom="'+h+'" aria-label="Token del color '+h+'"><option value="">—</option>'+PALETA.map(p=>'<option value="'+p.k+'"'+(o.nombres[h]===p.k?" selected":"")+'>--color-'+p.k+'</option>').join("")+'</select></td></tr>').join("")+'</table>'+botones(r,e);
+  if(r.id==="espacios"){
+    return '<div style="display:grid;grid-template-columns:minmax(260px,1fr) minmax(260px,1fr);gap:12px" class="dos-col"><div><table class="tabla"><tr><th>Token</th><th style="width:110px">Valor (px)</th></tr>'+ESP.map(([k,n])=>'<tr><td><code>--espacio-'+k+'</code> · '+n+'</td><td><input type="number" min="0" max="96" step="1" data-esp="'+k+'" value="'+esc(o.esp[k])+'" aria-label="Espaciado '+n+' en píxeles"></td></tr>').join("")+
+      [["sm","Pequeño"],["md","Medio"]].map(([k,n])=>'<tr><td><code>--radio-'+k+'</code> · Radio '+n.toLowerCase()+'</td><td><input type="number" min="0" max="48" data-radio="'+k+'" value="'+esc(o.radio[k])+'" aria-label="Radio '+n.toLowerCase()+' en píxeles"></td></tr>').join("")+'</table></div>'+
+      '<div><p class="nota" style="margin:0 0 4px">Así se verán tus espaciados:</p><div id="vistaEsp">'+vistaEsp(o)+'</div></div></div>'+botones(r,e);}
+  if(r.id==="boton"){const b=o.boton, f=(k,l)=>'<tr><td>'+l+'</td><td>'+selColor('data-bt="'+k+'"',b[k],l)+'</td></tr>';
+    return '<div style="display:grid;grid-template-columns:minmax(280px,1fr) minmax(280px,1fr);gap:12px" class="dos-col"><div><table class="tabla">'+
+      '<tr><th colspan="2">Botón principal</th></tr>'+f("pFondo","Reposo · fondo")+f("pTexto","Reposo · texto")+f("hFondo","Hover · fondo")+f("hTexto","Hover · texto")+
+      '<tr><th colspan="2">Botón secundario</th></tr>'+f("sFondo","Fondo")+f("sTexto","Texto")+f("sBorde","Borde")+
+      '<tr><th colspan="2">Estados comunes</th></tr>'+f("foco","Foco · contorno")+'<tr><td>Desactivado · opacidad</td><td><input type="number" min="0.1" max="1" step="0.05" data-opac="1" value="'+esc(b.opac)+'" aria-label="Opacidad del botón desactivado"></td></tr></table>'+
+      '<p class="nota">Los colores del reposo vienen de tu A01.02. Fondo de la tarjeta: <code>'+fondoTarjeta(o)+'</code> · fondo de la página: <code>'+fondoPagina(o)+'</code>.</p></div><div id="vistaBoton">'+vistaBoton(o)+'</div></div>'+botones(r,e);}
+  if(r.id==="plantillas")return '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px">'+PLANTILLAS.map(([k,n,obj])=>'<fieldset style="border:1px solid var(--borde);border-radius:8px;padding:6px 10px"><legend><b>'+n+'</b> · <span class="nota">'+obj+'</span></legend>'+COMP.map((c,i)=>'<label style="display:block;font-size:13px"><input type="checkbox" data-pl="'+k+'" data-c="'+esc(c)+'"'+(o.plant[k][c]?" checked":"")+'> '+esc(c)+'</label>').join("")+'</fieldset>').join("")+'</div>'+
+    '<p style="margin:10px 0 4px;font-weight:600;font-size:13.5px">Wireframes generados</p><div id="vistaPl" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">'+PLANTILLAS.map(p=>wire(o,p[0])).join("")+'</div>'+botones(r,e);
+  if(r.id==="paginas"){const ps=paginas(o);
+    return '<table class="tabla"><tr><th>Página de tu árbol</th><th style="width:200px">Plantilla</th></tr>'+ps.map(p=>'<tr><td>'+(p.padre?'<span class="nota">'+esc(p.padre)+' › </span>':'')+esc(p.nombre)+'</td><td><select data-pg="'+esc(p.nombre)+'" aria-label="Plantilla de '+esc(p.nombre)+'"><option value="">—</option>'+TIPOS_PAG.map(t=>'<option'+(o.pags[p.nombre]===t?" selected":"")+'>'+t+'</option>').join("")+'</select></td></tr>').join("")+'</table>'+
+      '<p class="nota">'+ps.length+' páginas con '+new Set(ps.map(p=>o.pags[p.nombre]).filter(Boolean)).size+' plantillas distintas.</p>'+botones(r,e);}
+  return "";
+}
+function vistaEsp(o){return ESP.map(([k])=>{const v=+o.esp[k]||0; return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;font-size:12.5px"><code style="width:90px">'+k+' · '+(v||"–")+'</code><span style="display:inline-block;height:14px;width:'+Math.min(v,96)*2+'px;background:#3B82E6;border-radius:2px"></span></div>';}).join("")+
+  '<div style="display:flex;gap:10px;margin-top:8px">'+["sm","md"].map(k=>'<div style="width:80px;height:50px;border:2px solid #213FC2;border-radius:'+(+o.radio[k]||0)+'px;font-size:11px;display:flex;align-items:center;justify-content:center">radio '+k+'</div>').join("")+'</div>';}
+
+/* ---------- Comprobaciones ---------- */
+function comprobar(id,o){
+  const L=[],c=(desc,ok,obt)=>L.push({desc,ok:!!ok,obt:obt||""});
+  if(id==="nombres"){PALETA.forEach(p=>c(p.hex+" → --color-"+p.k,o.nombres[p.hex]===p.k,o.nombres[p.hex]?"has elegido --color-"+o.nombres[p.hex]:"sin nombre"));}
+  if(id==="espacios"){const v=ESP.map(([k])=>+o.esp[k]);
+    c("Los cinco espaciados tienen valor",v.every(x=>x>0),v.join(", "));
+    c("Todos son múltiplos de 4 px",v.every(x=>x>0&&x%4===0),v.filter(x=>x%4).join(", "));
+    c("Crecen de uno a otro",v.every((x,i)=>i===0||x>v[i-1]),v.join(" < "));
+    c("El espaciado medio es de 16 px",v[2]===16,v[2]+" px");
+    const rs=+o.radio.sm, rm=+o.radio.md; c("Radio pequeño entre 4 y 8 px",rs>=4&&rs<=8,rs+" px"); c("Radio medio mayor que el pequeño y de 16 px como mucho",rm>rs&&rm<=16,rm+" px");}
+  if(id==="boton"){const b=o.boton, todos=["pFondo","pTexto","hFondo","hTexto","sFondo","sTexto","sBorde","foco"];
+    const sin=todos.filter(k=>!b[k]); c("Todos los colores están elegidos",!sin.length,sin.length+" sin elegir");
+    if(!sin.length){const ct=fondoTarjeta(o), cp=fondoPagina(o);
+      const r1=contraste(H(b.pTexto),H(b.pFondo)); c("Principal en reposo: "+fmt(r1)+" (mínimo 4,5:1)",r1>=4.5);
+      const r2=contraste(H(b.hTexto),H(b.hFondo)); c("Principal en hover: "+fmt(r2)+" (mínimo 4,5:1)",r2>=4.5);
+      c("El hover se distingue del reposo",b.hFondo!==b.pFondo||b.hTexto!==b.pTexto,"");
+      const r3=contraste(H(b.sTexto),H(b.sFondo)); c("Secundario: texto "+fmt(r3)+" (mínimo 4,5:1)",r3>=4.5);
+      const r4=contraste(H(b.sBorde),ct); c("Secundario: borde sobre la tarjeta "+fmt(r4)+" (mínimo 3:1)",r4>=3);
+      c("Las dos variantes se distinguen (distinto fondo)",b.sFondo!==b.pFondo,"");
+      const r5=contraste(H(b.foco),ct), r6=contraste(H(b.foco),cp); c("Foco sobre la tarjeta "+fmt(r5)+" (mínimo 3:1)",r5>=3); c("Foco sobre el fondo de la página "+fmt(r6)+" (mínimo 3:1)",r6>=3);}
+    const op=+b.opac; c("Desactivado con opacidad entre 0,4 y 0,6",op>=0.4&&op<=0.6,String(op).replace(".",","));}
+  if(id==="plantillas"){const P=o.plant, has=(k,cmp)=>!!P[k][cmp];
+    PLANTILLAS.forEach(([k,n])=>c(n+": cabecera con menú y pie",has(k,"Cabecera con menú")&&has(k,"Pie"),""));
+    c("Portada: imagen principal, destacados y accesos a las categorías",["Imagen principal (hero)","Eventos destacados","Accesos a las categorías"].every(x=>has("portada",x)),"");
+    c("Catálogo: barra de filtros, rejilla de tarjetas y migas de pan",["Barra de filtros","Rejilla de tarjetas","Migas de pan"].every(x=>has("catalogo",x)),"");
+    c("Ficha: galería, datos prácticos, botón de compra y migas de pan",["Galería de fotos","Datos prácticos (fecha, lugar, precio)","Botón «Comprar entradas»","Migas de pan"].every(x=>has("ficha",x)),"");
+    c("La compra se hace desde la ficha, no desde la portada ni el catálogo",!has("portada","Botón «Comprar entradas»")&&!has("catalogo","Botón «Comprar entradas»"),"");}
+  if(id==="paginas"){const ps=paginas(o), t=n=>{const p=ps.find(q=>sinTildes(q.nombre)===sinTildes(n)); return p?o.pags[p.nombre]:undefined;};
+    const sin=ps.filter(p=>!o.pags[p.nombre]); c("Todas las páginas tienen plantilla",!sin.length,sin.map(p=>p.nombre).join(", "));
+    c("Inicio usa la portada",t("Inicio")==="Portada",t("Inicio")||"sin plantilla");
+    c("Ficha del evento usa la plantilla de ficha",t("Ficha del evento")==="Ficha del evento",t("Ficha del evento")||"sin plantilla");
+    c("Compra de entradas usa un formulario",t("Compra de entradas")==="Formulario",t("Compra de entradas")||"sin plantilla");
+    c("Al menos una página usa el catálogo",ps.some(p=>o.pags[p.nombre]==="Catálogo"),"");
+    const port=ps.filter(p=>o.pags[p.nombre]==="Portada"&&sinTildes(p.nombre)!=="inicio"); c("Solo Inicio usa la portada",!port.length,port.map(p=>p.nombre).join(", "));}
+  return L;
+}
+
+/* ---------- Guía de estilo descargable ---------- */
+function guiaHTML(o){
+  const r=roles(o), E=escala(o), a=o.proyecto.a0101.arquetipo||{}, b=o.boton, e=s=>esc(s);
+  const usos={}; Object.entries(r).forEach(([rol,k])=>{if(k)(usos[k]=usos[k]||[]).push(rol);});
+  const ROL_N={pagina:"fondo de la página",textoPagina:"títulos de sección",cabecera:"cabecera",textoCabecera:"logotipo y menú",hero:"franja de presentación",textoHero:"título de la presentación",superficie:"tarjetas",textoTarjeta:"texto de las tarjetas",boton:"botón principal",textoBoton:"texto del botón",etiqueta:"etiquetas",textoEtiqueta:"texto de las etiquetas",detalle:"bordes y detalles"};
+  const niv=[["h1","Título principal"],["h2","Subtítulo"],["h3","Título de tarjeta"],["p","Texto"],["small","Texto secundario"],["btn","Botones y etiquetas"]];
+  return '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Guía de estilo de FestWeb · '+e(o.alumno)+'</title>'+
+  '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">'+
+  '<style>'+tokensCSS(o)+'\nbody{margin:0;font-family:\"Poppins\",Arial,sans-serif;color:var(--color-texto);background:var(--color-fondo);line-height:1.5}main{max-width:60rem;margin:0 auto;padding:var(--espacio-xl,2rem) var(--espacio-md,1rem)}section{background:#fff;border-radius:var(--radio-md,12px);padding:var(--espacio-lg,1.5rem);margin-bottom:var(--espacio-lg,1.5rem)}h1{margin-top:0}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--color-fondo);padding:6px;text-align:left;vertical-align:top}td code{white-space:nowrap}.sw{display:inline-block;width:3rem;height:2rem;border-radius:var(--radio-sm,6px);border:1px solid #888;vertical-align:middle}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:var(--espacio-md,1rem)}'+cssBoton(o,"body")+'</style></head><body><main>'+
+  '<h1>Guía de estilo de FestWeb</h1><p>Autoría: '+e(o.alumno)+' · '+ahora()+' · Pensada para '+e(a.nombre||"")+' ('+e(a.edad||"")+' años, '+e((a.dispositivo||"").toLowerCase())+').</p>'+
+  '<section><h2>1. Color</h2><table><tr><th>Muestra</th><th>Token</th><th>Uso en FestWeb</th></tr>'+PALETA.map(p=>'<tr><td><span class="sw" style="background:'+p.hex+'"></span> <code>'+p.hex+'</code></td><td><code>--color-'+p.k+'</code></td><td>'+((usos[p.k]||[]).map(x=>ROL_N[x]).join(", ")||"—")+'</td></tr>').join("")+'</table>'+
+  '<h3>Combinaciones de texto aprobadas</h3><ul>'+[["textoPagina","pagina"],["textoCabecera","cabecera"],["textoHero","hero"],["textoTarjeta","superficie"],["textoBoton","boton"],["textoEtiqueta","etiqueta"]].filter(([x,y])=>r[x]&&r[y]).map(([x,y])=>'<li>'+COL(r[x]).n+' sobre '+COL(r[y]).n.toLowerCase()+': <b>'+fmt(contraste(COL(r[x]).hex,COL(r[y]).hex))+'</b> ('+ROL_N[x]+(contraste(COL(r[x]).hex,COL(r[y]).hex)<4.5?'; solo texto grande y en negrita':'')+')</li>').join("")+'</ul></section>'+
+  '<section><h2>2. Tipografía</h2><p>Familia: <b>Poppins</b> para toda la interfaz.</p><table><tr><th>Nivel</th><th>Ejemplo</th><th>Tamaño · peso · interlineado</th></tr>'+niv.map(([k,n])=>{const v=E[k]||{}; return '<tr><td>'+n+'</td><td style="font-size:'+(v.s||16)+'px;font-weight:'+(v.w||400)+';line-height:'+(v.l||1.4)+'">Festival Mediterráneo</td><td>'+(v.s||"-")+' px · '+(v.w||"-")+' · '+(v.l||"-")+'</td></tr>';}).join("")+'</table></section>'+
+  '<section><h2>3. Espaciado y bordes</h2><p>'+ESP.map(([k])=>'<code>--espacio-'+k+'</code>: '+(o.esp[k]||"-")+' px').join(" · ")+'</p><p><code>--radio-sm</code>: '+(o.radio.sm||"-")+' px · <code>--radio-md</code>: '+(o.radio.md||"-")+' px</p></section>'+
+  '<section><h2>4. Botón</h2><p><button class="bt bt-p">Comprar entradas</button> <button class="bt bt-s">Ver programa</button> <button class="bt bt-p" disabled>Agotado</button></p><ul><li><b>Principal:</b> la acción más importante. Uno por bloque.</li><li><b>Secundario:</b> acciones de apoyo, con borde.</li><li><b>Hover:</b> fondo <code>--color-'+(b.hFondo||"-")+'</code> y texto <code>--color-'+(b.hTexto||"-")+'</code>.</li><li><b>Foco:</b> contorno de 3 px en <code>--color-'+(b.foco||"-")+'</code>. Prueba con la tecla Tab.</li><li><b>Desactivado:</b> opacidad '+e(String(b.opac).replace(".",","))+'.</li></ul></section>'+
+  '<section><h2>5. Plantillas</h2><div class="grid">'+PLANTILLAS.map(([k,n,obj])=>'<div><h3>'+n+'</h3><p><i>'+obj+'</i></p><ol>'+COMP.filter(cmp=>o.plant[k][cmp]).map(cmp=>'<li>'+e(cmp)+'</li>').join("")+'</ol></div>').join("")+'</div>'+
+  '<h3>Páginas</h3><table><tr><th>Página</th><th>Plantilla</th></tr>'+paginas(o).map(p=>'<tr><td>'+e(p.nombre)+'</td><td>'+e(o.pags[p.nombre]||"-")+'</td></tr>').join("")+'</table></section>'+
+  '<section><h2>6. Normas de uso</h2><ul><li>✅ Un solo botón principal en cada bloque o formulario.</li><li>✅ El texto, solo en las combinaciones aprobadas de la sección 1.</li><li>✅ Separaciones con los tokens de espaciado; nunca valores al azar.</li><li>❌ No quitar el contorno de foco.</li><li>❌ No usar el color como única pista: acompáñalo de texto o de un icono.</li></ul></section>'+
+  '</main></body></html>';
+}
+function htmlGuia(o){
+  const hechos=retosOblig().filter(r=>estado(o,r.id).ok).length, total=retosOblig().length, base=nombreBase(o.alumno);
+  return '<div class="panel-cadena"><h2>Resultado de la unidad</h2><dl class="resumen"><dt>Retos superados</dt><dd>'+hechos+' de '+total+(hechos<total?' · <span style="color:var(--ko)">la guía saldrá incompleta</span>':'')+'</dd></dl>'+
+    '<p style="margin:6px 0 4px;font-weight:600">tokens.css</p><pre class="arbol" style="max-height:260px">'+esc(tokensCSS(o))+'</pre></div>'+
+    campoAlumno(o,"inAlumnoJ")+'<div class="acc" style="margin-top:8px"><button class="btn pri" data-act="guia"'+(base?"":" disabled")+'>Descargar la guía de estilo (.html)</button> <button class="btn" data-act="tokens">Descargar tokens.css</button> <button class="btn" id="btnJson" data-act="json"'+(base?"":" disabled")+'>Descargar el archivo del proyecto</button></div><div id="nomJson" hidden></div><div id="fbJson"></div>'+
+    '<p class="nota" style="margin-top:10px">Abre la guía en el navegador y comprueba que los botones responden al ratón y al tabulador. Guarda <code>tokens.css</code>: en la UP02 lo usarás como base de tu hoja de estilos.</p>';
+}
+
+/* ---------- Informe ---------- */
+function informeReto(r,o,t){
+  if(r.id==="espacios"){t("Espaciado: "+ESP.map(([k])=>k+" "+(o.esp[k]||"-")+" px").join(" · ")); t("Radios: sm "+(o.radio.sm||"-")+" px · md "+(o.radio.md||"-")+" px");}
+  if(r.id==="boton"){const b=o.boton,n=k=>b[k]?COL(b[k]).n:"-"; t("Principal: "+n("pFondo")+" / "+n("pTexto")+" · hover "+n("hFondo")+" / "+n("hTexto")); t("Secundario: "+n("sFondo")+" / "+n("sTexto")+" · borde "+n("sBorde")); t("Foco: "+n("foco")+" · desactivado: opacidad "+b.opac);}
+  if(r.id==="plantillas")PLANTILLAS.forEach(([k,n])=>t(n+": "+(COMP.filter(c=>o.plant[k][c]).join(", ")||"-")));
+  if(r.id==="paginas")paginas(o).forEach(p=>t(p.nombre+" -> "+(o.pags[p.nombre]||"-"),8));
+}
+function parteProyecto(o){return {a0103:{tokens:tokensCSS(o),espacios:o.esp,radios:o.radio,boton:o.boton,plantillas:o.plant,paginas:o.pags,completo:retosOblig().every(r=>estado(o,r.id).ok)}};}
+
+/* ---------- Acciones ---------- */
+function refrescar(){const o=cargar(); const v=$("vistaBoton"); if(v)v.innerHTML=vistaBoton(o); const s=$("vistaEsp"); if(s)s.innerHTML=vistaEsp(o); const p=$("vistaPl"); if(p)p.innerHTML=PLANTILLAS.map(x=>wire(o,x[0])).join("");}
+function alEscribir(t){const d=t.dataset; if(!d)return;
+  if(d.esp){const v=t.value; upd(o=>{o.esp[d.esp]=v;}); refrescar(); return;}
+  if(d.radio){const v=t.value; upd(o=>{o.radio[d.radio]=v;}); refrescar(); return;}
+  if(d.opac){const v=t.value; upd(o=>{o.boton.opac=v;}); refrescar(); return;}}
+function alCambiar(t){const d=t.dataset; if(!d)return;
+  if(d.nom){const v=t.value; upd(o=>{o.nombres[d.nom]=v;}); return;}
+  if(d.bt){const v=t.value; upd(o=>{o.boton[d.bt]=v;}); refrescar(); return;}
+  if(d.pl){const ch=t.checked; upd(o=>{o.plant[d.pl][d.c]=ch;}); refrescar(); return;}
+  if(d.pg!==undefined){const v=t.value; upd(o=>{o.pags[d.pg]=v;}); return;}}
+function alPulsar(b){const d=b.dataset, o=cargar(), base=nombreBase(o.alumno);
+  if(d.act==="guia"&&base){bajar(new Blob([guiaHTML(o)],{type:"text/html"}),"guia-de-estilo-festweb_"+base+".html"); $("fbJson").innerHTML='<div class="fb ok">Guía descargada. Ábrela con doble clic.</div>'; return;}
+  if(d.act==="tokens"){bajar(new Blob([tokensCSS(o)+"\n"],{type:"text/css"}),"tokens.css"); return;}
+  if(d.act==="json"){const f=exportarProyecto(); if(f)$("fbJson").innerHTML='<div class="fb ok">Descargado como <code>'+esc(f)+'</code>.</div>'; return;}}
+
+/* ---------- Arranque ---------- */
+pestana=listo(cargar())?"tokens":"partida";
+if(!stoOk)$("avisoSto").hidden=false;
+pintar();
+window.__lab={cargar,guardar,comprobar,tokensCSS,guiaHTML,parteProyecto,vacio,DEFECTO,contraste};
+
+</script>
+</body>
+</html>

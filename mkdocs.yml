@@ -61,43 +61,55 @@ nav:
   - Inicio: index.md
   - UP01:
       - Relación Curricular: up01/01-index.md
-      - 1. La comunicación como medio de comunicación: up01/02-la-interfaz-como-medio-de-comunicacion.md
-      - 2. Componentes básicos de una interfaz Web: up01/03-componentes-basicos-de-una-interfaz-web.md
-      - 3. Diseño centrado en el usuario y definición de objeto: up01/04-diseno-centrado-en-el-usuario-y-definicion-de-objeto.md
-      - 4. Design thinking: up01/05-design-thinking.md
-      - 5. Arquitectura de la información: up01/06-arquitectura-de-la-informacion.md
-      - 6. Card Sorting e inventario de contenidos: up01/07-card-sorting-e-inventario-de-contenidos.md
-      - 7. El diagrama jerárquico: up01/08-el-diagrama-jerarquico.md
-      - 8. Mapa de navegación: up01/09-mapa-navegacion.md
-      - 9. Fundamentos del diseño visual aplicado a interfaces Web: up01/10-fundamentos-del-diseno-visual-aplicado-a-interfaces-web.md
-      - 10. Color y tipografía para interfaces Web: up01/11-color-y-tipografia-para-interfaces-web.md
-      - 11. Wireframes, prototipos y herramientas de diseño : up01/12-wireframes-prototipos-herramientas-de-diseno.md
-      - 12. Guías de estilo, plantillas y componentes reutilizables: up01/13-guias-de-estilo-plantillas-y-componentes-reutilizables.md
+      - "Sesión 1 · La interfaz web":
+          - 1. La interfaz web: up01/02-la-interfaz-web.md
+          - 2. Estructura y componentes de una interfaz: up01/03-estructura-y-componentes.md
+      - "Sesión 2 · El usuario y la información":
+          - 3. Diseño centrado en el usuario: up01/04-diseno-centrado-en-el-usuario.md
+          - 4. Arquitectura de la información: up01/05-arquitectura-de-la-informacion.md
+          - 5. Diagrama jerárquico y mapa de navegación: up01/06-diagrama-jerarquico-y-mapa-de-navegacion.md
+          - A01.01 Usuarios y arquitectura: up01/a01-01-usuarios-y-arquitectura.md
+      - "Sesión 3 · Diseño visual":
+          - 6. Fundamentos del diseño visual: up01/07-fundamentos-del-diseno-visual.md
+          - 7. Color y tipografía: up01/08-color-y-tipografia.md
+          - A01.02 Color y tipografía: up01/a01-02-color-y-tipografia.md
+      - "Sesión 4 · Prototipado y guía de estilo":
+          - 8. Wireframes y prototipos: up01/09-wireframes-y-prototipos.md
+          - 9. Guía de estilo, plantillas y componentes: up01/10-guia-de-estilo-plantillas-y-componentes.md
+          - A01.03 Guía de estilo y plantillas: up01/a01-03-guia-de-estilo-y-plantillas.md
   - UP02:
       - Relación Curricular: up02/01-index.md
-      - 1. Introducción a CSS: up02/02-introduccion-a-css.md
-      - 2. Incorporación y organización de estilos: up02/03-incorporacion-y-organizacion.md
-      - 3. Selectores CSS: up02/04-selectores-css.md
-      - 4. Cascada, herencia y especificidad: up02/05-cascada-herencia-especificidad.md
-      - A02.01 Laboratorio CSS (Simplificada): up02/a02-01-laboratorio-css.md
-      - 5. Unidades, color y tipografía: up02/06-unidades-color-tipografia.md
-      - 6. Modelo de caja: up02/07-modelo-de-caja.md
-      - 7. Componentes reutilizables: up02/08-componentes-reutilizables.md
-      - A02.02 De la guía de estilo al componente (Simplificada): up02/a02-02-de-la-guia-de-estilo-al-componente.md
-      - 8. Inspección y validación: up02/09-inspeccion-y-validacion.md
-      - A02.03 Sistema de estilo y control de calidad: up02/a02-03-sistema-de-estilos-y-control-de-calidad.md
+      - "Sesión 1 · Primeros pasos con CSS":
+          - 1. Introducción a CSS: up02/02-introduccion-a-css.md
+          - 2. Incorporación y organización de estilos: up02/03-incorporacion-y-organizacion.md
+      - "Sesión 2 · Seleccionar y resolver conflictos":
+          - 3. Selectores CSS: up02/04-selectores-css.md
+          - 4. Cascada, herencia y especificidad: up02/05-cascada-herencia-especificidad.md
+          - A02.01 Laboratorio CSS (Simplificada): up02/a02-01-laboratorio-css.md
+      - "Sesión 3 · De la guía de estilo al componente":
+          - 5. Unidades, color y tipografía: up02/06-unidades-color-tipografia.md
+          - 6. Modelo de caja: up02/07-modelo-de-caja.md
+          - 7. Componentes reutilizables: up02/08-componentes-reutilizables.md
+          - A02.02 De la guía de estilo al componente (Simplificada): up02/a02-02-de-la-guia-de-estilo-al-componente.md
+      - "Sesión 4 · Control de calidad":
+          - 8. Inspección y validación: up02/09-inspeccion-y-validacion.md
+          - A02.03 Sistema de estilo y control de calidad: up02/a02-03-sistema-de-estilos-y-control-de-calidad.md
   - UP03:
       - Relación Curricular: up03/01-index.md
-      - Fundamentos del diseño responsive: up03/02-diseno-responsive.md 
-      - Unidades, contenedores y recursos adaptables: up03/03-unidades-recursos-adaptables.md
-      - Composición con Flexbox: up03/04-flexbox.md
-      - Composición bidemensional con CSS Grid: up03/05-css-grid.md
-      - A03.01. De la interfaz rígida a la composición flexible: up03/06-actividad-a0301.md
-      - Mobile first, media queries y comprobación responsive: up03/07-mobile-first-media-queries.md
-      - A03.02. FestWeb mobile first: up03/08-actividad-a0302.md
-      - Desarrollo responsive con Bootstrap: up03/09-bootstrap.md
-      - Organización y compilación de estilos con Sass: up03/10-sass.md
-      - A03.03. Bootstrap y Sass en FestWeb: up03/11-actividad-a0303.md
+      - "Sesión 1 · De la interfaz rígida a la fluida":
+          - 1. Fundamentos del diseño responsive: up03/02-diseno-responsive.md
+          - 2. Contenedores, recursos y textos adaptables: up03/03-unidades-recursos-adaptables.md
+      - "Sesión 2 · Composición con Flexbox y Grid":
+          - 3. Composición con Flexbox: up03/04-flexbox.md
+          - 4. Composición con CSS Grid: up03/05-css-grid.md
+          - A03.01 De la interfaz rígida a la composición flexible: up03/06-actividad-a0301.md
+      - "Sesión 3 · Mobile first":
+          - 5. Mobile first, media queries y comprobación: up03/07-mobile-first-media-queries.md
+          - A03.02 FestWeb mobile first: up03/08-actividad-a0302.md
+      - "Sesión 4 · Frameworks y preprocesadores":
+          - 6. Bootstrap: up03/09-bootstrap.md
+          - 7. Sass y organización de estilos: up03/10-sass.md
+          - A03.03 FestWeb con Bootstrap y Sass: up03/11-actividad-a0303.md
   - UP04:
       - Relación Curricular: up04/01-index.md
       - "Sesión 1 · Imagen y legalidad":
