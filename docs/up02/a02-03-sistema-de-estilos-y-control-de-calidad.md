@@ -25,7 +25,7 @@ Continuaremos trabajando sobre el proyecto de la actividad A02.02.
 Necesitarás:
 
 - El documento `componentes.html`.
-- La hoja de estilos `styles.css`.
+- La hoja de estilos `estilos.css`.
 - Un navegador con herramientas de desarrollo.
 - Un archivo denominado `control-calidad.md`.
 
@@ -58,7 +58,7 @@ Completarás la tabla a medida que realicemos las comprobaciones.
 
 1. Abre las herramientas de desarrollo del navegador.
 2. Selecciona la pestaña **Elementos** o **Inspector**.
-3. Localiza dentro de `<head>` el elemento `<link>` que conecta el documento con `styles.css`.
+3. Localiza dentro de `<head>` el elemento `<link>` que conecta el documento con `estilos.css`.
 4. Modifica temporalmente una letra del nombre o de la ruta del archivo.
 5. Actualiza la página y observa qué ocurre.
 6. Consulta la pestaña **Red** para comprobar que el navegador no encuentra el archivo.
@@ -72,7 +72,7 @@ Anota en `control-calidad.md`:
 
 ### 4.2. Localizar un selector que no coincide
 
-Selecciona en `styles.css` una regla correspondiente a un botón, una etiqueta o una tarjeta.
+Selecciona en `estilos.css` una regla correspondiente a un botón, una etiqueta o una tarjeta.
 
 Modifica temporalmente el nombre de la clase en el selector. Por ejemplo:
 
@@ -102,7 +102,7 @@ Corrige el selector y registra la solución.
 
 ### 4.3. Interpretar una declaración sobrescrita
 
-Añade temporalmente al final de `styles.css` una nueva regla que modifique una propiedad ya definida:
+Añade temporalmente al final de `estilos.css` una nueva regla que modifique una propiedad ya definida:
 
 ```css
 .boton--principal {
@@ -132,7 +132,7 @@ Identifica los valores correspondientes a:
 
 Modifica temporalmente el `padding` desde el inspector y observa cómo cambia la tarjeta.
 
-> Los cambios realizados directamente desde las herramientas de desarrollo desaparecen al actualizar la página. Para conservarlos deben incorporarse a `styles.css`.
+> Los cambios realizados directamente desde las herramientas de desarrollo desaparecen al actualizar la página. Para conservarlos deben incorporarse a `estilos.css`.
 
 Anota qué propiedad has modificado y qué efecto ha producido.
 
@@ -162,7 +162,7 @@ Registra el problema y su solución en el documento de control de calidad.
 
 ### 4.6. Validar la hoja de estilos
 
-Utiliza el validador CSS indicado por el docente para comprobar `styles.css`.
+Utiliza el validador CSS indicado por el docente para comprobar `estilos.css`.
 
 1. Copia el contenido de la hoja de estilos.
 2. Ejecuta la validación.
@@ -192,7 +192,7 @@ Utiliza las herramientas de desarrollo para:
 
 Antes de terminar, comprueba que:
 
-- `componentes.html` carga correctamente `styles.css`.
+- `componentes.html` carga correctamente `estilos.css`.
 - Los botones, etiquetas y tarjetas conservan su apariencia.
 - No quedan reglas de prueba añadidas durante la actividad.
 - Las clases HTML coinciden con los selectores CSS.

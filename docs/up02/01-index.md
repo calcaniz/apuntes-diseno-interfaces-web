@@ -1,86 +1,80 @@
 ---
-title: CSS, selectores y estilos homogéneos
+title: UP02. CSS, selectores y estilos homogéneos
 ---
 
-En la unidad anterior definimos la estructura, la identidad visual y los componentes principales de **FestWeb**. Decidimos qué colores, tipografías y espaciados debía utilizar la interfaz y representamos su apariencia mediante wireframes y prototipos.
+# UP02. CSS, selectores y estilos homogéneos
 
-Sin embargo, una guía de estilo no modifica por sí misma una página web. Para trasladar esas decisiones al navegador necesitamos un lenguaje capaz de controlar la presentación de los documentos HTML.
+En la UP01 diseñamos FestWeb: decidimos su estructura, su paleta de colores, su tipografía y sus componentes, y lo dibujamos en wireframes y prototipos. Pero una guía de estilo es un documento: el navegador no puede leerla. Para que esas decisiones aparezcan en la pantalla necesitamos un lenguaje que el navegador entienda.
 
-Ese lenguaje es **CSS**.
-
-CSS permite definir el color, la tipografía, las dimensiones, los espacios, los bordes y la disposición visual de los elementos de una página. También permite reutilizar las mismas reglas en diferentes pantallas y mantener una apariencia coherente en todo el sitio web.
+Ese lenguaje es **CSS**. Con él controlaremos los colores, las tipografías, los tamaños y los espacios de cada elemento. Y, sobre todo, aprenderemos a escribir las reglas **una sola vez** para que todas las páginas de FestWeb compartan la misma apariencia.
 
 > **Pregunta de partida:**  
-> ¿Cómo podemos transformar la guía de estilo de FestWeb en un sistema de reglas que el navegador pueda aplicar de forma coherente a todas sus páginas?
+> ¿Cómo convertimos la guía de estilo de FestWeb en reglas que el navegador aplique igual en todas sus páginas?
 
 ## ¿Qué aprenderemos?
 
 A lo largo de esta unidad aprenderemos a:
 
-- Comprender la función de CSS dentro de una aplicación web.
-- Incorporar estilos en línea, internos y externos.
-- Seleccionar elementos HTML mediante diferentes tipos de selectores.
-- Comprender cómo funcionan la cascada, la herencia y la especificidad.
+- Explicar la función de CSS y cómo lo usa el navegador para dibujar una página.
+- Incorporar estilos en línea, en una hoja interna y en una hoja externa.
+- Seleccionar elementos con selectores, combinadores, pseudoclases y pseudoelementos.
+- Resolver conflictos entre reglas con la cascada, la herencia y la especificidad.
 - Aplicar unidades, colores y propiedades tipográficas.
-- Controlar las dimensiones y los espacios mediante el modelo de caja.
-- Crear clases y componentes visuales reutilizables.
-- Organizar colores, tipografías y espaciados mediante propiedades personalizadas.
-- Inspeccionar los estilos aplicados por el navegador.
-- Detectar errores y validar una hoja de estilos.
+- Controlar el tamaño y los espacios de cada elemento con el modelo de caja.
+- Crear componentes reutilizables y guardar la guía de estilo en propiedades personalizadas.
+- Inspeccionar los estilos con el navegador y validar una hoja de estilos.
+
+!!! info "Idea clave"
+
+    En una web bien construida no se da estilo a los elementos uno a uno: se escriben **reglas reutilizables** que convierten cada decisión de la guía de estilo en código. Si una decisión cambia, se cambia en un solo sitio.
 
 !!! salto-pagina-pdf ""
 
-## De una decisión visual a una regla CSS
+## Resultado de aprendizaje
 
-En la guía de estilo de FestWeb establecimos decisiones como estas:
+**RA02. Crea interfaces web homogéneas definiendo y aplicando estilos.**
 
-- El azul cian `#50C9E9` será el color principal.
-- El azul `#3B82E6` se utilizará como color secundario.
-- El color `#C6D8FF` se utilizará en fondos y superficies.
-- El color `#213FC2` se utilizará para el texto.
-- El color `#A3A313` permitirá destacar determinados elementos.
-- El color `#E8B718` se utilizará para advertencias.
-- Los títulos utilizarán una tipografía con mayor tamaño y peso.
-- Las tarjetas tendrán espacios interiores regulares.
-- Los botones cambiarán de apariencia cuando el usuario interactúe con ellos.
-- Todos los componentes mantendrán una separación coherente.
+En esta unidad se trabajarán los siguientes criterios de evaluación:
 
-CSS permite convertir cada una de estas decisiones en una regla que el navegador puede interpretar.
-
-Por ejemplo:
-
-```css
-.button {
-  padding: 0.75rem 1rem;
-  color: #213FC2;
-  background-color: #C6D8FF;
-  border: 2px solid #50C9E9;
-  border-radius: 0.5rem;
-  font-weight: 600;
-}
-```
-
-Esta regla no describe un botón concreto, sino la apariencia que podrán reutilizar todos los elementos que pertenezcan a la clase `.button`.
-
-El objetivo de la unidad no será modificar elementos de forma aislada, sino construir un **sistema de estilos coherente y reutilizable**.
-
-!!! salto-pagina-pdf ""
-
-## Recorrido de la unidad
-
-| Apartado { .table-full-container .table-cl-secundario .table-bg-principal } | Contenido { .table-cl-secundario .table-bg-principal } |
+| Criterio { .table-full-container .table-cl-secundario .table-bg-principal } | Descripción { .table-cl-secundario .table-bg-principal } |
 |---|---|
-| [1. Introducción a CSS](02-introduccion-a-css.md) | Función de CSS, proceso de representación y anatomía de una regla. |
-| [2. Incorporación y organización](03-incorporacion-y-organizacion.md) | Estilos en línea, hojas internas, hojas externas y buenas prácticas. |
-| [3. Selectores CSS](04-selectores-css.md) | Selectores, combinadores, pseudoclases y pseudoelementos. |
-| [4. Cascada, herencia y especificidad](05-cascada-herencia-especificidad.md) | Resolución de conflictos entre reglas CSS. |
-| [5. Unidades, color y tipografía](06-unidades-color-tipografia.md) | Dimensiones, paleta cromática, fuentes y jerarquía visual. |
-| [6. Modelo de caja](07-modelo-de-caja.md) | Contenido, relleno, borde, margen y representación de elementos. |
-| [7. Componentes reutilizables](08-componentes-reutilizables.md) | Clases, BEM, propiedades personalizadas y redefinición de estilos. |
-| [8. Inspección y validación](09-inspeccion-y-validacion.md) | Herramientas del navegador, depuración y validación CSS. |
+| **CE02-a** | Se han reconocido las posibilidades de modificar las etiquetas HTML. |
+| **CE02-b** | Se han definido estilos de forma directa. |
+| **CE02-c** | Se han definido y asociado estilos globales en hojas externas. |
+| **CE02-d** | Se han definido hojas de estilos alternativas. |
+| **CE02-e** | Se han redefinido estilos. |
+| **CE02-f** | Se han identificado las distintas propiedades de cada elemento. |
+| **CE02-g** | Se han creado clases de estilos. |
+| **CE02-h** | Se han utilizado herramientas de validación de hojas de estilos. |
 
+Los criterios CE02-i y CE02-j, del mismo resultado de aprendizaje, se trabajan en la UP03.
 
-> **Diseñar una interfaz no consiste en aplicar estilos elemento a elemento, sino en construir reglas que puedan reutilizarse de forma coherente.**
+## Punto de partida
 
+Para comenzar esta unidad deberás recordar:
+
+- La guía de estilo de FestWeb: paleta, tipografía, espaciados y componentes (UP01, apartados 7 y 9).
+- La estructura de un documento HTML y sus etiquetas semánticas.
+- Cómo abrir las herramientas de desarrollo del navegador (`F12`).
+
+## Organización de la unidad
+
+La unidad tiene una duración de **20 horas** y se trabaja en **cuatro sesiones**. Cada sesión empieza con sus objetivos y termina con un resumen y una autoevaluación. Tres de ellas acaban con una actividad práctica.
+
+| Sesión { .table-full-container .table-cl-secundario .table-bg-principal } | Apartados { .table-cl-secundario .table-bg-principal } | Actividad { .table-cl-secundario .table-bg-principal } | Criterios { .table-cl-secundario .table-bg-principal } |
+|---|---|---|---|
+| **S1. Primeros pasos con CSS** | 1. Introducción a CSS · 2. Incorporación y organización de estilos | — | CE02-a, CE02-b, CE02-c, CE02-d |
+| **S2. Seleccionar y resolver conflictos** | 3. Selectores CSS · 4. Cascada, herencia y especificidad | A02.01. Laboratorio CSS | CE02-a, CE02-e, CE02-g |
+| **S3. De la guía de estilo al componente** | 5. Unidades, color y tipografía · 6. Modelo de caja · 7. Componentes reutilizables | A02.02. De la guía de estilo al componente | CE02-e, CE02-f, CE02-g |
+| **S4. Control de calidad** | 8. Inspección y validación | A02.03. Sistema de estilos y control de calidad | CE02-h |
+
+!!! tip "Cómo trabajar cada sesión"
+
+    1. Lee los objetivos de la sesión.
+    2. Estudia los apartados en orden. Escribe y prueba los ejemplos de código: el CSS se aprende escribiéndolo.
+    3. Haz los recuadros **Práctica guiada** con el ordenador delante: son cortos y preparan la actividad de la sesión.
+    4. Repasa el resumen y responde la autoevaluación **antes** de abrir las soluciones. Si fallas una pregunta, vuelve al apartado indicado.
+
+Necesitarás [Visual Studio Code](https://code.visualstudio.com/), un navegador actual y el [validador CSS del W3C](https://jigsaw.w3.org/css-validator/). Todo es gratuito.
 
 !!! salto-pagina-pdf ""

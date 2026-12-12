@@ -356,14 +356,14 @@ Añade a `estilos.css`:
 
 ```css
 .boton--principal {
-  background-color: var(--color-principal);
+  background-color: var(--color-texto);
   border-color: var(--color-texto);
-  color: var(--color-texto);
+  color: var(--color-superficie);
 }
 
 .boton--secundario {
   background-color: var(--color-superficie);
-  border-color: var(--color-secundario);
+  border-color: var(--color-texto);
   color: var(--color-texto);
 }
 
@@ -376,12 +376,13 @@ Añade a `estilos.css`:
 
 ```css
 .boton:hover:not(:disabled) {
-  background-color: var(--color-secundario);
-  color: var(--color-superficie);
+  background-color: var(--color-fondo);
+  border-color: var(--color-texto);
+  color: var(--color-texto);
 }
 
 .boton:focus-visible {
-  outline: 3px solid var(--color-advertencia);
+  outline: 3px solid var(--color-texto);
   outline-offset: 3px;
 }
 
@@ -428,6 +429,7 @@ Define la clase base:
 .etiqueta {
   display: inline-block;
   padding: var(--espacio-xs) var(--espacio-sm);
+  border: 2px solid transparent;
   border-radius: var(--radio-sm);
   font-size: 0.75rem;
   font-weight: 700;
@@ -440,18 +442,19 @@ Añade las variantes:
 
 ```css
 .etiqueta--musica {
-  background-color: var(--color-principal);
+  background-color: var(--color-fondo);
   color: var(--color-texto);
 }
 
 .etiqueta--deporte {
-  background-color: var(--color-secundario);
+  background-color: var(--color-texto);
   color: var(--color-superficie);
 }
 
 .etiqueta--cultura {
-  background-color: var(--color-acento);
-  color: var(--color-superficie);
+  background-color: var(--color-superficie);
+  border-color: var(--color-acento);
+  color: var(--color-texto);
 }
 ```
 
@@ -544,7 +547,6 @@ Añade a `estilos.css`:
     0
     0
     var(--espacio-sm);
-  color: var(--color-secundario);
   font-size: 0.875rem;
 }
 

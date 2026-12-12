@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 360" width="700" height="360" role="img" aria-label="Modelo de caja: el contenido en el centro, rodeado de dentro hacia fuera por el relleno (padding), el borde (border) y el margen (margin)">
+<title>Modelo de caja: el contenido en el centro, rodeado de dentro hacia fuera por el relleno (padding), el borde (border) y el margen (margin)</title>
+<rect x="0" y="0" width="700" height="360" rx="12" fill="#FDF0E3"/>
+<rect x="40" y="30" width="620" height="300" rx="6" fill="#FFFFFF" fill-opacity="0.55" stroke="#B45309" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="58" y="56" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#B45309">Margen · margin</text>
+<text x="642" y="56" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#B45309" text-anchor="end">exterior y transparente</text>
+<rect x="100" y="76" width="500" height="208" rx="6" fill="#0B1120"/>
+<text x="350" y="96" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">Borde · border</text>
+<rect x="114" y="106" width="472" height="164" rx="3" fill="#FFD3AD"/>
+<text x="132" y="130" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#0B1120">Relleno · padding</text>
+<text x="568" y="130" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#0B1120" text-anchor="end">interior, con el fondo de la caja</text>
+<rect x="200" y="148" width="300" height="94" rx="3" fill="#FFFFFF" stroke="#FF9944" stroke-width="2.5"/>
+<text x="350" y="190" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="18" font-weight="800" fill="#0B1120" text-anchor="middle">Contenido</text>
+<text x="350" y="214" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">width × height (con content-box)</text>
+<text x="350" y="318" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">Con border-box, width incluye contenido + relleno + borde</text>
+</svg>

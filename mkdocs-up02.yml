@@ -26,14 +26,18 @@ plugins:
 nav:
   - UP02. CSS, selectores y estilos homogéneos:
       - Relación Curricular: up02/01-index.md
-      - 1. Introducción a CSS: up02/02-introduccion-a-css.md
-      - 2. Incorporación y organización de estilos: up02/03-incorporacion-y-organizacion.md
-      - 3. Selectores CSS: up02/04-selectores-css.md
-      - 4. Cascada, herencia y especificidad: up02/05-cascada-herencia-especificidad.md
-      - 5. Unidades, color y tipografía: up02/06-unidades-color-tipografia.md
-      - 6. Modelo de caja: up02/07-modelo-de-caja.md
-      - 7. Componentes reutilizables: up02/08-componentes-reutilizables.md
-      - 8. Inspección y validación: up02/09-inspeccion-y-validacion.md
+      - "Sesión 1 · Primeros pasos con CSS":
+          - 1. Introducción a CSS: up02/02-introduccion-a-css.md
+          - 2. Incorporación y organización de estilos: up02/03-incorporacion-y-organizacion.md
+      - "Sesión 2 · Seleccionar y resolver conflictos":
+          - 3. Selectores CSS: up02/04-selectores-css.md
+          - 4. Cascada, herencia y especificidad: up02/05-cascada-herencia-especificidad.md
+      - "Sesión 3 · De la guía de estilo al componente":
+          - 5. Unidades, color y tipografía: up02/06-unidades-color-tipografia.md
+          - 6. Modelo de caja: up02/07-modelo-de-caja.md
+          - 7. Componentes reutilizables: up02/08-componentes-reutilizables.md
+      - "Sesión 4 · Control de calidad":
+          - 8. Inspección y validación: up02/09-inspeccion-y-validacion.md
 
 extra:
   generator: false

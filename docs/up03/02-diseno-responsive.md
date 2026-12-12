@@ -4,137 +4,192 @@ title: Fundamentos del diseño responsive
 
 # 1. Fundamentos del diseño responsive
 
-El **diseño web responsive**, también denominado *Responsive Web Design* o RWD, es un enfoque que permite adaptar la distribución y presentación de una interfaz al espacio disponible en la ventana del navegador. Su objetivo es que los contenidos mantengan su legibilidad, jerarquía y facilidad de interacción en teléfonos móviles, tabletas, portátiles y pantallas de escritorio.
+!!! abstract "Sesión 1 · De la interfaz rígida a la fluida"
 
-!!! info "Idea clave"
+    **Apartados:** 1. Fundamentos del diseño responsive · 2. Contenedores, recursos y textos adaptables
 
-    Una interfaz responsive no se limita a reducir el tamaño de sus elementos. También modifica su distribución para aprovechar el espacio disponible y conservar la facilidad de uso.
+    **Al terminar la sesión serás capaz de:**
 
-## 1.1. Evolución de la maquetación web
+    - Explicar qué es el diseño responsive y en qué se diferencia de un diseño fijo, fluido o adaptable.
+    - Reconocer los problemas típicos de una interfaz rígida y localizar el elemento que los provoca.
+    - Configurar el *viewport* de un documento HTML.
+    - Crear contenedores fluidos con una anchura máxima.
+    - Hacer que imágenes y vídeos no superen su contenedor y mantengan su proporción.
+    - Crear títulos que cambian de tamaño con `clamp()` sin perder legibilidad.
 
-Las interfaces web pueden responder de diferentes maneras al tamaño de la pantalla:
+    **Tiempo orientativo:** 2 h de lectura y práctica guiada.
 
-| Modelo { .table-full-container .table-cl-secundario .table-bg-principal } | Comportamiento { .table-cl-secundario .table-bg-principal } | Principal limitación { .table-cl-secundario .table-bg-principal } |
+El **diseño web responsive** (*Responsive Web Design*, RWD) consiste en que una misma página adapte su distribución y su presentación al espacio disponible en la ventana del navegador. El objetivo es que el contenido se lea bien, mantenga su jerarquía y se pueda usar con comodidad en un móvil, una tableta, un portátil o un monitor grande.
+
+La palabra clave es **misma página**: un único HTML y una única hoja de estilos. No hay una «versión móvil» aparte.
+
+## 1.1. Cuatro formas de responder al tamaño de la pantalla
+
+A lo largo de la historia de la web se han usado cuatro modelos de maquetación:
+
+| Modelo { .table-full-container .table-cl-secundario .table-bg-principal } | Cómo se comporta { .table-cl-secundario .table-bg-principal } | Problema principal { .table-cl-secundario .table-bg-principal } |
 |---|---|---|
-| **Fijo** | Utiliza dimensiones establecidas principalmente en píxeles. | Puede provocar desplazamiento horizontal en pantallas pequeñas. |
-| **Fluido** | Utiliza porcentajes y unidades relativas para ocupar el espacio disponible. | Puede generar elementos demasiado anchos o estrechos en tamaños extremos. |
-| **Adaptable** | Selecciona una composición predeterminada para determinados intervalos. | Puede producir cambios bruscos entre las distintas composiciones. |
-| **Responsive** | Combina composiciones flexibles, recursos adaptables y media queries. | Requiere planificar y comprobar el comportamiento de los componentes. |
+| **Fijo** | Las anchuras están en píxeles: la página mide siempre lo mismo. | En una pantalla pequeña aparece desplazamiento horizontal. |
+| **Fluido** | Las anchuras están en porcentajes: la página se estira y se encoge. | En pantallas muy grandes las líneas de texto son larguísimas; en muy pequeñas, las columnas quedan aplastadas. |
+| **Adaptable** | Hay varios diseños fijos y el navegador elige uno según la anchura. | Entre un diseño y otro, la página no se ajusta: salta de golpe. |
+| **Responsive** | Combina composiciones flexibles, recursos adaptables y *media queries*. | Hay que planificarlo y probarlo en muchas anchuras. |
 
+El diseño responsive recoge lo mejor de los otros: se estira como el fluido, pero con límites, y cambia de distribución como el adaptable, pero solo cuando hace falta.
 
 ## 1.2. Problemas de una interfaz rígida
 
-Una interfaz diseñada únicamente para escritorio puede presentar:
+Una página pensada solo para escritorio suele presentar, al abrirla en un móvil:
 
-- Desplazamiento horizontal.
-- Textos o botones fuera de sus contenedores.
-- Imágenes más anchas que la pantalla.
-- Navegaciones cuyos enlaces se amontonan.
-- Columnas demasiado estrechas.
-- Áreas de interacción difíciles de utilizar.
-- Grandes espacios vacíos en pantallas anchas.
+- **Desplazamiento horizontal**: hay que mover la página de lado a lado para leerla.
+- **Imágenes más anchas que la pantalla.**
+- **Textos y botones que se salen** de sus contenedores.
+- **Columnas demasiado estrechas**, con dos o tres palabras por línea.
+- **Menús amontonados**, con enlaces tan juntos que es difícil pulsar el correcto.
 
-### Ejemplo de interfaz rígida
+Y en un monitor muy ancho, el problema contrario: **líneas de texto interminables** y grandes espacios vacíos.
+
+Este es el CSS que provoca la mayoría de esos problemas en FestWeb:
 
 ```css
 .contenedor {
-    width: 1200px;
+  width: 1200px;
 }
 
 .listado-eventos {
-    display: grid;
-    grid-template-columns: repeat(3, 380px);
-    gap: 30px;
+  display: grid;
+  grid-template-columns: repeat(3, 380px);
+  gap: 30px;
 }
 ```
 
-Esta composición necesita más de 1200 píxeles de anchura. Si se abre en una pantalla móvil de 390 píxeles, el contenido no cabe y aparece una barra de desplazamiento horizontal.
+El contenedor necesita 1200 píxeles. En un móvil de 390 píxeles de ancho no cabe, y el navegador añade una barra de desplazamiento horizontal.
 
-!!! warning "No ocultes el problema"
+!!! warning "Ocultar la barra no arregla nada"
 
-    Utilizar `overflow-x: hidden` sobre toda la página puede ocultar la barra de desplazamiento, pero no corrige el elemento que está provocando el desbordamiento.
-
-
-!!! salto-pagina-pdf ""
+    Escribir `overflow-x: hidden` en `body` hace desaparecer la barra, pero el contenido sigue sin caber: simplemente queda **cortado** y la persona usuaria no puede llegar a él. Hay que encontrar el elemento que desborda y corregirlo.
 
 ## 1.3. El viewport
 
-El **viewport** es la zona del navegador en la que se visualiza el documento web.
+El **viewport** es la zona de la ventana del navegador en la que se ve la página.
 
-Para que los navegadores móviles utilicen el ancho real del dispositivo, debemos incluir esta etiqueta dentro de `<head>`:
+Los primeros teléfonos con navegador se encontraron con una web llena de páginas fijas de 980 píxeles. Para mostrarlas enteras, decidieron **fingir** que su pantalla medía 980 píxeles y reducir el resultado. Las páginas se veían completas, pero diminutas.
+
+Ese comportamiento sigue existiendo. Para decirle al navegador móvil que nuestra página está preparada y que use su **anchura real**, añadimos esta etiqueta en el `<head>`:
 
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ```
 
-Sus valores indican:
+- `width=device-width`: la anchura del viewport es la anchura real del dispositivo.
+- `initial-scale=1`: la página se muestra al 100 %, sin reducir.
 
-- `width=device-width`: utiliza el ancho disponible en el dispositivo.
-- `initial-scale=1`: establece la escala inicial de visualización.
-
-### Documento HTML básico
+El `<head>` de FestWeb queda así:
 
 ```html
-<!doctype html>
-<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>FestWeb</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FestWeb · Próximos eventos</title>
+  <link rel="stylesheet" href="css/estilos.css">
 </head>
-<body>
-    <h1>Próximos eventos</h1>
-</body>
-</html>
 ```
 
-Sin una configuración correcta del viewport, las reglas responsive pueden no comportarse como esperamos en dispositivos móviles.
+!!! warning "Sin esta etiqueta, nada de lo que aprenderemos funcionará en un móvil"
 
-## 1.4. Principios del diseño responsive
+    Si falta, el móvil seguirá fingiendo que mide 980 píxeles y nuestras reglas para pantallas estrechas no se aplicarán nunca. Es lo primero que hay que comprobar cuando una página «no es responsive en el móvil pero sí en el simulador».
 
-Una interfaz responsive combina normalmente cuatro elementos:
+!!! info "No bloquees el zoom"
 
-1. **Composiciones flexibles:** los contenedores y componentes se adaptan al espacio disponible.
-2. **Recursos adaptables:** las imágenes y vídeos no superan la anchura de sus contenedores.
-3. **Puntos de ruptura:** la distribución cambia cuando el contenido deja de mostrarse correctamente.
-4. **Comprobación continua:** la interfaz se revisa en distintos tamaños y orientaciones.
+    En algunas páginas verás `maximum-scale=1` o `user-scalable=no`. Impiden ampliar la página con dos dedos, y eso perjudica a las personas con baja visión. No los uses.
 
-!!! example "Aplicación en FestWeb"
+!!! salto-pagina-pdf ""
 
-    En una pantalla móvil, las tarjetas de eventos podrán mostrarse en una sola columna. Cuando aumente el espacio disponible, podrán reorganizarse en dos o tres columnas sin modificar el contenido HTML.
+## 1.4. Los cuatro ingredientes del diseño responsive
 
-## 1.5. Diseñar a partir del contenido
+Una interfaz responsive combina:
 
-Los cambios de composición no deben depender exclusivamente de las dimensiones de modelos comerciales de teléfonos o tabletas.
+1. **Composiciones flexibles.** Los contenedores y los componentes ocupan el espacio que tienen, sin anchuras fijas. Lo conseguiremos con unidades relativas (apartado 2), **Flexbox** (apartado 3) y **Grid** (apartado 4).
+2. **Recursos adaptables.** Las imágenes y los vídeos nunca son más anchos que su contenedor (apartado 2).
+3. **Puntos de ruptura.** En ciertas anchuras, la distribución cambia: por ejemplo, de una a dos columnas. Los crearemos con *media queries* (apartado 5).
+4. **Comprobación continua.** La interfaz se prueba en muchas anchuras, no solo en dos o tres (apartado 5).
 
-Debe introducirse un punto de ruptura cuando:
+!!! example "Cómo se verá FestWeb"
+
+    | Anchura { .table-full-container .table-cl-secundario .table-bg-principal } | Cabecera { .table-cl-secundario .table-bg-principal } | Listado de eventos { .table-cl-secundario .table-bg-principal } |
+    |---|---|---|
+    | Móvil | Logotipo, menú y botón uno debajo de otro. | Una tarjeta por fila. |
+    | Tableta | Menú en horizontal. | Dos tarjetas por fila. |
+    | Escritorio | Todo en una fila. | Tres tarjetas por fila, con el contenido centrado. |
+
+    El HTML es el mismo en los tres casos. Solo cambia el CSS que se aplica.
+
+## 1.5. El contenido decide cuándo cambiar
+
+Hay cientos de modelos de teléfonos, tabletas y portátiles, y cada año salen más. No tiene sentido diseñar para «el iPhone» o «la tableta de Samsung».
+
+En lugar de eso, se cambia la distribución **cuando el contenido empieza a verse mal**:
 
 - El contenido deja de caber.
-- Los textos pierden legibilidad.
-- Los controles quedan demasiado juntos.
-- La navegación deja de funcionar correctamente.
-- Aparecen espacios vacíos desproporcionados.
+- Las líneas de texto son demasiado cortas o demasiado largas (lo cómodo son entre 45 y 75 caracteres).
+- Los botones o los enlaces quedan demasiado juntos para pulsarlos.
+- Aparecen huecos vacíos desproporcionados.
 
-Por tanto, el contenido es el que determina cuándo debe cambiar la interfaz.
+Para encontrar esos puntos, en lugar de elegir dispositivos, **se arrastra el borde de la ventana** poco a poco y se observa dónde se rompe el diseño. Lo practicaremos en el apartado 5.
 
-## 1.6. Comprobación
+!!! example "Práctica guiada · Encontrar el elemento que desborda"
 
-Observa el siguiente estilo:
+    Trabaja en la carpeta del proyecto de FestWeb de la UP02.
 
-```css
-.tarjeta-evento {
-    width: 500px;
-}
-```
+    1. Crea un archivo `rigida.html` con este contenido:
 
-Responde:
+        ```html
+        <!doctype html>
+        <html lang="es">
+        <head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>FestWeb · Página rígida</title>
+          <style>
+            .contenedor { width: 1200px; margin: 0 auto; }
+            .listado-eventos { display: grid; grid-template-columns: repeat(3, 380px); gap: 30px; }
+            .tarjeta-evento { padding: 1rem; border: 2px solid #50c9e9; }
+            .tarjeta-evento img { width: 600px; }
+          </style>
+        </head>
+        <body>
+          <main class="contenedor">
+            <h1>Próximos eventos</h1>
+            <section class="listado-eventos">
+              <article class="tarjeta-evento">
+                <img src="https://placehold.co/600x340?text=M%C3%BAsica" alt="Imagen de ejemplo del evento">
+                <h2>Festival Mediterráneo</h2>
+                <p>14 de julio · Valencia</p>
+              </article>
+              <article class="tarjeta-evento">
+                <img src="https://placehold.co/600x340?text=Deporte" alt="Imagen de ejemplo del evento">
+                <h2>Carrera popular nocturna</h2>
+                <p>28 de junio · Alzira</p>
+              </article>
+              <article class="tarjeta-evento">
+                <img src="https://placehold.co/600x340?text=Cultura" alt="Imagen de ejemplo del evento">
+                <h2>Noche de museos</h2>
+                <p>18 de mayo · Gandia</p>
+              </article>
+            </section>
+          </main>
+        </body>
+        </html>
+        ```
 
-1. ¿Qué ocurrirá si el contenedor dispone únicamente de 360 píxeles?
-2. ¿Qué problema podría aparecer en la página?
-3. ¿Sería suficiente ocultar el desbordamiento?
-4. ¿Qué tipo de dimensión resultaría más adecuada?
+    2. Ábrelo en Chrome o Edge, pulsa `F12` y activa el **modo dispositivo** (`Ctrl` + `Mayús` + `M`, o el icono de móvil y tableta). Escribe `390` como anchura.
+    3. Desplázate de lado a lado. ¿Qué se ve cortado?
+    4. Pulsa el botón de selección del inspector (la flecha) y pasa el ratón por los elementos. El inspector muestra la anchura de cada uno. ¿Cuál mide 1200 píxeles? ¿Cuál mide 600?
+    5. En la pestaña **Consola** (escribe `allow pasting` si el navegador lo pide), pega esta línea para marcar todos los elementos más anchos que la ventana:
 
-En el siguiente apartado veremos cómo utilizar unidades relativas, límites de anchura y recursos adaptables para resolver este tipo de problemas.
+        ```js
+        document.querySelectorAll("*").forEach(e => { if (e.offsetWidth > innerWidth) { e.style.outline = "3px solid #e8b718"; console.log(e); } });
+        ```
 
+    6. Anota qué elementos aparecen marcados: el contenedor `main`, el listado y las tres imágenes. Las tarjetas (380 píxeles) caben, pero no se ven porque su padre se sale de la pantalla. **No los corrijas todavía**: arreglaremos este archivo en el apartado 2.
 
 !!! salto-pagina-pdf ""

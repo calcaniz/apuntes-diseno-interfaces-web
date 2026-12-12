@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-label="Dos contenedores flexibles. Con flex-direction row, los elementos 1, 2 y 3 se colocan en fila: el eje principal es horizontal y el transversal vertical. Con flex-direction column, se colocan en columna: el eje principal es vertical y el transversal horizontal">
+<title>Dos contenedores flexibles. Con flex-direction row, los elementos 1, 2 y 3 se colocan en fila: el eje principal es horizontal y el transversal vertical. Con flex-direction column, se colocan en columna: el eje principal es vertical y el transversal horizontal</title>
+<defs><marker id="flecha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF9944"/></marker><marker id="flechag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B45309"/></marker></defs>
+<rect x="0" y="0" width="760" height="300" rx="12" fill="#FDF0E3"/>
+<text x="190" y="38" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#0B1120" text-anchor="middle">flex-direction: row</text>
+<rect x="40" y="60" width="300" height="150" rx="8" fill="#ffffff" stroke="#0B1120" stroke-width="2"/>
+<rect x="60" y="105" width="70" height="60" rx="6" fill="#FFE3CC" stroke="#FF9944" stroke-width="2"/>
+<text x="95" y="142" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="18" font-weight="800" fill="#0B1120" text-anchor="middle">1</text>
+<rect x="145" y="105" width="70" height="60" rx="6" fill="#FFE3CC" stroke="#FF9944" stroke-width="2"/>
+<text x="180" y="142" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="18" font-weight="800" fill="#0B1120" text-anchor="middle">2</text>
+<rect x="230" y="105" width="70" height="60" rx="6" fill="#FFE3CC" stroke="#FF9944" stroke-width="2"/>
+<text x="265" y="142" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="18" font-weight="800" fill="#0B1120" text-anchor="middle">3</text>
+<path d="M50,85 L330,85" stroke="#FF9944" stroke-width="5" fill="none" marker-end="url(#flecha)"/>
+<text x="190" y="78" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#B45309" text-anchor="middle">eje principal</text>
+<path d="M325,100 L325,200" stroke="#B45309" stroke-width="4" stroke-dasharray="7 5" fill="none" marker-end="url(#flechag)"/>
+<text x="358" y="155" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#B45309" text-anchor="middle" transform="rotate(90 358 155)">eje transversal</text>
+<text x="190" y="245" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="600" fill="#6B7280" text-anchor="middle">justify-content → horizontal</text>
+<text x="190" y="266" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="600" fill="#6B7280" text-anchor="middle">align-items → vertical</text>
+<text x="570" y="38" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#0B1120" text-anchor="middle">flex-direction: column</text>
+<rect x="420" y="60" width="300" height="150" rx="8" fill="#ffffff" stroke="#0B1120" stroke-width="2"/>
+<rect x="490" y="72" width="160" height="36" rx="6" fill="#FFE3CC" stroke="#FF9944" stroke-width="2"/>
+<text x="570" y="96" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="18" font-weight="800" fill="#0B1120" text-anchor="middle">1</text>
+<rect x="490" y="116" width="160" height="36" rx="6" fill="#FFE3CC" stroke="#FF9944" stroke-width="2"/>
+<text x="570" y="140" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="18" font-weight="800" fill="#0B1120" text-anchor="middle">2</text>
+<rect x="490" y="160" width="160" height="36" rx="6" fill="#FFE3CC" stroke="#FF9944" stroke-width="2"/>
+<text x="570" y="184" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="18" font-weight="800" fill="#0B1120" text-anchor="middle">3</text>
+<path d="M455,70 L455,202" stroke="#FF9944" stroke-width="5" fill="none" marker-end="url(#flecha)"/>
+<text x="442" y="140" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#B45309" text-anchor="middle" transform="rotate(-90 442 140)">eje principal</text>
+<path d="M485,205 L710,205" stroke="#B45309" stroke-width="4" stroke-dasharray="7 5" fill="none" marker-end="url(#flechag)"/>
+<text x="600" y="230" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#B45309" text-anchor="middle">eje transversal</text>
+<text x="570" y="255" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="600" fill="#6B7280" text-anchor="middle">justify-content → vertical</text>
+<text x="570" y="276" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="600" fill="#6B7280" text-anchor="middle">align-items → horizontal</text>
+</svg>

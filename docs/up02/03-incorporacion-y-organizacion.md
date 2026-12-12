@@ -2,614 +2,280 @@
 title: Incorporación y organización de estilos
 ---
 
-Una vez comprendida la función de CSS, debemos decidir dónde escribiremos las reglas y cómo las relacionaremos con el documento HTML.
+# 2. Incorporación y organización de estilos
 
-CSS puede incorporarse de tres formas principales:
+Ya sabemos escribir una regla CSS. Ahora hay que decidir **dónde** escribirla. CSS puede incorporarse de tres formas: en línea, en una hoja interna o en una hoja externa. Las tres funcionan, pero no son igual de cómodas cuando la web tiene muchas páginas.
 
-1. Mediante estilos en línea.
-2. Mediante una hoja de estilos interna.
-3. Mediante una hoja de estilos externa.
+## 2.1. Tres formas de incorporar CSS
 
-Las tres modalidades son válidas para el navegador, pero no ofrecen las mismas posibilidades de reutilización, mantenimiento y organización.
+### Estilos en línea
 
-> **Pregunta de partida:**  
-> Si queremos cambiar el color de todos los botones de FestWeb, ¿es mejor modificar cada botón por separado o centralizar la decisión en un único lugar?
-
-## 2.1. Estilos en línea
-
-Los estilos en línea se escriben dentro del atributo `style` de un elemento HTML.
+Se escriben en el atributo `style` de una etiqueta y solo afectan a ese elemento:
 
 ```html
-<h2 style="color: #213FC2;">
-  Festival SoundWave
-</h2>
+<h2 style="color: #213fc2;">Festival Mediterráneo</h2>
 ```
 
-El atributo contiene una o varias declaraciones CSS separadas mediante punto y coma.
+Son útiles para probar algo rápido o para valores que genera JavaScript, pero tienen muchos inconvenientes: mezclan contenido y presentación, obligan a repetir los estilos en cada elemento y **no admiten pseudoclases** como `:hover` o `:focus`, porque estas necesitan una regla completa con selector.
+
+### Hoja de estilos interna
+
+Se escribe dentro de un elemento `<style>` en el `<head>` y afecta a todo ese documento:
 
 ```html
-<article
-  style="padding: 1.5rem;
-    color: #213FC2;
-    background-color: #C6D8FF;
-    border: 2px solid #50C9E9;"
->
-  Festival SoundWave
-</article>
-```
-
-Estas declaraciones solo afectan al elemento en el que se ha incluido el atributo.
-
-### Ventajas
-
-- Permiten probar rápidamente una propiedad.
-- No necesitan crear una hoja de estilos.
-- Pueden utilizarse para valores generados dinámicamente.
-- Resultan útiles en determinados correos HTML.
-
-### Inconvenientes
-
-- Mezclan la estructura con la presentación.
-- Obligan a repetir declaraciones.
-- Dificultan los cambios globales.
-- No permiten reutilizar estilos.
-- Aumentan el tamaño del documento HTML.
-- Dificultan el mantenimiento.
-- No permiten crear reglas con pseudoclases como `:hover` o `:focus`.
-
-Por ejemplo, mediante el atributo `style` podemos definir el color inicial de un enlace:
-
-```html
-<a
-  href="evento.html"
-  style="color: #213FC2;"
->
-  Ver evento
-</a>
-```
-
-Sin embargo, no podemos escribir directamente una regla como esta dentro del atributo:
-
-```css
-a:hover {
-  color: #3B82E6;
-}
-```
-
-Las pseudoclases necesitan formar parte de una regla CSS completa.
-
-> **Importante:**  
-> Los estilos en línea pueden resultar útiles en casos concretos, pero no deberían utilizarse como sistema principal de presentación de una aplicación web.
-
-!!! salto-pagina-pdf ""
-
-## 2.2. Hoja de estilos interna
-
-Una hoja de estilos interna se escribe mediante el elemento `<style>`.
-
-Este elemento suele situarse dentro de `<head>`.
-
-```html
-<!DOCTYPE html>
-<html lang="es">
 <head>
   <meta charset="UTF-8">
   <title>FestWeb</title>
-
   <style>
-    .event-card {
+    .tarjeta-evento {
       padding: 1.5rem;
-      color: #213FC2;
-      background-color: #C6D8FF;
-      border: 2px solid #50C9E9;
-      border-radius: 0.75rem;
+      border: 2px solid #50c9e9;
     }
   </style>
 </head>
-
-<body>
-  <article class="event-card">
-    <h2>Festival SoundWave</h2>
-    <p>18 de octubre · Valencia</p>
-  </article>
-</body>
-</html>
 ```
 
-En este caso, las reglas pueden aplicarse a cualquier elemento del documento que coincida con sus selectores.
+Admite cualquier selector y es cómoda para ejemplos o páginas sueltas. Pero sus reglas **solo sirven para ese documento**: si FestWeb tiene diez páginas, habría que copiar los estilos diez veces y mantenerlos iguales a mano.
 
-### Ventajas
+### Hoja de estilos externa
 
-- Mantienen las reglas separadas del contenido de `<body>`.
-- Permiten reutilizar estilos dentro del mismo documento.
-- Admiten selectores, pseudoclases y pseudoelementos.
-- Son útiles para realizar ejemplos y prototipos rápidos.
-- No requieren cargar un archivo CSS independiente.
-
-!!! salto-pagina-pdf ""
-
-### Inconvenientes
-
-- Las reglas solamente están disponibles en ese documento.
-- Si varias páginas necesitan los mismos estilos, habrá que copiarlos.
-- Los cambios deben repetirse en cada archivo HTML.
-- El documento puede crecer demasiado.
-- Dificultan mantener una apariencia coherente en sitios con varias páginas.
-
-Una hoja interna puede ser apropiada para:
-
-- Una demostración sencilla.
-- Una actividad breve.
-- Una prueba aislada.
-- Un documento HTML independiente.
-
-No será la opción principal para FestWeb, porque sus páginas deben compartir los mismos colores, tipografías y componentes.
-
-## 2.3. Hoja de estilos externa
-
-Una hoja de estilos externa almacena las reglas en un archivo independiente con extensión `.css`.
-
-Por ejemplo:
-
-```text
-styles.css
-```
-
-El documento HTML debe enlazar ese archivo mediante el elemento `<link>`.
+Las reglas se guardan en un archivo aparte con extensión `.css`, y cada página lo enlaza con un elemento `<link>` en el `<head>`:
 
 ```html
 <head>
   <meta charset="UTF-8">
   <title>FestWeb</title>
-
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/estilos.css">
 </head>
 ```
 
-El atributo `rel="stylesheet"` indica que el recurso enlazado es una hoja de estilos.
+- `rel="stylesheet"` indica que el archivo enlazado es una hoja de estilos.
+- `href` indica la ruta del archivo.
 
-El atributo `href` contiene la ruta del archivo CSS.
+Es la opción profesional: todas las páginas comparten el mismo archivo, cualquier cambio se aplica a toda la web y el navegador guarda el archivo en caché, así que solo lo descarga una vez. Su único punto débil es que, si la ruta está mal, la página se queda sin estilos.
 
-El archivo `styles.css` puede contener las reglas:
+### Comparación
 
-```css
-.event-card {
-  padding: 1.5rem;
-  color: #213FC2;
-  background-color: #C6D8FF;
-  border: 2px solid #50C9E9;
-  border-radius: 0.75rem;
-}
-```
-
-El documento HTML solo contiene la estructura:
-
-```html
-<article class="event-card">
-  <h2>Festival SoundWave</h2>
-  <p>18 de octubre · Valencia</p>
-</article>
-```
-
-### Ventajas
-
-- Separa completamente la estructura y la presentación.
-- Permite utilizar los mismos estilos en varias páginas.
-- Centraliza los cambios.
-- Facilita el trabajo colaborativo.
-- Reduce la repetición.
-- Permite organizar mejor el código.
-- El navegador puede almacenar el archivo CSS en caché.
-
-### Inconvenientes
-
-- Requiere enlazar correctamente el archivo.
-- Una ruta incorrecta impide cargar los estilos.
-- El navegador debe solicitar inicialmente el recurso.
-- Un error en una hoja compartida puede afectar a varias páginas.
-
-La hoja externa es la opción habitual para proyectos web compuestos por diferentes páginas.
-
-## 2.4. Reutilización entre páginas
-
-Imaginemos que FestWeb contiene los siguientes documentos:
-
-- Página de inicio.
-- Listado de eventos.
-- Detalle de un evento.
-- Página de favoritos.
-
-Todas las páginas pueden utilizar la misma hoja de estilos.
-
-```html
-<link rel="stylesheet" href="css/styles.css">
-```
-
-Si modificamos una regla en `styles.css`, el cambio se aplicará a todos los documentos enlazados.
-
-Por ejemplo:
-
-```css
-.event-card {
-  border-radius: 1rem;
-}
-```
-
-Todas las tarjetas que utilicen la clase `.event-card` recibirán el nuevo redondeo, independientemente de la página en la que aparezcan.
-
-Esta reutilización permite trasladar la guía de estilo de FestWeb a toda la aplicación.
-
-## 2.5. Comparación de las modalidades
-
-| Modalidad { .table-full-container .table-cl-secundario .table-bg-principal } | Ubicación { .table-cl-secundario .table-bg-principal } | Reutilización { .table-cl-secundario .table-bg-principal } | Uso recomendado { .table-cl-secundario .table-bg-principal } |
+| Forma { .table-full-container .table-cl-secundario .table-bg-principal } | Dónde se escribe { .table-cl-secundario .table-bg-principal } | A qué afecta { .table-cl-secundario .table-bg-principal } | Cuándo usarla { .table-cl-secundario .table-bg-principal } |
 |---|---|---|---|
-| En línea | Atributo `style` | Un único elemento | Casos muy concretos o valores dinámicos |
-| Interna | Elemento `<style>` | Un documento HTML | Pruebas, ejemplos o páginas independientes |
-| Externa | Archivo `.css` | Varias páginas | Proyectos web y aplicaciones |
+| **En línea** | Atributo `style` | A un solo elemento | Pruebas rápidas o valores generados por JavaScript |
+| **Interna** | Elemento `<style>` | A un solo documento | Ejemplos y páginas independientes |
+| **Externa** | Archivo `.css` enlazado con `<link>` | A todas las páginas que la enlacen | Cualquier web con varias páginas, como FestWeb |
 
-Para FestWeb utilizaremos principalmente una **hoja de estilos externa**.
+En FestWeb usaremos una **hoja externa**. Las otras dos las probaremos en la actividad A02.01 para entender sus limitaciones.
 
-Los estilos en línea y las hojas internas se utilizarán inicialmente para comprender sus diferencias y limitaciones.
+## 2.2. Rutas hacia la hoja de estilos
 
-!!! salto-pagina-pdf ""
-
-## 2.6. Rutas hacia una hoja de estilos
-
-Para cargar una hoja externa debemos indicar correctamente su ubicación.
-
-Supongamos esta estructura:
+La ruta de `href` se escribe **desde la carpeta donde está el archivo HTML**. Con esta estructura:
 
 ```text
 festweb/
 ├── index.html
 ├── eventos.html
 ├── css/
-│   └── styles.css
-└── images/
-    └── festival.jpg
+│   └── estilos.css
+└── imagenes/
+    └── evento-musica.svg
 ```
 
 Desde `index.html`, la hoja se enlaza así:
 
 ```html
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/estilos.css">
 ```
 
-La ruta indica que el navegador debe:
-
-1. Partir de la carpeta donde se encuentra `index.html`.
-2. Entrar en la carpeta `css`.
-3. Cargar el archivo `styles.css`.
-
-Si HTML y CSS se encuentran en la misma carpeta, bastará con indicar el nombre:
+Es decir: desde donde estoy, entra en la carpeta `css` y carga `estilos.css`. Si el HTML estuviera dentro de una subcarpeta, por ejemplo `paginas/evento.html`, habría que subir antes un nivel con `../`:
 
 ```html
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../css/estilos.css">
 ```
 
-Si escribimos una ruta incorrecta, el navegador mostrará el documento HTML, pero no aplicará los estilos.
+!!! warning "Mayúsculas, minúsculas y nombres"
+
+    En los servidores web, `Estilos.css` y `estilos.css` son archivos distintos. Escribe siempre los nombres de archivos y carpetas en minúsculas, sin espacios ni tildes, para evitar errores que en tu ordenador no aparecen y en el servidor sí.
+
+## 2.3. ¿Se ha cargado la hoja?
+
+Si la página se ve sin estilos, lo más probable es que la hoja no se haya cargado. Para comprobarlo:
+
+1. Revisa que el nombre del archivo y la ruta de `href` coinciden exactamente, letra a letra.
+2. Comprueba que el `<link>` está dentro del `<head>`.
+3. Abre las herramientas de desarrollo (`F12`), ve a la pestaña **Red** y recarga la página. Si junto a `estilos.css` aparece un error **404**, el navegador no ha encontrado el archivo.
+
+Un truco rápido: añade al final de la hoja una regla muy visible, como `body { background-color: red; }`. Si el fondo no se vuelve rojo, la hoja no se está cargando. Bórrala después.
+
+## 2.4. Varias hojas de estilo y hojas alternativas
+
+Una página puede enlazar más de una hoja:
 
 ```html
-<!-- Ruta incorrecta si no existe la carpeta estilos -->
-<link rel="stylesheet" href="estilos/styles.css">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/conflictos.css">
 ```
 
-!!! salto-pagina-pdf ""
+El navegador las lee **en el orden en que aparecen**. Si dos reglas iguales chocan, gana la de la hoja enlazada después. Es una de las reglas de la cascada, que estudiaremos en el apartado 4.
 
-## 2.7. Cómo comprobar si la hoja se ha cargado
+En un proyecto pequeño como FestWeb basta con **una sola hoja principal bien organizada**. Pero hay dos casos en los que tiene sentido añadir otras.
 
-Si los estilos no aparecen, podemos realizar estas comprobaciones:
+### Una hoja para imprimir: el atributo `media`
 
-1. Verificar que el archivo termina en `.css`.
-2. Comprobar el nombre exacto del archivo.
-3. Revisar las mayúsculas y minúsculas.
-4. Revisar la ruta indicada en `href`.
-5. Confirmar que `<link>` se encuentra dentro de `<head>`.
-6. Abrir las herramientas de desarrollo del navegador.
-7. Revisar la pestaña de red o *Network*.
-8. Comprobar si aparece un error `404`.
-
-También podemos introducir temporalmente una regla muy visible:
-
-```css
-body {
-  background-color: red;
-}
-```
-
-Si el fondo no cambia, probablemente la hoja no se ha cargado.
-
-Esta regla debe eliminarse una vez realizada la comprobación.
-
-## 2.8. Varias hojas de estilo
-
-Un documento puede enlazar más de una hoja CSS.
+El atributo `media` indica **en qué medio** se aplica una hoja. Con `media="print"`, la hoja solo se usa al imprimir la página o guardarla como PDF:
 
 ```html
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/impresion.css" media="print">
 ```
 
-El navegador procesa las hojas en el orden en el que aparecen.
-
-Cuando dos reglas tienen la misma prioridad y especificidad, una regla cargada posteriormente puede reemplazar a otra anterior.
-
-```html
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/custom.css">
-```
-
-En este caso, `custom.css` se procesa después de `base.css`.
-
-El orden de las hojas forma parte de la cascada, que estudiaremos con más detalle en un apartado posterior.
-
-En proyectos pequeños no es necesario dividir el código en muchos archivos. Una única hoja bien organizada puede resultar más clara.
-
-## 2.9. Organización inicial del archivo CSS
-
-Aunque CSS permite escribir las reglas en cualquier orden, conviene establecer una estructura predecible.
-
-Una primera organización puede ser:
+En papel sobran el menú y los botones, y conviene ahorrar tinta:
 
 ```css
-/* ========================================
-   1. Propiedades personalizadas
-   ======================================== */
+/* impresion.css: solo se aplica al imprimir */
 
-/* ========================================
-   2. Ajustes globales
-   ======================================== */
-
-/* ========================================
-   3. Tipografía
-   ======================================== */
-
-/* ========================================
-   4. Componentes
-   ======================================== */
-
-/* ========================================
-   5. Utilidades
-   ======================================== */
-```
-
-Todavía no conocemos todos estos conceptos, pero utilizaremos esta estructura progresivamente.
-
-### Propiedades personalizadas
-
-Contendrán las decisiones generales de la guía de estilo:
-
-```css
-:root {
-  --color-principal: #50C9E9;
-  --color-secundario: #3B82E6;
-  --color-fondo: #C6D8FF;
-  --color-acento: #A3A313;
-  --color-texto: #213FC2;
-  --color-advertencia: #E8B718;
-}
-```
-
-!!! salto-pagina-pdf ""
-
-### Ajustes globales
-
-Afectarán a todo el documento:
-
-```css
-body {
-  color: #213FC2;
-  background-color: #C6D8FF;
-}
-```
-
-### Tipografía
-
-Agruparán las reglas relacionadas con títulos y textos:
-
-```css
-h1,
-h2,
-h3 {
-  line-height: 1.2;
-}
-```
-
-### Componentes
-
-Contendrán elementos reutilizables:
-
-```css
-.button {
-  padding: 0.75rem 1rem;
-}
-
-.event-card {
-  padding: 1.5rem;
-}
-```
-
-### Utilidades
-
-Contendrán clases sencillas con una única finalidad:
-
-```css
-.text-center {
-  text-align: center;
-}
-
-.is-hidden {
+nav,
+.boton {
   display: none;
 }
-```
-
-!!! salto-pagina-pdf ""
-
-## 2.10. Formato del código
-
-Una hoja de estilos debe ser legible.
-
-Es recomendable:
-
-- Escribir una declaración por línea.
-- Mantener una sangría uniforme.
-- Utilizar espacios de forma coherente.
-- Separar las reglas mediante líneas en blanco.
-- Finalizar las declaraciones con punto y coma.
-- Utilizar comentarios para identificar secciones.
-- Evitar líneas excesivamente largas.
-
-### Código difícil de leer
-
-```css
-.event-card{padding:1.5rem;color:#213FC2;background-color:#C6D8FF;border:2px solid #50C9E9;}
-```
-
-### Código organizado
-
-```css
-.event-card {
-  padding: 1.5rem;
-  color: #213FC2;
-  background-color: #C6D8FF;
-  border: 2px solid #50C9E9;
-}
-```
-
-Ambas reglas producen el mismo resultado, pero la segunda resulta más fácil de leer, revisar y modificar.
-
-## 2.11. Nombres comprensibles
-
-Los nombres de las clases deben describir la función del elemento.
-
-### Nombre poco recomendable
-
-```css
-.caja-azul {
-  background-color: #3B82E6;
-}
-```
-
-El nombre depende de una característica visual que podría cambiar.
-
-### Nombre más adecuado
-
-```css
-.event-card {
-  background-color: #C6D8FF;
-}
-```
-
-La clase identifica el componente, no su color actual.
-
-También debemos evitar nombres sin significado:
-
-```css
-.caja1
-.elemento2
-.texto-grande-azul
-```
-
-Es preferible utilizar nombres como:
-
-```css
-.event-card
-.event-card__title
-.button
-.warning-message
-.main-navigation
-```
-
-Estudiaremos con más detalle la creación de clases y la convención BEM en el apartado dedicado a los componentes reutilizables.
-
-!!! salto-pagina-pdf ""
-
-## 2.12. Ejemplo completo de FestWeb
-
-La estructura del proyecto puede quedar así:
-
-```text
-festweb/
-├── index.html
-└── css/
-    └── styles.css
-```
-
-### `index.html`
-
-```html
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-
-  <title>FestWeb</title>
-
-  <link rel="stylesheet" href="css/styles.css">
-</head>
-
-<body>
-  <main>
-    <article class="event-card">
-      <h1 class="event-card__title">
-        Festival SoundWave
-      </h1>
-
-      <p class="event-card__meta">
-        18 de octubre · Valencia
-      </p>
-
-      <a class="event-card__link" href="evento.html">
-        Ver evento
-      </a>
-    </article>
-  </main>
-</body>
-</html>
-```
-
-!!! salto-pagina-pdf ""
-
-### `css/styles.css`
-
-```css
-/* ========================================
-   Estilos generales de FestWeb
-   ======================================== */
 
 body {
-  color: #213FC2;
-  background-color: #C6D8FF;
-}
-
-/* ========================================
-   Tarjeta de evento
-   ======================================== */
-
-.event-card {
-  padding: 1.5rem;
-  border: 2px solid #50C9E9;
-  border-radius: 0.75rem;
-}
-
-.event-card__title {
-  margin-top: 0;
-}
-
-.event-card__link {
-  color: #213FC2;
-  font-weight: 600;
+  color: #000000;
+  background-color: #ffffff;
 }
 ```
 
-HTML contiene la estructura y CSS contiene la presentación.
+### Hojas alternativas
 
-Esta separación nos permitirá modificar posteriormente los colores, los espacios o la apariencia de las tarjetas sin alterar el contenido.
+Una página puede ofrecer **varios estilos** para que la persona elija. Las hojas alternativas se enlazan con `rel="alternate stylesheet"` y un `title`, que es el nombre que verá la persona:
 
-> **Una hoja de estilos externa permite convertir las decisiones visuales de FestWeb en un sistema centralizado, reutilizable y fácil de mantener.**
+```html
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="alternate stylesheet" href="css/alto-contraste.css" title="Alto contraste">
+```
 
-!!! salto-pagina-pdf ""
+La hoja alternativa empieza **desactivada**. En Firefox se activa desde el menú **Ver › Estilo de página** (pulsa `Alt` si no ves la barra de menús). Al activarla, se aplica **además** de `estilos.css` y, como está enlazada después, sus reglas ganan (apartado 4.5). Por eso basta con escribir lo que cambia:
+
+```css
+/* alto-contraste.css */
+
+body {
+  color: #000000;
+  background-color: #ffffff;
+}
+```
+
+!!! info "Hojas alternativas en otros navegadores"
+
+    Chrome, Edge y Safari no muestran ningún selector de estilos, así que las webs que ofrecen un modo de alto contraste o un modo oscuro suelen añadir un botón que cambia de hoja con JavaScript. También pueden aplicarlo automáticamente según las preferencias del sistema de la persona, algo que veremos al estudiar las *media queries* en la UP03.
+
+## 2.5. Organizar la hoja de estilos
+
+CSS permite escribir las reglas en cualquier orden, pero una hoja desordenada es muy difícil de mantener. Conviene dividirla siempre en las mismas secciones, de lo más general a lo más concreto:
+
+```css
+/* 1. Propiedades personalizadas: la guía de estilo (apartado 5) */
+
+/* 2. Configuración global: body, box-sizing… (apartado 6) */
+
+/* 3. Tipografía: títulos y textos (apartado 5) */
+
+/* 4. Componentes: botones, etiquetas, tarjetas… (apartado 7) */
+
+/* 5. Utilidades: clases pequeñas de un solo uso */
+```
+
+De momento solo conocemos parte de estas secciones; las iremos llenando a lo largo de la unidad. En la actividad A02.02 usarás esta misma organización, con una sección para cada componente.
+
+## 2.6. Formato y nombres
+
+### Formato
+
+Las dos reglas siguientes hacen lo mismo, pero solo una se puede leer y corregir con facilidad:
+
+```css
+.tarjeta-evento{padding:1.5rem;color:#213fc2;border:2px solid #50c9e9;}
+```
+
+```css
+.tarjeta-evento {
+  padding: 1.5rem;
+  color: #213fc2;
+  border: 2px solid #50c9e9;
+}
+```
+
+Una declaración por línea, sangría uniforme, una línea en blanco entre reglas y comentarios para separar las secciones.
+
+### Nombres de las clases
+
+El nombre de una clase debe decir **qué es** el elemento, no **cómo se ve**:
+
+| Nombre { .table-full-container .table-cl-secundario .table-bg-principal } | ¿Es adecuado? { .table-cl-secundario .table-bg-principal } |
+|---|---|
+| `.caja-azul` | ❌ Si mañana la tarjeta pasa a ser blanca, el nombre mentirá. |
+| `.caja1`, `.texto2` | ❌ No dicen nada: dentro de un mes nadie sabrá qué son. |
+| `.tarjeta-evento` | ✅ Describe qué es, aunque cambie su aspecto. |
+| `.boton--principal` | ✅ Describe su función. |
+
+En el apartado 7 veremos una forma sistemática de poner nombres: la convención **BEM**.
+
+!!! example "Práctica guiada · Crear el proyecto de FestWeb"
+
+    1. Crea una carpeta llamada `festweb` y, dentro, una carpeta `css`. Ábrela en Visual Studio Code con **Archivo › Abrir carpeta**.
+    2. Crea `index.html`. Escribe `!` y pulsa `Tab` para generar la estructura básica. Cambia `lang="en"` por `lang="es"` y el título por *FestWeb*.
+    3. Dentro de `<body>`, copia la tarjeta del apartado 1.1.
+    4. Crea `css/estilos.css` con las cinco secciones comentadas del apartado 2.5 y, en la sección 4, la regla `.tarjeta-evento` del apartado 1.1.
+    5. Enlaza la hoja en el `<head>` de `index.html` y abre la página en el navegador. La tarjeta debe aparecer con borde y esquinas redondeadas.
+    6. Provoca un error: cambia el `href` por `css/estilo.css` (sin la *s*) y recarga. Abre la pestaña **Red** de las herramientas de desarrollo y localiza el error 404.
+    7. Corrige la ruta y comprueba que los estilos vuelven.
+    8. Crea `css/impresion.css` con la regla de `body` del apartado 2.4 y enlázala con `media="print"`. Pulsa `Ctrl + P` (`Cmd + P` en Mac) y comprueba en la vista previa que el fondo sale blanco y el texto negro, aunque en pantalla todo sigue igual. Guarda este proyecto: lo usarás en la siguiente sesión.
+
+---
+
+## Resumen de la sesión 1
+
+- **HTML** define el contenido; **CSS**, la presentación; **JavaScript**, el comportamiento. Separarlos permite cambiar el diseño en un solo sitio.
+- El navegador construye el **DOM** a partir del HTML y el **CSSOM** a partir del CSS, los combina y calcula, pinta y compone la página.
+- Una **regla** tiene un **selector** y un bloque de **declaraciones** `propiedad: valor;`. Los comentarios se escriben entre `/*` y `*/`.
+- CSS puede escribirse **en línea**, en una **hoja interna** o en una **hoja externa**. En una web con varias páginas se usa la externa, enlazada con `<link>`.
+- La ruta de `href` se escribe desde la carpeta del HTML. Si no se carga, la pestaña **Red** muestra un error 404.
+- Con `media="print"` una hoja solo se aplica al imprimir; con `rel="alternate stylesheet"` y `title`, la persona puede elegir un estilo alternativo.
+- La hoja se organiza por secciones y las clases se nombran por **lo que son**, no por cómo se ven.
+
+## Autoevaluación de la sesión 1
+
+Responde cada pregunta antes de abrir su solución.
+
+??? question "1. ¿Qué ventaja tiene escribir el color de los títulos en una regla CSS en lugar de en el atributo `style` de cada título?"
+
+    Que la decisión queda en un solo sitio: para cambiar el color de todos los títulos basta con modificar una línea, y no hay riesgo de que alguno se quede con otro color (apartado 1.2).
+
+??? question "2. Un elemento tiene `display: none`. ¿Forma parte del DOM? ¿Y del árbol de representación?"
+
+    Sí forma parte del DOM, porque está en el HTML. No forma parte del árbol de representación, porque no se va a dibujar (apartado 1.4).
+
+??? question "3. En la declaración `border: 2px solid #50c9e9;`, ¿cuál es la propiedad y cuál el valor?"
+
+    La propiedad es `border` y el valor es `2px solid #50c9e9` (apartado 1.5).
+
+??? question "4. ¿Por qué esta línea provoca un error? `// Estilos de la tarjeta`"
+
+    Porque CSS no admite comentarios con `//`. Hay que escribirlo así: `/* Estilos de la tarjeta */` (apartado 1.6).
+
+??? question "5. Quieres que un enlace cambie de color al pasar el ratón por encima. ¿Puedes hacerlo con el atributo `style`?"
+
+    No, porque `:hover` es una pseudoclase y necesita una regla completa con selector, en una hoja interna o externa (apartado 2.1).
+
+??? question "6. El archivo `evento.html` está en la carpeta `paginas` y la hoja en `css/estilos.css`, ambas carpetas dentro de `festweb`. ¿Qué escribirías en `href`?"
+
+    `../css/estilos.css`: primero se sube un nivel con `../` hasta `festweb` y después se entra en `css` (apartado 2.2).
+
+??? question "7. La página se ve sin estilos y en la pestaña Red aparece `estilos.css` con un error 404. ¿Qué significa?"
+
+    Que el navegador no ha encontrado el archivo: la ruta de `href` o el nombre del archivo están mal escritos (apartado 2.3).
+
+??? question "8. Quieres que, al imprimir la ficha de un evento, no salgan el menú ni los botones. ¿Cómo lo harías sin cambiar el aspecto en pantalla?"
+
+    Con una segunda hoja enlazada con `media="print"` que oculte el menú y los botones con `display: none`. Solo se aplica al imprimir (apartado 2.4).
+
+??? question "9. ¿Por qué `.caja-azul` es un mal nombre de clase?"
+
+    Porque describe el aspecto y no la función. Si la caja cambia de color, el nombre dejará de ser cierto (apartado 2.6).

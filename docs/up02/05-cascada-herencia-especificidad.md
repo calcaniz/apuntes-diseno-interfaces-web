@@ -2,309 +2,234 @@
 title: Cascada, herencia y especificidad
 ---
 
-En CSS, varias reglas pueden modificar la misma propiedad de un elemento.
+# 4. Cascada, herencia y especificidad
+
+Es muy habitual que **varias reglas** intenten cambiar la misma propiedad del mismo elemento. Fíjate en el botón de nuestra tarjeta:
+
+```html
+<article class="tarjeta-evento">
+  <a class="boton" href="evento.html">Ver evento</a>
+</article>
+```
 
 ```css
 a {
-  color: #3B82E6;
+  color: #3b82e6;
 }
 
-.event-card a {
-  color: #A3A313;
+.tarjeta-evento a {
+  color: #000000;
 }
 
-.event-card__link {
-  color: #213FC2;
+.boton {
+  color: #213fc2;
 }
 ```
 
-Las tres reglas podrían aplicarse al mismo enlace. El navegador necesita decidir cuál debe prevalecer.
+Las tres reglas seleccionan el botón. ¿De qué color se verá? Para decidirlo, el navegador aplica la **cascada**: el conjunto de criterios que deciden qué declaración gana. Al final del apartado sabrás la respuesta y, sobre todo, por qué.
 
-Para resolver estos conflictos utiliza la **cascada**.
+## 4.1. Cómo decide la cascada
 
-> **Pregunta de partida:**  
-> Cuando varias reglas modifican la misma propiedad, ¿cómo decide el navegador cuál debe aplicar?
+Cuando dos declaraciones chocan, el navegador las compara con estos criterios, **en este orden**. En cuanto uno de ellos decide, no se miran los siguientes:
 
-## 4.1. Funcionamiento de la cascada
+1. **Origen e importancia:** ¿quién ha escrito la regla?, ¿lleva `!important`?
+2. **Estilos en línea:** ¿está escrita en el atributo `style`?
+3. **Especificidad:** ¿qué selector es más concreto?
+4. **Orden de aparición:** ¿cuál aparece más tarde?
 
-La cascada es el algoritmo que determina el valor final de cada propiedad CSS.
-
-Para comprender los conflictos habituales utilizaremos este orden simplificado:
-
-1. Origen e importancia.
-2. Especificidad.
-3. Orden de aparición.
-
-La especificidad no se comprueba primero. Antes se tiene en cuenta el origen de las reglas y si alguna declaración está marcada como `!important`.
+En el trabajo diario casi todos los conflictos se resuelven en los puntos 3 y 4, porque todas las reglas las escribimos nosotros, sin `!important`.
 
 ## 4.2. Origen e importancia
 
-Las reglas CSS pueden proceder de diferentes orígenes:
+Las reglas pueden venir de tres **orígenes**:
 
-- **Navegador:** estilos predeterminados.
-- **Usuario:** preferencias definidas por la persona usuaria.
-- **Autor:** estilos creados por el desarrollador.
+- **Navegador:** sus estilos predeterminados (apartado 1.3).
+- **Usuario:** preferencias que la persona configura en su navegador, por ejemplo un tamaño de letra mayor.
+- **Autor:** nuestras hojas de estilo.
 
-En las declaraciones normales, los estilos del autor prevalecen sobre los estilos normales del usuario y del navegador.
-
-Cuando aparece `!important`, el orden se invierte para proteger las preferencias importantes del usuario.
+En condiciones normales, **las reglas del autor ganan** a las del usuario y a las del navegador. Pero si una declaración lleva `!important`, el orden **se invierte**: las del usuario ganan a las del autor. Así se protegen las necesidades de accesibilidad de las personas, que siempre tienen la última palabra.
 
 | Prioridad { .table-full-container .table-cl-secundario .table-bg-principal } | Tipo de declaración { .table-cl-secundario .table-bg-principal } |
 |:---:|---|
-| 1 | Declaraciones normales del navegador |
-| 2 | Declaraciones normales del usuario |
-| 3 | Declaraciones normales del autor |
-| 4 | Declaraciones importantes del autor |
-| 5 | Declaraciones importantes del usuario |
-| 6 | Declaraciones importantes del navegador |
+| 1 (la más baja) | Normales del navegador |
+| 2 | Normales del usuario |
+| 3 | Normales del autor |
+| 4 | `!important` del autor |
+| 5 | `!important` del usuario |
+| 6 (la más alta) | `!important` del navegador |
 
-En la mayoría de nuestros ejercicios trabajaremos con reglas creadas por el autor.
+## 4.3. Estilos en línea
 
-## 4.3. Herencia
+Las declaraciones escritas en el atributo `style` ganan a cualquier regla normal de nuestras hojas, sea cual sea su selector:
 
-La herencia permite que determinadas propiedades aplicadas a un elemento padre se transmitan a sus descendientes.
+```html
+<a class="boton" href="evento.html" style="color: #000000;">Ver evento</a>
+```
+
+Por eso, si un elemento no hace caso a tu hoja de estilos, revisa si tiene un atributo `style`.
+
+## 4.4. Especificidad
+
+Si las dos declaraciones vienen de nuestra hoja y ninguna lleva `!important`, gana la que tiene el **selector más específico**, es decir, el que describe el elemento con más precisión.
+
+La especificidad se escribe como tres números **(A, B, C)**:
+
+- **A:** número de **identificadores** (`#cabecera`).
+- **B:** número de **clases**, **atributos** (`[type="email"]`) y **pseudoclases** (`:hover`).
+- **C:** número de **etiquetas** (`a`, `h2`) y **pseudoelementos** (`::before`).
+
+El selector universal `*` y los combinadores no suman nada. La pseudoclase `:not()` no cuenta, pero sí lo que va dentro de su paréntesis.
+
+| Selector { .table-full-container .table-cl-secundario .table-bg-principal } | A { .table-cl-secundario .table-bg-principal } | B { .table-cl-secundario .table-bg-principal } | C { .table-cl-secundario .table-bg-principal } | Especificidad { .table-cl-secundario .table-bg-principal } |
+|---|:---:|:---:|:---:|:---:|
+| `a` | 0 | 0 | 1 | `(0,0,1)` |
+| `.boton` | 0 | 1 | 0 | `(0,1,0)` |
+| `.tarjeta-evento a` | 0 | 1 | 1 | `(0,1,1)` |
+| `.boton:hover` | 0 | 2 | 0 | `(0,2,0)` |
+| `a.boton::after` | 0 | 1 | 2 | `(0,1,2)` |
+| `#cabecera .boton` | 1 | 1 | 0 | `(1,1,0)` |
+
+Los números se comparan **de izquierda a derecha**, como cuando ordenamos palabras en el diccionario: primero la A; si empatan, la B; si empatan, la C. Por eso `(1,0,0)` gana a `(0,15,30)`: **un solo identificador pesa más que cualquier cantidad de clases**. Es el motivo por el que no usamos identificadores para dar estilo.
+
+### Volvamos al botón
+
+| Regla { .table-full-container .table-cl-secundario .table-bg-principal } | Especificidad { .table-cl-secundario .table-bg-principal } |
+|---|:---:|
+| `a { color: #3b82e6; }` | `(0,0,1)` |
+| `.tarjeta-evento a { color: #000000; }` | `(0,1,1)` ← **gana** |
+| `.boton { color: #213fc2; }` | `(0,1,0)` |
+
+El botón se verá **negro**. Aunque `.boton` es la clase del propio botón, `.tarjeta-evento a` tiene una clase **y además** una etiqueta. Este tipo de sorpresas es el motivo por el que conviene usar selectores sencillos, de una sola clase (apartado 3.8).
+
+## 4.5. Orden de aparición
+
+Si dos declaraciones empatan en todo lo anterior, **gana la última**:
 
 ```css
-body {
-  color: #213FC2;
-  font-family: Arial, sans-serif;
+.boton {
+  border-color: #50c9e9;
+}
+
+.boton {
+  border-color: #213fc2;   /* gana: aparece después */
 }
 ```
 
-Los textos situados dentro de `<body>` heredarán normalmente el color y la familia tipográfica.
+Esto también se aplica entre hojas: las reglas de una hoja enlazada después pueden sustituir a las de otra anterior con la misma especificidad (apartado 2.4).
 
-Las propiedades relacionadas con el texto suelen heredarse:
+## 4.6. `!important`: solo como último recurso
 
-- `color`
-- `font-family`
-- `font-size`
-- `line-height`
-
-!!! salto-pagina-pdf ""
-
-Las propiedades relacionadas con el modelo de caja no suelen heredarse:
-
-- `margin`
-- `padding`
-- `border`
-- `width`
-- `height`
-
-Podemos controlar la herencia mediante algunas palabras clave:
-
-| Valor { .table-full-container .table-cl-secundario .table-bg-principal } | Función { .table-cl-secundario .table-bg-principal } |
-|---|---|
-| `inherit` | Utiliza el valor del elemento padre |
-| `initial` | Recupera el valor inicial de la propiedad |
-| `unset` | Hereda si la propiedad es heredable; en caso contrario, utiliza su valor inicial |
-| `revert` | Recupera el valor establecido por un origen anterior de la cascada |
-
-Ejemplo:
+`!important` hace que una declaración gane por encima de la especificidad y del orden:
 
 ```css
-.event-card {
-  color: #213FC2;
+.boton {
+  color: #213fc2 !important;
 }
+```
 
-.event-card__link {
+Parece una solución cómoda, pero es una trampa. Para sustituir después esa declaración, alguien tendrá que escribir otra con `!important` **y** más especificidad, y así se acaba en una guerra de `!important` que nadie entiende. Antes de usarlo, busca la causa del conflicto en el inspector (apartado 4.8).
+
+## 4.7. Herencia
+
+Algunas propiedades se **heredan**: si se aplican a un elemento, sus descendientes las reciben automáticamente, salvo que tengan una regla propia.
+
+```css
+body {
+  color: #213fc2;
+  font-family: "Poppins", Arial, sans-serif;
+}
+```
+
+Con estas dos líneas, **todo el texto** de la página tendrá ese color y esa tipografía. Por eso los estilos de texto se definen en `body` y no en cada elemento.
+
+- **Se heredan** casi todas las propiedades de **texto**: `color`, `font-family`, `font-size`, `font-weight`, `line-height`, `text-align`…
+- **No se heredan** las propiedades de la **caja**: `margin`, `padding`, `border`, `width`, `height`, `background-color`… Sería absurdo que todos los elementos de una tarjeta heredaran su borde.
+
+Podemos forzar o anular la herencia con estos valores, válidos en cualquier propiedad:
+
+| Valor { .table-full-container .table-cl-secundario .table-bg-principal } | Hace que la propiedad… { .table-cl-secundario .table-bg-principal } |
+|---|---|
+| `inherit` | Tome el valor de su elemento padre. |
+| `initial` | Vuelva al valor inicial que define CSS para esa propiedad. |
+| `unset` | Herede si es heredable; si no, use el valor inicial. |
+| `revert` | Vuelva al valor que tendría sin nuestra hoja, normalmente el del navegador. |
+
+Un uso típico: los enlaces no heredan el color de su padre porque el navegador les da su propio azul. Con `color: inherit` toman el color del texto que los rodea.
+
+```css
+.tarjeta-evento__titulo a {
   color: inherit;
 }
 ```
 
-El enlace utilizará el mismo color que la tarjeta.
+!!! info "Herencia y cascada no son lo mismo"
 
-!!! salto-pagina-pdf ""
+    La cascada decide entre reglas que **seleccionan al mismo elemento**. La herencia actúa **solo si ninguna regla** selecciona al elemento para esa propiedad. Una regla propia, por poco específica que sea, gana siempre al valor heredado.
 
-## 4.4. Especificidad
+## 4.8. Ver los conflictos en el inspector
 
-Si dos declaraciones pertenecen al mismo origen y tienen la misma importancia, el navegador compara la **especificidad** de sus selectores.
+Las herramientas de desarrollo muestran la cascada en directo. Selecciona un elemento en la pestaña **Elementos** y mira el panel **Estilos**:
 
-La especificidad puede representarse mediante una tupla:
+- Las reglas aparecen **ordenadas de más a menos prioridad**.
+- Las declaraciones que han perdido aparecen **tachadas**.
+- Junto a cada regla se indica el **archivo y la línea** donde está escrita.
+- En Chrome y Edge, al pasar el ratón por un selector aparece su **especificidad**.
+- Las propiedades heredadas aparecen agrupadas bajo **Heredado de…**
 
-```text
-(A, B, C)
-```
+!!! example "Práctica guiada · ¿Quién gana?"
 
-- **A:** número de identificadores.
-- **B:** número de clases, atributos y pseudoclases.
-- **C:** número de etiquetas y pseudoelementos.
+    Trabaja con el proyecto de las prácticas anteriores.
 
-| Selector { .table-full-container .table-cl-secundario .table-bg-principal } | Especificidad { .table-cl-secundario .table-bg-principal } |
-|---|:---:|
-| `h2` | `(0,0,1)` |
-| `.event-card` | `(0,1,0)` |
-| `.event-card a` | `(0,1,1)` |
-| `.event-card__link:hover` | `(0,2,0)` |
-| `#featured-event .button` | `(1,1,0)` |
+    1. Añade al final de `estilos.css` las tres reglas de la introducción de este apartado (`a`, `.tarjeta-evento a` y `.boton`).
+    2. **Antes de mirar la página**, calcula la especificidad de cada selector y escribe de qué color crees que se verá el botón.
+    3. Abre la página, haz clic derecho en el botón y elige **Inspeccionar**. En el panel **Estilos**, comprueba qué declaraciones están tachadas y pasa el ratón sobre cada selector para ver su especificidad.
+    4. Cambia `.boton` por `.tarjeta-evento .boton`. Predice de nuevo el resultado y compruébalo. ¿Qué criterio de la cascada ha decidido ahora?
+    5. Añade `style="color: #3b82e6;"` al enlace en el HTML. ¿Qué ocurre? ¿Por qué?
+    6. Borra las reglas y el atributo `style` de prueba para dejar el proyecto limpio.
 
-Los valores se comparan de izquierda a derecha.
+---
 
-Por tanto:
+## Resumen de la sesión 2
 
-```text
-(1,0,0) supera a (0,20,20)
-```
+- Los **selectores básicos** son el universal, el de etiqueta, el de **clase** (el más útil) y el de identificador (que evitaremos para dar estilo).
+- Los **combinadores** seleccionan por relación: descendiente (espacio), hijo directo (`>`), hermano siguiente (`+`) y hermanos posteriores (`~`).
+- Las **pseudoclases** (`:hover`, `:focus-visible`, `:nth-child()`…) seleccionan estados o posiciones; los **pseudoelementos** (`::before`, `::after`…) seleccionan partes o crean cajas.
+- El foco nunca se elimina sin dar una alternativa visible, y el contenido importante no se añade con `::before` ni `::after`.
+- La **cascada** decide por este orden: origen e importancia, estilos en línea, **especificidad** `(A,B,C)` y **orden de aparición**.
+- Las propiedades de **texto** se heredan; las de **caja**, no. El inspector muestra las declaraciones que pierden tachadas.
 
-Un único identificador tiene más peso que cualquier cantidad de clases o etiquetas.
+## Autoevaluación de la sesión 2
 
-Por este motivo evitaremos utilizar identificadores para aplicar estilos reutilizables.
+Responde cada pregunta antes de abrir su solución.
 
-!!! salto-pagina-pdf ""
+??? question "1. ¿Por qué evitamos usar identificadores (`#cabecera`) para dar estilo?"
 
-## 4.5. Orden de aparición
+    Porque un `id` es único y no se puede reutilizar, y porque su especificidad es tan alta que después es muy difícil sustituir sus estilos (apartados 3.1 y 4.4).
 
-Si dos reglas tienen el mismo origen, importancia y especificidad, prevalece la que aparece más tarde.
+??? question "2. ¿Qué diferencia hay entre `.tarjeta-evento.tarjeta-evento--destacada` y `.tarjeta-evento .tarjeta-evento--destacada`?"
 
-```css
-.button {
-  border-color: #50C9E9;
-}
+    Sin espacio, selecciona un elemento que tiene las dos clases. Con espacio, selecciona un elemento con la segunda clase que está dentro de otro con la primera (apartado 3.4).
 
-.button {
-  border-color: #3B82E6;
-}
-```
+??? question "3. ¿Qué selecciona `.tarjeta-evento > h2`? ¿Seleccionaría un `<h2>` que está dentro de un `<header>` dentro de la tarjeta?"
 
-Ambas reglas utilizan el mismo selector. Por tanto, se aplicará:
+    Los `<h2>` que son hijos directos de una tarjeta. El `<h2>` dentro del `<header>` no, porque es descendiente pero no hijo directo (apartado 3.5).
 
-```css
-border-color: #3B82E6;
-```
+??? question "4. Un compañero ha escrito `.boton:focus { outline: none; }` porque el contorno «queda feo». ¿Qué problema provoca?"
 
-El orden también afecta a las hojas externas.
+    Las personas que navegan con el teclado ya no saben qué elemento tiene el foco. Si se quita el contorno, hay que sustituirlo por otro indicador igual de visible (apartado 3.6).
 
-```html
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/custom.css">
-```
+??? question "5. ¿Por qué no deberías mostrar el texto «Entradas agotadas» con `::after`?"
 
-Si ambas hojas contienen reglas con la misma especificidad, las declaraciones de `custom.css` podrán reemplazar a las de `base.css`.
+    Porque es información importante y lo que se genera con `::after` es decorativo: no se puede seleccionar y algunos lectores de pantalla no lo leen. Debe ir en el HTML (apartado 3.7).
 
-## 4.6. Estilos en línea
+??? question "6. Calcula la especificidad de `.lista-eventos .tarjeta-evento:hover h2`."
 
-Los estilos escritos mediante el atributo `style` tienen prioridad sobre las declaraciones normales incluidas en las hojas del autor.
+    Dos clases y una pseudoclase suman 3 en B, y una etiqueta suma 1 en C: `(0,3,1)` (apartado 4.4).
 
-```html
-<a
-  class="button"
-  href="evento.html"
-  style="color: #A3A313;"
->
-  Ver evento
-</a>
-```
+??? question "7. Dos reglas tienen el selector `.boton` y cambian `background-color`. ¿Cuál se aplica?"
 
-```css
-.button {
-  color: #213FC2;
-}
-```
+    La que aparece más tarde en la hoja, porque empatan en origen, importancia y especificidad (apartado 4.5).
 
-En este caso se aplicará el color del atributo `style`.
+??? question "8. Pones `color: #213fc2` en `body`, pero los enlaces siguen saliendo en el azul del navegador. ¿Por qué? ¿Cómo lo arreglas?"
 
-Esto no significa que los estilos en línea tengan prioridad absoluta. Una declaración importante puede prevalecer sobre un estilo en línea normal.
-
-## 4.7. Uso de `!important`
-
-La marca `!important` aumenta la prioridad de una declaración.
-
-```css
-.button {
-  color: #213FC2 !important;
-}
-```
-
-Debe utilizarse únicamente en situaciones excepcionales.
-
-Su abuso puede provocar una cadena de reglas difíciles de sobrescribir:
-
-```css
-.button {
-  color: #213FC2 !important;
-}
-
-.event-card .button {
-  color: #A3A313 !important;
-}
-
-#featured-event .button {
-  color: #3B82E6 !important;
-}
-```
-
-Antes de utilizar `!important`, debemos comprobar:
-
-1. El orden de las reglas.
-2. La clase aplicada al elemento.
-3. La especificidad.
-4. La herencia.
-5. El valor calculado por el navegador.
-
-!!! salto-pagina-pdf ""
-
-## 4.8. Ejemplo en FestWeb
-
-Partimos de este enlace:
-
-```html
-<article class="event-card">
-  <a class="event-card__link" href="evento.html">
-    Ver evento
-  </a>
-</article>
-```
-
-Y aplicamos estas reglas:
-
-```css
-a {
-  color: #3B82E6;
-}
-
-.event-card a {
-  color: #A3A313;
-}
-
-.event-card__link {
-  color: #213FC2;
-}
-```
-
-La especificidad es:
-
-| Selector { .table-full-container .table-cl-secundario .table-bg-principal } | Especificidad { .table-cl-secundario .table-bg-principal } |
-|---|:---:|
-| `a` | `(0,0,1)` |
-| `.event-card a` | `(0,1,1)` |
-| `.event-card__link` | `(0,1,0)` |
-
-La regla ganadora es:
-
-```css
-.event-card a {
-  color: #A3A313;
-}
-```
-
-Aunque `.event-card__link` identifica directamente el enlace, `.event-card a` tiene mayor especificidad porque combina una clase y una etiqueta.
-
-Para evitar este tipo de conflictos, conviene utilizar selectores sencillos y una organización predecible.
-
-!!! salto-pagina-pdf ""
-
-## 4.9. Inspección de conflictos
-
-Las herramientas de desarrollo del navegador permiten seleccionar un elemento y revisar las reglas que recibe.
-
-En el panel *Styles*:
-
-- Las declaraciones aplicadas aparecen activas.
-- Las declaraciones reemplazadas aparecen tachadas.
-- El navegador muestra el archivo y la línea de cada regla.
-- Podemos activar o desactivar propiedades temporalmente.
-
-Esta información permite resolver conflictos sin añadir selectores más largos o utilizar `!important` innecesariamente.
-
-> **Comprender la cascada permite resolver los conflictos CSS sin aumentar innecesariamente la complejidad de los selectores.**
-
-!!! salto-pagina-pdf ""
+    Porque el navegador tiene una regla propia para los enlaces, y una regla que selecciona al elemento gana siempre al valor heredado. Se arregla con `a { color: inherit; }` o dándoles un color en nuestra hoja (apartado 4.7).

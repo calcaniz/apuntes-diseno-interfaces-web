@@ -43,7 +43,7 @@ En esta unidad se trabajarán los siguientes criterios de evaluación:
 | **CE03-d** | Se han empleado herramientas para el tratamiento digital de la imagen. |
 | **CE03-e** | Se han utilizado herramientas para manipular audio y vídeo. |
 | **CE03-f** | Se han realizado animaciones a partir de imágenes fijas. |
-| **CE03-g** | Se han importado y exportado imágenes, audio, vídeo y animaciones en diversos formatos según su finalidad. |
+| **CE03-g** | Se han importado y exportado imágenes, audio y vídeo en diversos formatos según su finalidad. |
 | **CE03-h** | Se ha aplicado la guía de estilo. |
 
 ## Punto de partida

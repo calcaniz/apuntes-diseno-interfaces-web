@@ -2,78 +2,52 @@
 title: Selectores CSS
 ---
 
-Las declaraciones CSS indican qué apariencia debe tener un elemento. Sin embargo, antes de aplicar esas declaraciones, el navegador necesita saber **qué elementos debe seleccionar**.
+# 3. Selectores CSS
 
-Los selectores CSS son patrones que permiten localizar elementos dentro del DOM.
+!!! abstract "Sesión 2 · Seleccionar y resolver conflictos"
 
-Por ejemplo:
+    **Apartados:** 3. Selectores CSS · 4. Cascada, herencia y especificidad
 
-```css
-.event-card {
-  padding: 1.5rem;
-}
-```
+    **Al terminar la sesión serás capaz de:**
 
-El selector `.event-card` indica que la declaración debe aplicarse a todos los elementos que contengan la clase `event-card`.
+    - Seleccionar elementos por etiqueta, clase, identificador y atributo.
+    - Usar combinadores para seleccionar elementos según su posición en el DOM.
+    - Aplicar estilos a estados con pseudoclases y a partes de un elemento con pseudoelementos.
+    - Leer un selector complejo y sustituirlo por uno más sencillo.
+    - Predecir qué regla gana cuando varias afectan al mismo elemento.
+    - Calcular la especificidad de un selector y comprobarla en el inspector.
 
-> **Pregunta de partida:**  
-> ¿Cómo podemos aplicar un estilo a todas las tarjetas de FestWeb, modificar solamente sus títulos o cambiar la apariencia de un botón cuando el usuario sitúa el puntero sobre él?
+    **Tiempo orientativo:** 2 h de lectura y práctica guiada, más la actividad A02.01.
 
-## 3.1. Documento HTML de partida
+Antes de aplicar un estilo, el navegador necesita saber **a qué elementos** aplicarlo. Esa es la función del **selector**: un patrón que localiza elementos dentro del árbol del DOM (apartado 1.4).
 
-Utilizaremos esta tarjeta de evento como referencia durante el apartado:
+Usaremos esta tarjeta de FestWeb como referencia en todo el apartado:
 
 ```html
-<article class="event-card event-card--featured">
-  <span class="event-card__category">
-    Música
-  </span>
-
-  <h2 class="event-card__title">
-    Festival SoundWave
-  </h2>
-
-  <p class="event-card__meta">
-    18 de octubre · Valencia
-  </p>
-
-  <a
-    class="button event-card__link"
-    href="evento.html"
-    data-type="featured"
-  >
-    Ver evento
-  </a>
-</article>
+<section class="lista-eventos">
+  <article class="tarjeta-evento tarjeta-evento--destacada">
+    <span class="etiqueta etiqueta--musica">Música</span>
+    <h2 class="tarjeta-evento__titulo">Festival Mediterráneo</h2>
+    <p class="tarjeta-evento__datos">14 de julio · Valencia</p>
+    <a class="boton boton--principal" href="evento.html" data-tipo="destacado">
+      Ver evento
+    </a>
+  </article>
+</section>
 ```
 
-Cada selector nos permitirá localizar una parte diferente de esta estructura.
+## 3.1. Selectores básicos
 
-## 3.2. Selector universal
+| Selector { .table-full-container .table-cl-secundario .table-bg-principal } | Sintaxis { .table-cl-secundario .table-bg-principal } | Selecciona… { .table-cl-secundario .table-bg-principal } |
+|---|---|---|
+| **Universal** | `*` | Todos los elementos. |
+| **De etiqueta** o de tipo | `p` | Todos los elementos de ese tipo. |
+| **De clase** | `.tarjeta-evento` | Todos los elementos que tienen esa clase. |
+| **De identificador** | `#cabecera` | El elemento con ese `id`, que es único en la página. |
 
-El selector universal se representa mediante un asterisco:
+### Universal
 
-```css
-* {
-  box-sizing: border-box;
-}
-```
-
-Selecciona todos los elementos del documento.
-
-Resulta útil para aplicar determinados ajustes globales.
-
-Por ejemplo:
-
-```css
-* {
-  box-sizing: border-box;
-}
-```
-
-Esta regla modifica la forma de calcular el tamaño de todas las cajas. Estudiaremos su funcionamiento en el apartado dedicado al modelo de caja.
-
-También podemos seleccionar los elementos y sus pseudoelementos:
+Se usa para ajustes que deben afectar realmente a **todo**, como la forma de calcular el tamaño de las cajas (apartado 6):
 
 ```css
 *,
@@ -83,58 +57,16 @@ También podemos seleccionar los elementos y sus pseudoelementos:
 }
 ```
 
-El selector universal debe utilizarse con una finalidad concreta. Aplicar colores, tamaños o bordes a todos los elementos podría provocar efectos no deseados.
+Usarlo para colores o bordes es mala idea: afectaría a elementos que no pretendíamos cambiar.
 
-```css
-/* Regla excesivamente general */
-* {
-  color: #213FC2;
-  border: 1px solid #50C9E9;
-}
-```
+### De etiqueta
 
-El problema principal no es que el selector universal sea siempre lento, sino que puede afectar a elementos que no pretendíamos modificar.
-
-## 3.3. Selector de etiqueta
-
-El selector de etiqueta, también denominado selector de tipo, utiliza el nombre de un elemento HTML.
+Sirve para los **estilos base** de la página, los que deben tener todos los elementos de un tipo:
 
 ```css
 body {
-  color: #213FC2;
-}
-```
-
-Esta regla selecciona el elemento `<body>`.
-
-Podemos aplicar una misma presentación a todos los párrafos:
-
-```css
-p {
-  line-height: 1.5;
-}
-```
-
-O a todos los enlaces:
-
-```css
-a {
-  color: #213FC2;
-}
-```
-
-Los selectores de etiqueta se utilizan habitualmente para establecer estilos base:
-
-```css
-body {
-  color: #213FC2;
-  background-color: #C6D8FF;
-}
-
-h1,
-h2,
-h3 {
-  line-height: 1.2;
+  color: #213fc2;
+  background-color: #c6d8ff;
 }
 
 img {
@@ -142,917 +74,248 @@ img {
 }
 ```
 
-Debemos utilizarlos con cuidado cuando no queremos que todos los elementos del mismo tipo tengan la misma apariencia.
+Cuidado con las etiquetas muy comunes: `a { background-color: #50c9e9; }` pintaría **todos** los enlaces de la web, los del menú, los de las tarjetas y los del pie.
 
-Por ejemplo:
+### De clase
 
-```css
-a {
-  background-color: #50C9E9;
-}
-```
-
-Esta regla modificaría todos los enlaces, aunque algunos formen parte del menú, otros de una tarjeta y otros del pie de página.
-
-!!! salto-pagina-pdf ""
-
-## 3.4. Selector de clase
-
-El selector de clase comienza con un punto:
+Es el selector más importante, porque permite reutilizar estilos: todos los elementos con la misma clase reciben las mismas reglas.
 
 ```css
-.event-card {
+.tarjeta-evento {
   padding: 1.5rem;
+  border: 2px solid #50c9e9;
 }
 ```
 
-Selecciona todos los elementos cuyo atributo `class` contiene `event-card`.
-
-```html
-<article class="event-card">
-  ...
-</article>
-```
-
-Una misma clase puede utilizarse en varios elementos:
-
-```html
-<article class="event-card">...</article>
-<article class="event-card">...</article>
-<article class="event-card">...</article>
-```
-
-Todos recibirán las mismas reglas:
+Un elemento puede tener **varias clases**, separadas por espacios. Así se combina una clase base con una **variante**:
 
 ```css
-.event-card {
-  color: #213FC2;
-  background-color: #C6D8FF;
-  border: 2px solid #50C9E9;
+.tarjeta-evento--destacada {
+  border-color: #213fc2;
 }
 ```
 
-Las clases son la herramienta principal para construir componentes reutilizables.
+La tarjeta destacada recibe las reglas de `.tarjeta-evento` **y además** las de `.tarjeta-evento--destacada`.
 
-### Varias clases en un elemento
-
-Un elemento puede contener varias clases separadas mediante espacios:
-
-```html
-<article class="event-card event-card--featured">
-  ...
-</article>
-```
-
-En este caso, el elemento pertenece a dos clases:
-
-- `event-card`
-- `event-card--featured`
-
-Podemos aplicar estilos generales mediante la primera clase y añadir una variante mediante la segunda.
+### De identificador
 
 ```css
-.event-card {
-  border: 2px solid #50C9E9;
-}
-
-.event-card--featured {
-  border-color: #E8B718;
+#cabecera {
+  background-color: #ffffff;
 }
 ```
 
-La clase modificadora no sustituye a la clase principal. Ambas se aplican sobre el mismo elemento.
+Un `id` debe ser **único** en la página. Tiene usos muy útiles: enlazar a una sección (`href="#eventos-destacados"`), relacionar un `<label>` con su campo (`for="correo"`) o localizar un elemento desde JavaScript. Pero **evitaremos usarlo para dar estilo**, porque no se puede reutilizar y su especificidad es tan alta que luego es muy difícil de modificar (apartado 4.4).
 
-## 3.5. Selector de identificador
+## 3.2. Agrupar selectores
 
-El selector de identificador comienza con una almohadilla:
-
-```css
-#main-header {
-  background-color: #C6D8FF;
-}
-```
-
-Selecciona el elemento cuyo atributo `id` coincide con el nombre indicado:
-
-```html
-<header id="main-header">
-  ...
-</header>
-```
-
-Un identificador debe ser único dentro del documento.
-
-El siguiente código no sería correcto:
-
-```html
-<header id="main-header">...</header>
-<section id="main-header">...</section>
-```
-
-### ¿Cuándo utilizar un identificador?
-
-Los identificadores pueden resultar útiles para:
-
-- Crear enlaces internos.
-- Relacionar etiquetas y campos de formulario.
-- Identificar regiones concretas.
-- Localizar elementos desde JavaScript.
-
-```html
-<label for="email">Correo electrónico</label>
-<input id="email" type="email">
-```
-
-También pueden utilizarse como destino de un enlace:
-
-```html
-<a href="#featured-events">
-  Ir a eventos destacados
-</a>
-
-<section id="featured-events">
-  ...
-</section>
-```
-
-Aunque CSS permite seleccionar identificadores, normalmente evitaremos utilizarlos para aplicar estilos.
-
-Los selectores de identificador tienen una especificidad elevada y dificultan la reutilización y posterior redefinición.
-
-```css
-/* Menos reutilizable */
-#featured-card {
-  border-color: #E8B718;
-}
-```
-
-Es preferible utilizar una clase:
-
-```css
-/* Más reutilizable */
-.event-card--featured {
-  border-color: #E8B718;
-}
-```
-
-## 3.6. Agrupación de selectores
-
-Podemos aplicar las mismas declaraciones a varios selectores separándolos mediante comas:
+Si varios selectores comparten los mismos estilos, se separan con **comas** y se escriben una sola vez:
 
 ```css
 h1,
 h2,
 h3 {
-  color: #213FC2;
   line-height: 1.2;
 }
 ```
 
-Sin agrupación tendríamos que repetir las declaraciones:
+Agrupa solo lo que comparte realmente el mismo aspecto. Si después tienes que deshacer la agrupación, ganas poco.
+
+## 3.3. Selectores de atributo
+
+Seleccionan elementos según sus **atributos**. Se escriben entre corchetes:
+
+| Selector { .table-full-container .table-cl-secundario .table-bg-principal } | Selecciona elementos… { .table-cl-secundario .table-bg-principal } | Ejemplo { .table-cl-secundario .table-bg-principal } |
+|---|---|---|
+| `[required]` | que tienen el atributo | Campos obligatorios de un formulario. |
+| `[type="email"]` | cuyo atributo vale exactamente eso | `input[type="email"]` |
+| `[href^="https"]` | cuyo valor **empieza** por… | Enlaces externos. |
+| `[href$=".pdf"]` | cuyo valor **termina** en… | Enlaces a un PDF. |
+| `[class*="tarjeta"]` | cuyo valor **contiene**… | Cualquier clase con «tarjeta». Úsalo con cuidado. |
+
+Son muy útiles con los atributos personalizados `data-`, que podemos inventar para guardar información en el HTML:
 
 ```css
-h1 {
-  color: #213FC2;
-  line-height: 1.2;
-}
-
-h2 {
-  color: #213FC2;
-  line-height: 1.2;
-}
-
-h3 {
-  color: #213FC2;
-  line-height: 1.2;
+[data-tipo="destacado"]::after {
+  content: " →";
 }
 ```
 
-La agrupación reduce la repetición, pero debemos utilizarla únicamente cuando los elementos comparten realmente la misma presentación.
+## 3.4. Selectores compuestos
 
-También podemos agrupar clases:
+Si escribimos varios selectores **juntos, sin espacio**, el elemento tiene que cumplirlos **todos a la vez**:
 
 ```css
-.button,
-.event-card__link {
-  font-weight: 600;
+a.boton {
   text-decoration: none;
 }
 ```
 
-## 3.7. Selectores de atributo
+Selecciona los `<a>` que **además** tienen la clase `boton`. Un `<button class="boton">` no cumpliría la condición.
 
-Los selectores de atributo permiten localizar elementos según la presencia o el valor de sus atributos.
+!!! warning "El espacio cambia el significado"
 
-Se escriben entre corchetes.
+    - `.tarjeta-evento.tarjeta-evento--destacada` (sin espacio): un elemento que tiene **las dos clases**.
+    - `.tarjeta-evento .tarjeta-evento--destacada` (con espacio): un elemento con la segunda clase que está **dentro** de otro con la primera.
 
-### Existencia de un atributo
+## 3.5. Combinadores
 
-```css
-[required] {
-  border-left: 0.25rem solid #E8B718;
-}
-```
+Los **combinadores** seleccionan elementos según su **relación** con otros en el árbol del DOM:
 
-Selecciona todos los elementos que contienen el atributo `required`.
+| Combinador { .table-full-container .table-cl-secundario .table-bg-principal } | Relación { .table-cl-secundario .table-bg-principal } | Ejemplo { .table-cl-secundario .table-bg-principal } | Selecciona… { .table-cl-secundario .table-bg-principal } |
+|:---:|---|---|---|
+| espacio | **Descendiente** | `.tarjeta-evento a` | Los enlaces que están en cualquier nivel dentro de una tarjeta. |
+| `>` | **Hijo directo** | `.tarjeta-evento > h2` | Los `<h2>` que cuelgan directamente de la tarjeta, no los que estén dentro de otro contenedor. |
+| `+` | **Hermano siguiente** | `h2 + p` | El `<p>` que va justo después de un `<h2>`, con el mismo padre. |
+| `~` | **Hermanos posteriores** | `h2 ~ p` | Todos los `<p>` que van después de un `<h2>`, con el mismo padre. |
 
-```html
-<input type="text" required>
-```
+En la tarjeta de referencia, `.tarjeta-evento__titulo + .tarjeta-evento__datos` selecciona los datos porque van justo después del título.
 
-### Coincidencia exacta
+## 3.6. Pseudoclases
 
-```css
-input[type="email"] {
-  background-color: #C6D8FF;
-}
-```
+Una **pseudoclase** selecciona un elemento cuando está en un **estado** o cumple una **condición**. Se escribe con **dos puntos** (`:`).
 
-Selecciona los elementos `<input>` cuyo atributo `type` tiene exactamente el valor `email`.
+### Estados de interacción
 
-### El valor comienza por una cadena
-
-```css
-a[href^="https"] {
-  font-weight: 600;
-}
-```
-
-El operador `^=` significa «comienza por».
-
-Seleccionará enlaces como:
-
-```html
-<a href="https://example.com">
-  Sitio externo
-</a>
-```
-
-### El valor termina en una cadena
-
-```css
-a[href$=".pdf"] {
-  color: #213FC2;
-}
-```
-
-El operador `$=` significa «termina en».
-
-Seleccionará enlaces como:
-
-```html
-<a href="programa-festival.pdf">
-  Descargar programa
-</a>
-```
-
-### El valor contiene una cadena
-
-```css
-[class*="event-card"] {
-  border-radius: 0.75rem;
-}
-```
-
-El operador `*=` significa «contiene».
-
-Esta regla seleccionaría clases como:
-
-- `event-card`
-- `event-card__title`
-- `event-card--featured`
-
-Debe utilizarse con cuidado, ya que también podría coincidir con nombres que contengan accidentalmente la misma cadena.
-
-!!! salto-pagina-pdf ""
-
-### Resumen de operadores
-
-| Selector { .table-full-container .table-cl-secundario .table-bg-principal } | Función { .table-cl-secundario .table-bg-principal } |
+| Pseudoclase { .table-full-container .table-cl-secundario .table-bg-principal } | Se aplica cuando… { .table-cl-secundario .table-bg-principal } |
 |---|---|
-| `[atributo]` | El atributo está presente |
-| `[atributo="valor"]` | Coincidencia exacta |
-| `[atributo^="valor"]` | El valor comienza por la cadena |
-| `[atributo$="valor"]` | El valor termina en la cadena |
-| `[atributo*="valor"]` | El valor contiene la cadena |
-
-### Atributos personalizados
-
-Podemos utilizar atributos personalizados que comienzan por `data-`.
-
-```html
-<a
-  class="button"
-  href="evento.html"
-  data-type="featured"
->
-  Ver evento
-</a>
-```
-
-Podemos seleccionar el elemento mediante:
+| `:hover` | El puntero está sobre el elemento. |
+| `:focus` | El elemento tiene el foco: se ha llegado con `Tab` o se ha hecho clic en él. |
+| `:focus-visible` | El elemento tiene el foco **y** el navegador considera que debe verse, normalmente al navegar con el teclado. |
+| `:active` | El elemento se está pulsando. |
+| `:visited` | El enlace ya se ha visitado. Por privacidad, solo permite cambiar unas pocas propiedades, como el color. |
 
 ```css
-[data-type="featured"] {
-  border-color: #E8B718;
+.boton:hover {
+  background-color: #c6d8ff;
 }
-```
 
-Los atributos `data-` también pueden ser consultados desde JavaScript.
-
-## 3.8. Selectores compuestos
-
-Podemos combinar varios selectores sin dejar espacios entre ellos.
-
-```css
-a.button {
-  text-decoration: none;
-}
-```
-
-Este selector localiza únicamente elementos `<a>` que también contienen la clase `button`.
-
-```html
-<a class="button" href="evento.html">
-  Ver evento
-</a>
-```
-
-No seleccionaría este botón:
-
-```html
-<button class="button">
-  Guardar evento
-</button>
-```
-
-También podemos exigir que un elemento contenga dos clases:
-
-```css
-.event-card.event-card--featured {
-  border-color: #E8B718;
-}
-```
-
-Selecciona elementos que contengan simultáneamente ambas clases.
-
-```html
-<article class="event-card event-card--featured">
-  ...
-</article>
-```
-
-No debemos confundirlo con:
-
-```css
-.event-card .event-card--featured {
-  border-color: #E8B718;
-}
-```
-
-El espacio indica que `.event-card--featured` debe encontrarse dentro de `.event-card`.
-
-## 3.9. Combinadores
-
-Los combinadores expresan relaciones entre elementos del DOM.
-
-| Combinador { .table-full-container .table-cl-secundario .table-bg-principal } | Relación { .table-cl-secundario .table-bg-principal } | Ejemplo { .table-cl-secundario .table-bg-principal } |
-|:---:|---|---|
-| Espacio | Descendiente | `.event-card a` |
-| `>` | Hijo directo | `.event-card > h2` |
-| `+` | Hermano adyacente | `h2 + p` |
-| `~` | Hermanos posteriores | `h2 ~ p` |
-
-### Descendiente
-
-El espacio selecciona elementos situados dentro de otro elemento, sin importar el nivel de profundidad.
-
-```css
-.event-card a {
-  color: #213FC2;
-}
-```
-
-Selecciona todos los enlaces que se encuentren dentro de una tarjeta.
-
-```html
-<article class="event-card">
-  <div>
-    <a href="evento.html">Ver evento</a>
-  </div>
-</article>
-```
-
-El enlace es descendiente de `.event-card`, aunque no sea su hijo directo.
-
-### Hijo directo
-
-El combinador `>` selecciona únicamente los hijos inmediatos.
-
-```css
-.event-card > h2 {
-  margin-top: 0;
-}
-```
-
-Seleccionará este título:
-
-```html
-<article class="event-card">
-  <h2>Festival SoundWave</h2>
-</article>
-```
-
-No seleccionará el título si se encuentra dentro de otro contenedor:
-
-```html
-<article class="event-card">
-  <header>
-    <h2>Festival SoundWave</h2>
-  </header>
-</article>
-```
-
-En este segundo caso, `<h2>` es descendiente de `<article>`, pero no su hijo directo.
-
-### Hermano adyacente
-
-El combinador `+` selecciona el primer elemento situado inmediatamente después de otro, siempre que compartan el mismo padre.
-
-```css
-.event-card__title + .event-card__meta {
-  margin-top: 0;
-}
-```
-
-Se aplicará a `.event-card__meta` cuando aparezca inmediatamente después del título:
-
-```html
-<h2 class="event-card__title">
-  Festival SoundWave
-</h2>
-
-<p class="event-card__meta">
-  18 de octubre · Valencia
-</p>
-```
-
-### Hermanos generales
-
-El combinador `~` selecciona los hermanos posteriores que comparten el mismo padre.
-
-```css
-.event-card__title ~ p {
-  color: #213FC2;
-}
-```
-
-Seleccionará todos los párrafos situados después del título dentro del mismo contenedor.
-
-## 3.10. Pseudoclases
-
-Una pseudoclase selecciona un elemento existente cuando se encuentra en un estado determinado o cumple una condición.
-
-Las pseudoclases comienzan con dos puntos:
-
-```css
-.button:hover {
-  border-color: #3B82E6;
-}
-```
-
-### `:hover`
-
-Se activa cuando el puntero se encuentra sobre el elemento.
-
-```css
-.button:hover {
-  background-color: #50C9E9;
-  border-color: #3B82E6;
-}
-```
-
-No debemos depender exclusivamente de `:hover`, porque algunos dispositivos no utilizan ratón.
-
-### `:focus`
-
-Selecciona el elemento que ha recibido el foco.
-
-```css
-.button:focus {
-  outline: 3px solid #E8B718;
+.boton:focus-visible {
+  outline: 3px solid #213fc2;
   outline-offset: 3px;
 }
-```
 
-El foco permite saber qué elemento está seleccionado durante la navegación mediante teclado.
-
-### `:focus-visible`
-
-Selecciona el elemento cuando el navegador determina que el indicador de foco debe mostrarse de forma visible.
-
-```css
-.button:focus-visible {
-  outline: 3px solid #E8B718;
-  outline-offset: 3px;
-}
-```
-
-Normalmente resulta más adecuado que eliminar el contorno:
-
-```css
-/* No recomendado */
-.button:focus {
-  outline: none;
-}
-```
-
-Si eliminamos el indicador de foco, debemos proporcionar una alternativa claramente visible.
-
-### `:active`
-
-Se aplica durante la activación del elemento.
-
-```css
-.button:active {
+.boton:active {
   transform: translateY(1px);
 }
 ```
 
-En un botón, representa normalmente el instante durante el que está siendo pulsado.
+!!! warning "Nunca quites el foco sin alternativa"
 
-### `:visited`
+    `outline: none` en `:focus` deja sin orientación a quien navega con el teclado: no sabrá en qué elemento está. Si no te gusta el contorno del navegador, sustitúyelo por otro igual de visible, como en el ejemplo. Y recuerda que `:hover` no existe en las pantallas táctiles: no escondas información que solo aparezca al pasar el ratón.
 
-Selecciona los enlaces que ya han sido visitados.
+### Estados de formulario
 
-```css
-a:visited {
-  color: #A3A313;
-}
-```
-
-Los navegadores limitan las propiedades que pueden modificarse mediante `:visited` para proteger la privacidad del usuario.
-
-!!! salto-pagina-pdf ""
-
-### Pseudoclases de formulario
+`:required`, `:disabled`, `:checked`, `:valid` e `:invalid` permiten dar estilo a los campos según su estado sin añadir clases:
 
 ```css
-input:required {
-  border-left: 0.25rem solid #E8B718;
-}
-
-input:checked {
-  accent-color: #3B82E6;
-}
-
 input:disabled {
   cursor: not-allowed;
   opacity: 0.6;
 }
 
-input:valid {
-  border-color: #A3A313;
-}
-
 input:invalid {
-  border-color: #E8B718;
+  border-color: #e8b718;
 }
 ```
 
-Estas pseudoclases permiten representar estados del formulario sin añadir nuevas clases manualmente.
+El color por sí solo no basta para señalar un error (UP01, apartado 7.3): acompáñalo siempre de un mensaje de texto.
 
-### Pseudoclases estructurales
+### Posición entre hermanos
 
-#### Primer hijo
-
-```css
-.event-list > article:first-child {
-  border-color: #E8B718;
-}
-```
-
-Selecciona el artículo si es el primer hijo de su contenedor.
-
-#### Último hijo
+| Pseudoclase { .table-full-container .table-cl-secundario .table-bg-principal } | Selecciona… { .table-cl-secundario .table-bg-principal } |
+|---|---|
+| `:first-child` | El elemento que es el primer hijo de su padre. |
+| `:last-child` | El que es el último hijo. |
+| `:nth-child(2)` | El segundo hijo. |
+| `:nth-child(odd)` / `:nth-child(even)` | Los hijos impares / pares. |
+| `:nth-child(3n)` | Uno de cada tres: el 3.º, el 6.º, el 9.º… |
 
 ```css
-.event-list > article:last-child {
+.lista-eventos > .tarjeta-evento:last-child {
   margin-bottom: 0;
 }
 ```
 
-#### Posición determinada
+### Negación: `:not()`
+
+Selecciona los elementos que **no** cumplen el selector del paréntesis, que va sin espacio:
 
 ```css
-.event-list > article:nth-child(2) {
-  background-color: #C6D8FF;
-}
-```
-
-También podemos utilizar palabras clave o fórmulas:
-
-```css
-/* Posiciones pares */
-.event-list > article:nth-child(even) {
-  background-color: #C6D8FF;
-}
-
-/* Posiciones impares */
-.event-list > article:nth-child(odd) {
-  background-color: #ffffff;
-}
-
-/* Cada tercer elemento */
-.event-list > article:nth-child(3n) {
-  border-color: #A3A313;
-}
-```
-
-### Negación con `:not()`
-
-La pseudoclase `:not()` selecciona los elementos que no coinciden con el selector indicado.
-
-```css
-.main-navigation a:not(.button) {
+.navegacion a:not(.boton) {
   text-decoration: underline;
 }
 ```
 
-Seleccionará los enlaces de la navegación que no tengan la clase `button`.
+## 3.7. Pseudoelementos
 
-Debe escribirse sin espacio entre `:not` y los paréntesis.
+Un **pseudoelemento** selecciona **una parte** de un elemento, o crea una caja que no existe en el HTML. Se escribe con **dos pares de dos puntos** (`::`).
 
-```css
-/* Correcto */
-:not(.button)
-
-/* Incorrecto */
-:not (.button)
-```
-
-## 3.11. Pseudoelementos
-
-Los pseudoelementos permiten seleccionar una parte concreta de un elemento o generar una caja visual que no aparece como una etiqueta independiente en el HTML.
-
-Se escriben habitualmente mediante dos puntos dobles:
+| Pseudoelemento { .table-full-container .table-cl-secundario .table-bg-principal } | Selecciona o crea… { .table-cl-secundario .table-bg-principal } |
+|---|---|
+| `::before` / `::after` | Una caja al principio / al final del contenido. Necesitan la propiedad `content`. |
+| `::first-letter` | La primera letra de un bloque de texto. |
+| `::placeholder` | El texto de ayuda de un campo de formulario. |
+| `::selection` | El texto que la persona selecciona con el ratón. |
 
 ```css
-.event-card__link::after {
-  content: " →";
+.tarjeta-evento__datos::before {
+  content: "📅 ";
 }
 ```
 
-### `::before`
+!!! warning "El contenido importante va en el HTML"
 
-Genera contenido antes del contenido del elemento.
+    Lo que se añade con `::before` y `::after` es decorativo: no se puede seleccionar ni copiar, y algunos lectores de pantalla no lo leen. Si un dato es importante, como «Entradas agotadas», debe estar en el HTML.
 
-```css
-.event-card__category::before {
-  content: "★ ";
-  color: #E8B718;
-}
-```
-
-### `::after`
-
-Genera contenido después del contenido del elemento.
-
-```css
-.event-card__link::after {
-  content: " →";
-}
-```
-
-Los pseudoelementos `::before` y `::after` necesitan normalmente la propiedad `content`.
-
-### `::first-letter`
-
-Selecciona la primera letra de un bloque de texto.
-
-```css
-.event-description::first-letter {
-  color: #213FC2;
-  font-size: 2rem;
-  font-weight: 700;
-}
-```
-
-### `::placeholder`
-
-Selecciona el texto de ayuda de un campo de formulario.
-
-```css
-input::placeholder {
-  color: #213FC2;
-  opacity: 0.7;
-}
-```
-
-### `::selection`
-
-Permite modificar la apariencia del texto seleccionado por el usuario.
-
-```css
-::selection {
-  color: #213FC2;
-  background-color: #50C9E9;
-}
-```
-
-### Contenido y accesibilidad
-
-El contenido esencial no debe añadirse únicamente mediante `::before` o `::after`.
-
-Por ejemplo, no deberíamos utilizar:
-
-```css
-.price::after {
-  content: "Entrada agotada";
-}
-```
-
-Si «Entrada agotada» es información importante, debe formar parte del HTML:
-
-```html
-<p class="event-card__availability">
-  Entrada agotada
-</p>
-```
-
-Los pseudoelementos resultan más adecuados para elementos decorativos o complementarios.
-
-## 3.12. Pseudoclase frente a pseudoelemento
+### Pseudoclase o pseudoelemento
 
 | Característica { .table-full-container .table-cl-secundario .table-bg-principal } | Pseudoclase { .table-cl-secundario .table-bg-principal } | Pseudoelemento { .table-cl-secundario .table-bg-principal } |
 |---|---|---|
-| Sintaxis habitual | Un punto doble `:` | Dos puntos dobles `::` |
-| Selecciona | Un estado o condición | Una parte o caja virtual |
-| Ejemplo | `:hover` | `::before` |
-| Elemento existente | Sí | Selecciona o genera una parte |
-| Uso | Interacción y estructura | Presentación parcial o decorativa |
+| **Se escribe con** | `:` | `::` |
+| **Selecciona** | El elemento entero, en un estado o situación | Una parte del elemento, o una caja nueva |
+| **Ejemplo** | `.boton:hover` | `.boton::after` |
 
-Ejemplo combinado:
+Se pueden combinar: `.boton:hover::after` crea una caja después del botón solo mientras el puntero está encima.
 
-```css
-.button:hover::after {
-  content: " →";
-}
-```
+## 3.8. Leer y simplificar selectores
 
-Esta regla genera un pseudoelemento después del contenido del botón cuando el botón se encuentra en estado `:hover`.
-
-!!! salto-pagina-pdf ""
-
-## 3.13. Cómo leer un selector complejo
-
-Consideremos este selector:
+Los selectores largos se leen **de derecha a izquierda**, empezando por el elemento que se selecciona:
 
 ```css
-.event-card > .event-card__content a.button:hover
+.tarjeta-evento > .tarjeta-evento__contenido a.boton:hover
 ```
 
-Podemos interpretarlo de derecha a izquierda:
+1. Un elemento con la clase `boton`…
+2. …que es un enlace `<a>`…
+3. …mientras el puntero está encima…
+4. …que está dentro de `.tarjeta-evento__contenido`…
+5. …que es hijo directo de `.tarjeta-evento`.
 
-1. Selecciona un elemento con la clase `.button`.
-2. Debe ser un enlace `<a>`.
-3. Debe encontrarse en estado `:hover`.
-4. Debe estar dentro de `.event-card__content`.
-5. `.event-card__content` debe ser hijo directo de `.event-card`.
+Que CSS lo permita no significa que sea buena idea. Un selector como `main section article div a` **depende de la estructura del HTML**: si alguien añade o quita un contenedor, deja de funcionar. Además, cuanto más largo, más difícil de modificar después (apartado 4.4).
 
-Aunque CSS permite crear selectores muy largos, no siempre son recomendables.
+La regla de oro: **una clase que diga qué es el elemento**, y como mucho un nivel de contexto.
 
 ```css
-main section article div a.button:hover {
-  ...
-}
+/* Frágil */
+main section article div a { … }
+
+/* Robusto */
+.boton--principal { … }
 ```
 
-Este selector depende demasiado de la estructura del HTML. Si añadimos o eliminamos un contenedor, podría dejar de funcionar.
+!!! example "Práctica guiada · Probar selectores en la consola"
 
-Es preferible utilizar clases reutilizables:
+    Trabaja con el proyecto que creaste en la sesión 1.
 
-```css
-.button:hover {
-  ...
-}
-```
-
-O un contexto breve cuando sea necesario:
-
-```css
-.event-card .button:hover {
-  ...
-}
-```
-
-!!! salto-pagina-pdf ""
-
-## 3.14. Ejemplo completo de FestWeb
-
-### HTML
-
-```html
-<section class="event-list">
-  <article class="event-card event-card--featured">
-    <span class="event-card__category">
-      Música
-    </span>
-
-    <h2 class="event-card__title">
-      Festival SoundWave
-    </h2>
-
-    <p class="event-card__meta">
-      18 de octubre · Valencia
-    </p>
-
-    <a
-      class="button event-card__link"
-      href="evento.html"
-      data-type="featured"
-    >
-      Ver evento
-    </a>
-  </article>
-</section>
-```
-
-!!! salto-pagina-pdf ""
-
-### CSS
-
-```css
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-.event-card {
-  padding: 1.5rem;
-  color: #213FC2;
-  background-color: #C6D8FF;
-  border: 2px solid #50C9E9;
-  border-radius: 0.75rem;
-}
-
-.event-card--featured {
-  border-color: #E8B718;
-}
-
-.event-card__category {
-  font-weight: 600;
-}
-
-.event-card__category::before {
-  content: "★ ";
-  color: #E8B718;
-}
-
-.event-card__title + .event-card__meta {
-  margin-top: 0;
-}
-
-.button {
-  display: inline-block;
-  padding: 0.75rem 1rem;
-  color: #213FC2;
-  background-color: #C6D8FF;
-  border: 2px solid #50C9E9;
-  border-radius: 0.5rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.button:hover {
-  background-color: #50C9E9;
-  border-color: #3B82E6;
-}
-
-.button:focus-visible {
-  outline: 3px solid #E8B718;
-  outline-offset: 3px;
-}
-
-[data-type="featured"]::after {
-  content: " →";
-}
-```
-
-Este ejemplo combina:
-
-- Selector universal.
-- Selectores de clase.
-- Clases modificadoras.
-- Selector de atributo.
-- Combinador hermano adyacente.
-- Pseudoclases.
-- Pseudoelementos.
-- Agrupación de selectores.
-
----
-
-> **Un buen selector identifica los elementos necesarios sin depender más de lo imprescindible de la estructura del documento.**
-
-!!! salto-pagina-pdf ""
+    1. Sustituye la tarjeta de `index.html` por la tarjeta de referencia de este apartado, dentro de su `<section>`. Duplica el `<article>` para tener dos tarjetas y quita a la segunda la clase `tarjeta-evento--destacada`.
+    2. Abre la página, pulsa `F12` y ve a la pestaña **Consola**.
+    3. Escribe `document.querySelectorAll(".tarjeta-evento")` y pulsa `Intro`. La consola muestra cuántos elementos coinciden. Despliega el resultado y pasa el ratón por cada elemento: se resaltará en la página.
+    4. Antes de probar cada uno de estos selectores, **predice** cuántos elementos seleccionará. Después compruébalo:
+        - `.tarjeta-evento.tarjeta-evento--destacada`
+        - `.tarjeta-evento .tarjeta-evento--destacada`
+        - `.tarjeta-evento__titulo + p`
+        - `.lista-eventos > .tarjeta-evento:first-child`
+        - `[data-tipo="destacado"]`
+        - `.tarjeta-evento:not(.tarjeta-evento--destacada)`
+    5. Anota los selectores en los que tu predicción falló y explica por qué.

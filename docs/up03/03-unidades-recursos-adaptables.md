@@ -1,281 +1,311 @@
 ---
-title: Unidades contenedores y recursos adaptables
+title: Contenedores, recursos y textos adaptables
 ---
 
-# 2. Unidades, contenedores y recursos adaptables
+# 2. Contenedores, recursos y textos adaptables
 
-Una interfaz responsive necesita dimensiones capaces de adaptarse al espacio disponible. Para conseguirlo, combinaremos unidades relativas, límites de anchura y recursos que puedan reducirse sin perder sus proporciones.
+En el apartado anterior vimos que casi todos los problemas de una interfaz rígida tienen el mismo origen: **anchuras fijas en píxeles**. En este apartado aprenderemos a sustituirlas por medidas que se adaptan al espacio disponible, pero con **límites**, para que nada quede ni demasiado pequeño ni demasiado grande.
 
-## 2.1. Unidades de medida
+## 2.1. Qué unidad usar en una interfaz flexible
 
-CSS permite expresar las dimensiones utilizando diferentes unidades:
+Las unidades ya las conocemos de la UP02 (apartado 5.1). En una interfaz responsive, la regla práctica se completa así:
 
-| Unidad { .table-full-container .table-cl-secundario .table-bg-principal } | Referencia { .table-cl-secundario .table-bg-principal } | Uso habitual { .table-cl-secundario .table-bg-principal } |
+| Para… { .table-full-container .table-cl-secundario .table-bg-principal } | Usa… { .table-cl-secundario .table-bg-principal } | Ejemplo { .table-cl-secundario .table-bg-principal } |
 |---|---|---|
-| `px` | Tamaño fijo en CSS | Bordes, sombras y pequeños detalles |
-| `%` | Tamaño del contenedor | Anchuras y distribuciones fluidas |
-| `em` | Tamaño de fuente del elemento o contexto | Componentes que deben escalar conjuntamente |
-| `rem` | Tamaño de fuente del elemento raíz | Tipografía y espaciados generales |
-| `vw` | Porcentaje del ancho del viewport | Elementos relacionados con la anchura de la ventana |
-| `vh` | Porcentaje de la altura del viewport | Secciones relacionadas con la altura de la ventana |
+| Anchuras de contenedores y columnas | `%` (o Flexbox y Grid, que veremos después) | `width: 100%;` |
+| Anchura máxima de un contenedor | `rem` | `max-width: 75rem;` |
+| Anchura máxima de un párrafo | `ch` (anchura de un carácter `0`) | `max-width: 65ch;` |
+| Textos y espacios | `rem` | `padding: 1.5rem;` |
+| Títulos que crecen con la ventana | `rem` + `vw` dentro de `clamp()` | apartado 2.5 |
+| Bordes, sombras y detalles pequeños | `px` | `border: 2px solid …;` |
 
-No existe una única unidad adecuada para todos los casos. Una interfaz suele combinar diferentes unidades según la función de cada propiedad.
+!!! warning "Evita las alturas fijas"
 
-!!! example "Aplicación habitual"
+    Un `height: 300px` en una tarjeta funciona hasta que el título ocupa tres líneas en un móvil: entonces el texto se sale de la caja. Deja que la altura dependa del contenido. Si necesitas una altura mínima, usa `min-height`.
 
-    Podemos utilizar:
+### Tres funciones para poner límites
 
-    - `px` para un borde.
-    - `rem` para el relleno de una tarjeta.
-    - `%` para la anchura de un contenedor.
-    - `vw` para adaptar progresivamente un título.
+CSS tiene tres funciones que eligen un valor entre varios. Son la herramienta básica del diseño responsive:
 
-```css
-.tarjeta-evento {
-    width: 100%;
-    padding: 1rem;
-    border: 1px solid #cccccc;
-    border-radius: 0.75rem;
-}
-```
+| Función { .table-full-container .table-cl-secundario .table-bg-principal } | Qué devuelve { .table-cl-secundario .table-bg-principal } | Ejemplo { .table-cl-secundario .table-bg-principal } | Se lee… { .table-cl-secundario .table-bg-principal } |
+|---|---|---|---|
+| `min(a, b)` | El **menor** de los valores. | `width: min(100%, 40rem);` | «Ocupa todo, pero nunca más de 40rem». |
+| `max(a, b)` | El **mayor** de los valores. | `padding: max(1rem, 3vw);` | «Crece con la ventana, pero nunca menos de 1rem». |
+| `clamp(mín, ideal, máx)` | El valor ideal, **acotado** entre un mínimo y un máximo. | `font-size: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);` | «Crece con la ventana entre 2rem y 3.5rem». |
 
-## 2.2. Diferencia entre `em` y `rem`
-
-La unidad `em` depende del tamaño de fuente del elemento o de su contexto.
-
-```css
-.boton {
-    font-size: 1rem;
-    padding: 0.75em 1.5em;
-}
-```
-
-Si aumenta el tamaño del texto del botón, su relleno también aumentará proporcionalmente.
-
-La unidad `rem` depende del tamaño de fuente del elemento raíz `html`:
-
-```css
-h1 {
-    font-size: 2.5rem;
-}
-
-.seccion {
-    margin-block: 3rem;
-}
-```
-
-Esto facilita la creación de una escala tipográfica y de espaciado coherente en toda la interfaz.
+Dentro de estas funciones se pueden hacer sumas y restas sin escribir `calc()`: `min(100% - 2rem, 75rem)`.
 
 !!! salto-pagina-pdf ""
 
-## 2.3. Contenedores fluidos
+## 2.2. Contenedores fluidos
 
-Un contenedor completamente fijo puede desbordar en pantallas pequeñas:
-
-```css
-.contenedor {
-    width: 1200px;
-}
-```
-
-Una alternativa consiste en combinar una anchura relativa con un límite máximo:
+El contenedor principal de FestWeb tenía `width: 1200px`. Lo sustituimos por una anchura relativa con un límite:
 
 ```css
 .contenedor {
-    width: 90%;
-    max-width: 75rem;
-    margin-inline: auto;
+  width: 90%;
+  max-width: 75rem;
+  margin-inline: auto;
 }
 ```
 
-Este contenedor:
+- `width: 90%`: ocupa el 90 % de la anchura disponible.
+- `max-width: 75rem`: nunca pasa de `75rem` (1200 píxeles con la letra por defecto).
+- `margin-inline: auto`: reparte el espacio sobrante a izquierda y derecha, así que el contenedor queda centrado.
 
-- Ocupa el 90 % del espacio disponible.
-- Nunca supera los `75rem`.
-- Se mantiene centrado horizontalmente.
+`width` dice cuánto **querría** medir el elemento; `max-width` le impide **seguir creciendo**. Si coinciden, gana siempre `max-width`.
 
-!!! info "Anchura y límite"
-
-    `width` establece la anchura deseada, mientras que `max-width` impide que el elemento continúe creciendo cuando dispone de demasiado espacio.
-
-También podemos reservar un margen constante alrededor del contenido:
+Hay un detalle: en un móvil de 360 píxeles, el 10 % de margen son solo 36 píxeles, y en un monitor de 1920 es mucho más de lo necesario. Muchas veces preferimos un **margen fijo a los lados**. Con `min()` se escribe en una sola línea:
 
 ```css
 .contenedor {
-    width: min(75rem, calc(100% - 2rem));
-    margin-inline: auto;
+  width: min(100% - 2rem, 75rem);
+  margin-inline: auto;
 }
 ```
 
-De esta forma, el contenedor conserva un margen mínimo de `1rem` a cada lado.
+El contenedor mide «todo menos `2rem`» (dejando `1rem` a cada lado) o `75rem`, lo que sea **menor**. Esta es la versión que usaremos en FestWeb.
 
+!!! info "Recuerda `box-sizing`"
 
-!!! salto-pagina-pdf ""
+    Para que el relleno y el borde no se sumen a la anchura y provoquen desbordamientos, la hoja de FestWeb empieza con `*, *::before, *::after { box-sizing: border-box; }` (UP02, apartado 6.4). Sin esta regla, una tarjeta con `width: 100%` y `padding: 1rem` mide `100% + 2rem` y se sale de su contenedor.
 
-## 2.4. Modelo de caja
+### La longitud de las líneas
 
-Para que el relleno y el borde se incluyan dentro de la anchura declarada, utilizaremos:
+Un párrafo que ocupa los 1200 píxeles del contenedor tiene líneas de más de 150 caracteres. Al terminar una, el ojo se pierde buscando el principio de la siguiente. Lo cómodo son **entre 45 y 75 caracteres**. La unidad `ch` lo expresa directamente:
 
 ```css
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
+.presentacion__descripcion {
+  max-width: 65ch;
 }
 ```
 
-Sin `border-box`, un elemento con `width: 100%` podría superar la anchura de su contenedor al añadirle relleno o bordes.
+## 2.3. Imágenes y vídeos adaptables
 
-## 2.5. Imágenes y vídeos adaptables
-
-Una imagen con dimensiones fijas puede superar la anchura disponible:
-
-```css
-img {
-    width: 800px;
-}
-```
-
-Para permitir que se reduzca cuando sea necesario:
+Una imagen se muestra a su tamaño real: una foto de 1600 píxeles de ancho medirá 1600 píxeles en cualquier pantalla. Esta regla, que va en la configuración global de la hoja, lo impide:
 
 ```css
 img,
 video {
-    max-width: 100%;
-    height: auto;
-    display: block;
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 ```
 
-Con estas reglas:
+- `max-width: 100%`: la imagen se reduce si su contenedor es más estrecho, pero **nunca se amplía** por encima de su tamaño real (se vería pixelada).
+- `height: auto`: la altura se recalcula para mantener la proporción. Sin esta línea, la imagen se deformaría.
+- `display: block`: elimina el pequeño hueco que el navegador deja debajo de las imágenes porque, por defecto, son elementos en línea y se colocan sobre la línea base del texto.
 
-- El recurso no supera la anchura de su contenedor.
-- Mantiene su proporción original.
-- Evita el espacio inferior propio de los elementos en línea.
+!!! tip "Escribe siempre `width` y `height` en el HTML"
 
-### Imágenes de las tarjetas de FestWeb
+    ```html
+    <img src="imagenes/evento-musica.webp" alt="Escenario del Festival Mediterráneo" width="800" height="450">
+    ```
 
-Podemos establecer una proporción común para todas las imágenes:
+    Con esos atributos, el navegador conoce la **proporción** de la imagen antes de descargarla y le reserva su hueco. Así el texto no «salta» hacia abajo cuando la imagen termina de cargar. La regla `height: auto` de la hoja se encarga de que el tamaño final se adapte.
+
+### Imágenes con la misma proporción
+
+Las fotos de los eventos tienen tamaños distintos. Para que todas las tarjetas tengan una imagen igual de alta, fijamos una proporción y dejamos que la foto **recorte** lo que sobra:
 
 ```css
 .tarjeta-evento__imagen {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
 ```
 
-`aspect-ratio` reserva una proporción constante y `object-fit: cover` permite cubrir el espacio recortando la parte que no cabe.
+- `aspect-ratio: 16 / 9`: la caja de la imagen será 16 partes de ancho por 9 de alto.
+- `object-fit: cover`: la foto llena la caja sin deformarse; lo que no cabe se recorta. Con `contain` se vería entera, pero dejaría franjas vacías.
 
+### Vídeos incrustados
 
-## 2.6. Tipografía adaptable con `clamp()`
-
-La función `clamp()` permite establecer un valor mínimo, uno adaptable y uno máximo:
+Un vídeo de YouTube o Vimeo se inserta con un `<iframe>`, que no se adapta solo. Con `aspect-ratio` se resuelve igual:
 
 ```css
-h1 {
-    font-size: clamp(2rem, 5vw, 4rem);
+.video-evento {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
 }
 ```
 
-El título:
+!!! salto-pagina-pdf ""
 
-- Nunca será menor de `2rem`.
-- Crecerá en relación con el viewport.
-- Nunca superará los `4rem`.
+## 2.4. Contenido que no cabe
 
-!!! warning "Unidades de viewport"
+Aunque los contenedores sean flexibles, hay contenidos que no se pueden estrechar.
 
-    No conviene utilizar únicamente `vw` para el texto, porque podría llegar a ser demasiado pequeño o demasiado grande. `clamp()` permite establecer límites seguros.
+**Palabras muy largas.** Una dirección web o un correo electrónico no se cortan, porque no tienen espacios:
 
-## 2.7. Control del desbordamiento
+```css
+.tarjeta-evento__datos {
+  overflow-wrap: anywhere;
+}
+```
 
-La aparición de una barra horizontal suele indicar que algún elemento supera la anchura disponible.
+`overflow-wrap: anywhere` permite partirlas por cualquier punto cuando no caben en la línea.
 
-Debemos localizar el elemento responsable mediante DevTools y revisar:
-
-- Su anchura.
-- Sus márgenes.
-- Su relleno.
-- El tamaño de sus imágenes.
-- Su posicionamiento.
-
-Cuando el desplazamiento horizontal sea necesario, debe aplicarse únicamente al componente correspondiente.
-
-### Ejemplo de tabla adaptable
+**Tablas.** Una tabla de horarios con seis columnas no cabe en un móvil, y no tiene sentido aplastarla. En ese caso, el desplazamiento horizontal sí es aceptable, pero **solo en la tabla**, no en toda la página:
 
 ```html
-<div class="tabla-responsive">
-    <table>
-        <!-- Contenido de la tabla -->
-    </table>
+<div class="tabla-desplazable">
+  <table>
+    <!-- Horarios del festival -->
+  </table>
 </div>
 ```
 
 ```css
-.tabla-responsive {
-    overflow-x: auto;
+.tabla-desplazable {
+  overflow-x: auto;
 }
 ```
 
-La página no se desplaza horizontalmente, pero la tabla puede hacerlo cuando no dispone de suficiente espacio.
+La página no se mueve; la tabla se puede desplazar dentro de su caja.
 
-## 2.8. Ejemplo completo en FestWeb
+## 2.5. Textos adaptables con `clamp()`
+
+Un título de `3.5rem` (56 píxeles) queda bien en un ordenador, pero en un móvil una sola palabra puede ocupar media pantalla. Queremos que el tamaño **crezca con la ventana**, pero con límites. Para eso está `clamp()`:
 
 ```css
+.titulo-pagina {
+  font-size: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
+}
+```
+
+- **Mínimo**, `2rem`: el título nunca será menor de 32 píxeles.
+- **Ideal**, `1.5rem + 2.5vw`: una parte fija más una parte que crece con la anchura de la ventana.
+- **Máximo**, `3.5rem`: nunca pasará de 56 píxeles.
+
+| Anchura de la ventana { .table-full-container .table-cl-secundario .table-bg-principal } | Valor ideal { .table-cl-secundario .table-bg-principal } | Tamaño final { .table-cl-secundario .table-bg-principal } |
+|---|---|---|
+| 360 px | 24 + 9 = 33 px | 33 px |
+| 768 px | 24 + 19,2 = 43,2 px | 43,2 px |
+| 1280 px | 24 + 32 = 56 px | 56 px (el máximo) |
+| 1920 px | 24 + 48 = 72 px | 56 px (el máximo) |
+
+!!! warning "¿Por qué no escribir solo `5vw`?"
+
+    `font-size: 5vw` tiene dos problemas. Sin límites, el texto es diminuto en un móvil y enorme en un monitor. Y, sobre todo, **no responde al zoom**: si una persona amplía la página al 200 %, la ventana no cambia de anchura y el texto tampoco crece. Sumar una parte en `rem` (`1.5rem + 2.5vw`) mantiene el zoom funcionando.
+
+Usa `clamp()` en los títulos grandes. El texto de los párrafos no necesita cambiar: `1rem` se lee bien en cualquier pantalla.
+
+## 2.6. La base adaptable de FestWeb
+
+Con todo lo anterior, la sección de configuración global y los primeros componentes de la hoja de FestWeb quedan así:
+
+```css
+/* 2. Configuración global */
+
 *,
 *::before,
 *::after {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* 3. Estructura */
 
 .contenedor {
-    width: min(75rem, calc(100% - 2rem));
-    margin-inline: auto;
+  width: min(100% - 2rem, 75rem);
+  margin-inline: auto;
 }
 
-.tarjeta-evento {
-    width: 100%;
-    padding: 1rem;
-    border: 1px solid #cccccc;
-    border-radius: 0.75rem;
+/* 4. Componentes */
+
+.titulo-pagina {
+  font-size: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
+}
+
+.presentacion__descripcion {
+  max-width: 65ch;
 }
 
 .tarjeta-evento__imagen {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    display: block;
-}
-
-.tarjeta-evento__titulo {
-    font-size: clamp(1.25rem, 3vw, 1.75rem);
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
 ```
 
-Estas reglas todavía no distribuyen las tarjetas en columnas, pero garantizan que los componentes y sus recursos puedan adaptarse al espacio disponible.
+Todavía no hemos colocado las tarjetas en columnas, pero ya ningún elemento se sale de la pantalla. Distribuir las tarjetas será el trabajo de Flexbox y Grid.
 
-!!! salto-pagina-pdf ""
+!!! example "Práctica guiada · Arreglar la página rígida"
 
-## 2.9. Comprobación
+    Abre el archivo `rigida.html` de la práctica del apartado 1.
 
-Explica qué función cumple cada declaración:
+    1. Añade al principio del bloque `<style>` la regla de `box-sizing` y la de `img, video` del apartado 2.6.
+    2. Cambia `.contenedor` por la versión con `min()`. Recarga la página a `390px`: ¿sigue habiendo desplazamiento horizontal?
+    3. Sí: el listado tiene tres columnas de `380px`. Sustituye su `grid-template-columns` por `1fr` (una columna que ocupa todo; lo explicaremos en el apartado 4). Recarga.
+    4. Borra la regla `.tarjeta-evento img { width: 600px; }` y añade la de `.tarjeta-evento__imagen` (añade también la clase a las tres imágenes en el HTML).
+    5. Añade `class="titulo-pagina"` al `<h1>` y la regla con `clamp()`.
+    6. Vuelve a pegar la línea de la consola del apartado 1. No debería marcar nada.
+    7. Desactiva el modo dispositivo y estrecha y ensancha la ventana del navegador. Observa cómo cambia el tamaño del título y cómo el contenedor deja de crecer al llegar a `75rem`.
+    8. Por último, amplía la página con `Ctrl` + `+` hasta el 200 %. El título debe crecer.
 
-```css
-.contenedor {
-    width: 90%;
-    max-width: 1200px;
-    margin-inline: auto;
-}
-```
+---
 
-Después, responde:
+## Resumen de la sesión 1
 
-1. ¿Qué ocurre cuando la ventana tiene menos de 1200 píxeles?
-2. ¿Qué ocurre cuando dispone de más de 1200 píxeles?
-3. ¿Por qué una imagen debería utilizar `max-width: 100%`?
-4. ¿Qué ventaja ofrece `clamp()` frente a utilizar únicamente `vw`?
+- El **diseño responsive** adapta una única página a cualquier anchura combinando composiciones flexibles, recursos adaptables, puntos de ruptura y comprobación continua.
+- La mayoría de los problemas en un móvil vienen de **anchuras fijas**. Ocultarlos con `overflow-x: hidden` no los arregla: hay que localizar el elemento que desborda.
+- La etiqueta `<meta name="viewport" content="width=device-width, initial-scale=1">` es imprescindible para que el móvil use su anchura real. No se debe bloquear el zoom.
+- Los puntos de ruptura se eligen cuando **el contenido** se ve mal, no según modelos de dispositivos.
+- Los contenedores combinan una anchura relativa con un límite: `width: min(100% - 2rem, 75rem)`.
+- Las imágenes llevan `max-width: 100%` y `height: auto`; `aspect-ratio` y `object-fit: cover` igualan su proporción.
+- `min()`, `max()` y `clamp()` ponen límites a un valor. Los títulos usan `clamp()` con una parte en `rem` para que respeten el zoom.
 
-En el siguiente apartado utilizaremos Flexbox para distribuir y alinear elementos en una dimensión.
+## Autoevaluación de la sesión 1
+
+Responde cada pregunta antes de abrir su solución.
+
+??? question "1. ¿Qué diferencia hay entre un diseño adaptable y uno responsive?"
+
+    El adaptable tiene varios diseños fijos y salta de uno a otro según la anchura; entre esos puntos no se ajusta. El responsive es flexible en todas las anchuras y, además, cambia la distribución en los puntos en que hace falta (apartado 1.1).
+
+??? question "2. Una página se ve bien en el simulador del navegador, pero en el móvil aparece diminuta, como si fuera la versión de escritorio reducida. ¿Qué es lo primero que revisarías?"
+
+    Que el `<head>` tenga la etiqueta `<meta name="viewport" content="width=device-width, initial-scale=1">`. Sin ella, el móvil finge medir unos 980 píxeles y reduce la página (apartado 1.3).
+
+??? question "3. Un compañero ha resuelto el desplazamiento horizontal con `body { overflow-x: hidden; }`. ¿Por qué no es una buena solución?"
+
+    Porque el contenido que no cabe sigue ahí, pero cortado: la persona usuaria no puede llegar a él. Hay que encontrar el elemento que desborda y corregir su anchura (apartado 1.2).
+
+??? question "4. ¿Cuánto medirá `.contenedor { width: min(100% - 2rem, 75rem); }` en una ventana de 400 px? ¿Y en una de 1600 px?"
+
+    A 400 px, `100% - 2rem` son 368 px, que es menor que 1200 px: medirá 368 px. A 1600 px, `100% - 2rem` son 1568 px, que es mayor: medirá `75rem`, 1200 px (apartados 2.1 y 2.2).
+
+??? question "5. ¿Qué hace cada declaración de la regla `img { max-width: 100%; height: auto; }`?"
+
+    `max-width: 100%` impide que la imagen sea más ancha que su contenedor, sin ampliarla por encima de su tamaño real. `height: auto` recalcula la altura para que la imagen no se deforme (apartado 2.3).
+
+??? question "6. Las fotos de las tres tarjetas tienen proporciones distintas y las tarjetas quedan desiguales. ¿Cómo lo arreglas sin editar las fotos?"
+
+    Con `aspect-ratio: 16 / 9` para dar a todas la misma proporción y `object-fit: cover` para que la foto llene la caja recortando lo que sobra, sin deformarse (apartado 2.3).
+
+??? question "7. ¿Por qué `font-size: clamp(2rem, 1.5rem + 2.5vw, 3.5rem)` es mejor que `font-size: 5vw`?"
+
+    Porque tiene un mínimo y un máximo, así que no queda diminuto en un móvil ni enorme en un monitor, y porque la parte en `rem` hace que el título crezca al ampliar con el zoom. Con `5vw` el zoom no tiene efecto (apartado 2.5).
+
+??? question "8. Una tabla de horarios no cabe en el móvil. ¿Dónde aplicarías `overflow-x: auto`?"
+
+    En un contenedor que envuelve solo la tabla, por ejemplo `.tabla-desplazable`. Así se desplaza la tabla dentro de su caja, pero no la página entera (apartado 2.4).
 
 !!! salto-pagina-pdf ""

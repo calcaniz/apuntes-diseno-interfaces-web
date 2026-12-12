@@ -4,293 +4,189 @@ title: Inspección y validación del CSS
 
 # 8. Inspección y validación del CSS
 
-Durante el desarrollo de una interfaz es habitual encontrar estilos que no se aplican, propiedades sobrescritas o elementos que ocupan más espacio del esperado.
+!!! abstract "Sesión 4 · Control de calidad"
 
-Las herramientas de desarrollo del navegador permiten inspeccionar la página, localizar el origen del problema y probar posibles soluciones antes de modificar los archivos.
+    **Apartados:** 8. Inspección y validación
 
-> **Pregunta de partida:**  
-> Si una regla CSS está correctamente escrita, ¿por qué puede no aparecer en la página?
+    **Al terminar la sesión serás capaz de:**
 
-## 8.1. Herramientas de desarrollo del navegador
+    - Usar los paneles de las herramientas de desarrollo para analizar los estilos de un elemento.
+    - Probar cambios en el navegador y trasladarlos a la hoja de estilos.
+    - Reconocer y corregir los errores más frecuentes de CSS.
+    - Validar una hoja de estilos con el validador del W3C.
+    - Seguir un procedimiento ordenado para encontrar la causa de un problema.
 
-Los navegadores actuales incorporan herramientas para analizar el HTML, el CSS y el funcionamiento de una página.
+    **Tiempo orientativo:** 1 h 30 min de lectura y práctica guiada, más la actividad A02.03.
 
-Podemos abrirlas mediante:
+Un estilo que no se aplica, una tarjeta más ancha de lo previsto, un botón del color equivocado. Son problemas diarios para cualquier persona que escribe CSS. La diferencia entre perder una hora y resolverlo en dos minutos está en **saber dónde mirar**.
 
-- La opción **Inspeccionar** del menú contextual.
-- La tecla `F12`.
-- La combinación `Ctrl + Mayús + I`.
+## 8.1. Las herramientas de desarrollo
 
-Los nombres pueden variar ligeramente según el navegador, pero normalmente encontraremos:
+Todos los navegadores actuales incluyen herramientas para analizar una página. Se abren con `F12`, con `Ctrl + Mayús + I` (`Cmd + Opción + I` en Mac) o con clic derecho sobre un elemento › **Inspeccionar**.
 
-| Panel { .table-full-container .table-cl-secundario .table-bg-principal } | Utilidad { .table-cl-secundario .table-bg-principal } |
+| Panel { .table-full-container .table-cl-secundario .table-bg-principal } | Para qué sirve { .table-cl-secundario .table-bg-principal } |
 |---|---|
-| Elementos o Inspector | Examinar el HTML y las reglas CSS |
-| Estilos | Consultar y modificar las declaraciones aplicadas |
-| Calculado | Comprobar el valor final de cada propiedad |
-| Modelo de caja | Analizar contenido, relleno, borde y margen |
-| Consola | Consultar errores y mensajes |
-| Red | Revisar la carga de archivos y recursos |
+| **Elementos** | Ver el HTML tal como lo ha construido el navegador (el DOM) y seleccionar elementos. |
+| **Estilos** | Ver todas las reglas que afectan al elemento, en orden de prioridad, y modificarlas. |
+| **Calculado** | Ver el valor final de cada propiedad y el diagrama del modelo de caja. |
+| **Consola** | Ver errores y mensajes, y probar código. |
+| **Red** | Ver qué archivos se han cargado y cuáles han fallado. |
 
-## 8.2. Inspeccionar un elemento
+Los nombres cambian un poco según el navegador y el idioma, pero los paneles son los mismos.
 
-Para analizar un componente de FestWeb:
+## 8.2. Analizar un elemento
 
-1. Pulsa con el botón derecho sobre el elemento.
-2. Selecciona **Inspeccionar**.
-3. Comprueba la etiqueta HTML seleccionada.
-4. Revisa las reglas CSS que se aplican.
-5. Observa si alguna declaración aparece tachada.
-6. Consulta los estilos calculados y el modelo de caja.
+Con un elemento seleccionado, el panel **Estilos** muestra:
 
-Una declaración tachada indica normalmente que otra regla tiene prioridad:
+- Todas las reglas que lo seleccionan, **de más a menos prioridad** (apartado 4.8).
+- Las declaraciones que han perdido en la cascada, **tachadas**.
+- Las declaraciones no válidas, tachadas y con un **icono de aviso**.
+- El **archivo y la línea** de cada regla: haciendo clic, se abre el archivo en esa línea.
 
-```css
-.boton {
-  background-color: #50c9e9;
-}
+Además, puedes:
 
-nav a {
-  background-color: #3b82e6;
-}
-```
+- **Activar y desactivar** declaraciones con su casilla.
+- **Cambiar valores** haciendo clic sobre ellos. En los números, las flechas del teclado suben y bajan el valor.
+- **Forzar un estado** con el botón `:hov`, para ver cómo queda `:hover` o `:focus-visible` sin tener que pasar el ratón.
 
-Si un enlace utiliza la clase `.boton` y se encuentra dentro de `nav`, ambas reglas compiten. El inspector permite identificar cuál ha resultado ganadora y desde qué archivo procede.
+El panel **Calculado** muestra el **valor final** de cada propiedad, ya resuelta la cascada y la herencia, y convertido a píxeles: si escribiste `padding: 1.25rem`, verás `20px`. Es el sitio donde mirar cuando no sabes de dónde viene un estilo.
 
-## 8.3. Probar cambios desde el navegador
+!!! warning "Los cambios del inspector son temporales"
 
-El panel de estilos permite modificar temporalmente las propiedades:
+    Todo lo que cambias en el navegador desaparece al recargar la página. El inspector sirve para **encontrar** la solución; después hay que escribirla en `estilos.css`.
 
-```css
-.tarjeta-evento {
-  padding: 1.5rem;
-  border: 2px solid #50c9e9;
-}
-```
+## 8.3. Errores frecuentes
 
-Desde el inspector podemos:
+| Síntoma { .table-full-container .table-cl-secundario .table-bg-principal } | Causa probable { .table-cl-secundario .table-bg-principal } | Cómo comprobarlo { .table-cl-secundario .table-bg-principal } |
+|---|---|---|
+| La página no tiene ningún estilo. | La hoja no se carga: ruta o nombre de archivo mal escritos. | Pestaña **Red**: error 404 (apartado 2.3). |
+| Una regla no se aplica a nada. | El selector no coincide con el HTML: `.tarjeta_eventos` frente a `class="tarjeta-evento"`. | En **Estilos**, la regla no aparece. Prueba el selector en la consola (apartado 3.8). |
+| Una declaración aparece tachada. | Otra regla gana en la cascada. | Busca en **Estilos** la regla que gana y compara especificidades (apartado 4.4). |
+| Una declaración aparece tachada con un aviso. | Propiedad o valor no válidos: `text-color`, `padding: 20`. | Lee el aviso del inspector y pasa el validador. |
+| Una regla funciona a medias. | Falta un `;` o una `}` y el navegador ignora lo que viene detrás. | Revisa la línea anterior a la primera declaración que falla. |
+| Una caja es más grande de lo esperado. | Falta `box-sizing: border-box`, o hay relleno o bordes que no esperabas. | Diagrama del modelo de caja en **Calculado** (apartado 6.4). |
 
-- Activar o desactivar declaraciones.
-- Cambiar valores.
-- Añadir propiedades.
-- Probar colores.
-- Examinar pseudoclases como `:hover`.
-- Comprobar diferentes tamaños de pantalla.
-
-!!! warning "Cambios temporales"
-    Las modificaciones realizadas desde las herramientas del navegador desaparecen al actualizar la página. Cuando encontremos la solución, debemos copiarla al archivo CSS correspondiente.
-
-## 8.4. Estilos calculados
-
-Un elemento puede recibir estilos desde diferentes reglas, mediante herencia o a través de los valores predeterminados del navegador.
-
-El panel de estilos calculados muestra el resultado final:
-
-```css
-color: rgb(33, 63, 194);
-font-size: 16px;
-padding: 20px;
-```
-
-Este panel resulta útil cuando:
-
-- No sabemos de dónde procede una propiedad.
-- Una regla ha sido sobrescrita.
-- Una medida relativa se ha transformado en píxeles.
-- Un elemento hereda un estilo no esperado.
-- El navegador aplica un estilo predeterminado.
-
-Por ejemplo, aunque escribamos:
+Un ejemplo de cada uno de los tres errores de escritura más habituales:
 
 ```css
 .tarjeta-evento {
-  padding: 1.25rem;
+  color: var(--color-texto)              /* falta el punto y coma */
+  background-color: var(--color-superficie);
+  text-color: var(--color-texto);        /* la propiedad es «color» */
+  padding: 20;                           /* falta la unidad: 20px o 1.25rem */
 }
 ```
 
-El valor calculado podría mostrarse como `20px` si el tamaño raíz es de `16px`.
+Por culpa del primer error, el navegador lee `color: var(--color-texto) background-color: …` como un único valor no válido y descarta las dos declaraciones.
 
-## 8.5. Análisis del modelo de caja
+## 8.4. Validar la hoja de estilos
 
-Las herramientas del navegador representan gráficamente:
+El [validador CSS del W3C](https://jigsaw.w3.org/css-validator/) comprueba si el código cumple las especificaciones de CSS. Permite validar de tres formas: indicando la **dirección** de una página publicada, **subiendo** el archivo o **pegando** el código en la pestaña **Validar por entrada directa**.
 
-- El contenido.
-- El `padding`.
-- El `border`.
-- El `margin`.
-- Las dimensiones finales del elemento.
+El resultado distingue:
 
-Si una tarjeta ocupa más espacio del esperado, debemos comprobar:
+- **Errores:** código que no cumple las reglas de CSS. Hay que corregirlos.
+- **Advertencias:** cosas que conviene revisar, aunque no siempre son un problema.
 
-```css
-.tarjeta-evento {
-  width: 300px;
-  padding: 20px;
-  border: 2px solid #50c9e9;
-}
-```
+!!! info "Validar no es lo mismo que diseñar bien"
 
-También conviene revisar si se ha aplicado:
+    Una hoja puede ser perfectamente válida y tener texto sin contraste, nombres de clase incomprensibles o cincuenta botones distintos. El validador comprueba la **sintaxis**, no la **calidad** del diseño.
 
-```css
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-```
+## 8.5. Un procedimiento para depurar
 
-El inspector permite modificar cada medida y observar inmediatamente cómo afecta a la distribución de la página.
+Cuando algo no se ve como esperas, no cambies cosas al azar. Sigue este orden:
 
-## 8.6. Errores frecuentes
+1. **¿Se carga la hoja?** Pestaña **Red**.
+2. **¿El elemento tiene la clase?** Selecciónalo en **Elementos** y lee su atributo `class`.
+3. **¿La regla aparece en Estilos?** Si no aparece, el selector no coincide.
+4. **¿Está tachada?** Si lo está, otra regla gana: busca cuál y por qué.
+5. **¿Tiene un aviso?** Entonces la propiedad o el valor están mal escritos.
+6. **¿Qué valor final tiene?** Mira **Calculado**.
+7. **Prueba la solución** en el inspector.
+8. **Escríbela** en `estilos.css`, recarga y **valida** la hoja.
 
-### El archivo CSS no se carga
+Solo cuando entiendas la causa, corrígela. Añadir un selector más largo o un `!important` sin saber por qué falla suele crear un problema nuevo.
 
-Debemos comprobar que la ruta indicada en el HTML sea correcta:
+## 8.6. Lista de comprobación de FestWeb
 
-```html
-<link rel="stylesheet" href="css/estilos.css">
-```
+Antes de dar por terminada una página de FestWeb, comprueba que:
 
-En el panel de red o en la consola puede aparecer un error si el archivo no se encuentra.
+- La hoja de estilos se carga y la consola no muestra errores.
+- El validador del W3C no muestra errores.
+- Todos los colores, espacios y radios salen de las variables de `:root`.
+- Todos los textos cumplen las reglas de contraste del apartado 5.4.
+- Los componentes usan sus clases BEM, sin selectores largos que dependan de la estructura.
+- No hay ningún `!important` ni ningún identificador usado para dar estilo.
+- Todos los elementos interactivos muestran un foco visible al navegar con `Tab`.
+- La página se sigue leyendo bien al aumentar el tamaño de letra del navegador.
 
-### El selector no coincide
+!!! example "Práctica guiada · Validar una hoja con errores"
 
-```html
-<article class="tarjeta-evento">
-```
+    Esta hoja tiene **cinco errores**. Intenta encontrarlos primero a simple vista y después compruébalo con el validador.
 
-```css
-.tarjeta_eventos {
-  border: 2px solid #50c9e9;
-}
-```
+    ```css
+    :root {
+      --color-texto: #213fc2;
+    }
 
-Los nombres no coinciden: el HTML utiliza `tarjeta-evento` y el CSS `tarjeta_eventos`.
+    // Botón principal
+    .boton--principal {
+      color: #ffffff
+      background-color: var(--color-texto);
+      border-radius: 6;
+    }
 
-### Falta un signo de puntuación
+    .tarjeta-evento {
+      text-color: var(--color-texto);
+      padding: var(--espacio-lg);
+    }
+    ```
 
-```css
-.tarjeta-evento {
-  color: #213fc2
-  background-color: #ffffff;
-}
-```
+    1. Anota los errores que encuentres leyendo el código.
+    2. Abre el [validador del W3C](https://jigsaw.w3.org/css-validator/), ve a **Validar por entrada directa**, pega el código y pulsa **Revisar** (*Check*, si lo tienes en inglés).
+    3. Compara tu lista con la del validador. ¿Ha encontrado alguno que a ti se te había escapado? ¿Hay alguno de los tuyos que no ha detectado?
+    4. Fíjate en `var(--espacio-lg)`: la variable no está definida en `:root`, pero el validador no puede saberlo. Piensa cómo lo descubrirías con el inspector.
+    5. Corrige la hoja y vuelve a validarla hasta que no queden errores.
 
-Falta el punto y coma después de `color`. Esto puede provocar que el navegador ignore parte de la regla.
-
-### Una propiedad está sobrescrita
-
-```css
-.boton {
-  color: #213fc2;
-}
-
-a {
-  color: #3b82e6;
-}
-```
-
-Debemos consultar el inspector para comprobar qué regla tiene prioridad y evitar aumentar innecesariamente la especificidad.
-
-### Se utiliza una propiedad no válida
-
-```css
-.tarjeta-evento {
-  text-color: #213fc2;
-}
-```
-
-La propiedad correcta es `color`:
-
-```css
-.tarjeta-evento {
-  color: #213fc2;
-}
-```
-
-### El valor no incluye una unidad
-
-```css
-.tarjeta-evento {
-  padding: 20;
-}
-```
-
-Salvo cuando el valor es `0`, las medidas normalmente necesitan una unidad:
-
-```css
-.tarjeta-evento {
-  padding: 20px;
-}
-```
-
-## 8.7. Validación del CSS
-
-La validación comprueba si el código respeta la sintaxis y las especificaciones de CSS.
-
-Podemos utilizar el **servicio de validación CSS del W3C** introduciendo:
-
-- La dirección de una página publicada.
-- El contenido del archivo CSS.
-- El archivo CSS directamente.
-
-El validador puede mostrar:
-
-- **Errores:** declaraciones o construcciones que no cumplen la sintaxis.
-- **Advertencias:** situaciones que conviene revisar, pero que no siempre impiden el funcionamiento.
-
-Por ejemplo:
-
-```css
-.boton {
-  background-colour: #50c9e9;
-}
-```
-
-El validador detectará que `background-colour` no es una propiedad CSS válida. La declaración correcta es:
-
-```css
-.boton {
-  background-color: #50c9e9;
-}
-```
-
-!!! note "Validar no significa diseñar bien"
-    Un archivo puede superar la validación y, aun así, presentar problemas de legibilidad, contraste, organización o coherencia visual.
-
-## 8.8. Proceso de depuración
-
-Cuando un estilo no funciona, podemos seguir este procedimiento:
-
-1. Seleccionar el elemento con el inspector.
-2. Comprobar que la clase aparece en el HTML.
-3. Verificar que el archivo CSS se ha cargado.
-4. Localizar la regla en el panel de estilos.
-5. Revisar si la declaración está tachada o contiene un error.
-6. Consultar el valor calculado.
-7. Probar una corrección desde el navegador.
-8. Aplicar la solución en el archivo CSS.
-9. Validar nuevamente el código.
-10. Actualizar la página y comprobar el resultado.
-
-Es preferible identificar la causa del problema antes de añadir selectores más específicos o utilizar `!important`.
-
-!!! salto-pagina-pdf ""
-
-## 8.9. Revisión de FestWeb
-
-Antes de considerar terminada una página de FestWeb, debemos comprobar:
-
-- Que todos los archivos CSS se cargan correctamente.
-- Que no aparecen errores en la consola.
-- Que los selectores coinciden con el HTML.
-- Que no existen declaraciones anuladas sin una razón clara.
-- Que las dimensiones y los espaciados son coherentes.
-- Que los componentes reutilizan las clases previstas.
-- Que el foco de teclado es visible.
-- Que el código CSS supera la validación.
-- Que la página mantiene su legibilidad en diferentes tamaños de pantalla.
 ---
 
-> *Inspeccionar y validar el código no es una tarea final: forma parte del proceso habitual de desarrollo.*
+## Resumen de la sesión 4
+
+- Las **herramientas de desarrollo** muestran el DOM (**Elementos**), las reglas en orden de prioridad (**Estilos**), los valores finales y el modelo de caja (**Calculado**), los errores (**Consola**) y los archivos cargados (**Red**).
+- En **Estilos**, las declaraciones que pierden aparecen **tachadas** y las no válidas, con un **aviso**. El botón `:hov` fuerza estados como `:hover`.
+- Los cambios en el inspector son **temporales**: la solución se escribe después en la hoja.
+- Los errores más frecuentes son rutas mal escritas, selectores que no coinciden, puntos y comas olvidados, propiedades inexistentes y valores sin unidad.
+- El **validador del W3C** comprueba la sintaxis, no la calidad del diseño.
+- Para depurar se sigue un **orden**: carga, clase, regla, tachado, aviso, valor calculado, prueba y corrección.
+
+## Autoevaluación de la sesión 4
+
+Responde cada pregunta antes de abrir su solución.
+
+??? question "1. ¿En qué panel mirarías qué valor final, en píxeles, tiene el `padding` de una tarjeta?"
+
+    En **Calculado**, que muestra el valor final de cada propiedad y el diagrama del modelo de caja (apartado 8.2).
+
+??? question "2. Quieres comprobar cómo se ve un botón en estado `:focus-visible` sin usar el teclado. ¿Cómo lo haces?"
+
+    Con el botón `:hov` del panel **Estilos**, que permite forzar los estados de un elemento (apartado 8.2).
+
+??? question "3. Has arreglado un problema cambiando un valor en el inspector. Recargas la página y el problema vuelve. ¿Qué ha pasado?"
+
+    Los cambios del inspector son temporales. Hay que escribir la solución en `estilos.css` (apartado 8.2).
+
+??? question "4. Una regla no aparece en el panel Estilos del elemento que esperabas. ¿Cuál es la causa más probable?"
+
+    Que el selector no coincide con el elemento: un nombre de clase mal escrito o una estructura distinta de la que supone el selector (apartados 8.3 y 8.5).
+
+??? question "5. ¿Por qué un punto y coma olvidado puede anular dos declaraciones?"
+
+    Porque el navegador lee la declaración sin `;` y la siguiente como un único valor, que no es válido, y descarta las dos (apartado 8.3).
+
+??? question "6. Tu hoja supera el validador del W3C sin errores. ¿Significa que el diseño es correcto?"
+
+    No. El validador solo comprueba la sintaxis. La hoja puede tener problemas de contraste, de organización o de coherencia (apartado 8.4).
+
+??? question "7. Un botón sale del color equivocado. Un compañero propone añadir `!important`. ¿Qué harías antes?"
+
+    Buscar la causa: inspeccionar el botón, ver qué regla gana en **Estilos** y por qué. Normalmente se resuelve simplificando el selector que gana o cambiando el orden, sin `!important` (apartados 4.6 y 8.5).

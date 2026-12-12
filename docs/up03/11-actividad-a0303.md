@@ -1,16 +1,16 @@
 ---
-title: 10. Actividad A03.03. FestWeb con Bootstrap y Sass
+title: A03.03. FestWeb con Bootstrap y Sass
 ---
 
-# 10. Actividad A03.03. FestWeb con Bootstrap y Sass
+# A03.03. FestWeb con Bootstrap y Sass
 
 **Duración:** 55 minutos  
-**Modalidad:** Actividad formativa guiada  
-**Realización:** Sesión síncrona  
-**Entrega:** Informe PDF del laboratorio, en Aules  
-**Criterios trabajados:** CE02-i y CE02-j
+**Modalidad:** Trabajo individual guiado, en sesión síncrona  
+**Apartados relacionados:** 6 y 7  
+**Criterios trabajados:** CE02-i y CE02-j  
+**Entrega:** Informe PDF del laboratorio, en Aules
 
-## 10.1. Objetivo
+## 1. Objetivo
 
 En esta actividad utilizaremos Bootstrap para reconstruir la distribución responsive de FestWeb y Sass para organizar sus personalizaciones visuales.
 
@@ -26,7 +26,7 @@ Al finalizar deberemos haber utilizado:
 - Un mixin reutilizable.
 - La compilación de SCSS a CSS.
 
-## 10.2. Punto de partida
+## 2. Punto de partida
 
 Realiza una copia del proyecto anterior y renómbrala:
 
@@ -55,14 +55,13 @@ A03.03/
 │   ├── _mixins.scss
 │   ├── _componentes.scss
 │   └── estilos.scss
-└── src/
-    └── assets/
-        ├── img01.png
-        ├── img02.png
-        └── img03.png
+└── imagenes/
+    ├── evento-musica.webp
+    ├── evento-deporte.webp
+    └── evento-cultura.webp
 ```
 
-## 10.3. Organización de la sesión
+## 3. Organización de la sesión
 
 | Fase { .table-full-container .table-cl-secundario .table-bg-principal } | Trabajo previsto { .table-cl-secundario .table-bg-principal } | Tiempo { .table-cl-secundario .table-bg-principal } |
 |---|---|:---:|
@@ -72,7 +71,7 @@ A03.03/
 | 4 | Organización de Sass | 15 min |
 | 5 | Compilación y comprobaciones | 10 min |
 
-## 10.4. Laboratorio de Bootstrap y Sass
+## 4. Laboratorio de Bootstrap y Sass
 
 Antes o a la vez que trabajas en tu proyecto, practica en el laboratorio. Tiene FestWeb con Bootstrap cargado y un compilador de **Sass real**: lo que escribas se aplica en la vista previa y se comprueba **midiendo la página** a distintas anchuras.
 
@@ -89,7 +88,7 @@ Antes o a la vez que trabajas en tu proyecto, practica en el laboratorio. Tiene 
 | 2. Caza el breakpoint 🎯 | Encontrar con el deslizador la anchura exacta en la que cambia la interfaz. Cuanto más cerca, más puntos. |
 | 3. Cuadrícula y tarjetas | Convertir el listado en una fila responsive y adaptar las tarjetas. |
 | 4. Taller Sass | Escribir los parciales y el archivo principal. Se compila al escribir, como con `--watch`. |
-| 5. Comprobaciones finales | Las comprobaciones del apartado 10.16 sobre tu código y la puesta en común. |
+| 5. Comprobaciones finales | Las comprobaciones del apartado 16 sobre tu código y la puesta en común. |
 
 Funcionamiento:
 
@@ -104,7 +103,7 @@ Cuando termines, abre la pestaña **Informe**, escribe tu nombre y apellidos y d
 
 Súbelo a la tarea correspondiente de Aules.
 
-## 10.5. Incorporación de Bootstrap
+## 5. Incorporación de Bootstrap
 
 Utilizaremos **Bootstrap 6** (`6.0.0-alpha.2`). Si consultas ejemplos en Internet, comprueba que no sean de Bootstrap 5: las clases responsive y la escala de espaciado han cambiado (apartado 6.10 de la teoría).
 
@@ -136,7 +135,7 @@ Añade también el archivo JavaScript antes de cerrar `</body>`. En Bootstrap 6 
 
 En esta actividad no utilizaremos todavía componentes JavaScript, pero dejaremos preparado el proyecto para poder incorporar posteriormente menús plegables, modales o desplegables.
 
-## 10.6. Adaptación de la cabecera
+## 6. Adaptación de la cabecera
 
 Modifica las clases del contenedor de la cabecera:
 
@@ -205,7 +204,7 @@ El botón de acceso utilizará una variante propia que crearemos mediante Sass:
 </a>
 ```
 
-## 10.7. Adaptación de la presentación
+## 7. Adaptación de la presentación
 
 Añade las utilidades de Bootstrap a la sección:
 
@@ -244,7 +243,7 @@ La descripción tendrá una anchura de lectura controlada mediante nuestra hoja 
 </p>
 ```
 
-## 10.8. Cuadrícula de eventos
+## 8. Cuadrícula de eventos
 
 Modifica la cabecera de la sección:
 
@@ -286,7 +285,7 @@ La cuadrícula mostrará:
 
 La separación entre tarjetas, `g-7`, es de `1.5rem`.
 
-## 10.9. Adaptación de las tarjetas
+## 9. Adaptación de las tarjetas
 
 Cada tarjeta debe quedar dentro de una columna Bootstrap.
 
@@ -317,8 +316,8 @@ La imagen utilizará:
 ```html
 <img
     class="tarjeta-evento__imagen card-img-top"
-    src="./src/assets/img01.png"
-    alt="Escenario de un festival de música"
+    src="imagenes/evento-musica.webp"
+    alt="Escenario del Festival Mediterráneo"
     width="800"
     height="450"
 >
@@ -350,7 +349,7 @@ Los datos secundarios pueden utilizar:
 
 ```html
 <p class="tarjeta-evento__datos small mb-3">
-    Valencia · 20 de junio
+    14 de julio · Valencia
 </p>
 ```
 
@@ -394,7 +393,7 @@ Los botones quedarán así:
 
 Repite la misma estructura en las tres tarjetas.
 
-## 10.10. Instalación de Sass
+## 10. Instalación de Sass
 
 Abre una terminal dentro de `A03.03` e instala Sass:
 
@@ -408,7 +407,7 @@ Si el proyecto todavía no dispone de `package.json`, ejecuta primero:
 npm init -y
 ```
 
-## 10.11. Variables de FestWeb
+## 11. Variables de FestWeb
 
 Crea el archivo:
 
@@ -433,7 +432,7 @@ $espacio-lg: 1.5rem;
 $radio-md: 0.75rem;
 ```
 
-## 10.12. Mixin de foco
+## 12. Mixin de foco
 
 Crea:
 
@@ -452,9 +451,9 @@ Añade un mixin para mantener un foco de teclado visible:
 }
 ```
 
-Este mixin podrá aplicarse a diferentes componentes interactivos.
+Este mixin podrá aplicarse a diferentes componentes interactivos. Lo usaremos con `$color-texto`: un contorno en `$color-principal` apenas se vería sobre el blanco (1,9:1, y un indicador de foco necesita al menos 3:1).
 
-## 10.13. Componentes personalizados
+## 13. Componentes personalizados
 
 Crea:
 
@@ -469,7 +468,7 @@ Carga las variables y los mixins:
 @use "mixins" as m;
 ```
 
-Personaliza el logotipo:
+Personaliza el logotipo. Es texto grande y en negrita, así que puede ir en `$color-texto` sobre `$color-principal` (4,26:1, válido para texto grande según la UP02, apartado 5.4):
 
 ```scss
 .logotipo {
@@ -491,18 +490,18 @@ Crea la etiqueta:
 }
 ```
 
-Crea el botón principal:
+Crea el botón principal. Al pasar el ratón cambia a fondo claro con texto oscuro, como el `.boton--principal` de la UP02: texto blanco sobre `$color-secundario` no llegaría al contraste mínimo.
 
 ```scss
 .btn-festweb {
     --bs-btn-color: #{v.$color-superficie};
     --bs-btn-bg: #{v.$color-texto};
     --bs-btn-border-color: #{v.$color-texto};
-    --bs-btn-hover-color: #{v.$color-superficie};
-    --bs-btn-hover-bg: #{v.$color-secundario};
-    --bs-btn-hover-border-color: #{v.$color-secundario};
+    --bs-btn-hover-color: #{v.$color-texto};
+    --bs-btn-hover-bg: #{v.$color-fondo};
+    --bs-btn-hover-border-color: #{v.$color-texto};
 
-    @include m.foco-visible(v.$color-principal);
+    @include m.foco-visible(v.$color-texto);
 }
 ```
 
@@ -516,7 +515,7 @@ Crea el botón secundario:
     --bs-btn-hover-bg: #{v.$color-texto};
     --bs-btn-hover-border-color: #{v.$color-texto};
 
-    @include m.foco-visible(v.$color-principal);
+    @include m.foco-visible(v.$color-texto);
 }
 ```
 
@@ -540,7 +539,7 @@ Personaliza las tarjetas:
 
     La imagen tiene el atributo `height="450"` en el HTML y `.card-img-top` solo ajusta la anchura. Si no indicamos `height: auto`, la imagen conserva 450 px de alto y `aspect-ratio` no tiene efecto.
 
-## 10.14. Archivo principal Sass
+## 14. Archivo principal Sass
 
 Crea:
 
@@ -576,7 +575,7 @@ body {
 }
 ```
 
-## 10.15. Compilación
+## 15. Compilación
 
 Ejecuta Sass en modo observación:
 
@@ -594,7 +593,7 @@ css/estilos.css
 
 No modifiques directamente el archivo generado.
 
-## 10.16. Comprobaciones finales
+## 16. Comprobaciones finales
 
 Revisa FestWeb en:
 
@@ -616,7 +615,7 @@ Comprueba también que:
 - No aparecen errores en la terminal.
 - No existe desplazamiento horizontal.
 
-## 10.17. Puesta en común
+## 17. Puesta en común
 
 Al finalizar, responde oralmente:
 
@@ -628,7 +627,7 @@ Al finalizar, responde oralmente:
 6. ¿Qué archivo se modifica y cuál se genera?
 7. ¿Por qué nuestra hoja CSS se carga después de Bootstrap?
 
-## 10.18. Ampliación
+## 18. Ampliación
 
 Si terminas antes, añade un efecto visual reutilizable mediante un mixin:
 

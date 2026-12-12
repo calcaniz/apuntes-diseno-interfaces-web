@@ -26,13 +26,17 @@ plugins:
 nav:
   - UP03:
       - Relación Curricular: up03/01-index.md
-      - Fundamentos del diseño responsive: up03/02-diseno-responsive.md 
-      - Unidades, contenedores y recursos adaptables: up03/03-unidades-recursos-adaptables.md
-      - Composición con Flexbox: up03/04-flexbox.md
-      - Composición bidemensional con CSS Grid: up03/05-css-grid.md
-      - Mobile first, media queries y comprobación responsive: up03/07-mobile-first-media-queries.md
-      - Desarrollo responsive con Bootstrap: up03/09-bootstrap.md
-      - Organización y compilación de estilos con Sass: up03/10-sass.md
+      - "Sesión 1 · De la interfaz rígida a la fluida":
+          - 1. Fundamentos del diseño responsive: up03/02-diseno-responsive.md
+          - 2. Contenedores, recursos y textos adaptables: up03/03-unidades-recursos-adaptables.md
+      - "Sesión 2 · Composición con Flexbox y Grid":
+          - 3. Composición con Flexbox: up03/04-flexbox.md
+          - 4. Composición con CSS Grid: up03/05-css-grid.md
+      - "Sesión 3 · Mobile first":
+          - 5. Mobile first, media queries y comprobación: up03/07-mobile-first-media-queries.md
+      - "Sesión 4 · Frameworks y preprocesadores":
+          - 6. Bootstrap: up03/09-bootstrap.md
+          - 7. Sass y organización de estilos: up03/10-sass.md
 
 extra:
   generator: false

@@ -1,16 +1,16 @@
 ---
-title: 7. Actividad A03.02. FestWeb mobile first
+title: A03.02. FestWeb mobile first
 ---
 
-# 7. Actividad A03.02. FestWeb mobile first
+# A03.02. FestWeb mobile first
 
 **Duración:** 55 minutos  
-**Modalidad:** Actividad formativa guiada  
-**Realización:** Sesión síncrona  
-**Entrega:** No requiere entrega independiente  
-**Criterio trabajado:** CE02-i
+**Modalidad:** Trabajo individual guiado, en sesión síncrona  
+**Apartados relacionados:** 5 (y 3 y 4)  
+**Criterio trabajado:** CE02-i  
+**Carácter:** Actividad formativa, sin entrega independiente
 
-## 7.1. Objetivo
+## 1. Objetivo
 
 En la actividad anterior transformamos una interfaz rígida en una composición flexible utilizando unidades relativas, Flexbox y CSS Grid.
 
@@ -26,7 +26,7 @@ Al finalizar, FestWeb deberá:
 - Evitar el desplazamiento horizontal.
 - Mantener el contenido y las funcionalidades en todos los tamaños.
 
-## 7.2. Material de partida
+## 2. Material de partida
 
 Utiliza el resultado obtenido en la **A03.01**.
 
@@ -45,7 +45,7 @@ A03.02/
 
 No debes crear una página nueva. El objetivo es adaptar mediante CSS la interfaz existente.
 
-## 7.3. Organización de la sesión
+## 3. Organización de la sesión
 
 | Fase { .table-full-container .table-cl-secundario .table-bg-principal } | Trabajo previsto { .table-cl-secundario .table-bg-principal } | Tiempo { .table-cl-secundario .table-bg-principal } |
 |---|---|:---:|
@@ -56,7 +56,7 @@ No debes crear una página nueva. El objetivo es adaptar mediante CSS la interfa
 | 5 | Pruebas y correcciones | 10 min |
 | 6 | Puesta en común | 5 min |
 
-## 7.4. Comprobación inicial
+## 4. Comprobación inicial
 
 Abre `index.html` en Chrome y activa las herramientas de desarrollo.
 
@@ -82,19 +82,19 @@ Como mínimo, revisa:
 
     ¿La interfaz se adapta de forma continua o únicamente funciona correctamente en el tamaño para el que fue diseñada?
 
-## 7.5. Configuración del viewport
+## 5. Configuración del viewport
 
 Comprueba que el documento HTML contiene la siguiente etiqueta:
 
 ```html
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 ```
 
 Debe encontrarse dentro de `<head>`.
 
-Sin esta configuración, los navegadores móviles pueden representar la página utilizando una anchura virtual de escritorio.
+Sin esta configuración, los navegadores móviles representan la página con una anchura virtual de escritorio y las *media queries* no se activan (apartado 1.3).
 
-## 7.6. Estilos base para móvil
+## 6. Estilos base para móvil
 
 Los estilos situados fuera de las media queries corresponderán a la versión móvil.
 
@@ -244,7 +244,7 @@ Las tarjetas y sus imágenes no deben mantener una anchura fija.
 }
 ```
 
-## 7.7. Pantallas medianas
+## 7. Pantallas medianas
 
 Añade una primera media query para pantallas con una anchura mínima de `48rem`.
 
@@ -291,7 +291,7 @@ En pantallas medianas:
 
 Comprueba el resultado alrededor de `768px`.
 
-## 7.8. Pantallas grandes
+## 8. Pantallas grandes
 
 Añade una segunda media query para pantallas con una anchura mínima de `64rem`.
 
@@ -337,91 +337,7 @@ En escritorio:
 
 Comprueba el resultado alrededor de `1280px`.
 
-## 7.7. Pantallas medianas
-
-Añade una primera media query para pantallas con una anchura mínima de `48rem`.
-
-```css
-@media (min-width: 48rem) {
-    /* Reglas para pantallas medianas */
-}
-```
-
-Dentro de esta media query:
-
-1. Coloca la navegación en horizontal.
-2. Permite que los botones recuperen su anchura automática.
-3. Muestra dos columnas de tarjetas.
-4. Aumenta el espaciado del bloque de presentación.
-
-```css
-@media (min-width: 48rem) {
-    .navegacion__lista {
-        flex-direction: row;
-        justify-content: center;
-        flex-wrap: wrap;
-    }
-
-    .presentacion__acciones,
-    .tarjeta-evento__acciones {
-        flex-direction: row;
-        flex-wrap: wrap;
-    }
-
-    .boton {
-        width: auto;
-    }
-
-    .listado-eventos {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .presentacion {
-        padding: 2rem;
-    }
-}
-```
-
-Comprueba el resultado alrededor de `768px`.
-
-## 7.8. Pantallas grandes
-
-Añade una segunda media query para pantallas con una anchura mínima de `64rem`.
-
-```css
-@media (min-width: 64rem) {
-    /* Reglas para pantallas grandes */
-}
-```
-
-En escritorio:
-
-1. La cabecera se organizará horizontalmente.
-2. La marca, la navegación y el acceso compartirán la misma fila.
-3. El listado mostrará tres columnas.
-4. El bloque de presentación podrá aumentar su espaciado.
-
-```css
-@media (min-width: 64rem) {
-    .cabecera__contenido {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-    }
-
-    .listado-eventos {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .presentacion {
-        padding: 3rem;
-    }
-}
-```
-
-Comprueba el resultado a `1280px`.
-
-## 7.9. Revisión de la cascada
+## 9. Revisión de la cascada
 
 Ordena las media queries de menor a mayor anchura:
 
@@ -437,13 +353,13 @@ Ordena las media queries de menor a mayor anchura:
 }
 ```
 
-Este orden permite que las reglas para pantallas grandes redefinan correctamente los estilos anteriores.
+Este orden permite que las reglas para pantallas grandes redefinan correctamente los estilos anteriores: las *media queries* no aumentan la especificidad, así que, ante un empate, gana la última (apartado 5.2).
 
 No coloques la media query de `48rem` después de la de `64rem`, ya que podría sobrescribir algunos cambios de escritorio.
 
-## 7.10. Pruebas finales
+## 10. Pruebas finales
 
-Utiliza DevTools para comprobar la interfaz en las siguientes anchuras:
+Utiliza el modo dispositivo, con la opción **Mostrar consultas de medios** activada (apartado 5.8), para comprobar la interfaz en las siguientes anchuras:
 
 | Anchura { .table-full-container .table-cl-secundario .table-bg-principal } | Resultado esperado { .table-cl-secundario .table-bg-principal } |
 |---|---|
@@ -463,8 +379,10 @@ La actividad estará correctamente realizada cuando:
 - Las tarjetas cambien de una a dos y tres columnas.
 - Los breakpoints se activen en el orden previsto.
 - No se haya ocultado contenido esencial.
+- El foco de teclado se vea en todas las anchuras al recorrer la página con `Tab`.
+- Con el zoom al 200 %, la página se siga leyendo sin desplazamiento horizontal.
 
-## 7.11. Errores que deben evitarse
+## 11. Errores que deben evitarse
 
 No resuelvas la actividad:
 
@@ -477,7 +395,7 @@ No resuelvas la actividad:
 
 Las media queries deben contener únicamente las propiedades que realmente cambian.
 
-## 7.12. Ampliación
+## 12. Ampliación
 
 Si terminas antes, sustituye las media queries del listado por una cuadrícula automática:
 
@@ -499,7 +417,7 @@ Compara ambos sistemas:
 
 Indica qué solución se adapta mejor cuando la ventana tiene tamaños intermedios.
 
-## 7.13. Puesta en común
+## 13. Puesta en común
 
 Al finalizar la sesión, responde oralmente:
 

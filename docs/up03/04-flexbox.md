@@ -2,276 +2,302 @@
 title: Composición con Flexbox
 ---
 
-# 3. Composición unidimensional con Flexbox
+# 3. Composición con Flexbox
 
-Flexbox es un sistema de composición que permite distribuir y alinear elementos a lo largo de un eje principal.
+!!! abstract "Sesión 2 · Composición con Flexbox y Grid"
 
-Resulta especialmente adecuado para:
+    **Apartados:** 3. Flexbox · 4. CSS Grid
 
-- Menús de navegación.
-- Cabeceras.
+    **Al terminar la sesión serás capaz de:**
+
+    - Distinguir el contenedor flexible de sus elementos y el eje principal del transversal.
+    - Distribuir y alinear elementos en una fila o una columna con Flexbox.
+    - Controlar cuánto crece, se encoge y mide inicialmente cada elemento con `flex`.
+    - Crear cuadrículas de filas y columnas con CSS Grid y colocar elementos en ellas.
+    - Construir listados que cambian de número de columnas sin *media queries*.
+    - Elegir entre Flexbox y Grid según el problema.
+    - Inspeccionar contenedores Flexbox y Grid con las herramientas del navegador.
+
+    **Tiempo orientativo:** 2 h 30 min de lectura y práctica guiada, más la actividad A03.01.
+
+En la sesión anterior conseguimos que nada se saliera de la pantalla, pero todos los elementos siguen uno debajo de otro. Ahora toca **distribuirlos**: poner el menú en fila, alinear el logotipo con los enlaces, repartir los botones de una tarjeta…
+
+**Flexbox** es el sistema de CSS para distribuir y alinear elementos **en una dimensión**: en una fila o en una columna. Es la herramienta adecuada para:
+
+- Cabeceras y menús de navegación.
 - Grupos de botones.
-- Barras de herramientas.
-- Alineación de iconos y textos.
-- Componentes organizados en una fila o columna.
+- Un icono junto a un texto.
+- El interior de un componente, como una tarjeta.
 
 ## 3.1. Contenedor y elementos flexibles
 
-Para utilizar Flexbox debemos aplicar `display: flex` al elemento que contiene los componentes:
+Flexbox se activa con `display: flex` en el **elemento padre**:
 
 ```html
-<nav class="navegacion">
-    <a href="#">Inicio</a>
-    <a href="#">Eventos</a>
-    <a href="#">Categorías</a>
-    <a href="#">Contacto</a>
+<nav class="navegacion" aria-label="Navegación principal">
+  <a href="index.html">Inicio</a>
+  <a href="eventos.html">Eventos</a>
+  <a href="categorias.html">Categorías</a>
+  <a href="contacto.html">Contacto</a>
 </nav>
 ```
 
 ```css
 .navegacion {
-    display: flex;
+  display: flex;
 }
 ```
 
-El elemento `.navegacion` se convierte en el **contenedor flexible** y sus enlaces pasan a ser **elementos flexibles**.
+`.navegacion` pasa a ser el **contenedor flexible** y sus cuatro enlaces, los **elementos flexibles**. Solo con esta línea, los enlaces se colocan en fila.
 
-!!! warning "Relación directa"
+!!! warning "Solo afecta a los hijos directos"
 
-    Flexbox solo afecta inicialmente a los hijos directos del contenedor. No modifica automáticamente los elementos situados en niveles inferiores.
+    Flexbox organiza los hijos directos del contenedor. Si un enlace estuviera dentro de un `<li>` dentro de un `<ul>`, los elementos flexibles del `<nav>` serían el `<ul>`, no los enlaces. En ese caso, el contenedor flexible tendría que ser el `<ul>`.
 
+## 3.2. Los dos ejes
 
-!!! salto-pagina-pdf ""
+Flexbox trabaja con dos ejes perpendiculares:
 
-## 3.2. Eje principal y eje transversal
+- **Eje principal**: la dirección en la que se colocan los elementos, uno tras otro.
+- **Eje transversal**: la dirección perpendicular.
 
-Flexbox utiliza dos ejes:
+La propiedad `flex-direction` decide cuál es el eje principal:
 
-- **Eje principal:** determina la dirección en la que se distribuyen los elementos.
-- **Eje transversal:** es perpendicular al eje principal.
+![Dos contenedores flexibles: con row los elementos van en fila y el eje principal es horizontal; con column van en columna y el eje principal es vertical](../assets/up03/ejes-flexbox.svg){ .imagen-contenido }
 
-La orientación depende de `flex-direction`:
-
-| Valor { .table-full-container .table-cl-secundario .table-bg-principal } | Eje principal { .table-cl-secundario .table-bg-principal } | Distribución { .table-cl-secundario .table-bg-principal } |
+| Valor { .table-full-container .table-cl-secundario .table-bg-principal } | Eje principal { .table-cl-secundario .table-bg-principal } | Los elementos se colocan… { .table-cl-secundario .table-bg-principal } |
 |---|---|---|
-| `row` | Horizontal | De izquierda a derecha |
-| `row-reverse` | Horizontal | De derecha a izquierda |
-| `column` | Vertical | De arriba hacia abajo |
-| `column-reverse` | Vertical | De abajo hacia arriba |
+| `row` (por defecto) | Horizontal | De izquierda a derecha. |
+| `column` | Vertical | De arriba abajo. |
+| `row-reverse` | Horizontal | De derecha a izquierda. |
+| `column-reverse` | Vertical | De abajo arriba. |
 
-```css
-.navegacion {
-    display: flex;
-    flex-direction: row;
-}
-```
-
-`row` es el valor predeterminado.
+Entender los ejes es la clave de Flexbox, porque las propiedades de alineación no dicen «horizontal» o «vertical»: dicen **eje principal** o **eje transversal**. Si cambias `flex-direction`, cambia también lo que hacen.
 
 !!! salto-pagina-pdf ""
 
-## 3.3. Propiedades del contenedor
+## 3.3. Distribuir y alinear
 
-Las principales propiedades que se aplican al contenedor flexible son:
+Estas propiedades se escriben en el **contenedor**:
 
-| Propiedad { .table-full-container .table-cl-secundario .table-bg-principal } | Función { .table-cl-secundario .table-bg-principal } |
+| Propiedad { .table-full-container .table-cl-secundario .table-bg-principal } | Qué hace { .table-cl-secundario .table-bg-principal } |
 |---|---|
-| `display` | Activa el contexto Flexbox |
-| `flex-direction` | Establece la dirección del eje principal |
-| `justify-content` | Distribuye los elementos en el eje principal |
-| `align-items` | Alinea los elementos en el eje transversal |
-| `flex-wrap` | Permite que los elementos pasen a otra línea |
-| `gap` | Define la separación entre elementos |
+| `flex-direction` | Elige el eje principal. |
+| `justify-content` | Reparte los elementos y el espacio sobrante **en el eje principal**. |
+| `align-items` | Alinea los elementos **en el eje transversal**. |
+| `flex-wrap` | Permite que los elementos pasen a otra línea. |
+| `gap` | Separa los elementos. |
 
-### Distribución en el eje principal
+### `justify-content`: el eje principal
 
 ```css
-.navegacion {
-    display: flex;
-    justify-content: space-between;
+.cabecera__contenido {
+  display: flex;
+  justify-content: space-between;
 }
 ```
 
-Algunos valores habituales de `justify-content` son:
+| Valor { .table-full-container .table-cl-secundario .table-bg-principal } | Resultado { .table-cl-secundario .table-bg-principal } |
+|---|---|
+| `flex-start` (por defecto) | Todos juntos al principio del eje. |
+| `center` | Todos juntos en el centro. |
+| `flex-end` | Todos juntos al final. |
+| `space-between` | El primero al principio, el último al final y el espacio sobrante repartido entre ellos. |
+| `space-evenly` | El mismo espacio entre todos los elementos y en los dos extremos. |
 
-- `flex-start`
-- `center`
-- `flex-end`
-- `space-between`
-- `space-around`
-- `space-evenly`
-
-### Alineación en el eje transversal
+### `align-items`: el eje transversal
 
 ```css
-.cabecera {
-    display: flex;
-    align-items: center;
+.cabecera__contenido {
+  display: flex;
+  align-items: center;
 }
 ```
 
-`align-items: center` centra verticalmente los elementos cuando el eje principal es horizontal.
+Si el logotipo es más alto que los enlaces, `align-items: center` los centra verticalmente. Durante años, **centrar en vertical** fue uno de los problemas más complicados de CSS; con Flexbox son dos líneas.
 
-!!! info "Recuerda"
+| Valor { .table-full-container .table-cl-secundario .table-bg-principal } | Resultado { .table-cl-secundario .table-bg-principal } |
+|---|---|
+| `stretch` (por defecto) | Los elementos se estiran para ocupar todo el eje transversal. |
+| `flex-start` / `flex-end` | Se pegan al principio o al final del eje transversal. |
+| `center` | Se centran en el eje transversal. |
+| `baseline` | Se alinean por la línea base del texto. Útil con textos de tamaños distintos. |
 
-    `justify-content` actúa sobre el eje principal y `align-items` sobre el eje transversal. Si cambia `flex-direction`, también cambia la orientación de los ejes.
+!!! info "Truco para recordarlo"
+
+    **J**ustify va con el eje **principal**, el que marca la dirección. **A**lign va con el eje **transversal**. Si dudas, cambia el valor en el inspector y observa hacia dónde se mueven los elementos.
 
 ## 3.4. Separación y salto de línea
 
-La propiedad `gap` permite establecer una separación uniforme sin utilizar márgenes individuales:
+`gap` separa los elementos **solo entre ellos**, sin añadir espacio antes del primero ni después del último. Por eso es mejor que poner márgenes a cada elemento.
 
 ```css
 .navegacion {
-    display: flex;
-    gap: 1rem;
+  display: flex;
+  gap: var(--espacio-md);
 }
 ```
 
-Cuando los elementos no caben, `flex-wrap` permite que pasen a una nueva línea:
+Por defecto, Flexbox mete todos los elementos **en una sola línea** aunque no quepan: los encoge y, si no puede más, se salen del contenedor. Con `flex-wrap: wrap` pasan a la línea siguiente:
 
 ```css
 .navegacion {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-sm) var(--espacio-md);
 }
 ```
 
-Esto evita que los enlaces se compriman excesivamente o desborden su contenedor.
+Cuando `gap` tiene dos valores, el primero es la separación entre líneas y el segundo, entre elementos de la misma línea.
 
-## 3.5. Propiedades de los elementos flexibles
+!!! salto-pagina-pdf ""
 
-Algunas propiedades se aplican directamente a los hijos:
+## 3.5. Cuánto mide cada elemento: `flex`
 
-| Propiedad { .table-full-container .table-cl-secundario .table-bg-principal } | Función { .table-cl-secundario .table-bg-principal } |
-|---|---|
-| `flex-grow` | Indica cuánto puede crecer un elemento |
-| `flex-shrink` | Indica cuánto puede reducirse |
-| `flex-basis` | Establece su tamaño inicial |
-| `flex` | Agrupa crecimiento, reducción y tamaño inicial |
-| `align-self` | Modifica la alineación de un elemento concreto |
-| `order` | Cambia su posición visual |
-
-La propiedad abreviada `flex` combina tres valores:
+Las propiedades anteriores se escriben en el contenedor. La propiedad `flex` se escribe en los **elementos** y decide su tamaño. Combina tres valores:
 
 ```css
-.elemento {
-    flex: 1 1 15rem;
+.tarjeta-evento__acciones .boton {
+  flex: 1 1 10rem;
 }
 ```
 
-Esto significa:
+| Posición { .table-full-container .table-cl-secundario .table-bg-principal } | Propiedad { .table-cl-secundario .table-bg-principal } | Significado { .table-cl-secundario .table-bg-principal } | En el ejemplo { .table-cl-secundario .table-bg-principal } |
+|---|---|---|---|
+| 1.º | `flex-grow` | ¿Puede **crecer** para ocupar el espacio sobrante? `0` = no; `1` o más = sí, en esa proporción. | Sí. |
+| 2.º | `flex-shrink` | ¿Puede **encogerse** si falta espacio? `0` = no; `1` = sí. | Sí. |
+| 3.º | `flex-basis` | Su **tamaño de partida**, antes de crecer o encogerse. | `10rem`. |
 
-1. Puede crecer.
-2. Puede reducirse.
-3. Parte de un tamaño inicial de `15rem`.
+Se lee: «cada botón parte de `10rem` y crece o se encoge según el espacio». Combinado con `flex-wrap: wrap`, si los dos botones no caben a `10rem`, el segundo baja a otra línea y ocupa toda la anchura.
 
-!!! warning "Contenedor frente a elemento"
+Tres valores aparecen tanto que conviene reconocerlos:
 
-    `justify-content`, `align-items` y `flex-wrap` pertenecen al contenedor.  
-    `flex`, `align-self` y `order` pertenecen a los elementos flexibles.
+| Valor { .table-full-container .table-cl-secundario .table-bg-principal } | Significado { .table-cl-secundario .table-bg-principal } | Uso típico { .table-cl-secundario .table-bg-principal } |
+|---|---|---|
+| `flex: 1` | Crece y se encoge, partiendo de 0: todos los elementos con `flex: 1` miden lo mismo. | Columnas o botones iguales. |
+| `flex: 0 0 auto` | Ni crece ni se encoge: mide lo que su contenido. | El logotipo de una cabecera. |
+| `flex: 1 1 10rem` | Parte de un tamaño y se adapta. | Elementos que pasan de fila a columna según el espacio. |
 
-## 3.6. Ejemplo de cabecera de FestWeb
+Otras dos propiedades se escriben en un elemento concreto: `align-self`, que cambia la alineación transversal solo de ese elemento, y `order`, que cambia su posición visual.
+
+!!! warning "`order` y la accesibilidad"
+
+    `order` cambia el orden **visual**, pero no el del HTML. Quien navega con el teclado o con un lector de pantalla sigue el orden del HTML, así que puede saltar de un sitio a otro de forma desconcertante. Si el orden importa, cámbialo en el HTML.
+
+## 3.6. La cabecera de FestWeb
 
 ```html
 <header class="cabecera">
-    <a class="logotipo" href="#">FestWeb</a>
+  <div class="contenedor cabecera__contenido">
+    <a class="logotipo" href="index.html">FestWeb</a>
 
-    <nav class="navegacion">
-        <a href="#">Inicio</a>
-        <a href="#">Eventos</a>
-        <a href="#">Categorías</a>
+    <nav class="navegacion" aria-label="Navegación principal">
+      <a href="index.html">Inicio</a>
+      <a href="eventos.html">Eventos</a>
+      <a href="categorias.html">Categorías</a>
+      <a href="contacto.html">Contacto</a>
     </nav>
 
-    <a class="boton boton--principal" href="#">Acceder</a>
+    <a class="boton boton--principal" href="acceso.html">Acceder</a>
+  </div>
 </header>
 ```
 
 ```css
 .cabecera {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 1rem;
-    padding: 1rem;
+  background-color: var(--color-superficie);
+  border-bottom: 2px solid var(--color-principal);
 }
 
-.navegacion {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
+.cabecera__contenido {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-md);
+  padding-block: var(--espacio-md);
 }
 
 .logotipo {
-    font-size: 1.5rem;
-    font-weight: 700;
+  flex: 0 0 auto;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-texto);
+  text-decoration: none;
+}
+
+.navegacion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-sm) var(--espacio-md);
+}
+
+.navegacion a {
+  padding: var(--espacio-sm);
+  color: var(--color-texto);
 }
 ```
 
-La cabecera distribuye sus tres bloques horizontalmente. Si el espacio disponible disminuye, `flex-wrap` permite que alguno pase a una nueva línea.
+Fíjate en que hay **dos contenedores flexibles anidados**: `.cabecera__contenido` reparte sus tres bloques (logotipo, navegación y botón), y `.navegacion` reparte sus cuatro enlaces. Un elemento puede ser a la vez elemento flexible de su padre y contenedor flexible de sus hijos.
 
-## 3.7. Grupo de acciones
+El relleno de los enlaces (`var(--espacio-sm)`) amplía la zona que se puede pulsar: en un móvil, una zona de pulsación pequeña hace que se toque el enlace equivocado.
 
-Flexbox también puede utilizarse dentro de una tarjeta:
+!!! salto-pagina-pdf ""
 
-```html
-<div class="tarjeta-evento__acciones">
-    <a class="boton boton--principal" href="#">Ver evento</a>
-    <button class="boton boton--secundario">Guardar</button>
-</div>
-```
+## 3.7. Tarjetas con los botones abajo
+
+En un listado, unas tarjetas tienen descripciones más largas que otras, y los botones quedan a alturas distintas. Flexbox lo resuelve en columna:
 
 ```css
+.tarjeta-evento {
+  display: flex;
+  flex-direction: column;
+}
+
+.tarjeta-evento__contenido {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
 .tarjeta-evento__acciones {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-sm);
+  margin-top: auto;
 }
 
 .tarjeta-evento__acciones .boton {
-    flex: 1 1 10rem;
+  flex: 1 1 10rem;
 }
 ```
 
-Los botones pueden crecer hasta ocupar el espacio disponible y pasar a una nueva línea cuando no caben.
+- La tarjeta y su contenido se organizan en columna.
+- `flex: 1` hace que el contenido ocupe toda la altura disponible de la tarjeta.
+- `margin-top: auto` en las acciones se queda con todo el espacio libre que hay encima, así que empuja los botones al fondo.
+
+Cuando las tarjetas estén en una cuadrícula (apartado 4), todas las de una fila tendrán la misma altura y sus botones quedarán alineados.
 
 ## 3.8. Errores frecuentes
 
-- Aplicar `justify-content` a un elemento que no es contenedor flex.
-- Confundir el eje principal con el transversal.
-- Utilizar márgenes individuales en lugar de `gap`.
-- Mantener `flex-wrap: nowrap` cuando los elementos no caben.
-- Cambiar el orden visual sin comprobar el orden lógico del HTML.
-- Asignar anchuras fijas que impiden que los elementos se adapten.
+| Síntoma { .table-full-container .table-cl-secundario .table-bg-principal } | Causa habitual { .table-cl-secundario .table-bg-principal } |
+|---|---|
+| `justify-content` no hace nada. | Está en un elemento que no tiene `display: flex`, o no hay espacio sobrante que repartir. |
+| Quería centrar en vertical y se ha centrado en horizontal. | He confundido los ejes: con `flex-direction: column`, `justify-content` actúa en vertical. |
+| Los elementos se salen del contenedor. | Falta `flex-wrap: wrap`, o tienen una anchura fija. |
+| Hay un hueco antes del primer elemento. | He usado márgenes en lugar de `gap`. |
+| Los enlaces de un `<ul>` no se ponen en fila. | `display: flex` está en el `<nav>`, pero los enlaces no son sus hijos directos. |
 
-!!! warning "Orden visual y accesibilidad"
+!!! example "Práctica guiada · Maquetar la cabecera con Flexbox"
 
-    La propiedad `order` modifica la posición visual, pero no cambia el orden del contenido en el documento HTML. Debe utilizarse con cuidado para no crear una navegación incoherente mediante teclado o tecnologías de asistencia.
+    Trabaja en el proyecto de FestWeb.
 
-## 3.9. Comprobación
-
-Analiza la siguiente regla:
-
-```css
-.navegacion {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-end;
-    gap: 1rem;
-}
-```
-
-Responde:
-
-1. ¿Cuál es el eje principal?
-2. ¿En qué dirección se distribuyen los enlaces?
-3. ¿Sobre qué eje actúa `justify-content`?
-4. ¿Qué efecto produce `align-items: flex-end`?
-5. ¿Qué propiedad añadirías para permitir varias líneas?
-
-En el siguiente apartado utilizaremos CSS Grid para crear composiciones organizadas simultáneamente en filas y columnas.
-
+    1. Copia el HTML de la cabecera del apartado 3.6 en `index.html`, justo después de `<body>`, y añade las reglas a la sección de componentes de `estilos.css`.
+    2. Abre la página y pulsa `F12`. En la pestaña **Elementos**, junto a `<div class="contenedor cabecera__contenido">` aparece la insignia **flex**. Púlsala: el navegador dibuja los elementos flexibles y el espacio entre ellos.
+    3. En el panel **Estilos**, junto a `display: flex` hay un icono con cuadrados. Ábrelo: es el **editor de Flexbox**. Prueba los valores de `justify-content` y `align-items` y observa el resultado. Después, vuelve a dejarlos como estaban.
+    4. Cambia `flex-direction` a `column` desde el editor. ¿Hacia dónde actúa ahora `justify-content`? ¿Y `align-items`?
+    5. Activa el modo dispositivo y estrecha la página poco a poco. ¿Qué bloque baja primero a otra línea? ¿Por qué?
+    6. Desmarca `flex-wrap: wrap` en el panel **Estilos** y repite. ¿Qué ocurre ahora a `360px`?
+    7. Vuelve a marcarlo. Guarda los cambios: la cabecera es la base de la actividad A03.01.
 
 !!! salto-pagina-pdf ""

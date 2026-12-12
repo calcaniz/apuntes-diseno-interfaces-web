@@ -250,23 +250,23 @@ Añade las siguientes reglas:
 /* Apariencia básica del botón */
 .boton {
   display: inline-block;
-  background-color: #50c9e9;
+  background-color: #213fc2;
   border: 2px solid #213fc2;
   border-radius: 0.5rem;
-  color: #213fc2;
+  color: #ffffff;
   padding: 0.75rem 1rem;
   text-decoration: none;
 }
 
 /* Estado al situar el puntero */
 .boton:hover {
-  background-color: #3b82e6;
-  color: #ffffff;
+  background-color: #c6d8ff;
+  color: #213fc2;
 }
 
 /* Estado de navegación mediante teclado */
 .boton:focus-visible {
-  outline: 3px solid #e8b718;
+  outline: 3px solid #213fc2;
   outline-offset: 3px;
 }
 

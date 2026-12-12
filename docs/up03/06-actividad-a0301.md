@@ -2,13 +2,15 @@
 title: A03.01. De la interfaz rígida a la composición flexible
 ---
 
-# 5. A03.01. De la interfaz rígida a la composición flexible
+# A03.01. De la interfaz rígida a la composición flexible
 
-| Duración { .table-full-container .table-cl-secundario .table-bg-principal } | Modalidad { .table-cl-secundario .table-bg-principal } | Evaluación { .table-cl-secundario .table-bg-principal } |
-|:---:|:---:|:---:|
-| 55 minutos | Individual y guiada | Actividad formativa |
+**Duración:** 55 minutos  
+**Modalidad:** Trabajo individual guiado  
+**Apartados relacionados:** 1, 2, 3 y 4  
+**Criterio trabajado:** CE02-i  
+**Carácter:** Actividad formativa
 
-## 5.1. Objetivo
+## 1. Objetivo
 
 En esta actividad transformaremos una página rígida de FestWeb en una composición flexible utilizando:
 
@@ -20,7 +22,7 @@ En esta actividad transformaremos una página rígida de FestWeb en una composic
 
 Todavía no utilizaremos media queries. La composición deberá adaptarse mediante las características propias de Flexbox y Grid.
 
-## 5.2. Punto de partida
+## 2. Punto de partida
 
 Descarga y descomprime el proyecto inicial proporcionado.
 
@@ -48,7 +50,7 @@ La página contiene:
 
 No modifiques la estructura HTML durante la primera parte de la actividad.
 
-## 5.3. Diagnóstico inicial
+## 3. Diagnóstico inicial
 
 Abre `index.html` en el navegador y utiliza el modo dispositivo de DevTools para comprobar la página con estas anchuras:
 
@@ -69,7 +71,7 @@ Localiza en `estilos.css` las declaraciones responsables de los principales prob
     3. Un grupo de elementos que debería utilizar Flexbox.
     4. Un listado que debería utilizar CSS Grid.
 
-## 5.4. Preparar el modelo de caja
+## 4. Preparar el modelo de caja
 
 Añade al comienzo de `estilos.css`:
 
@@ -81,9 +83,9 @@ Añade al comienzo de `estilos.css`:
 }
 ```
 
-Comprueba que el relleno y los bordes quedan incluidos dentro de las dimensiones declaradas.
+Comprueba que el relleno y los bordes quedan incluidos dentro de las dimensiones declaradas (UP02, apartado 6.4).
 
-## 5.5. Crear un contenedor fluido
+## 5. Crear un contenedor fluido
 
 Localiza la regla `.contenedor` y sustituye su anchura fija:
 
@@ -98,7 +100,7 @@ por una composición adaptable:
 
 ```css
 .contenedor {
-    width: min(75rem, calc(100% - 2rem));
+    width: min(100% - 2rem, 75rem);
     margin-inline: auto;
 }
 ```
@@ -107,15 +109,16 @@ Comprueba nuevamente la página con una anchura de `390px`.
 
 El contenido deberá mantener un margen mínimo a ambos lados sin superar los `75rem`.
 
-## 5.6. Adaptar las imágenes
+## 6. Adaptar las imágenes
 
 Añade una regla general para evitar que las imágenes superen sus contenedores:
 
 ```css
-img {
+img,
+video {
+    display: block;
     max-width: 100%;
     height: auto;
-    display: block;
 }
 ```
 
@@ -131,7 +134,7 @@ Después, aplica una proporción común a las imágenes de los eventos:
 
 Comprueba que todas las tarjetas mantienen una apariencia coherente aunque sus imágenes originales tengan tamaños diferentes.
 
-## 5.7. Organizar la cabecera con Flexbox
+## 7. Organizar la cabecera con Flexbox
 
 Convierte el contenido de la cabecera en un contenedor flexible:
 
@@ -161,7 +164,7 @@ Comprueba que:
 - Los elementos pueden pasar a otra línea.
 - No aparece desplazamiento horizontal.
 
-## 5.8. Crear el listado con CSS Grid
+## 8. Crear el listado con CSS Grid
 
 Localiza la regla del listado de eventos y elimina las anchuras fijas.
 
@@ -170,16 +173,16 @@ Aplica la siguiente composición:
 ```css
 .listado-eventos {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
     gap: 1.5rem;
 }
 ```
 
 Cambia progresivamente la anchura del navegador y observa cuándo se reorganizan las tarjetas.
 
-No hemos definido tamaños concretos de dispositivos: Grid crea las columnas según el espacio disponible.
+No hemos definido tamaños concretos de dispositivos: Grid crea las columnas según el espacio disponible. `min(100%, 16rem)` evita que una columna se salga si el listado mide menos de `16rem` (apartado 4.3).
 
-## 5.9. Organizar las acciones de las tarjetas
+## 9. Organizar las acciones de las tarjetas
 
 Convierte el grupo de botones de cada tarjeta en un contenedor flexible:
 
@@ -202,13 +205,13 @@ Permite que los botones ocupen el espacio disponible:
 
 Los botones deberán permanecer legibles y pasar a otra línea cuando no dispongan de suficiente espacio.
 
-## 5.10. Reto final
+## 10. Reto final
 
 Selecciona una de estas mejoras:
 
 ### Opción A. Tarjetas de altura coherente
 
-Convierte cada tarjeta en un contenedor flexible vertical y sitúa las acciones en su parte inferior:
+Convierte cada tarjeta en un contenedor flexible vertical y sitúa las acciones en su parte inferior (apartado 3.7):
 
 ```css
 .tarjeta-evento {
@@ -227,13 +230,13 @@ Utiliza `clamp()` para adaptar el título principal:
 
 ```css
 .presentacion__titulo {
-    font-size: clamp(2rem, 5vw, 4rem);
+    font-size: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
 }
 ```
 
-Explica al docente qué límites has establecido y por qué.
+Explica al docente qué límites has establecido y por qué la parte ideal combina `rem` y `vw` (apartado 2.5). Comprueba que el título crece al ampliar la página con `Ctrl` + `+`.
 
-## 5.11. Comprobación final
+## 11. Comprobación final
 
 Antes de terminar, revisa la página con las siguientes anchuras:
 

@@ -49,7 +49,21 @@ Por este motivo, la preparación multimedia busca un equilibrio entre:
 
 !!! example "¿Cuánto pesa una fotografía sin preparar?"
 
-    Una fotografía tomada con un móvil actual mide unos `4000 × 3000 px` y pesa entre 3 y 5 MB. Una página de eventos con 12 tarjetas con fotografías así obligaría a descargar más de 40 MB. Preparadas correctamente, esas mismas 12 imágenes pueden ocupar menos de 1,5 MB en total.
+    El peso de una imagen **sin comprimir** depende de sus dimensiones y de la **profundidad de color**, es decir, de los bits que ocupa cada píxel. En una fotografía en color lo habitual es `24 bits` por píxel (8 para el rojo, 8 para el verde y 8 para el azul). Para calcularlo se multiplica la anchura por la altura y por los bits de cada píxel, y se divide entre 8, porque un byte son 8 bits:
+
+    ```text
+    Peso = anchura (px) × altura (px) × bits por píxel ÷ 8
+    ```
+
+    Una fotografía tomada con un móvil actual mide unos `4000 × 3000 px`:
+
+    ```text
+    4000 px × 3000 px = 12 000 000 píxeles
+    12 000 000 píxeles × 24 bits = 288 000 000 bits
+    288 000 000 bits ÷ 8 = 36 000 000 bytes = 36 MB
+    ```
+
+    Esos 36 MB son lo que ocupa la imagen sin comprimir. Al guardarla en `JPEG`, la cámara la comprime y se queda entre 3 y 5 MB, aunque sigue siendo demasiado para la web. Una página de eventos con 12 tarjetas con fotografías así obligaría a descargar más de 40 MB. Preparadas correctamente, esas mismas 12 imágenes pueden ocupar menos de 1,5 MB en total.
 
 ## 1.2. Compresión con pérdida y sin pérdida
 

@@ -1,8 +1,25 @@
 ---
-title: 6. Bootstrap
+title: Bootstrap
 ---
 
 # 6. Bootstrap
+
+!!! abstract "Sesión 4 · Frameworks y preprocesadores"
+
+    **Apartados:** 6. Bootstrap · 7. Sass
+
+    **Al terminar la sesión serás capaz de:**
+
+    - Explicar qué aporta un framework CSS y cuándo conviene usarlo.
+    - Incorporar Bootstrap a una página y entender por qué nuestros estilos se imponen a los suyos.
+    - Construir una cuadrícula responsive con contenedores, filas, columnas y clases con prefijo de punto de ruptura.
+    - Usar utilidades y componentes de Bootstrap y personalizarlos con la identidad de FestWeb.
+    - Explicar qué es un preprocesador y por qué el navegador necesita el CSS compilado.
+    - Organizar estilos con variables, anidamiento, parciales, módulos y mixins de Sass, y compilarlos.
+
+    **Tiempo orientativo:** 2 h 30 min de lectura y práctica guiada, más la actividad A03.03.
+
+En las sesiones anteriores hemos escrito cada regla responsive a mano. Funciona, pero en un proyecto grande se repite mucho trabajo: todas las webs necesitan una cuadrícula, unos botones, unos espaciados… Los **frameworks CSS** ofrecen todo eso ya hecho.
 
 Bootstrap es un **framework CSS** que proporciona estilos, componentes y utilidades preparadas para crear interfaces web responsive.
 
@@ -41,7 +58,13 @@ Un framework CSS ofrece una base común para desarrollar interfaces.
 
 Su principal ventaja es acelerar el desarrollo y mantener una apariencia coherente.
 
-Sin embargo, si se utiliza sin personalización, muchas páginas pueden terminar teniendo un aspecto demasiado similar.
+Sin embargo, tiene costes:
+
+- **Peso**: la hoja de Bootstrap completa es mucho mayor que la de FestWeb, aunque usemos una pequeña parte.
+- **Aspecto genérico**: sin personalizar, todas las webs hechas con Bootstrap se parecen.
+- **Dependencia**: hay que aprender sus clases y seguir sus cambios de versión, como veremos en el apartado 6.10.
+
+Por eso Bootstrap **no sustituye** a lo que hemos aprendido: la cuadrícula de Bootstrap es Flexbox, sus clases responsive son *media queries* mobile first y sus colores son propiedades personalizadas. Quien entiende CSS entiende Bootstrap; al revés, no.
 
 ## 6.2. Incorporación de Bootstrap
 
@@ -323,9 +346,11 @@ Una tarjeta de FestWeb puede construirse así:
 ```html
 <article class="card h-100">
     <img
-        src="./src/assets/img01.png"
+        src="imagenes/evento-musica.webp"
         class="card-img-top"
-        alt="Escenario de un festival de música"
+        alt="Escenario del Festival Mediterráneo"
+        width="800"
+        height="450"
     >
 
     <div class="card-body d-flex flex-column">
@@ -338,7 +363,7 @@ Una tarjeta de FestWeb puede construirse así:
         </h2>
 
         <p>
-            Valencia · 20 de junio
+            14 de julio · Valencia
         </p>
 
         <p>
@@ -398,18 +423,27 @@ Las personalizaciones se escribirán en nuestra hoja `estilos.css`, cargada desp
 }
 ```
 
-Podemos crear una variante propia de botón redefiniendo las variables CSS del componente:
+Podemos crear una variante propia de botón redefiniendo las variables CSS del componente. Usamos los mismos colores que el botón principal de la UP02 (apartados 7.3 y 7.4), que cumplen las reglas de contraste de FestWeb:
 
 ```css
 .btn-festweb {
     --bs-btn-color: var(--color-superficie);
     --bs-btn-bg: var(--color-texto);
     --bs-btn-border-color: var(--color-texto);
-    --bs-btn-hover-color: var(--color-superficie);
-    --bs-btn-hover-bg: var(--color-secundario);
-    --bs-btn-hover-border-color: var(--color-secundario);
+    --bs-btn-hover-color: var(--color-texto);
+    --bs-btn-hover-bg: var(--color-fondo);
+    --bs-btn-hover-border-color: var(--color-texto);
+}
+
+.btn-festweb:focus-visible {
+    outline: 3px solid var(--color-texto);
+    outline-offset: 3px;
 }
 ```
+
+!!! warning "Revisa el contraste de los colores de Bootstrap"
+
+    Al personalizar, es fácil poner texto blanco sobre `--color-secundario` (3,8:1) o sobre `--color-principal` (1,9:1). Ninguno llega al 4,5:1 que necesita el texto. Sigue la regla de la UP02 (apartado 5.4): texto en `--color-texto` sobre blanco o `--color-fondo`, o blanco sobre `--color-texto`.
 
 Y utilizarla en el HTML:
 
@@ -466,32 +500,26 @@ Muchos ejemplos que encontrarás en Internet están escritos para Bootstrap 5. E
 | Prioridad de los estilos | Orden de carga y especificidad | Capas `@layer`: los estilos sin capa ganan |
 | JavaScript | `<script src="…">` | `<script type="module" src="…">` |
 
-La guía completa está en la documentación oficial: [Migración a Bootstrap 6](https://getbootstrap.com/docs/6.0/migration/){ target="_blank" }.
+La guía completa está en la documentación oficial: [Migración a Bootstrap 6](https://getbootstrap.com/docs/6.0/migration/).
 
-## 6.11. Comprueba lo aprendido
+!!! example "Práctica guiada · El listado de FestWeb con Bootstrap"
 
-Analiza el siguiente código:
+    1. En la carpeta de FestWeb, crea `bootstrap.html` con la estructura básica de un documento, el *viewport* y el enlace a Bootstrap 6 del apartado 6.2, seguido de `css/estilos.css`.
+    2. Dentro de `<main class="container py-7">`, escribe un `<h2 class="mb-7">Próximos eventos</h2>` y esta fila:
 
-```html
-<div class="row row-cols-1 md:row-cols-2 lg:row-cols-3 g-7">
-    <div class="col">
-        <article class="card h-100">
-            <!-- Contenido -->
-        </article>
-    </div>
-</div>
-```
+        ```html
+        <div class="row row-cols-1 md:row-cols-2 lg:row-cols-3 g-7">
+            <div class="col"><article class="card h-100">…</article></div>
+            <div class="col"><article class="card h-100">…</article></div>
+            <div class="col"><article class="card h-100">…</article></div>
+        </div>
+        ```
 
-Responde:
-
-1. ¿Cuántas tarjetas se mostrarán por fila a `390px`?
-2. ¿Cuántas se mostrarán a `800px`?
-3. ¿Cuántas se mostrarán a `1000px`? ¿Y a `1200px`?
-4. ¿Qué función desempeña la clase `g-7`? ¿Cuánto mide esa separación?
-5. ¿Por qué se utiliza `h-100` en la tarjeta?
-6. ¿Por qué nuestras reglas de `estilos.css` se imponen a las de Bootstrap 6?
-7. Un compañero copia de Internet la clase `row-cols-md-2` y no funciona. ¿Por qué? ¿Cómo debe escribirla?
-
----
+    3. Rellena las tres tarjetas con el ejemplo del apartado 6.7 (cambia los textos: un evento de música, uno de deporte y uno de cultura). Pon una descripción más larga en una de ellas.
+    4. Abre la página en el modo dispositivo. Antes de comprobarlo, anota cuántas tarjetas por fila esperas a `390`, `800`, `1000` y `1200` píxeles. Después, compruébalo.
+    5. Inspecciona la fila: verás que es un contenedor **flex** con `gap`. Busca en el panel **Estilos** la *media query* que aplica `lg:row-cols-3`.
+    6. Quita `h-100` de una tarjeta. ¿Qué cambia? Vuelve a ponerla.
+    7. Añade a `estilos.css` la regla `.btn-festweb` del apartado 6.8 y cambia los botones **Ver evento** a `btn btn-festweb`. Comprueba el `:hover` y el foco con `Tab`.
+    8. En el panel **Estilos**, observa que las reglas de Bootstrap aparecen dentro de `@layer` y las tuyas no. ¿Has necesitado `!important` para imponer tus colores?
 
 !!! salto-pagina-pdf ""

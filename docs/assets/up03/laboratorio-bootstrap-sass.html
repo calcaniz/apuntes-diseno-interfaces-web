@@ -233,11 +233,11 @@ $radio-md: 0.75rem;
     --bs-btn-color: #{v.$color-superficie};
     --bs-btn-bg: #{v.$color-texto};
     --bs-btn-border-color: #{v.$color-texto};
-    --bs-btn-hover-color: #{v.$color-superficie};
-    --bs-btn-hover-bg: #{v.$color-secundario};
-    --bs-btn-hover-border-color: #{v.$color-secundario};
+    --bs-btn-hover-color: #{v.$color-texto};
+    --bs-btn-hover-bg: #{v.$color-fondo};
+    --bs-btn-hover-border-color: #{v.$color-texto};
 
-    @include m.foco-visible(v.$color-principal);
+    @include m.foco-visible(v.$color-texto);
 }
 
 .btn-outline-festweb {
@@ -247,7 +247,7 @@ $radio-md: 0.75rem;
     --bs-btn-hover-bg: #{v.$color-texto};
     --bs-btn-hover-border-color: #{v.$color-texto};
 
-    @include m.foco-visible(v.$color-principal);
+    @include m.foco-visible(v.$color-texto);
 }
 
 .tarjeta-evento {
@@ -287,10 +287,10 @@ body {
 }
 `};
 const INI_S={
-"_variables.scss":"// Variables de FestWeb: colores, espaciado y radio (apartado 10.11).\n// Ejemplo: $color-principal: #50c9e9;\n\n",
-"_mixins.scss":"// Mixin foco-visible($color) (apartado 10.12).\n\n",
+"_variables.scss":"// Variables de FestWeb: colores, espaciado y radio (apartado 11).\n// Ejemplo: $color-principal: #50c9e9;\n\n",
+"_mixins.scss":"// Mixin foco-visible($color) (apartado 12).\n\n",
 "_componentes.scss":'@use "variables" as v;\n@use "mixins" as m;\n\n// .logotipo\n\n// .etiqueta\n\n// .btn-festweb\n\n// .btn-outline-festweb\n\n// .tarjeta-evento y .tarjeta-evento__imagen\n',
-"estilos.scss":"// Carga aquí los módulos con @use (apartado 10.14).\n\n"+REF_S["estilos.scss"].split("\n").slice(3).join("\n")
+"estilos.scss":"// Carga aquí los módulos con @use (apartado 14).\n\n"+REF_S["estilos.scss"].split("\n").slice(3).join("\n")
 };
 function ficherosAlumno(){const o=cargar(); return o.sass||Object.assign({},INI_S);}
 function compilar(files,entrada,codigo){
@@ -338,11 +338,11 @@ function filas(lista){ /* cuántos elementos hay en la primera fila */
 
 /* ================= Retos ================= */
 const BLOQUES=[
- {id:"bootstrap",titulo:"1. Cabecera y presentación",intro:"Completa las clases de Bootstrap. El laboratorio pone la página a distintas anchuras y <b>mide</b> el resultado: no importa el orden de las clases. (Apartados 10.6 y 10.7.)"},
+ {id:"bootstrap",titulo:"1. Cabecera y presentación",intro:"Completa las clases de Bootstrap. El laboratorio pone la página a distintas anchuras y <b>mide</b> el resultado: no importa el orden de las clases. (Apartados 6 y 7.)"},
  {id:"breakpoint",titulo:"2. Caza el breakpoint 🎯",intro:"Mueve el deslizador de la vista previa hasta la anchura exacta en la que cambia la interfaz y márcala. Cuanto más cerca, más puntos. ¡Sin mirar el indicador, que está oculto!"},
- {id:"cuadricula",titulo:"3. Cuadrícula y tarjetas",intro:"Convierte el listado en una fila responsive de Bootstrap y adapta las tarjetas. Se mide el número de tarjetas por fila, la altura y la posición de los botones. (Apartados 10.8 y 10.9.)"},
- {id:"sass",titulo:"4. Taller Sass",intro:"Escribe los parciales en el editor. Se compila con <b>Sass de verdad</b> cada vez que escribes, como con <code>--watch</code>: si hay un error, verás el mensaje real. (Apartados 10.11 a 10.15.)"},
- {id:"final",titulo:"5. Comprobaciones finales",intro:"Las comprobaciones del apartado 10.16 sobre <b>tu</b> código y la puesta en común del apartado 10.17."}
+ {id:"cuadricula",titulo:"3. Cuadrícula y tarjetas",intro:"Convierte el listado en una fila responsive de Bootstrap y adapta las tarjetas. Se mide el número de tarjetas por fila, la altura y la posición de los botones. (Apartados 8 y 9.)"},
+ {id:"sass",titulo:"4. Taller Sass",intro:"Escribe los parciales en el editor. Se compila con <b>Sass de verdad</b> cada vez que escribes, como con <code>--watch</code>: si hay un error, verás el mensaje real. (Apartados 11 a 15.)"},
+ {id:"final",titulo:"5. Comprobaciones finales",intro:"Las comprobaciones del apartado 16 sobre <b>tu</b> código y la puesta en común del apartado 17."}
 ];
 const RETOS=[
  {id:"h1",b:"bootstrap",tipo:"huecos",t:"Contenedor de la cabecera",huecos:["cab"],
@@ -425,8 +425,8 @@ const RETOS=[
     return r;},
   extra(l){ if(l[2].ok&&!l[3].ok)return "El cuerpo ya es flex en columna, pero falta empujar las acciones al final con un margen automático."; return ""; }},
  {id:"s1",b:"sass",tipo:"sass",t:"_variables.scss",fichero:"_variables.scss",
-  req:["Define las variables del apartado 10.11 con sus valores: <code>$color-principal</code>, <code>$color-secundario</code>, <code>$color-fondo</code>, <code>$color-acento</code>, <code>$color-texto</code>, <code>$color-advertencia</code>, <code>$color-superficie</code>, <code>$espacio-md</code>, <code>$espacio-lg</code> y <code>$radio-md</code>.","Es un <b>parcial</b>: no genera CSS por sí mismo."],
-  pista:"Una variable Sass se escribe <code>$nombre: valor;</code>. Copia los valores del apartado 10.11.",
+  req:["Define las variables del apartado 11 con sus valores: <code>$color-principal</code>, <code>$color-secundario</code>, <code>$color-fondo</code>, <code>$color-acento</code>, <code>$color-texto</code>, <code>$color-advertencia</code>, <code>$color-superficie</code>, <code>$espacio-md</code>, <code>$espacio-lg</code> y <code>$radio-md</code>.","Es un <b>parcial</b>: no genera CSS por sí mismo."],
+  pista:"Una variable Sass se escribe <code>$nombre: valor;</code>. Copia los valores del apartado 11.",
   probar(f){const vars=[["color-principal","#50c9e9"],["color-secundario","#3b82e6"],["color-fondo","#c6d8ff"],["color-acento","#a3a313"],["color-texto","#213fc2"],["color-advertencia","#e8b718"],["color-superficie","#ffffff","#fff"],["espacio-md","1rem"],["espacio-lg","1.5rem"],["radio-md","0.75rem",".75rem"]];
     return vars.map(([n,val,alt])=>{const c=compilar(f,null,'@use "variables" as v;\n.p{x:v.$'+n+';}');
       if(!c.ok)return {desc:"$"+n+" = "+val,ok:false,obt:/Undefined variable/.test(c.err)?"no está definida":c.err.split("\n")[0]};
@@ -443,7 +443,7 @@ const RETOS=[
       {desc:"outline: 3px solid con el color recibido",ok:/outline:\s*3px solid (#ff0000|red|#f00)/.test(css),obt:(css.match(/outline:[^;]*;/)||["sin outline"])[0]},
       {desc:"outline-offset: 3px",ok:/outline-offset:\s*3px/.test(css),obt:(css.match(/outline-offset:[^;]*;/)||["sin outline-offset"])[0]}];}},
  {id:"s3",b:"sass",tipo:"sass",t:"_componentes.scss · botones",fichero:"_componentes.scss",
-  req:["<code>.btn-festweb</code> redefine las variables de Bootstrap del botón con los colores de FestWeb: fondo <code>$color-texto</code>, texto <code>$color-superficie</code>, y al pasar el ratón, fondo <code>$color-secundario</code>.","<code>.btn-outline-festweb</code>: texto y borde <code>$color-texto</code>; al pasar el ratón, fondo <code>$color-texto</code> y texto <code>$color-superficie</code>.","En las propiedades personalizadas (<code>--bs-…</code>) las variables Sass van <b>interpoladas</b>: <code>#{v.$color-texto}</code>.","Los dos botones incluyen <code>m.foco-visible(v.$color-principal)</code>.","Necesita <code>_variables.scss</code> y <code>_mixins.scss</code> correctos."],
+  req:["<code>.btn-festweb</code> redefine las variables de Bootstrap del botón con los colores de FestWeb: fondo <code>$color-texto</code>, texto <code>$color-superficie</code>, y al pasar el ratón, fondo <code>$color-fondo</code>, texto y borde <code>$color-texto</code>.","<code>.btn-outline-festweb</code>: texto y borde <code>$color-texto</code>; al pasar el ratón, fondo <code>$color-texto</code> y texto <code>$color-superficie</code>.","En las propiedades personalizadas (<code>--bs-…</code>) las variables Sass van <b>interpoladas</b>: <code>#{v.$color-texto}</code>.","Los dos botones incluyen <code>m.foco-visible(v.$color-texto)</code>.","Necesita <code>_variables.scss</code> y <code>_mixins.scss</code> correctos."],
   pista:"Sass no evalúa lo que va dentro de una propiedad personalizada: <code>--bs-btn-bg: v.$color-texto;</code> llegaría al CSS tal cual. Escribe <code>--bs-btn-bg: #{v.$color-texto};</code>.",
   async probar(f){const c=compilar(f,null,'@use "componentes";');
     if(!c.ok)return [{desc:"_componentes.scss compila",ok:false,obt:c.err.split("\n")[0]}];
@@ -452,11 +452,11 @@ const RETOS=[
     await montar(REF_H,c.css); await aAncho(1280);
     const b=q(".cabecera .btn-festweb"), sb=cs(b), o=q(".btn-outline-festweb"), so=cs(o);
     r.push({desc:".btn-festweb: fondo #213fc2 y texto blanco",ok:sb.backgroundColor==="rgb(33, 63, 194)"&&sb.color==="rgb(255, 255, 255)",obt:"fondo "+sb.backgroundColor+" · texto "+sb.color});
-    r.push({desc:".btn-festweb: al pasar el ratón, fondo #3b82e6",ok:sb.getPropertyValue("--bs-btn-hover-bg").trim().toLowerCase()==="#3b82e6",obt:"--bs-btn-hover-bg: "+(sb.getPropertyValue("--bs-btn-hover-bg").trim()||"(sin definir)")});
+    r.push({desc:".btn-festweb: al pasar el ratón, fondo #c6d8ff y texto #213fc2",ok:sb.getPropertyValue("--bs-btn-hover-bg").trim().toLowerCase()==="#c6d8ff"&&sb.getPropertyValue("--bs-btn-hover-color").trim().toLowerCase()==="#213fc2",obt:"--bs-btn-hover-bg: "+(sb.getPropertyValue("--bs-btn-hover-bg").trim()||"(sin definir)")+" · --bs-btn-hover-color: "+(sb.getPropertyValue("--bs-btn-hover-color").trim()||"(sin definir)")});
     r.push({desc:".btn-outline-festweb: texto y borde #213fc2",ok:so.color==="rgb(33, 63, 194)"&&so.borderTopColor==="rgb(33, 63, 194)",obt:"texto "+so.color+" · borde "+so.borderTopColor});
     r.push({desc:".btn-outline-festweb: al pasar el ratón, fondo #213fc2",ok:so.getPropertyValue("--bs-btn-hover-bg").trim().toLowerCase()==="#213fc2",obt:"--bs-btn-hover-bg: "+(so.getPropertyValue("--bs-btn-hover-bg").trim()||"(sin definir)")});
     const css=c.css.replace(/\s+/g," ");
-    r.push({desc:"Los dos botones tienen foco visible con #50c9e9",ok:/\.btn-festweb:focus-visible\s*\{[^}]*outline:\s*3px solid #50c9e9/.test(css)&&/\.btn-outline-festweb:focus-visible\s*\{[^}]*outline:\s*3px solid #50c9e9/.test(css),obt:(css.match(/\.btn[-\w]*:focus-visible[^}]*\}/g)||["sin reglas de foco"]).join(" ")});
+    r.push({desc:"Los dos botones tienen foco visible con #213fc2",ok:/\.btn-festweb:focus-visible\s*\{[^}]*outline:\s*3px solid #213fc2/.test(css)&&/\.btn-outline-festweb:focus-visible\s*\{[^}]*outline:\s*3px solid #213fc2/.test(css),obt:(css.match(/\.btn[-\w]*:focus-visible[^}]*\}/g)||["sin reglas de foco"]).join(" ")});
     return r;}},
  {id:"s4",b:"sass",tipo:"sass",t:"_componentes.scss · logotipo, etiqueta y tarjeta",fichero:"_componentes.scss",
   req:["<code>.logotipo</code>: relleno <code>0.5rem 1rem</code>, texto <code>$color-texto</code>, fondo <code>$color-principal</code>, esquinas <code>$radio-md</code> y negrita (700).","<code>.etiqueta</code>: texto <code>$color-texto</code>, fondo <code>$color-fondo</code> y borde izquierdo de <code>4px</code> sólido <code>$color-acento</code>.","<code>.tarjeta-evento</code>: borde <code>$color-principal</code>, esquinas <code>$radio-md</code> y <code>overflow: hidden</code>.","<code>.tarjeta-evento__imagen</code>: <code>height: auto</code> (el atributo <code>height=\"450\"</code> del HTML fija la altura y anularía la proporción), proporción <code>16 / 10</code> y sin deformarse (<code>object-fit: cover</code>)."],
@@ -481,10 +481,10 @@ const RETOS=[
       {desc:"Página: fondo #c6d8ff y texto #213fc2",ok:b.backgroundColor==="rgb(198, 216, 255)"&&b.color==="rgb(33, 63, 194)",obt:"fondo "+b.backgroundColor+" · texto "+b.color},
       {desc:"Pie: fondo #213fc2 y texto blanco",ok:p.backgroundColor==="rgb(33, 63, 194)"&&p.color==="rgb(255, 255, 255)",obt:"fondo "+p.backgroundColor+" · texto "+p.color},
       {desc:"Incluye los componentes (el logotipo tiene su fondo)",ok:l.backgroundColor==="rgb(80, 201, 233)",obt:"fondo del logotipo "+l.backgroundColor}];}},
- {id:"fin",b:"final",tipo:"auto",t:"Comprobaciones del apartado 10.16",
+ {id:"fin",b:"final",tipo:"auto",t:"Comprobaciones del apartado 16",
   req:["Se ejecutan sobre <b>tu</b> HTML de los bloques 1 y 3 y <b>tus</b> ficheros Sass compilados, sin ninguna parte de referencia.","Solo se activan cuando has resuelto los retos de los bloques 1, 3 y 4."]},
  {id:"quiz",b:"final",tipo:"quiz",t:"Puesta en común",
-  req:["Responde las siete preguntas del apartado 10.17. Todas deben quedar correctas."]}
+  req:["Responde las siete preguntas del apartado 17. Todas deben quedar correctas."]}
 ];
 const porId=Object.fromEntries(RETOS.map(r=>[r.id,r]));
 const PREVIOS=RETOS.filter(r=>["bootstrap","cuadricula","sass"].includes(r.b)).map(r=>r.id);

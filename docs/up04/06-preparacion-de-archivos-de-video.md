@@ -88,23 +88,36 @@ Cada bloque indica el momento en que aparece y desaparece el texto.
 
 | Herramienta { .table-full-container .table-cl-secundario .table-bg-principal } | Tipo { .table-cl-secundario .table-bg-principal } | Para qué la usaremos { .table-cl-secundario .table-bg-principal } |
 |---|---|---|
-| **HandBrake** | Programa de escritorio | Convertir y comprimir un vídeo ya editado: resolución, códec, calidad y opción «optimizado para web». |
+| **OBS Studio** | Programa de escritorio | Grabar la pantalla, la cámara web y el micrófono a la vez: tutoriales, demostraciones de una web o presentaciones. También permite emitir en directo. |
 | **Shotcut** | Programa de escritorio | Editar: cortar, unir clips, añadir títulos, música y transiciones. |
+| **HandBrake** | Programa de escritorio | Convertir y comprimir un vídeo ya editado: resolución, códec, calidad y opción «optimizado para web». |
 | **ffmpeg** | Línea de comandos | Convertir y comprimir de forma automática (apartado 7.2). |
+
+Las tres primeras siguen el orden habitual de trabajo: se **graba** con OBS Studio, se **edita** con Shotcut y se **comprime** con HandBrake. OBS graba con mucha calidad para no perder detalle, así que su vídeo nunca se publica directamente: siempre se pasa antes por HandBrake.
 
 Adobe Premiere y DaVinci Resolve son alternativas profesionales para la edición.
 
-!!! example "Práctica guiada · Comprimir un vídeo con HandBrake"
+!!! example "Práctica guiada · Grabar con OBS Studio y comprimir con HandBrake"
 
-    Graba con el móvil un vídeo horizontal de unos 30 segundos y pásalo al ordenador. Anota su resolución y su peso.
+    Vas a grabar un vídeo de unos 30 segundos en el que muestras la página de FestWeb mientras explicas en voz alta qué contiene. Después lo prepararás para la web.
 
-    1. Abre HandBrake y arrastra el vídeo a la ventana.
+    **Parte 1. Grabar con OBS Studio**
+
+    1. Abre OBS Studio. Si es la primera vez, el **asistente de configuración automática** te preguntará para qué lo vas a usar: elige **Optimizar solo para grabación**.
+    2. En el panel **Fuentes**, pulsa **+** y añade una **Captura de pantalla**. Antes de grabar, cierra las ventanas y notificaciones con datos personales: se grabará todo lo que aparezca en la pantalla.
+    3. Abre FestWeb en el navegador. En el **Mezclador de audio** de OBS, comprueba que la barra del micrófono se mueve cuando hablas.
+    4. Pulsa **Iniciar grabación**, recorre la página explicándola durante unos 30 segundos y pulsa **Detener grabación**.
+    5. Abre la carpeta del vídeo desde **Archivo › Mostrar grabaciones**. Anota su resolución, su duración y su peso. Con la fórmula del apartado 5.1, calcula qué tasa de bits ha usado OBS.
+
+    **Parte 2. Comprimir con HandBrake**
+
+    1. Abre HandBrake y arrastra la grabación a la ventana.
     2. En **Ajustes preestablecidos**, elige **General › Fast 720p30**.
     3. En la pestaña **Resumen**, comprueba que el formato es **MP4** y marca **Optimizado para web**.
     4. En la pestaña **Vídeo**, comprueba que el códec es **H.264** y que está activada la **Calidad constante**. Prueba con un valor de `RF 23`: cuanto más alto, menos calidad y menos peso.
     5. En la pestaña **Audio**, deja el códec **AAC** a `128 kbps`.
     6. Elige el destino en **Guardar como** y pulsa **Iniciar codificación**.
-    7. Compara la resolución, el peso y la calidad del resultado con el original. Repite con `RF 28` y observa la diferencia.
+    7. Compara la resolución, el peso y la calidad del resultado con el original. Repite con `RF 28` y observa la diferencia: en una grabación de pantalla, lo primero que se nota es que el **texto** pierde nitidez.
 
 ## 5.7. Ejemplo en FestWeb
 
