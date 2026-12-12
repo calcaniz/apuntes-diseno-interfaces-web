@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300" role="img" aria-label="Una misma tarjeta de evento en cuatro niveles de detalle: boceto a mano, wireframe en grises, mockup con colores y prototipo con un cursor pulsando el botón Comprar">
+<title>Una misma tarjeta de evento en cuatro niveles de detalle: boceto a mano, wireframe en grises, mockup con colores y prototipo con un cursor pulsando el botón Comprar</title>
+<defs><marker id="flecha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF9944"/></marker></defs>
+<rect x="0" y="0" width="700" height="300" rx="12" fill="#FDF0E3"/>
+<rect x="30" y="30" width="145" height="200" rx="8" fill="#ffffff" stroke="#0B1120" stroke-width="2"/>
+<path d="M43,44 Q102,40 163,43 Q165,82 162,120 Q102,122 42,119 Q40,82 43,44" fill="none" stroke="#6B7280" stroke-width="2"/>
+<path d="M46,46 L159,116 M159,46 L46,116" stroke="#6B7280" stroke-width="1.5"/>
+<path d="M42,144 q15,-4 30,0 t30,0 t30,0" fill="none" stroke="#6B7280" stroke-width="2.5"/>
+<path d="M42,162 q12,-3 25,0 t25,0" fill="none" stroke="#6B7280" stroke-width="1.5"/>
+<path d="M44,188 Q102,185 160,189 L159,214 Q102,216 43,213 z" fill="none" stroke="#6B7280" stroke-width="2"/>
+<text x="102.5" y="258" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#0B1120" text-anchor="middle">Boceto</text>
+<line x1="179" y1="130" x2="191" y2="130" stroke="#B45309" stroke-width="3" marker-end="url(#flecha)"/>
+<rect x="195" y="30" width="145" height="200" rx="8" fill="#ffffff" stroke="#0B1120" stroke-width="2"/>
+<rect x="207" y="42" width="121" height="78" rx="3" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1.5"/>
+<path d="M207,42 L328,120 M328,42 L207,120" stroke="#9CA3AF" stroke-width="1.2"/>
+<rect x="207" y="136" width="95" height="10" rx="3" fill="#9CA3AF"/>
+<rect x="207" y="156" width="60" height="7" rx="3" fill="#D1D5DB"/>
+<rect x="207" y="188" width="121" height="26" rx="5" fill="#4B5563"/>
+<text x="267.5" y="206" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Comprar</text>
+<text x="267.5" y="258" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#0B1120" text-anchor="middle">Wireframe</text>
+<line x1="344" y1="130" x2="356" y2="130" stroke="#B45309" stroke-width="3" marker-end="url(#flecha)"/>
+<rect x="360" y="30" width="145" height="200" rx="8" fill="#ffffff" stroke="#0B1120" stroke-width="2"/>
+<rect x="372" y="42" width="121" height="78" rx="5" fill="#50C9E9"/>
+<circle cx="467" cy="64" r="11" fill="#E8B718"/>
+<path d="M372,120 L407,82 L432,104 L457,80 L493,120 z" fill="#3B82E6"/>
+<text x="372" y="146" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#213FC2" text-anchor="start">Festival Mediterráneo</text>
+<text x="372" y="163" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="10" font-weight="500" fill="#213FC2" text-anchor="start">14 de julio · 25 €</text>
+<rect x="372" y="188" width="121" height="26" rx="8" fill="#213FC2"/>
+<text x="432.5" y="206" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Comprar</text>
+<text x="432.5" y="258" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#0B1120" text-anchor="middle">Mockup</text>
+<line x1="509" y1="130" x2="521" y2="130" stroke="#B45309" stroke-width="3" marker-end="url(#flecha)"/>
+<rect x="525" y="30" width="145" height="200" rx="8" fill="#ffffff" stroke="#0B1120" stroke-width="2"/>
+<rect x="537" y="42" width="121" height="78" rx="5" fill="#50C9E9"/>
+<circle cx="632" cy="64" r="11" fill="#E8B718"/>
+<path d="M537,120 L572,82 L597,104 L622,80 L658,120 z" fill="#3B82E6"/>
+<text x="537" y="146" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#213FC2" text-anchor="start">Festival Mediterráneo</text>
+<text x="537" y="163" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="10" font-weight="500" fill="#213FC2" text-anchor="start">14 de julio · 25 €</text>
+<rect x="537" y="188" width="121" height="26" rx="8" fill="#213FC2"/>
+<text x="597.5" y="206" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Comprar</text>
+<circle cx="643" cy="208" r="15" fill="none" stroke="#FF9944" stroke-width="3"/>
+<path d="M643,208 l0,22 l6,-6 l5,10 l4,-2 l-5,-10 l8,0 z" fill="#ffffff" stroke="#0B1120" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="597.5" y="258" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#0B1120" text-anchor="middle">Prototipo</text>
+<text x="350" y="285" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">Más detalle, pero también más coste de hacer y de cambiar  →</text>
+</svg>

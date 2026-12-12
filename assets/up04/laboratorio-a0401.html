@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de imágenes · A04.01</title>
+<style>
+:root{
+  --principal:#ff9944; --secundario:#81501c; --claro:#fdf4e9; --borde:#d9c9b6;
+  --ok:#2e7d32; --okbg:#e8f5e9; --ko:#b3261e; --kobg:#fdecea; --texto:#2b2118; --gris:#6b6258;
+  --azul:#1565c0; --mono:Consolas,"Cascadia Code",Menlo,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:#fff;font-size:15px;line-height:1.45}
+header.lab{background:var(--secundario);color:#fff;padding:8px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header.lab h1{font-size:16px;margin:0;font-weight:600}
+.prog{font-size:14px;display:flex;gap:10px;align-items:center}
+.barra{width:140px;height:8px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--principal);width:0;transition:width .3s}
+.aviso{background:#fff3cd;border-bottom:1px solid #e0b100;color:#5a4300;padding:5px 14px;font-size:13px}
+main.lab{max-width:1100px;margin:0 auto;padding:12px}
+.btn{font:inherit;border:1px solid #b9ad9f;background:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;color:var(--texto)}
+.btn:hover{background:#f8f1e8}
+.btn.pri{background:var(--principal);border-color:var(--secundario);font-weight:700;color:#2b1a05}
+.btn.mini{font-size:12px;padding:2px 8px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.tabs button{font:inherit;font-size:13.5px;border:1px solid var(--borde);background:#f6eee2;color:var(--secundario);padding:6px 10px;border-radius:6px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--secundario);color:#fff;border-color:var(--secundario);font-weight:600}
+.tabs button .c{font-size:12px;opacity:.85}
+.intro{background:var(--claro);border-left:4px solid var(--principal);padding:8px 12px;border-radius:4px;margin:0 0 10px;font-size:14px}
+code{font-family:var(--mono);background:#f1e9dd;padding:0 4px;border-radius:3px}
+.reto{border:1px solid var(--borde);border-radius:8px;padding:10px;margin-bottom:10px}
+.reto.ok{border-color:var(--ok);background:#fafdf9}
+.reto h3{margin:0 0 6px;font-size:14.5px;display:flex;justify-content:space-between;gap:8px}
+.reto h3 small{font-weight:400;color:var(--gris);font-size:12.5px;white-space:nowrap}
+.etq{display:inline-block;font-size:11.5px;font-weight:700;background:#e3f2fd;color:#0d47a1;border-radius:99px;padding:0 8px;margin-left:6px;vertical-align:middle}
+.req{background:#eef6ee;border:1px solid #9ccc9f;border-left:4px solid var(--ok);border-radius:6px;padding:6px 10px;margin:0 0 8px;font-size:13.5px}
+.req ul{margin:4px 0 2px;padding-left:20px}.req li{margin:2px 0}
+.req code{background:#dcebdc}
+.acc{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.fb{margin-top:8px;font-size:13.5px;border-radius:6px;padding:7px 10px}
+.fb.ok{background:var(--okbg);color:#1b5e20;border:1px solid var(--ok)}
+.fb.ko{background:var(--kobg);color:#7a1a14;border:1px solid var(--ko)}
+.fb.neutro{background:#f4f4f4;border:1px solid #ccc}
+table.casos{border-collapse:collapse;width:100%;margin-top:6px;font-size:13px;background:#fff;color:var(--texto)}
+table.casos td{border-top:1px solid #e8e2da;padding:4px 6px;vertical-align:top}
+table.casos td:first-child{width:1.6em;font-weight:700}
+table.casos .bien{color:var(--ok)} table.casos .mal{color:var(--ko)}
+table.casos .obt{display:block;font-family:var(--mono);font-size:12.5px;color:#5c4f43;margin-top:2px}
+.pista{margin-top:8px;font-size:13.5px;background:#fff8e1;border:1px solid #e0b100;border-radius:6px;padding:7px 10px}
+.opc{display:flex;gap:6px;flex-wrap:wrap}
+.opc button{font:inherit;font-size:13.5px;text-align:left;border:1px solid #b9ad9f;background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer}
+.opc button.bien{border-color:var(--ok);background:var(--okbg);font-weight:600}
+.opc button.mal{border-color:var(--ko);background:var(--kobg)}
+.caso{border:1px solid #e8e2da;border-radius:8px;padding:8px 10px;margin:8px 0;display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:start}
+@media (max-width:640px){.caso{grid-template-columns:1fr}}
+.mini-img{width:110px;height:70px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:30px}
+.lic{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:700;border:1px solid #333;border-radius:4px;padding:0 6px;background:#fff}
+.caso p{margin:2px 0;font-size:13.5px}
+.caso .explica{font-size:13px;color:#1b5e20;margin-top:4px}
+.caso .explica.mal{color:#7a1a14}
+.ficha{border:1px dashed #b9ad9f;border-radius:8px;padding:8px 12px;background:#fffdf9;font-size:13.5px;margin:6px 0 8px}
+.ficha dt{font-weight:700;float:left;clear:left;width:150px}
+.ficha dd{margin:0 0 3px 150px}
+textarea.txt{display:block;width:100%;min-height:90px;font-family:var(--mono);font-size:13px;line-height:1.5;border:1px solid #b9ad9f;border-radius:6px;padding:6px 8px;resize:vertical}
+textarea.txt:focus,input:focus,select:focus{outline:2px solid var(--principal)}
+.campos{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0;font-size:13.5px;align-items:center}
+.campos label{font-weight:600}
+.campos select,.campos input{font:inherit;font-size:13.5px;padding:3px 6px;border:1px solid #b9ad9f;border-radius:6px}
+.campos input[type=number]{width:90px}
+.subir{border:2px dashed #c9b9a6;border-radius:8px;padding:10px;background:#fcf9f5;font-size:13.5px}
+.subir input[type=file]{font:inherit;font-size:13px}
+.fichas-arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:8px}
+.arch{border:1px solid #e2d6c8;border-radius:8px;overflow:hidden;background:#fff;font-size:12.5px}
+.arch .vista{height:120px;background:repeating-conic-gradient(#e6e6e6 0 25%,#fff 0 50%) 0 0/16px 16px;display:flex;align-items:center;justify-content:center}
+.arch .vista img{max-width:100%;max-height:120px}
+.arch .datos{padding:6px 8px}
+.arch .datos b{font-family:var(--mono);font-size:12px;word-break:break-all}
+.barras{margin:8px 0}
+.barras .fila{display:grid;grid-template-columns:70px 1fr 90px;gap:8px;align-items:center;font-size:13px;margin:3px 0}
+.barras .fila i{display:block;height:14px;background:var(--principal);border-radius:3px}
+.juego{border:2px solid var(--principal);border-radius:10px;padding:10px 12px;background:#fffaf3}
+.juego .pregunta{font-size:16px;font-weight:600;margin:4px 0 8px}
+.juego .marcador{font-size:22px;font-weight:800;color:var(--secundario)}
+.rondas{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.rondas span{border:1px solid #ccc;border-radius:99px;padding:2px 10px;font-size:13px;background:#fff}
+.rondas span.hecha{border-color:var(--ok);background:var(--okbg)}
+.rondas span.act{border-color:var(--secundario);font-weight:700}
+.exif{background:#fff;border:1px solid #e2d6c8;border-radius:8px;padding:8px 10px;font-size:13.5px;margin:8px 0}
+.exif .alerta{color:var(--ko);font-weight:700}
+.lupa{max-height:340px;overflow:auto;border:1px solid #ccc;border-radius:6px;margin-top:8px;background:#eee}
+.lupa img{display:block;max-width:none}
+.informe label{display:block;font-weight:600;margin:8px 0 4px}
+.informe input[type=text]{font:inherit;padding:6px 8px;border:1px solid #b9ad9f;border-radius:6px;width:100%;max-width:420px}
+table.res{border-collapse:collapse;width:100%;font-size:13.5px;margin:8px 0}
+table.res th,table.res td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+.nombre-pdf{font-family:var(--mono);background:#f4f4f4;border:1px solid #ccc;border-radius:6px;padding:6px 10px;margin:6px 0;font-size:13.5px}
+.nota{font-size:13px;color:#6b6258;margin:0 0 10px}
+</style>
+</head>
+<body>
+<header class="lab">
+  <h1>🧪 Laboratorio de imágenes · A04.01 · FestWeb</h1>
+  <div class="prog"><span id="progTxt">0 retos</span><div class="barra"><i id="progBar"></i></div></div>
+</header>
+<div class="aviso" id="avisoSto" hidden>El navegador no permite guardar el progreso. No cierres esta página hasta descargar el informe.</div>
+<main class="lab">
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div id="contenido"></div>
+</main>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const KB=b=>(b/1024).toLocaleString("es-ES",{maximumFractionDigits:b<10240?1:0})+" KB";
+const TAM=b=>b>=1048576?(b/1048576).toLocaleString("es-ES",{maximumFractionDigits:1})+" MB":KB(b);
+const sinTildes=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+
+/* ================= Estado ================= */
+const KEY="diw-a0401-lab";
+let stoOk=true, mem=null;
+function vacio(){return {alumno:"",retos:{},quiz:{},quizFallos:0,archivos:{},campos:{},textos:{},juego:{},foto:null};}
+function cargar(){
+  let o=null; try{const s=localStorage.getItem(KEY); if(s)o=JSON.parse(s);}catch(e){stoOk=false;}
+  if(!o)o=mem||vacio(); const v=vacio(); for(const k in v)if(o[k]===undefined)o[k]=v[k]; return o;
+}
+function guardar(o){mem=o; try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){stoOk=false; $("avisoSto").hidden=false;}}
+function upd(fn){const o=cargar(); fn(o); guardar(o); return o;}
+function estado(o,id){return o.retos[id]||{n:0,ok:false,pista:false};}
+function tocar(id,fn){return upd(o=>{const e=o.retos[id]||(o.retos[id]={n:0,ok:false,pista:false}); fn(e);});}
+function ahora(){const d=new Date(),z=n=>(n<10?"0":"")+n; return z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+" "+z(d.getHours())+":"+z(d.getMinutes());}
+
+/* ================= Contenido ================= */
+const BLOQUES=[
+  {id:"licencias",titulo:"1. ¿Puedo usarlo?",intro:"Antes de preparar una imagen hay que saber si se puede usar y cómo. Resuelve los casos y redacta una atribución (apartado 2 de la teoría)."},
+  {id:"imagenes",titulo:"2. Portada y tarjetas",intro:"Prepara las imágenes del evento a partir de las fotografías originales del material. Recorta y escala en GIMP; comprime en Squoosh o en el propio GIMP. Después sube aquí los archivos: el laboratorio los analiza en tu navegador, sin enviarlos a ningún sitio."},
+  {id:"logo",titulo:"3. Logotipo SVG",intro:"El logotipo de FestWeb del material está tal como lo guardó el editor: con metadatos, una capa oculta y demasiados decimales. Optimízalo sin que cambie su aspecto."},
+  {id:"juego",titulo:"4. ¿Cuánto pesa? 🎯",intro:"Carga una de las fotografías originales. En cada ronda, el laboratorio la va a preparar de una forma distinta: antes de que lo haga, estima cuánto pesará el resultado. Cuanto más cerca, más puntos."},
+  {id:"creditos",titulo:"5. Créditos",intro:"Cada recurso de FestWeb debe tener su procedencia y su permiso anotados en <code>creditos.txt</code> (apartado 7.3)."}
+];
+const RETOS=[
+  {id:"casos",b:"licencias",t:"1.1. Siete casos de licencias",tipo:"quiz"},
+  {id:"atrib",b:"licencias",t:"1.2. Redacta la atribución",tipo:"texto",
+   req:["Título de la obra, entre comillas.","Nombre del autor o autora.","Enlace a la fuente original.","Licencia con el enlace a su texto.","Qué cambios has hecho."],
+   pista:"Sigue el modelo del apartado 2.2: «Título», de Autor (enlace a la fuente). Licencia CC BY 4.0 (enlace a la licencia). Recortada y convertida a WebP."},
+  {id:"tarjetas",b:"imagenes",t:"2.1. Tres imágenes para las tarjetas de eventos",tipo:"archivos",num:3,
+   req:["Tres archivos <b>WebP</b> diferentes de exactamente <code>1200 × 750 px</code> (proporción 16:10).","Cada uno de <b>150 KB</b> como máximo.","Sin datos <b>EXIF</b>.","Nombres en minúsculas, con guiones, descriptivos y con la extensión correcta. Por ejemplo, <code>festival-escenario-tarjeta.webp</code>.","Indica la herramienta y la calidad que has utilizado."],
+   pista:"Squoosh no recorta. Recorta primero en GIMP con la herramienta Recortar (Fijo › Relación de aspecto <code>16:10</code>) y escala a 1200 px de ancho (apartado 3.6). Si la altura sale 749 o 751, revisa la proporción del recorte. Al exportar a WebP desde GIMP, desmarca «Guardar datos Exif»."},
+  {id:"portada",b:"imagenes",t:"2.2. Imagen de portada",tipo:"archivos",num:1,
+   req:["Un archivo <b>WebP o AVIF</b> de exactamente <code>1920 × 800 px</code> (proporción 12:5).","De <b>300 KB</b> como máximo.","Sin datos <b>EXIF</b>.","Nombre correcto y distinto de las tarjetas. Por ejemplo, <code>festival-recinto-portada.webp</code>."],
+   pista:"En GIMP, recorta con Fijo › Relación de aspecto <code>12:5</code> y escala a 1920 px de ancho. Una portada muestra mucho cielo o fondo: si pesa demasiado, baja la calidad de 5 en 5 y compara."},
+  {id:"formatos",b:"imagenes",t:"2.3. Compara formatos",tipo:"archivos",num:3,ampliacion:true,
+   req:["La misma tarjeta exportada en Squoosh en <b>AVIF</b>, <b>WebP</b> y <b>JPEG</b> (MozJPEG).","Las tres de <code>1200 × 750 px</code>.","Explica si notas diferencias de calidad entre ellas."],
+   pista:"En Squoosh, carga tu tarjeta y cambia el formato en el panel Compress. Descarga cada versión con el botón de descarga."},
+  {id:"logo",b:"logo",t:"3.1. Logotipo optimizado",tipo:"svg",
+   req:["Un archivo <b>SVG</b> válido de <b>10 KB</b> como máximo.","Sin metadatos ni datos del editor (<code>inkscape:</code>, <code>sodipodi:</code>, <code>&lt;metadata&gt;</code>).","Sin la capa oculta de boceto.","Conserva el atributo <code>viewBox</code>, necesario para que el logotipo se adapte a cualquier tamaño.","Se ve igual que el original.","Nombre correcto, por ejemplo <code>logo-festweb.svg</code>."],
+   pista:"Abre el archivo en SVGOMG. En la lista de opciones, desactiva «Remove viewBox». Si la comparación visual falla, sube un poco la precisión de los números (2 o 3 decimales)."},
+  {id:"juego",b:"juego",t:"4. ¿Cuánto pesa?",tipo:"juego"},
+  {id:"creditos",b:"creditos",t:"5.1. Archivo creditos.txt",tipo:"texto",
+   req:["Una línea por cada archivo que has preparado en los bloques 2 y 3, empezando por su nombre.","En cada línea: la procedencia (quién lo ha creado), el permiso (licencia o autorización) y los cambios realizados."],
+   pista:"Ejemplo de línea: <code>festival-escenario-tarjeta.webp — Fotografía: material del profesorado de DIW. Uso autorizado para FestWeb. Recortada, redimensionada y convertida a WebP.</code>"}
+];
+const porId={}; RETOS.forEach(r=>porId[r.id]=r);
+
+const CASOS=[
+  {ico:"🌅",fondo:"#ffcc80",tit:"«Escenario al atardecer», de Marta Ruiz",lic:"CC BY 4.0",uso:"Recortarla para una tarjeta de FestWeb, que vende entradas.",ok:1,
+   exp:"CC BY permite el uso comercial y la modificación, siempre que se reconozca la autoría."},
+  {ico:"🎸",fondo:"#b3e5fc",tit:"«Guitarrista», de Luis Peña",lic:"CC BY-ND 4.0",uso:"Recortarla para que encaje en una tarjeta.",ok:2,
+   exp:"ND prohíbe las obras derivadas: recortar es modificar."},
+  {ico:"🎨",fondo:"#e1bee7",tit:"Ilustración «Verano», de Nora Gil",lic:"CC BY-NC-SA 4.0",uso:"Usarla como banner en FestWeb, que vende entradas.",ok:2,
+   exp:"NC prohíbe el uso comercial, y una web que vende entradas lo es."},
+  {ico:"🎵",fondo:"#c8e6c9",tit:"Icono «nota musical»",lic:"CC0",uso:"Cambiarle el color y usarlo en el menú de FestWeb.",ok:0,
+   exp:"CC0 es una renuncia: la obra se puede usar y modificar sin condiciones."},
+  {ico:"🙋",fondo:"#ffe0b2",tit:"Foto del equipo de FestWeb: primer plano de una asistente",lic:"Propia",uso:"Publicarla en la portada. No le hemos pedido permiso.",ok:2,
+   exp:"Aunque la foto sea nuestra, la persona tiene derecho a su propia imagen: hace falta su consentimiento."},
+  {ico:"🎧",fondo:"#cfd8dc",tit:"Canción de un grupo conocido, comprada en una tienda online",lic:"Todos los derechos reservados",uso:"Ponerla de fondo en el tráiler de FestWeb.",ok:2,
+   exp:"Comprar una canción da derecho a escucharla, no a usarla en un vídeo. La música tiene sus propios derechos."},
+  {ico:"🖼️",fondo:"#fff59d",tit:"Cuadro de un pintor que murió en 1920",lic:"Dominio público",uso:"Usarlo como fondo de la sección de historia.",ok:1,
+   exp:"Han pasado más de 70 años desde la muerte del autor: es de dominio público, pero la autoría nunca caduca y hay que citarla."}
+];
+const OPC=["Sí, sin condiciones","Sí, reconociendo la autoría","No"];
+
+const RONDAS=[
+  {id:"r1",t:"Tarjeta de 1200 × 750 px en WebP, calidad 75",w:1200,h:750,tipo:"image/webp",q:.75},
+  {id:"r2",t:"La misma tarjeta en PNG (sin pérdida)",w:1200,h:750,tipo:"image/png",q:1},
+  {id:"r3",t:"La misma tarjeta en WebP, calidad 30. Fíjate después en los artefactos.",w:1200,h:750,tipo:"image/webp",q:.30},
+  {id:"r4",t:"Miniatura de 400 × 250 px en WebP, calidad 75",w:400,h:250,tipo:"image/webp",q:.75},
+  {id:"r5",t:"Tarjeta de 1200 × 750 px en JPEG, calidad 80",w:1200,h:750,tipo:"image/jpeg",q:.80}
+];
+
+/* Logotipo original del material (se compara visualmente con el optimizado) */
+const LOGO_ORIGINAL="<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<!-- Created with Inkscape (http://www.inkscape.org/) -->\n\n<svg\n   width=\"127mm\"\n   height=\"42.333332mm\"\n   viewBox=\"0 0 480 160\"\n   version=\"1.1\"\n   id=\"svg5\"\n   inkscape:version=\"1.3.2 (091e20e, 2023-11-25)\"\n   sodipodi:docname=\"logo-festweb.svg\"\n   inkscape:export-filename=\"logo-festweb.png\"\n   inkscape:export-xdpi=\"300\"\n   inkscape:export-ydpi=\"300\"\n   xml:space=\"preserve\"\n   xmlns:inkscape=\"http://www.inkscape.org/namespaces/inkscape\"\n   xmlns:sodipodi=\"http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd\"\n   xmlns:xlink=\"http://www.w3.org/1999/xlink\"\n   xmlns=\"http://www.w3.org/2000/svg\"\n   xmlns:svg=\"http://www.w3.org/2000/svg\"\n   xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\"\n   xmlns:cc=\"http://creativecommons.org/ns#\"\n   xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><sodipodi:namedview\n     id=\"namedview7\"\n     pagecolor=\"#ffffff\"\n     bordercolor=\"#666666\"\n     borderopacity=\"1.0\"\n     inkscape:showpageshadow=\"2\"\n     inkscape:pageopacity=\"0.0\"\n     inkscape:pagecheckerboard=\"0\"\n     inkscape:deskcolor=\"#d1d1d1\"\n     inkscape:document-units=\"mm\"\n     showgrid=\"false\"\n     inkscape:zoom=\"1.4142136\"\n     inkscape:cx=\"236.17366\"\n     inkscape:cy=\"98.287842\"\n     inkscape:window-width=\"1920\"\n     inkscape:window-height=\"1009\"\n     inkscape:window-x=\"-8\"\n     inkscape:window-y=\"-8\"\n     inkscape:window-maximized=\"1\"\n     inkscape:current-layer=\"layer1\" /><defs\n     id=\"defs2\">\n    <linearGradient inkscape:collect=\"always\" id=\"linearGradient900\">\n      <stop style=\"stop-color:#50c9e9;stop-opacity:1;\" offset=\"0\" id=\"stop900a\" />\n      <stop style=\"stop-color:#50c9e9;stop-opacity:0;\" offset=\"1\" id=\"stop900b\" />\n    </linearGradient>\n    <linearGradient inkscape:collect=\"always\" xlink:href=\"#linearGradient900\" id=\"linearGradient950\" x1=\"-0.0000000352\" y1=\"19.9999999302\" x2=\"200.0000000302\" y2=\"139.9999999145\" gradientUnits=\"userSpaceOnUse\" />\n    <linearGradient inkscape:collect=\"always\" id=\"linearGradient901\">\n      <stop style=\"stop-color:#213fc2;stop-opacity:1;\" offset=\"0\" id=\"stop901a\" />\n      <stop style=\"stop-color:#213fc2;stop-opacity:0;\" offset=\"1\" id=\"stop901b\" />\n    </linearGradient>\n    <linearGradient inkscape:collect=\"always\" xlink:href=\"#linearGradient901\" id=\"linearGradient951\" x1=\"10.0000000072\" y1=\"19.9999999731\" x2=\"200.9999999116\" y2=\"140.0000000015\" gradientUnits=\"userSpaceOnUse\" />\n    <linearGradient inkscape:collect=\"always\" id=\"linearGradient902\">\n      <stop style=\"stop-color:#c6d8ff;stop-opacity:1;\" offset=\"0\" id=\"stop902a\" />\n      <stop style=\"stop-color:#c6d8ff;stop-opacity:0;\" offset=\"1\" id=\"stop902b\" />\n    </linearGradient>\n    <linearGradient inkscape:collect=\"always\" xlink:href=\"#linearGradient902\" id=\"linearGradient952\" x1=\"19.9999999075\" y1=\"19.9999999867\" x2=\"201.9999999140\" y2=\"139.9999999181\" gradientUnits=\"userSpaceOnUse\" />\n    <linearGradient inkscape:collect=\"always\" id=\"linearGradient903\">\n      <stop style=\"stop-color:#e8b718;stop-opacity:1;\" offset=\"0\" id=\"stop903a\" />\n      <stop style=\"stop-color:#e8b718;stop-opacity:0;\" offset=\"1\" id=\"stop903b\" />\n    </linearGradient>\n    <linearGradient inkscape:collect=\"always\" xlink:href=\"#linearGradient903\" id=\"linearGradient953\" x1=\"29.9999999849\" y1=\"20.0000000654\" x2=\"202.9999999248\" y2=\"139.9999999446\" gradientUnits=\"userSpaceOnUse\" />\n    <linearGradient inkscape:collect=\"always\" id=\"linearGradient904\">\n      <stop style=\"stop-color:#a3a313;stop-opacity:1;\" offset=\"0\" id=\"stop904a\" />\n      <stop style=\"stop-color:#a3a313;stop-opacity:0;\" offset=\"1\" id=\"stop904b\" />\n    </linearGradient>\n    <linearGradient inkscape:collect=\"always\" xlink:href=\"#linearGradient904\" id=\"linearGradient954\" x1=\"40.0000000255\" y1=\"20.0000000895\" x2=\"204.0000000154\" y2=\"139.9999999793\" gradientUnits=\"userSpaceOnUse\" />\n    <filter inkscape:collect=\"always\" style=\"color-interpolation-filters:sRGB\" id=\"filter1201\" x=\"-0.05\" y=\"-0.05\" width=\"1.1\" height=\"1.1\">\n      <feGaussianBlur inkscape:collect=\"always\" stdDeviation=\"2.1234567891\" id=\"feGaussianBlur1203\" />\n    </filter>\n  </defs><metadata\n     id=\"metadata5\">\n    <rdf:RDF>\n      <cc:Work\n         rdf:about=\"\">\n        <dc:format>image/svg+xml</dc:format>\n        <dc:type\n           rdf:resource=\"http://purl.org/dc/dcmitype/StillImage\" />\n        <dc:title>Logotipo FestWeb</dc:title>\n        <dc:creator>\n          <cc:Agent>\n            <dc:title>Equipo FestWeb</dc:title>\n          </cc:Agent>\n        </dc:creator>\n        <dc:description>Versión de trabajo del logotipo. Incluye la capa de boceto oculta.</dc:description>\n      </cc:Work>\n    </rdf:RDF>\n  </metadata><g\n     inkscape:groupmode=\"layer\"\n     id=\"layer2\"\n     inkscape:label=\"Boceto (oculta)\"\n     style=\"display:none\">\n      <path style=\"fill:none;fill-opacity:1;stroke:#999999;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal\" d=\"M 20.0000000953,29.9999999093 L 27.0000000717,31.8772135384 L 33.9999999289,33.7082038561 L 40.9999999617,35.4478860601 L 47.9999999361,37.0534230438 L 55.0000000278,38.4852813487 L 62.0000000095,39.7082038451 L 68.9999999119,40.6920782315 L 76.0000000361,41.4126781811 L 82.9999999628,41.8522601043 L 89.9999999906,41.9999999600 L 97.0000000589,41.8522601269 L 103.9999999488,41.4126782104 L 111.0000000050,40.6920783653 L 118.0000000459,39.7082038901 L 125.0000000960,38.4852812979 L 131.9999999836,37.0534230789 L 138.9999999304,35.4478859947 L 145.9999999078,33.7082039661 L 153.0000000529,31.8772135951 L 160.0000000751,29.9999999627 L 167.0000000391,28.1227864384 L 174.0000000160,26.2917960587 L 181.0000000680,24.5521140921 L 187.9999999948,22.9465770053 L 194.9999999121,21.5147186661 L 202.0000000294,20.2917961661 L 209.0000000644,19.3079216667 L 215.9999999772,18.5873218382 L 222.9999999045,18.1477399052 L 229.9999999336,17.9999999234 L 236.9999999118,18.1477399665 L 243.9999999259,18.5873217540 L 250.9999999782,19.3079217840 L 257.9999999161,20.2917960573 L 265.0000000099,21.5147187024 L 272.0000000639,22.9465770453 L 278.9999999557,24.5521139862 L 285.9999999718,26.2917961443 L 293.0000000915,28.1227863497 L 299.9999999352,29.9999999464 L 306.9999999467,31.8772135775 L 314.0000000178,33.7082038850 L 320.9999999008,35.4478859807 L 327.9999999739,37.0534230408 L 335.0000000906,38.4852814123 L 342.0000000031,39.7082039560 L 349.0000000352,40.6920782011 L 356.0000000799,41.4126782515 L 363.0000000749,41.8522601467 L 369.9999999785,41.9999999798 L 376.9999999207,41.8522601140 L 383.9999999124,41.4126781090 L 390.9999999418,40.6920782227 L 397.9999999680,39.7082038430 L 404.9999999000,38.4852813045 L 411.9999999203,37.0534230002 L 418.9999999051,35.4478860717 L 426.0000000228,33.7082038622 L 432.9999999505,31.8772135500 L 439.9999999728,29.9999999246\" id=\"path3000\" inkscape:label=\"trazo boceto 1\" />\n      <path style=\"fill:none;fill-opacity:1;stroke:#999999;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal\" d=\"M 27.0000000698,39.0000000986 L 33.9999999932,41.0336480423 L 40.9999999172,43.0172208473 L 47.9999999685,44.9018764496 L 55.0000000658,46.6412082121 L 61.9999999046,48.1923882456 L 69.0000000057,49.5172208562 L 76.0000000086,50.5830847199 L 83.0000000056,51.3637348075 L 90.0000000727,51.8399484670 L 96.9999999522,51.9999999733 L 103.9999999334,51.8399484821 L 111.0000000065,51.3637347676 L 117.9999999659,50.5830847591 L 125.0000000623,49.5172210239 L 132.0000000705,48.1923882166 L 139.0000000637,46.6412083278 L 145.9999999453,44.9018765001 L 152.9999999711,43.0172208327 L 159.9999999056,41.0336480014 L 166.9999999518,39.0000000385 L 174.0000000913,36.9663519439 L 181.0000000874,34.9827791707 L 188.0000000910,33.0981234763 L 194.9999999441,31.3587916656 L 201.9999999393,29.8076117854 L 209.0000000248,28.4827791532 L 216.0000000681,27.4169151814 L 223.0000000306,26.6362653481 L 229.9999999170,26.1600516044 L 237.0000000820,26.0000000565 L 244.0000000500,26.1600515679 L 250.9999999357,26.6362653460 L 257.9999999665,27.4169152457 L 265.0000000943,28.4827790523 L 271.9999999803,29.8076119339 L 279.0000000450,31.3587916542 L 285.9999999254,33.0981234336 L 293.0000000810,34.9827791344 L 299.9999999292,36.9663520198 L 307.0000000961,39.0000000315 L 313.9999999701,41.0336480553 L 320.9999999262,43.0172208297 L 328.0000000942,44.9018765265 L 335.0000000053,46.6412083665 L 341.9999999868,48.1923882298 L 349.0000000652,49.5172208691 L 355.9999999504,50.5830847730 L 362.9999999481,51.3637347291 L 369.9999999519,51.8399484115 L 376.9999999262,52.0000000820 L 383.9999999708,51.8399484194 L 391.0000000167,51.3637347927 L 397.9999999841,50.5830848980 L 405.0000000003,49.5172209332 L 412.0000000047,48.1923880592 L 418.9999999880,46.6412082164 L 425.9999999008,44.9018765564 L 432.9999999345,43.0172209216 L 440.0000000450,41.0336480568 L 446.9999999652,39.0000000037\" id=\"path3001\" inkscape:label=\"trazo boceto 2\" />\n      <path style=\"fill:none;fill-opacity:1;stroke:#999999;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal\" d=\"M 34.0000000111,48.0000000569 L 40.9999999212,50.1900825226 L 47.9999999497,52.3262378766 L 55.0000000545,54.3558669979 L 62.0000000123,56.2289935841 L 69.0000000825,57.8994949253 L 76.0000000225,59.3262379224 L 83.0000000024,60.4740913772 L 89.9999999905,61.3147912348 L 96.9999999956,61.8276368566 L 104.0000000398,62.0000000753 L 111.0000000884,61.8276367203 L 118.0000000119,61.3147913168 L 125.0000000680,60.4740912661 L 131.9999999243,59.3262379097 L 138.9999999145,57.8994948847 L 145.9999999146,56.2289935660 L 153.0000000568,54.3558670758 L 159.9999999309,52.3262379645 L 167.0000000321,50.1900824392 L 174.0000000766,48.0000000935 L 180.9999999439,45.8099175799 L 187.9999999797,43.6737620762 L 195.0000000980,41.6441330701 L 201.9999999323,39.7710064542 L 209.0000000031,38.1005050312 L 215.9999999391,36.6737620425 L 223.0000000444,35.5259085653 L 230.0000000108,34.6852087600 L 236.9999999036,34.1723631980 L 244.0000000248,34.0000000025 L 250.9999999129,34.1723633287 L 258.0000000577,34.6852088662 L 264.9999999210,35.5259086145 L 271.9999999079,36.6737621346 L 278.9999999541,38.1005049893 L 285.9999999845,39.7710065502 L 293.0000000638,41.6441329554 L 299.9999999299,43.6737621626 L 307.0000000141,45.8099175295 L 313.9999999179,47.9999999115 L 321.0000000376,50.1900824956 L 327.9999999145,52.3262380089 L 335.0000000269,54.3558670567 L 341.9999999167,56.2289936033 L 348.9999999133,57.8994950092 L 355.9999999908,59.3262378891 L 363.0000000106,60.4740914240 L 369.9999999536,61.3147911540 L 377.0000000054,61.8276367160 L 383.9999999219,61.9999999323 L 390.9999999101,61.8276367087 L 397.9999999624,61.3147911891 L 405.0000000519,60.4740912966 L 412.0000000000,59.3262378568 L 418.9999999694,57.8994948402 L 425.9999999501,56.2289934352 L 433.0000000466,54.3558670066 L 439.9999999379,52.3262379162 L 447.0000000869,50.1900824318 L 454.0000000638,47.9999999864\" id=\"path3002\" inkscape:label=\"trazo boceto 3\" />\n      <path style=\"fill:none;fill-opacity:1;stroke:#999999;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal\" d=\"M 40.9999999990,57.0000000669 L 47.9999999786,59.3465169769 L 55.0000000375,61.6352550121 L 61.9999999685,63.8098575626 L 69.0000000413,65.8167788116 L 75.9999999809,67.6066016873 L 82.9999999109,69.1352548416 L 89.9999999141,70.3650979110 L 96.9999999511,71.2658476771 L 103.9999999169,71.8153251772 L 111.0000000741,72.0000000341 L 117.9999999564,71.8153250574 L 124.9999999586,71.2658477363 L 131.9999999315,70.3650978520 L 138.9999999526,69.1352550080 L 146.0000000945,67.6066017272 L 152.9999999489,65.8167788775 L 159.9999999619,63.8098574674 L 166.9999999002,61.6352548919 L 173.9999999949,59.3465169762 L 180.9999999402,57.0000000009 L 187.9999999010,54.6534829772 L 194.9999999180,52.3647450643 L 201.9999999083,50.1901424084 L 208.9999999608,48.1832211622 L 216.0000000171,46.3933982880 L 223.0000000501,44.8647451159 L 230.0000000432,43.6349022130 L 236.9999999779,42.7341522208 L 244.0000000969,42.1846748210 L 251.0000000448,42.0000000286 L 257.9999999088,42.1846749581 L 265.0000000784,42.7341522810 L 272.0000000468,43.6349021996 L 278.9999999279,44.8647450891 L 286.0000000009,46.3933983492 L 293.0000000609,48.1832212809 L 300.0000000168,50.1901425825 L 307.0000000366,52.3647451230 L 313.9999999460,54.6534829306 L 320.9999999266,56.9999999721 L 327.9999999210,59.3465170428 L 335.0000000117,61.6352549412 L 342.0000000252,63.8098575322 L 348.9999999979,65.8167786850 L 356.0000000595,67.6066017675 L 363.0000000006,69.1352549227 L 370.0000000319,70.3650977760 L 377.0000000474,71.2658476949 L 383.9999999149,71.8153250620 L 391.0000000459,71.9999999410 L 398.0000000480,71.8153252041 L 404.9999999988,71.2658477209 L 411.9999999958,70.3650978996 L 419.0000000534,69.1352549390 L 426.0000000286,67.6066016333 L 432.9999999295,65.8167787352 L 440.0000000486,63.8098574570 L 447.0000000136,61.6352548181 L 453.9999999121,59.3465169294 L 461.0000000344,57.0000000384\" id=\"path3003\" inkscape:label=\"trazo boceto 4\" />\n      <path style=\"fill:none;fill-opacity:1;stroke:#999999;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal\" d=\"M 48.0000000351,65.9999999582 L 55.0000000033,68.5029514336 L 61.9999999933,70.9442718337 L 69.0000000787,73.2638479357 L 76.0000000956,75.4045641239 L 82.9999999035,77.3137084908 L 90.0000000640,78.9442720036 L 96.9999999899,80.2561043407 L 103.9999999420,81.2169043498 L 110.9999999421,81.8030134658 L 117.9999999283,82.0000000048 L 125.0000000905,81.8030133760 L 132.0000000640,81.2169042625 L 139.0000000774,80.2561044277 L 145.9999999463,78.9442719895 L 152.9999999972,77.3137084040 L 159.9999999007,75.4045640350 L 166.9999999902,73.2638479562 L 173.9999999281,70.9442718788 L 180.9999999632,68.5029515087 L 187.9999999003,66.0000000501 L 195.0000000678,63.4970484834 L 202.0000000853,61.0557281326 L 209.0000000803,58.7361519621 L 215.9999999744,56.5954359419 L 223.0000000998,54.6862915189 L 229.9999999721,53.0557280756 L 236.9999999550,51.7438955226 L 243.9999999203,50.7830958062 L 250.9999999571,50.1969866376 L 257.9999999499,49.9999999531 L 265.0000000022,50.1969864884 L 271.9999999747,50.7830958305 L 279.0000000769,51.7438956754 L 286.0000000262,53.0557281727 L 293.0000000881,54.6862915109 L 300.0000000439,56.5954358732 L 307.0000000465,58.7361519943 L 314.0000000505,61.0557281189 L 320.9999999572,63.4970484692 L 328.0000000854,65.9999999255 L 334.9999999944,68.5029514094 L 341.9999999596,70.9442719578 L 349.0000000953,73.2638479479 L 356.0000000312,75.4045639968 L 363.0000000115,77.3137084779 L 369.9999999335,78.9442718423 L 376.9999999416,80.2561044682 L 383.9999999994,81.2169042047 L 391.0000000813,81.8030135488 L 397.9999999900,81.9999999279 L 404.9999999385,81.8030133677 L 411.9999999684,81.2169041789 L 418.9999999478,80.2561043387 L 426.0000000139,78.9442719874 L 433.0000000499,77.3137084815 L 439.9999999828,75.4045640415 L 446.9999999754,73.2638479635 L 453.9999999124,70.9442718655 L 461.0000000935,68.5029513658 L 468.0000000007,66.0000000259\" id=\"path3004\" inkscape:label=\"trazo boceto 5\" />\n      <path style=\"fill:none;fill-opacity:1;stroke:#999999;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal\" d=\"M 55.0000000726,74.9999999432 L 61.9999999542,77.6593858554 L 68.9999999800,80.2532888935 L 76.0000000908,82.7178385653 L 83.0000000746,84.9923491933 L 89.9999999064,87.0208153221 L 97.0000000791,88.7532888990 L 104.0000000174,90.1471108112 L 110.9999999783,91.1679608624 L 118.0000000651,91.7907018612 L 125.0000000944,91.9999999497 L 131.9999999218,91.7907017210 L 139.0000000045,91.1679608134 L 146.0000000883,90.1471109555 L 153.0000000295,88.7532889573 L 159.9999999915,87.0208152905 L 166.9999999079,84.9923493454 L 173.9999999465,82.7178385796 L 181.0000000291,80.2532888651 L 187.9999999256,77.6593858560 L 195.0000000273,75.0000000397 L 201.9999999224,72.3406140084 L 209.0000000049,69.7467111122 L 215.9999999776,67.2821614491 L 223.0000000202,65.0076506131 L 229.9999999603,62.9791847120 L 237.0000000918,61.2467111245 L 244.0000000768,59.8528890839 L 250.9999999470,58.8320391724 L 258.0000000921,58.2092982508 L 264.9999999615,57.9999999044 L 271.9999999997,58.2092982448 L 278.9999999840,58.8320391744 L 286.0000000335,59.8528891738 L 292.9999999454,61.2467110024 L 299.9999999676,62.9791847039 L 307.0000000365,65.0076506506 L 314.0000000594,67.2821615523 L 321.0000000010,69.7467110367 L 328.0000000940,72.3406140567 L 335.0000000640,74.9999999462 L 341.9999999443,77.6593859578 L 348.9999999590,80.2532889948 L 355.9999999992,82.7178384330 L 362.9999999447,84.9923492724 L 370.0000000331,87.0208153699 L 376.9999999293,88.7532888831 L 383.9999999426,90.1471110060 L 390.9999999284,91.1679606874 L 397.9999999120,91.7907017688 L 405.0000000796,92.0000000767 L 412.0000000465,91.7907018896 L 419.0000000863,91.1679607429 L 425.9999999371,90.1471109984 L 433.0000000493,88.7532888108 L 440.0000000329,87.0208152559 L 446.9999999748,84.9923492553 L 453.9999999339,82.7178383961 L 460.9999999560,80.2532888747 L 468.0000000911,77.6593858304 L 475.0000000929,74.9999999415\" id=\"path3005\" inkscape:label=\"trazo boceto 6\" />\n      <path style=\"fill:none;fill-opacity:1;stroke:#999999;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal\" d=\"M 61.9999999713,84.0000000643 L 69.0000000644,86.8158203572 L 75.9999999099,89.5623058934 L 82.9999999745,92.1718290792 L 89.9999999386,94.5801345141 L 97.0000000794,96.7279219674 L 103.9999999822,98.5623059611 L 111.0000000533,100.0381173435 L 117.9999999070,101.1190172058 L 125.0000000840,101.7783900821 L 132.0000000495,102.0000000797 L 138.9999999678,101.7783900852 L 146.0000000915,101.1190173167 L 152.9999999524,100.0381174787 L 159.9999999633,98.5623058539 L 166.9999999008,96.7279221125 L 174.0000000833,94.5801345681 L 181.0000000887,92.1718289002 L 187.9999999468,89.5623058938 L 195.0000000914,86.8158204615 L 201.9999999773,83.9999999502 L 208.9999999860,81.1841796280 L 216.0000000856,78.4376940378 L 223.0000000605,75.8281710524 L 230.0000000646,73.4198655133 L 237.0000000215,71.2720779042 L 243.9999999639,69.4376940736 L 251.0000000564,67.9618824804 L 257.9999999395,66.8809827573 L 264.9999999495,66.2216097822 L 271.9999999068,66.0000000105 L 278.9999999652,66.2216099653 L 286.0000000767,66.8809828043 L 292.9999999530,67.9618824814 L 299.9999999193,69.4376941009 L 307.0000000420,71.2720779280 L 313.9999999468,73.4198654421 L 321.0000000241,75.8281710395 L 328.0000000496,78.4376941706 L 335.0000000329,81.1841795535 L 342.0000000682,83.9999999588 L 349.0000000134,86.8158203453 L 356.0000000476,89.5623058386 L 362.9999999495,92.1718289444 L 369.9999999307,94.5801346181 L 377.0000000157,96.7279220266 L 383.9999999792,98.5623059972 L 391.0000000015,100.0381173817 L 398.0000000617,101.1190173240 L 405.0000000982,101.7783900512 L 411.9999999950,102.0000000638 L 419.0000000681,101.7783902136 L 425.9999999081,101.1190172520 L 432.9999999238,100.0381173733 L 440.0000000946,98.5623059154 L 447.0000000860,96.7279220358 L 454.0000000732,94.5801345311 L 460.9999999520,92.1718290509 L 468.0000000891,89.5623058199 L 475.0000000192,86.8158203947 L 481.9999999435,83.9999999737\" id=\"path3006\" inkscape:label=\"trazo boceto 7\" />\n      <path style=\"fill:none;fill-opacity:1;stroke:#999999;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal\" d=\"M 68.9999999283,92.9999999408 L 75.9999999510,95.9722548556 L 83.0000000303,98.8713228338 L 89.9999999023,101.6258194605 L 97.0000000357,104.1679197306 L 103.9999999624,106.4350287832 L 111.0000000591,108.3713229027 L 117.9999999127,109.9291238799 L 124.9999999791,111.0700738196 L 132.0000000278,111.7660783895 L 138.9999999327,112.0000000391 L 145.9999999820,111.7660784280 L 152.9999999615,111.0700739002 L 159.9999999625,109.9291239729 L 166.9999999714,108.3713228764 L 174.0000000728,106.4350289419 L 180.9999999728,104.1679197330 L 188.0000000456,101.6258194358 L 194.9999999012,98.8713229735 L 201.9999999848,95.9722548998 L 208.9999999812,93.0000000766 L 215.9999999922,90.0277450967 L 222.9999999030,87.1286771172 L 230.0000000281,84.3741805869 L 236.9999999178,81.8320802309 L 243.9999999742,79.5649711583 L 250.9999999292,77.6286770635 L 258.0000000042,76.0708761255 L 264.9999999218,74.9299261885 L 272.0000000610,74.2339216221 L 278.9999999395,73.9999999253 L 286.0000000886,74.2339216238 L 292.9999999965,74.9299261011 L 300.0000000852,76.0708760180 L 307.0000000808,77.6286771309 L 314.0000000649,79.5649710895 L 321.0000000572,81.8320801509 L 327.9999999809,84.3741805742 L 335.0000000658,87.1286770435 L 341.9999999436,90.0277451442 L 349.0000000036,92.9999999767 L 355.9999999246,95.9722547852 L 363.0000000450,98.8713229726 L 369.9999999082,101.6258195075 L 377.0000000515,104.1679197012 L 384.0000000676,106.4350287661 L 391.0000000199,108.3713229031 L 398.0000000254,109.9291239208 L 404.9999999840,111.0700738261 L 411.9999999851,111.7660785031 L 418.9999999894,111.9999999877 L 425.9999999047,111.7660784951 L 432.9999999979,111.0700737567 L 440.0000000527,109.9291240156 L 446.9999999917,108.3713228290 L 453.9999999946,106.4350287640 L 460.9999999257,104.1679197797 L 467.9999999183,101.6258194834 L 475.0000000020,98.8713228013 L 482.0000000273,95.9722547522 L 489.0000000467,93.0000000555\" id=\"path3007\" inkscape:label=\"trazo boceto 8\" />\n  </g><g\n     inkscape:label=\"Capa 1\"\n     inkscape:groupmode=\"layer\"\n     id=\"layer1\">\n    <g\n       id=\"g1150\"\n       inkscape:label=\"icono\">\n      <path\n         style=\"fill:#50c9e9;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal\"\n         d=\"M 144.0000000023,79.9999999109 C 144.0000000008,82.0948157289 143.8971504468,84.1883682655 143.6918225784,86.2730970803 C 143.4864947038,88.3578256870 143.1789361644,90.4312162494 142.7702579442,92.4857807004 C 142.3615797491,94.5403449980 141.8522744594,96.5736057401 141.2441814000,98.5782193145 C 140.6360886232,100.5828329663 139.9299414427,102.5563822275 139.1282901438,104.4917396001 C 138.3266387985,106.4270971542 137.4304501703,108.3219285517 136.4429609195,110.1693911207 C 135.4554715153,112.0168536510 134.3778723958,113.8147193583 133.2140552233,115.5564949923 C 132.0502378449,117.2982706125 130.8016059837,118.9818557175 129.4726690425,120.6011701584 C 128.1437320444,122.2204846727 126.7360924364,123.7735756480 125.2548339169,125.2548340945 C 123.7735755974,126.7360923993 122.2204847212,128.1437319227 120.6011702846,129.4726690307 C 118.9818556834,130.8016061136 117.2982705439,132.0502378465 115.5564949620,133.2140550970 C 113.8147193350,134.3778724143 112.0168537424,135.4554717048 110.1693911740,136.4429609510 C 108.3219285617,137.4304501290 106.4270969770,138.3266387280 104.4917396946,139.1282900672 C 102.5563822750,139.9299414425 100.5828329609,140.6360885175 98.5782193749,141.2441813913 C 96.5736055546,141.8522743727 94.5403449863,142.3615796374 92.4857805539,142.7702579625 C 90.4312161709,143.1789361665 88.3578256487,143.4864946523 86.2730969080,143.6918225943 C 84.1883682869,143.8971502865 82.0948156725,144.0000000276 80.0000000743,144.0000000564 C 77.9051842271,143.9999999528 75.8116315641,143.8971503857 73.7269030314,143.6918224771 C 71.6421744052,143.4864946461 69.5687839344,143.1789362724 67.5142193407,142.7702580265 C 65.4596548438,142.3615796722 63.4263943272,141.8522743492 61.4217805674,141.2441815426 C 59.4171668679,140.6360885822 57.4436178157,139.9299412918 55.5082602685,139.1282901023 C 53.5729029312,138.3266388264 51.6780714635,137.4304501636 49.8306088050,136.4429608783 C 47.9831461951,135.4554716858 46.1852807856,134.3778725066 44.4435049880,133.2140552562 C 42.7017294935,132.0502379042 41.0181443370,130.8016060512 39.3988297587,129.4726689363 C 37.7795152848,128.1437318775 36.2264243957,126.7360924704 34.7451660431,125.2548340650 C 33.2639076219,123.7735755246 31.8562680410,122.2204846488 30.5273310425,120.6011701911 C 29.1983938924,118.9818557397 27.9497621819,117.2982704989 26.7859448886,115.5564948163 C 25.6221274885,113.8147192182 24.5445284408,112.0168538035 23.5570391309,110.1693911222 C 22.5695498474,108.3219285649 21.6733611498,106.4270971517 20.8717099454,104.4917397099 C 20.0700586697,102.5563823683 19.3639114219,100.5828331025 18.7558185527,98.5782194158 C 18.1477255857,96.5736056990 17.6384203481,94.5403450266 17.2297419966,92.4857806336 C 16.8210636899,90.4312162352 16.5135052716,88.3578255293 16.3081774143,86.2730970669 C 16.1028496123,84.1883682666 15.9999999057,82.0948156616 16.0000000385,80.0000000268 C 16.0000000394,77.9051842941 16.1028495565,75.8116316799 16.3081774657,73.7269030824 C 16.5135054065,71.6421744543 16.8210636875,69.5687839205 17.2297421371,67.5142194798 C 17.6384202555,65.4596548761 18.1477255207,63.4263942529 18.7558185827,61.4217807181 C 19.3639114548,59.4171670305 20.0700586629,57.4436176850 20.8717098393,55.5082602482 C 21.6733612534,53.5729028708 22.5695497352,51.6780713856 23.5570389859,49.8306087945 C 24.5445283486,47.9831463286 25.6221275101,46.1852806931 26.7859449054,44.4435050875 C 27.9497621591,42.7017294682 29.1983938455,41.0181442713 30.5273309721,39.3988298681 C 31.8562679996,37.7795153793 33.2639075871,36.2264243719 34.7451660765,34.7451659222 C 36.2264244925,33.2639075136 37.7795152386,31.8562679706 39.3988298660,30.5273310804 C 41.0181441896,29.1983939375 42.7017294428,27.9497621482 44.4435050236,26.7859448116 C 46.1852806984,25.6221276028 47.9831462375,24.5445284808 49.8306087999,23.5570390246 C 51.6780714408,22.5695497710 53.5729028518,21.6733612292 55.5082602448,20.8717099769 C 57.4436177669,20.0700586940 59.4171669910,19.3639113991 61.4217806360,18.7558184921 C 63.4263944241,18.1477255155 65.4596550127,17.6384202391 67.5142193322,17.2297420068 C 69.5687839272,16.8210637746 71.6421743519,16.5135054194 73.7269029656,16.3081774852 C 75.8116316681,16.1028496942 77.9051842973,16.0000000293 79.9999999697,15.9999999653 C 82.0948156844,16.0000000686 84.1883683706,16.1028496917 86.2730969150,16.3081774807 C 88.3578256787,16.5135053585 90.4312160783,16.8210637667 92.4857806861,17.2297420018 C 94.5403450033,17.6384202944 96.5736056947,18.1477256670 98.5782192752,18.7558184443 C 100.5828329841,19.3639113933 102.5563822770,20.0700585688 104.4917396370,20.8717098571 C 106.4270971652,21.6733612477 108.3219285195,22.5695498638 110.1693910772,23.5570390586 C 112.0168538114,24.5445284510 113.8147193177,25.6221275234 115.5564948525,26.7859448402 C 117.2982704769,27.9497620301 118.9818556890,29.1983938461 120.6011701663,30.5273310430 C 122.2204847003,31.8562680303 123.7735755979,33.2639075722 125.2548339243,34.7451660248 C 126.7360924014,36.2264244767 128.1437320514,37.7795153244 129.4726690300,39.3988298633 C 130.8016060449,41.0181442344 132.0502379556,42.7017295205 133.2140552422,44.4435051268 C 134.3778725340,46.1852807649 135.4554716362,47.9831462762 136.4429608809,49.8306088688 C 137.4304501482,51.6780713848 138.3266388546,53.5729029724 139.1282901066,55.5082602786 C 139.9299413481,57.4436177185 140.6360885963,59.4171669473 141.2441815219,61.4217807418 C 141.8522743383,63.4263943769 142.3615797216,65.4596549127 142.7702579438,67.5142194859 C 143.1789361333,69.5687838556 143.4864945895,71.6421744324 143.6918225951,73.7269030228 C 143.8971502769,75.8116316767 144.0000000082,77.9051842902 144.0000000024,80.0000000279 Z\"\n         id=\"path1100\"\n         inkscape:label=\"círculo\" />\n      <path\n         style=\"fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.264583;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal\"\n         d=\"M 80.0000000658,38.0000000043 L 85.7402514675,58.1418071019 L 104.0416305024,47.9583694765 L 93.8581929662,66.2597485671 L 113.9999999245,72.0000000969 L 93.8581929588,77.7402513968 L 104.0416305152,96.0416305403 L 85.7402513881,85.8581929714 L 79.9999999841,106.0000000397 L 74.2597484849,85.8581929407 L 55.9583693845,96.0416306086 L 66.1418071003,77.7402514909 L 45.9999999438,72.0000000603 L 66.1418069907,66.2597484569 L 55.9583693655,47.9583694950 L 74.2597485764,58.1418070392 Z\"\n         id=\"path1110\"\n         inkscape:label=\"estrella\" />\n      <path\n         style=\"fill:none;fill-opacity:1;stroke:#213fc2;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal\"\n         d=\"M 39.9999999938,118.0000000124 L 41.9999999452,119.1672269121 L 43.9999999706,120.2699525265 L 46.0000000637,121.2472403049 L 47.9999999936,122.0450849307 L 50.0000000097,122.6193975876 L 52.0000000667,122.9384416739 L 54.0000000701,122.9845866222 L 55.9999999752,122.7552825322 L 57.9999999852,122.2632007589 L 59.9999999005,121.5355339503 L 61.9999999562,120.6124927726 L 63.9999999604,119.5450849678 L 65.9999999857,118.3922955061 L 68.0000000319,117.2178276473 L 70.0000000857,116.0865829091 L 71.9999999114,115.0610738041 L 74.0000000812,114.1979702288 L 75.9999999281,113.5449674453 L 78.0000000266,113.1381503010 L 79.9999999023,113.0000000904 L 82.0000000312,113.1381503480 L 83.9999999203,113.5449673076 L 85.9999999467,114.1979702273 L 87.9999999693,115.0610736691 L 90.0000000808,116.0865828965 L 91.9999999336,117.2178277530 L 94.0000000217,118.3922955349 L 96.0000000337,119.5450850507 L 98.0000000576,120.6124928913 L 99.9999999395,121.5355339445 L 102.0000000062,122.2632008702 L 103.9999999877,122.7552826580 L 106.0000000110,122.9845866216 L 107.9999999468,122.9384416308 L 109.9999999986,122.6193975742 L 111.9999999934,122.0450849008 L 113.9999999983,121.2472402413 L 116.0000000079,120.2699525713 L 117.9999999013,119.1672268874 L 119.9999999936,118.0000000125\"\n         id=\"path1120\"\n         inkscape:label=\"onda\" />\n    </g>\n    <g\n       id=\"g1200\"\n       inkscape:label=\"texto\">\n      <text\n         xml:space=\"preserve\"\n         style=\"font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:58.6667px;line-height:1.25;font-family:Arial, Helvetica, sans-serif;-inkscape-font-specification:'Arial, Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:0px;word-spacing:0px;fill:#213fc2;fill-opacity:1;stroke:none;stroke-width:0.264583\"\n         x=\"162.33333\"\n         y=\"100.66667\"\n         id=\"text1210\"><tspan\n           sodipodi:role=\"line\"\n           id=\"tspan1212\"\n           style=\"font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:58.6667px;font-family:Arial, Helvetica, sans-serif;-inkscape-font-specification:'Arial, Bold';fill:#213fc2;fill-opacity:1;stroke-width:0.264583\"\n           x=\"162.33333\"\n           y=\"100.66667\">Fest<tspan\n             style=\"font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:58.6667px;font-family:Arial, Helvetica, sans-serif;-inkscape-font-specification:'Arial, Bold';fill:#50c9e9;fill-opacity:1;stroke-width:0.264583\"\n             id=\"tspan1214\">Web</tspan></tspan></text>\n    </g>\n    <g\n       id=\"g1300\"\n       inkscape:label=\"grupo vacío\" />\n  </g>\n</svg>\n";
+
+/* ================= Análisis de archivos ================= */
+const ascii=(u8,o,n)=>{let s="";for(let i=0;i<n&&o+i<u8.length;i++)s+=String.fromCharCode(u8[o+i]);return s;};
+function formato(u8,nombre){
+  if(u8[0]===0xFF&&u8[1]===0xD8&&u8[2]===0xFF)return "JPEG";
+  if(u8[0]===0x89&&ascii(u8,1,3)==="PNG")return "PNG";
+  if(ascii(u8,0,4)==="RIFF"&&ascii(u8,8,4)==="WEBP")return "WebP";
+  if(ascii(u8,4,4)==="ftyp"){const cab=ascii(u8,8,Math.min(64,u8.length-8)); if(/avif|avis/.test(cab))return "AVIF"; if(/heic|heix|mif1/.test(cab))return "HEIC";}
+  if(ascii(u8,0,4)==="GIF8")return "GIF";
+  const txt=new TextDecoder().decode(u8.slice(0,2048)); if(/<svg[\s>]/i.test(txt))return "SVG";
+  return "desconocido";
+}
+function leerTIFF(u8,base){
+  const res={};
+  if(base+8>u8.length)return res;
+  const dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength);
+  const le=ascii(u8,base,2)==="II";
+  const u16=o=>base+o+2<=u8.length?dv.getUint16(base+o,le):0, u32=o=>base+o+4<=u8.length?dv.getUint32(base+o,le):0;
+  const txt=(cnt,vo)=>{const o=cnt>4?u32(vo):vo; let s=""; for(let k=0;k<cnt;k++){const p=base+o+k; if(p>=u8.length)break; const c=u8[p]; if(!c)break; s+=String.fromCharCode(c);} return s.trim();};
+  const ifd=(off,cb)=>{if(!off||base+off+2>u8.length)return; const n=u16(off); for(let i=0;i<n&&i<500;i++){const e=off+2+i*12; cb(u16(e),u32(e+4),e+8);}};
+  let exifIfd=0,gpsIfd=0;
+  ifd(u32(4),(tag,cnt,vo)=>{if(tag===0x010F)res.marca=txt(cnt,vo); if(tag===0x0110)res.modelo=txt(cnt,vo); if(tag===0x0132)res.fecha=txt(cnt,vo); if(tag===0x8769)exifIfd=u32(vo); if(tag===0x8825)gpsIfd=u32(vo);});
+  ifd(exifIfd,(tag,cnt,vo)=>{if(tag===0x9003)res.fecha=txt(cnt,vo);});
+  ifd(gpsIfd,(tag)=>{if(tag===0x0002)res.gps=true;});
+  return res;
+}
+function buscarExif(u8,fmt){
+  try{
+    if(fmt==="JPEG"){let o=2; while(o+4<u8.length&&u8[o]===0xFF){const m=u8[o+1]; if(m===0xDA||m===0xD9)break; const len=(u8[o+2]<<8)|u8[o+3]; if(m===0xE1&&ascii(u8,o+4,6)==="Exif\0\0")return leerTIFF(u8,o+10); o+=2+len;} return null;}
+    if(fmt==="WebP"){let o=12; while(o+8<=u8.length){const cc=ascii(u8,o,4), len=u8[o+4]|(u8[o+5]<<8)|(u8[o+6]<<16)|(u8[o+7]<<24); if(cc==="EXIF"){let b=o+8; if(ascii(u8,b,6)==="Exif\0\0")b+=6; return leerTIFF(u8,b);} o+=8+len+(len&1);} return null;}
+    if(fmt==="PNG"){let o=8; while(o+8<=u8.length){const len=(u8[o]<<24|u8[o+1]<<16|u8[o+2]<<8|u8[o+3])>>>0, ty=ascii(u8,o+4,4); if(ty==="eXIf")return leerTIFF(u8,o+8); if(ty==="IEND")break; o+=12+len;} return null;}
+    if(fmt==="AVIF"||fmt==="HEIC"){const n=Math.min(u8.length,262144); for(let i=0;i<n-4;i++)if(u8[i]===0x45&&u8[i+1]===0x78&&u8[i+2]===0x69&&u8[i+3]===0x66)return {}; return null;}
+  }catch(e){}
+  return null;
+}
+function huella(u8){let h=2166136261; const n=Math.min(u8.length,65536); for(let i=0;i<n;i++){h^=u8[i];h=Math.imul(h,16777619);} return ((h>>>0).toString(16))+"-"+u8.length;}
+async function analizar(file){
+  const u8=new Uint8Array(await file.arrayBuffer());
+  const m={nombre:file.name,bytes:file.size,formato:formato(u8,file.name),huella:huella(u8)};
+  const ex=buscarExif(u8,m.formato); m.exif=!!ex; if(ex)m.exifInfo=ex;
+  if(m.formato!=="SVG"){
+    try{const bm=await createImageBitmap(file); m.w=bm.width; m.h=bm.height; bm.close();}catch(e){m.noAbre=true;}
+  }
+  return m;
+}
+const EXT={WebP:["webp"],AVIF:["avif"],JPEG:["jpg","jpeg"],PNG:["png"],SVG:["svg"],GIF:["gif"]};
+function problemasNombre(nombre,fmt){
+  const p=[]; const i=nombre.lastIndexOf("."), base=i>0?nombre.slice(0,i):nombre, ext=i>0?nombre.slice(i+1):"";
+  if(/\s/.test(nombre))p.push("tiene espacios");
+  if(/[A-Z]/.test(nombre))p.push("tiene mayúsculas");
+  if(/[^\x00-\x7F]/.test(nombre))p.push("tiene tildes, ñ u otros caracteres especiales");
+  else if(/[^a-z0-9-]/i.test(base))p.push("usa caracteres que no son letras, números o guiones");
+  if(base.split("-").filter(Boolean).length<2)p.push("no es descriptivo: usa al menos dos palabras separadas por guiones");
+  if(/(^|-)(original|copia|img|dsc|image|imagen|untitled|sin-titulo|whatsapp|captura|final|nuevo)(\d*)(-|$)/i.test(base)||/^(img|dsc|pxl)_?\d/i.test(base))p.push("contiene palabras como original, copia, img o un nombre de cámara");
+  if(EXT[fmt]&&!EXT[fmt].includes(ext.toLowerCase()))p.push("la extensión ."+ext+" no corresponde al formato real ("+fmt+")");
+  return p;
+}
+
+/* ================= Comprobaciones ================= */
+function compArchivo(m,c){
+  const L=[]; const add=(ok,desc,obt)=>L.push({ok,desc,obt});
+  add(c.formatos.includes(m.formato),"Formato real "+c.formatos.join(" o "),m.formato);
+  if(m.noAbre)add(false,"El navegador puede abrir la imagen","no se ha podido abrir");
+  else if(c.w)add(m.w===c.w&&m.h===c.h,"Dimensiones "+c.w+" × "+c.h+" px",m.w+" × "+m.h+" px");
+  if(c.max)add(m.bytes<=c.max*1024,"Peso máximo "+c.max+" KB",KB(m.bytes));
+  if(c.exif)add(!m.exif,"Sin datos EXIF",m.exif?"contiene EXIF"+(m.exifInfo&&m.exifInfo.gps?" con ubicación GPS":""):"");
+  if(c.nombre){const pn=problemasNombre(m.nombre,m.formato); add(!pn.length,"Nombre correcto",pn.length?m.nombre+": "+pn.join("; "):"");}
+  return L;
+}
+function comprobar(id,metas,o){
+  let L=[];
+  if(id==="tarjetas"){
+    if(metas.length!==3)return [{ok:false,desc:"Tres archivos",obt:metas.length+" archivo"+(metas.length===1?"":"s")}];
+    metas.forEach((m,k)=>{compArchivo(m,{formatos:["WebP"],w:1200,h:750,max:150,exif:true,nombre:true}).forEach(x=>L.push({ok:x.ok,desc:"Tarjeta "+(k+1)+" · "+x.desc,obt:x.obt}));});
+    L.push({ok:new Set(metas.map(m=>m.huella)).size===3,desc:"Son tres imágenes diferentes",obt:"hay archivos repetidos"});
+    L.push({ok:new Set(metas.map(m=>m.nombre)).size===3,desc:"Tienen nombres diferentes",obt:""});
+    const c=o.campos.tarjetas||{}; L.push({ok:!!c.herramienta&&c.calidad>=1&&c.calidad<=100,desc:"Herramienta y calidad indicadas",obt:"falta completar los campos"});
+  }else if(id==="portada"){
+    if(metas.length!==1)return [{ok:false,desc:"Un archivo",obt:metas.length+" archivos"}];
+    L=compArchivo(metas[0],{formatos:["WebP","AVIF"],w:1920,h:800,max:300,exif:true,nombre:true});
+    const t=(o.archivos.tarjetas||[]).map(x=>x.nombre); L.push({ok:!t.includes(metas[0].nombre),desc:"Nombre distinto de las tarjetas",obt:metas[0].nombre});
+  }else if(id==="formatos"){
+    if(metas.length!==3)return [{ok:false,desc:"Tres archivos",obt:metas.length+" archivo"+(metas.length===1?"":"s")}];
+    const f=metas.map(m=>m.formato).sort().join(",");
+    L.push({ok:f==="AVIF,JPEG,WebP",desc:"Un AVIF, un WebP y un JPEG",obt:metas.map(m=>m.formato).join(", ")});
+    metas.forEach(m=>L.push({ok:m.w===1200&&m.h===750,desc:m.formato+" de 1200 × 750 px",obt:m.noAbre?"no se ha podido abrir":m.w+" × "+m.h+" px"}));
+    const tx=(o.textos.formatos||"").trim(); L.push({ok:tx.length>=40,desc:"Explicación de las diferencias (al menos una frase completa)",obt:tx.length+" caracteres"});
+  }
+  return L;
+}
+function cargarImg(url){return new Promise((res,rej)=>{const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=url;});}
+async function pintarSVG(texto,w,h){
+  const url=URL.createObjectURL(new Blob([texto],{type:"image/svg+xml"}));
+  try{const img=await cargarImg(url); const c=document.createElement("canvas"); c.width=w;c.height=h; const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,w,h); x.drawImage(img,0,0,w,h); return x.getImageData(0,0,w,h).data;}
+  finally{URL.revokeObjectURL(url);}
+}
+async function comprobarLogo(texto,m){
+  const L=[]; const add=(ok,desc,obt)=>L.push({ok,desc,obt});
+  let doc=null; try{doc=new DOMParser().parseFromString(texto,"image/svg+xml");}catch(e){}
+  const valido=doc&&!doc.querySelector("parsererror")&&doc.documentElement.localName==="svg";
+  add(valido,"SVG válido","el archivo no es un SVG bien formado");
+  if(!valido)return L;
+  add(m.bytes<=10*1024,"Peso máximo 10 KB",KB(m.bytes));
+  const editor=/inkscape:|sodipodi:|<metadata|<rdf:/i.test(texto);
+  add(!editor,"Sin metadatos ni datos del editor","contiene "+(texto.match(/inkscape:|sodipodi:|<metadata|<rdf:/i)||[""])[0]);
+  add(!/display\s*:\s*none/i.test(texto)&&!/Boceto/i.test(texto),"Sin la capa oculta de boceto","sigue estando en el archivo");
+  add(doc.documentElement.hasAttribute("viewBox"),"Conserva el viewBox","se ha eliminado el viewBox");
+  let dif=null;
+  try{
+    const a=await pintarSVG(LOGO_ORIGINAL,480,160), b=await pintarSVG(texto,480,160); let malos=0;
+    for(let i=0;i<a.length;i+=4){const d=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]); if(d>90)malos++;}
+    dif=malos/(a.length/4)*100;
+  }catch(e){}
+  add(dif!==null&&dif<=1,"Se ve igual que el original",dif===null?"no se ha podido dibujar":dif.toLocaleString("es-ES",{maximumFractionDigits:1})+" % de los píxeles cambian");
+  const pn=problemasNombre(m.nombre,"SVG"); add(!pn.length,"Nombre correcto",pn.length?m.nombre+": "+pn.join("; "):"");
+  const red=Math.round((1-m.bytes/new Blob([LOGO_ORIGINAL]).size)*100); m.reduccion=red;
+  return L;
+}
+function normaliza(s){return sinTildes(s).replace(/\s+/g," ");}
+function comprobarTexto(id,txt,o){
+  const L=[]; const t=normaliza(txt);
+  if(id==="atrib"){
+    L.push({ok:/escenario al atardecer/.test(t),desc:"Título de la obra",obt:""});
+    L.push({ok:/marta ruiz/.test(t),desc:"Nombre de la autora",obt:""});
+    L.push({ok:/fotos\.example\.org\/escenario-atardecer/.test(t),desc:"Enlace a la fuente original",obt:""});
+    L.push({ok:/cc[ -]?by[ -]?4\.0/.test(t),desc:"Nombre de la licencia (CC BY 4.0)",obt:""});
+    L.push({ok:/creativecommons\.org\/licenses\/by\/4\.0/.test(t),desc:"Enlace al texto de la licencia",obt:""});
+    L.push({ok:/recortad|redimensionad|convertid|modificad|adaptad|comprimid|optimizad/.test(t),desc:"Cambios realizados",obt:""});
+  }else if(id==="creditos"){
+    const nombres=[].concat((o.archivos.tarjetas||[]).map(m=>m.nombre),(o.archivos.portada||[]).map(m=>m.nombre),(o.archivos.logo||[]).map(m=>m.nombre));
+    if(!nombres.length)return [{ok:false,desc:"Archivos de los bloques 2 y 3",obt:"todavía no has subido ninguno"}];
+    const lineas=String(txt).split(/\r?\n/);
+    nombres.forEach(n=>{
+      const l=lineas.find(x=>x.toLowerCase().includes(n.toLowerCase())); const ln=normaliza(l||"");
+      if(!l){L.push({ok:false,desc:n,obt:"no hay ninguna línea con este nombre"});return;}
+      const falta=[];
+      if(!/material|profesor|equipo|autor|autora|fotografia:|logotipo:|de [a-z]/.test(ln))falta.push("procedencia");
+      if(!/autoriz|licencia|cc[ -]?by|cc0|propi|dominio publico|permiso/.test(ln))falta.push("permiso");
+      if(!/recortad|redimensionad|convertid|optimizad|comprimid|modificad|exportad|reducid/.test(ln))falta.push("cambios");
+      L.push({ok:!falta.length,desc:n,obt:falta.length?"falta: "+falta.join(", "):""});
+    });
+  }
+  return L;
+}
+
+/* ================= Interfaz ================= */
+let pestana="licencias";
+const subidos={}; /* archivos seleccionados en esta visita: id -> File[] */
+function retosOblig(){return RETOS.filter(r=>!r.ampliacion);}
+function progreso(){
+  const o=cargar(), rs=retosOblig(), hechos=rs.filter(r=>estado(o,r.id).ok).length;
+  $("progTxt").textContent=hechos+" de "+rs.length+" retos"+(puntos(o)?" · 🎯 "+puntos(o)+" pts":"");
+  $("progBar").style.width=(hechos/rs.length*100)+"%"; return o;
+}
+function puntos(o){return Object.values(o.juego).reduce((s,j)=>s+(j.pts||0),0);}
+function pintarTabs(o){
+  let h=BLOQUES.map(b=>{const rs=RETOS.filter(r=>r.b===b.id&&!r.ampliacion), ok=rs.filter(r=>estado(o,r.id).ok).length;
+    return '<button role="tab" data-tab="'+b.id+'" aria-selected="'+(pestana===b.id)+'">'+b.titulo+' <span class="c">'+ok+'/'+rs.length+'</span></button>';}).join("");
+  h+='<button role="tab" data-tab="informe" aria-selected="'+(pestana==="informe")+'">Informe</button>';
+  $("tabs").innerHTML=h;
+}
+function cajaReq(r){return r.req?'<div class="req"><b>✅ Para superar este reto</b><ul>'+r.req.map(x=>'<li>'+x+'</li>').join("")+'</ul></div>':'';}
+function cabeza(r,e){return '<h3><span>'+(e.ok?"✔ ":"")+esc(r.t)+(r.ampliacion?'<span class="etq">Ampliación</span>':'')+'</span><small>'+(e.n?e.n+" intento"+(e.n===1?"":"s"):"sin intentar")+'</small></h3>';}
+function botones(r,e,txt){
+  let h='<div class="acc">'+(txt||'<button class="btn pri" data-probar="'+r.id+'">Comprobar</button>');
+  if(!e.ok&&e.n>=2&&!e.pista&&r.pista)h+='<button class="btn" data-pista="'+r.id+'">Ver una pista</button>';
+  h+='</div><div id="fb-'+r.id+'"></div>';
+  if(e.pista&&!e.ok)h+='<div class="pista">💡 '+r.pista+'</div>';
+  return h;
+}
+function tablaCasos(L){return '<table class="casos">'+L.map(x=>'<tr><td class="'+(x.ok?"bien":"mal")+'">'+(x.ok?"✔":"✖")+'</td><td>'+esc(x.desc)+(x.ok||!x.obt?"":'<span class="obt">'+esc(x.obt)+'</span>')+'</td></tr>').join("")+'</table>';}
+function fichaArchivo(m,url){
+  return '<div class="arch"><div class="vista">'+(url?'<img src="'+url+'" alt="Vista previa de '+esc(m.nombre)+'">':'<span class="nota">sin vista previa</span>')+'</div><div class="datos"><b>'+esc(m.nombre)+'</b><br>'+
+    esc(m.formato)+(m.w?' · '+m.w+' × '+m.h+' px':'')+' · '+KB(m.bytes)+'<br>EXIF: '+(m.exif?'<span style="color:var(--ko)">sí</span>':'no')+(m.reduccion!=null?' · reducción: '+m.reduccion+' %':'')+'</div></div>';
+}
+const urls={};
+function htmlArchivos(r,o){
+  const metas=o.archivos[r.id]||[];
+  let h='<div class="subir"><label for="in-'+r.id+'"><b>Selecciona '+(r.num===1?"el archivo":"los "+r.num+" archivos")+':</b></label> <input type="file" id="in-'+r.id+'" data-subir="'+r.id+'" '+(r.num>1?"multiple ":"")+'accept="'+(r.tipo==="svg"?".svg,image/svg+xml":"image/*")+'">'+
+    (r.num>1?'<div class="nota" style="margin:4px 0 0">Selecciona los '+r.num+' a la vez manteniendo pulsada la tecla <kbd>Ctrl</kbd>.</div>':'')+'</div>';
+  if(metas.length)h+='<div class="fichas-arch">'+metas.map((m,k)=>fichaArchivo(m,(urls[r.id]||[])[k])).join("")+'</div>';
+  if(r.id==="tarjetas"){const c=o.campos.tarjetas||{};
+    h+='<div class="campos"><label for="cHer">Herramienta</label><select id="cHer" data-campo="herramienta"><option value="">—</option>'+["Squoosh","GIMP","GIMP y Squoosh","Otra"].map(x=>'<option'+(c.herramienta===x?" selected":"")+'>'+x+'</option>').join("")+'</select>'+
+       '<label for="cCal">Calidad</label><input type="number" id="cCal" min="1" max="100" data-campo="calidad" value="'+esc(c.calidad||"")+'"></div>';}
+  if(r.id==="formatos"){
+    const ok=metas.length===3&&metas.every(m=>m.w===1200);
+    if(ok){const max=Math.max(...metas.map(m=>m.bytes)); h+='<div class="barras">'+metas.slice().sort((a,b)=>a.bytes-b.bytes).map(m=>'<div class="fila"><b>'+esc(m.formato)+'</b><i style="width:'+(m.bytes/max*100)+'%"></i><span>'+KB(m.bytes)+'</span></div>').join("")+'</div>';}
+    h+='<label for="txFormatos" style="font-weight:600;font-size:13.5px">¿Notas diferencias de calidad? ¿Cuál elegirías para FestWeb y por qué?</label><textarea class="txt" id="txFormatos" data-texto="formatos" style="min-height:60px">'+esc(o.textos.formatos||"")+'</textarea>';
+  }
+  return h;
+}
+function htmlQuiz(o){
+  return CASOS.map((c,i)=>{const v=o.quiz[i];
+    return '<div class="caso"><div class="mini-img" style="background:'+c.fondo+'" aria-hidden="true">'+c.ico+'</div><div><p><b>'+esc(c.tit)+'</b> · <span class="lic">'+esc(c.lic)+'</span></p><p>Uso: '+esc(c.uso)+'</p><p style="margin-top:6px"><b>¿Se puede?</b></p><div class="opc">'+
+      OPC.map((t,k)=>'<button data-quiz="'+i+'" data-v="'+k+'" class="'+(v===k?(k===c.ok?"bien":"mal"):"")+'">'+(v===k?(k===c.ok?"✔ ":"✖ "):"")+esc(t)+'</button>').join("")+'</div>'+
+      (v!==undefined?'<div class="explica'+(v===c.ok?"":" mal")+'">'+(v===c.ok?"Correcto. ":"Vuelve a pensarlo. ")+(v===c.ok?esc(c.exp):"")+'</div>':'')+'</div></div>';}).join("");
+}
+function htmlReto(r,o){
+  const e=estado(o,r.id);
+  let h='<div class="reto'+(e.ok?" ok":"")+'" id="reto-'+r.id+'">'+cabeza(r,e)+cajaReq(r);
+  if(r.tipo==="quiz"){const c=CASOS.filter((cc,i)=>o.quiz[i]===cc.ok).length; h+='<p class="nota">Decide si se puede hacer lo que se indica en cada caso. Correctas: <b>'+c+' de '+CASOS.length+'</b>.</p>'+htmlQuiz(o);}
+  else if(r.id==="atrib"){
+    h+='<p class="nota">Has recortado y convertido a WebP la fotografía del caso 1 para una tarjeta. Escribe la atribución que irá en la página de créditos.</p><dl class="ficha"><dt>Título</dt><dd>Escenario al atardecer</dd><dt>Autora</dt><dd>Marta Ruiz</dd><dt>Fuente</dt><dd>https://fotos.example.org/escenario-atardecer</dd><dt>Licencia</dt><dd>CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/deed.es</dd></dl>'+
+       '<textarea class="txt" id="txAtrib" data-texto="atrib" aria-label="Atribución">'+esc(o.textos.atrib||"")+'</textarea>'+botones(r,e);
+  }
+  else if(r.id==="creditos"){
+    const nombres=[].concat((o.archivos.tarjetas||[]),(o.archivos.portada||[]),(o.archivos.logo||[])).map(m=>m.nombre);
+    h+='<p class="nota">Archivos que has subido: '+(nombres.length?nombres.map(n=>'<code>'+esc(n)+'</code>').join(" "):"ninguno todavía")+'. Las fotografías y el logotipo son material del profesorado de DIW, con uso autorizado para FestWeb.</p>'+
+       '<textarea class="txt" id="txCreditos" data-texto="creditos" style="min-height:140px" aria-label="Contenido de creditos.txt" placeholder="nombre-del-archivo.webp — Procedencia. Permiso. Cambios.">'+esc(o.textos.creditos||"")+'</textarea>'+
+       botones(r,e,'<button class="btn pri" data-probar="creditos">Comprobar</button> <button class="btn" data-act="descargar-creditos">Descargar creditos.txt</button>');
+  }
+  else if(r.tipo==="archivos"||r.tipo==="svg"){h+=htmlArchivos(r,o)+botones(r,e);}
+  return h+'</div>';
+}
+function htmlJuego(o){
+  const f=o.foto;
+  let h='<div class="juego"><div style="display:flex;justify-content:space-between;align-items:center"><b>🎯 ¿Cuánto pesa?</b><span class="marcador">'+puntos(o)+' <small style="font-size:14px">/ '+RONDAS.length*100+' pts</small></span></div>';
+  h+='<div class="subir" style="margin-top:6px"><label for="inFoto"><b>Fotografía original:</b></label> <input type="file" id="inFoto" accept="image/jpeg,image/*"></div>';
+  if(f){
+    h+='<div class="exif"><b>'+esc(f.nombre)+'</b> · '+esc(f.formato)+' · '+f.w+' × '+f.h+' px · <b>'+TAM(f.bytes)+'</b><br>';
+    if(f.exif){const x=f.exifInfo||{}; h+='🔎 <b>Lo que revela su EXIF:</b> '+[x.marca||x.modelo?"cámara "+[x.marca,x.modelo].filter(Boolean).join(" "):"",x.fecha?"fecha "+x.fecha:""].filter(Boolean).join(" · ")+(x.gps?' · <span class="alerta">¡ubicación GPS!</span>':' · sin ubicación GPS')+'. Por eso se eliminan los metadatos antes de publicar.';}
+    else h+='Esta fotografía no tiene datos EXIF.';
+    h+='</div>';
+    if(!bitmap)h+='<div class="fb neutro">Vuelve a seleccionar la fotografía para seguir jugando: el navegador no la guarda entre visitas.</div>';
+  }
+  h+='<div class="rondas">'+RONDAS.map((r,i)=>'<span class="'+(o.juego[r.id]?"hecha":"")+(rondaAct()===r?" act":"")+'">Ronda '+(i+1)+(o.juego[r.id]?" · "+o.juego[r.id].pts:"")+'</span>').join("")+'</div>';
+  const r=rondaAct();
+  if(!f){h+='<p class="nota">Selecciona una de las cuatro fotografías originales del material para empezar.</p>';}
+  else if(!r){h+='<p class="pregunta">🏁 ¡Has terminado las cinco rondas!</p>'+tablaJuego(o)+'<button class="btn" data-act="reiniciar-juego">Volver a jugar</button>';}
+  else if(bitmap){
+    h+='<p class="pregunta">Ronda '+(RONDAS.indexOf(r)+1)+'. '+esc(r.t)+'</p><p class="nota">La foto original pesa <b>'+TAM(f.bytes)+'</b>. ¿Cuánto pesará el resultado? Los puntos dependen de lo cerca que estés: 100 si aciertas con un margen del 25 %.</p>';
+    h+='<div class="campos"><label for="inEst">Tu estimación</label><input type="number" id="inEst" min="1" step="1"> KB <button class="btn pri" data-act="estimar">Preparar la imagen y comprobar</button></div><div id="fbJuego"></div>';
+  }
+  return h+'</div>';
+}
+function tablaJuego(o){return '<table class="res"><tr><th>Ronda</th><th>Estimación</th><th>Resultado real</th><th>Puntos</th></tr>'+RONDAS.map((r,i)=>{const j=o.juego[r.id]; return '<tr><td>'+(i+1)+'. '+esc(r.t.split(".")[0])+'</td><td>'+(j?j.est+" KB":"—")+'</td><td>'+(j?KB(j.real):"—")+'</td><td>'+(j?j.pts:"—")+'</td></tr>';}).join("")+'</table>';}
+function rondaAct(){const o=cargar(); return RONDAS.find(r=>!o.juego[r.id])||null;}
+let bitmap=null;
+function pintar(){
+  const o=progreso(); pintarTabs(o); const c=$("contenido");
+  if(pestana==="informe"){pintarInforme(); return;}
+  const b=BLOQUES.find(x=>x.id===pestana);
+  let h='<p class="intro">'+b.intro+'</p>';
+  if(pestana==="juego")h+=htmlJuego(o);
+  else h+=RETOS.filter(r=>r.b===b.id).map(r=>htmlReto(r,o)).join("");
+  c.innerHTML=h;
+}
+
+/* ================= Acciones ================= */
+async function probar(id){
+  const r=porId[id]; const o=cargar(); let L=[];
+  if(r.tipo==="archivos"){
+    const metas=o.archivos[id]||[];
+    if(!metas.length){$("fb-"+id).innerHTML='<div class="fb ko">Primero selecciona '+(r.num===1?"el archivo":"los archivos")+'.</div>'; return;}
+    L=comprobar(id,metas,o);
+  }else if(r.tipo==="svg"){
+    const fl=(subidos[id]||[])[0]; const m=(o.archivos[id]||[])[0];
+    if(!fl||!m){$("fb-"+id).innerHTML='<div class="fb ko">Selecciona el archivo SVG'+(m?" otra vez (el navegador no lo guarda entre visitas)":"")+'.</div>'; return;}
+    L=await comprobarLogo(await fl.text(),m); upd(x=>{x.archivos[id]=[m];});
+  }else if(r.tipo==="texto"){
+    L=comprobarTexto(id,o.textos[id]||"",o);
+  }
+  const ok=L.length&&L.every(x=>x.ok);
+  tocar(id,e=>{e.n++; if(ok&&!e.ok){e.ok=true;e.t=ahora();} e.ultimo=L.filter(x=>!x.ok).map(x=>x.desc).join("; ");});
+  pintar();
+  $("fb-"+id).innerHTML='<div class="fb '+(ok?"ok":"ko")+'">'+(ok?"✔ ¡Reto superado!":"✖ Todavía no. Revisa lo marcado en rojo.")+tablaCasos(L)+'</div>';
+}
+async function subir(id,files){
+  const r=porId[id]; files=Array.from(files);
+  subidos[id]=files; (urls[id]||[]).forEach(u=>URL.revokeObjectURL(u));
+  urls[id]=files.map(f=>URL.createObjectURL(f));
+  const metas=[]; for(const f of files)metas.push(await analizar(f));
+  if(r.tipo==="svg"&&files[0]){metas[0].reduccion=Math.round((1-metas[0].bytes/new Blob([LOGO_ORIGINAL]).size)*100);}
+  upd(o=>{o.archivos[id]=metas;}); pintar();
+}
+async function cargarFoto(file){
+  const m=await analizar(file);
+  try{bitmap=await createImageBitmap(file);}catch(e){bitmap=null;}
+  if(!bitmap){$("fbJuego")&&($("fbJuego").innerHTML='<div class="fb ko">No se ha podido abrir la fotografía.</div>'); return;}
+  upd(o=>{ if(o.foto&&o.foto.huella!==m.huella){o.juego={}; delete o.retos.juego;} o.foto=m;}); pintar();
+}
+function generar(r){
+  return new Promise(res=>{
+    const c=document.createElement("canvas"); c.width=r.w; c.height=r.h; const x=c.getContext("2d"); x.imageSmoothingQuality="high";
+    const ra=r.w/r.h, R=bitmap.width/bitmap.height; let sw,sh,sx,sy;
+    if(R>ra){sh=bitmap.height; sw=sh*ra; sx=(bitmap.width-sw)/2; sy=0;} else {sw=bitmap.width; sh=sw/ra; sx=0; sy=(bitmap.height-sh)/2;}
+    x.drawImage(bitmap,sx,sy,sw,sh,0,0,r.w,r.h); c.toBlob(b=>res(b),r.tipo,r.q);
+  });
+}
+async function estimar(){
+  const r=rondaAct(), est=Math.round(+$("inEst").value);
+  if(!r||!bitmap)return;
+  if(!(est>0)){$("fbJuego").innerHTML='<div class="fb ko">Escribe tu estimación en KB.</div>'; return;}
+  const blob=await generar(r);
+  if(!blob||blob.type!==r.tipo){$("fbJuego").innerHTML='<div class="fb ko">Tu navegador no puede generar imágenes '+esc(r.tipo.split("/")[1].toUpperCase())+'. Usa Chrome, Edge o Firefox.</div>'; return;}
+  const realKB=blob.size/1024, ratio=Math.max(est,realKB)/Math.min(est,realKB);
+  const pts=ratio<=1.25?100:ratio<=1.6?70:ratio<=2.5?40:10;
+  upd(o=>{o.juego[r.id]={est,real:blob.size,pts}; if(RONDAS.every(x=>o.juego[x.id])){const e=o.retos.juego||(o.retos.juego={n:0,ok:false,pista:false}); e.ok=true; e.n=RONDAS.length; e.t=ahora();}});
+  const url=URL.createObjectURL(blob); pintar();
+  const fb=document.createElement("div");
+  fb.innerHTML='<div class="fb '+(pts>=70?"ok":"neutro")+'"><p><b>'+esc(r.t.split(".")[0])+'</b>: pesa <b>'+KB(blob.size)+'</b>. Tu estimación: '+est+' KB → <b>+'+pts+' puntos</b>.</p><p>Es el '+(blob.size/cargar().foto.bytes*100).toLocaleString("es-ES",{maximumFractionDigits:1})+' % del original. Así ha quedado, a tamaño real (desplázate para ver los detalles):</p><div class="lupa"><img src="'+url+'" alt="Resultado de la ronda"></div></div>';
+  const c=$("contenido").querySelector(".juego"); c.appendChild(fb);
+}
+
+/* ================= Informe ================= */
+function norm(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]/g,"");}
+function nombrePDF(a){const p=String(a||"").trim().split(/\s+/).filter(Boolean); return p.length<2?null:"A04.01_Laboratorio_"+norm(p[0])+"_"+norm(p.slice(1).join(""))+".pdf";}
+function pintarInforme(){
+  const o=cargar(), f=nombrePDF(o.alumno), rs=retosOblig(), hechos=rs.filter(r=>estado(o,r.id).ok).length;
+  let h='<div class="informe"><p class="intro">El informe recoge tus respuestas, los datos de los archivos que has preparado, los intentos, las pistas y los puntos del juego. Puedes descargarlo aunque no hayas terminado.</p>';
+  h+='<table class="res"><tr><th>Bloque</th><th>Resueltos</th><th>Intentos</th></tr>'+BLOQUES.map(b=>{const r2=RETOS.filter(r=>r.b===b.id&&!r.ampliacion); return '<tr><td>'+b.titulo+'</td><td>'+r2.filter(r=>estado(o,r.id).ok).length+' de '+r2.length+'</td><td>'+r2.reduce((s,r)=>s+estado(o,r.id).n,0)+'</td></tr>';}).join("")+
+     '<tr><th>Total</th><th>'+hechos+' de '+rs.length+'</th><th></th></tr></table><p>Ampliación «Compara formatos»: <b>'+(estado(o,"formatos").ok?"superada":"no superada")+'</b> · 🎯 Puntos de «¿Cuánto pesa?»: <b>'+puntos(o)+'</b> de '+RONDAS.length*100+'</p>';
+  h+='<label for="inAlumno">Nombre y apellidos</label><input type="text" id="inAlumno" value="'+esc(o.alumno)+'" placeholder="Nombre Apellido1 Apellido2">';
+  h+='<div class="nombre-pdf" id="nomPdf">'+esc(f||"A04.01_Laboratorio_Nombre_Apellido.pdf")+'</div><div class="acc"><button class="btn pri" id="btnPdf"'+(f?"":" disabled")+'>Descargar informe (PDF)</button> <button class="btn" id="btnBorrar">Borrar mi progreso</button></div><div id="fbInf"></div></div>';
+  $("contenido").innerHTML=h;
+}
+function cp1252(s){const map={"—":"\x97","–":"\x96","“":"\x93","”":"\x94","‘":"\x91","’":"\x92","•":"\x95","…":"\x85","€":"\x80","→":"->","✔":"[x]","✖":"[ ]","«":"\xab","»":"\xbb","×":"\xd7","🎯":""};
+  s=String(s).normalize("NFC"); let out=""; for(const ch of s){const c=ch.codePointAt(0); if(Object.prototype.hasOwnProperty.call(map,ch))out+=map[ch]; else if(c<32)out+=" "; else if(c<127||(c>=160&&c<256))out+=ch; else out+="?";} return out;}
+function pdfEsc(s){return s.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");}
+function envolver(texto,size,sangria,mono){const max=Math.floor(495/((mono?0.6:0.53)*size))-(sangria||0);
+  if(mono){const t=cp1252(texto),l=[];for(let i=0;i<Math.max(1,t.length);i+=max)l.push(t.slice(i,i+max));return l;}
+  const pal=cp1252(texto).split(" "),l=[];let act="";pal.forEach(w=>{while(w.length>max){if(act){l.push(act);act="";}l.push(w.slice(0,max));w=w.slice(max);}if((act+" "+w).trim().length>max){l.push(act);act=w;}else act=(act?act+" ":"")+w;});l.push(act);return l;}
+function construyePDF(lineas){
+  const pags=[[]];let y=792;const M=50;
+  lineas.forEach(L=>{const size=L.s||10,lh=size*1.45,sang=L.i||0,fuente=L.m?"F3":(L.b?"F2":"F1");const partes=L.t===""?[""]:envolver(L.t,size,sang,L.m);
+    partes.forEach(txt=>{if(y-lh<M){pags.push([]);y=792;}y-=lh;pags[pags.length-1].push("BT /"+fuente+" "+size+" Tf "+(M+sang*size*0.53).toFixed(1)+" "+y.toFixed(1)+" Td ("+pdfEsc(txt)+") Tj ET");});});
+  const n=pags.length,total=5+n*2;
+  const lista=[null,"<< /Type /Catalog /Pages 2 0 R >>",null,"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>","<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>"];
+  const kids=[];pags.forEach((p,i)=>{const idc=6+i*2,idp=7+i*2,cont=p.join("\n");lista[idc]="<< /Length "+cont.length+" >>\nstream\n"+cont+"\nendstream";lista[idp]="<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents "+idc+" 0 R >>";kids.push(idp+" 0 R");});
+  lista[2]="<< /Type /Pages /Kids ["+kids.join(" ")+"] /Count "+n+" >>";
+  let pdf="%PDF-1.4\n";const offs=[];for(let k=1;k<=total;k++){offs[k]=pdf.length;pdf+=k+" 0 obj\n"+lista[k]+"\nendobj\n";}
+  const xref=pdf.length;pdf+="xref\n0 "+(total+1)+"\n0000000000 65535 f \n";for(let k=1;k<=total;k++)pdf+=("0000000000"+offs[k]).slice(-10)+" 00000 n \n";
+  pdf+="trailer\n<< /Size "+(total+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+  const bytes=new Uint8Array(pdf.length);for(let b=0;b<pdf.length;b++)bytes[b]=pdf.charCodeAt(b)&255;return bytes;
+}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return ("00000000"+(h>>>0).toString(16)).slice(-8).toUpperCase();}
+function lineaArchivo(m){return m.nombre+" · "+m.formato+(m.w?" · "+m.w+" x "+m.h+" px":"")+" · "+KB(m.bytes)+" · EXIF: "+(m.exif?"sí":"no")+(m.reduccion!=null?" · reducción "+m.reduccion+" %":"");}
+function informe(o){
+  const L=[],canon=[];const t=(x,s,b,i,m)=>{L.push({t:x,s,b,i,m});canon.push(x);};
+  const rs=retosOblig(), hechos=rs.filter(r=>estado(o,r.id).ok).length;
+  t("A04.01 · Laboratorio de imágenes · FestWeb",14,true);t("Diseño de Interfaces Web · UP04",10);t("");
+  t("Alumno/a: "+o.alumno.trim(),11,true);t("Fecha del informe: "+ahora(),10);
+  t("Retos resueltos: "+hechos+" de "+rs.length+"   ·   Puntos de ¿Cuánto pesa?: "+puntos(o)+" de "+RONDAS.length*100,10);t("");
+  BLOQUES.forEach(b=>{
+    t(b.titulo.replace(" 🎯",""),11,true);
+    RETOS.filter(r=>r.b===b.id).forEach(r=>{const e=estado(o,r.id);
+      t((e.ok?"[x] ":"[ ] ")+r.t+(r.ampliacion?" (ampliación)":"")+" — "+(e.ok?"superado":"pendiente")+", "+e.n+" intento"+(e.n===1?"":"s")+(e.pista?", con pista":""),10,false,1);
+      if(!e.ok&&e.ultimo)t("Falta: "+e.ultimo,9,false,4);
+      if(r.tipo==="quiz"){t("Correctas: "+CASOS.filter((c,i)=>o.quiz[i]===c.ok).length+" de "+CASOS.length+" · respuestas incorrectas: "+(o.quizFallos||0),9,false,4);}
+      if(r.tipo==="texto"){const tx=o.textos[r.id]||""; if(!tx.trim())t("(sin respuesta)",9,false,4,true); else tx.split("\n").forEach(l=>t(l||" ",8,false,4,true));}
+      if(r.tipo==="archivos"||r.tipo==="svg"){(o.archivos[r.id]||[]).forEach(m=>t(lineaArchivo(m),9,false,4,true));
+        if(r.id==="tarjetas"&&o.campos.tarjetas)t("Herramienta: "+(o.campos.tarjetas.herramienta||"-")+" · calidad: "+(o.campos.tarjetas.calidad||"-"),9,false,4);
+        if(r.id==="formatos"&&o.textos.formatos)t("Explicación: "+o.textos.formatos,9,false,4);}
+      if(r.tipo==="juego"){if(o.foto)t("Foto original: "+lineaArchivo(o.foto)+(o.foto.exifInfo&&o.foto.exifInfo.gps?" · con GPS":""),9,false,4,true);
+        RONDAS.forEach((rd,i)=>{const j=o.juego[rd.id]; t("Ronda "+(i+1)+": "+rd.t.split(".")[0]+" — "+(j?"estimación "+j.est+" KB · real "+KB(j.real)+" · "+j.pts+" puntos":"sin jugar"),9,false,4);});}
+    });t("");
+  });
+  t("Código de comprobación: "+hash(canon.join("|")),9,true);return L;
+}
+function descargar(){const o=cargar(),f=nombrePDF(o.alumno);if(!f)return;
+  bajar(new Blob([construyePDF(informe(o))],{type:"application/pdf"}),f);
+  $("fbInf").innerHTML='<div class="fb ok">Informe descargado como <code>'+esc(f)+'</code>. Súbelo a Aules.</div>';}
+function bajar(blob,nombre){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=nombre;document.body.appendChild(a);a.click();setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url);},500);}
+
+/* ================= Eventos ================= */
+document.addEventListener("click",async ev=>{
+  const b=ev.target.closest("button"); if(!b)return;
+  if(b.dataset.tab){pestana=b.dataset.tab; pintar(); return;}
+  if(b.dataset.probar){await probar(b.dataset.probar); return;}
+  if(b.dataset.pista){tocar(b.dataset.pista,e=>{e.pista=true;}); pintar(); return;}
+  if(b.dataset.quiz!==undefined){const i=+b.dataset.quiz,v=+b.dataset.v; upd(o=>{o.quiz[i]=v; if(v!==CASOS[i].ok)o.quizFallos=(o.quizFallos||0)+1;});
+    const o=cargar(), todo=CASOS.every((c,k)=>o.quiz[k]===c.ok); tocar("casos",e=>{e.n++; if(todo&&!e.ok){e.ok=true;e.t=ahora();}}); pintar(); return;}
+  if(b.dataset.act==="estimar"){b.disabled=true; await estimar(); return;}
+  if(b.dataset.act==="reiniciar-juego"){upd(o=>{o.juego={}; delete o.retos.juego;}); pintar(); return;}
+  if(b.dataset.act==="descargar-creditos"){bajar(new Blob([(cargar().textos.creditos||"").replace(/\r?\n/g,"\r\n")],{type:"text/plain;charset=utf-8"}),"creditos.txt"); return;}
+  if(b.id==="btnPdf"){descargar(); return;}
+  if(b.id==="btnBorrar"){if(b.dataset.seguro){guardar(Object.assign(vacio(),{alumno:cargar().alumno})); bitmap=null; pintar();} else {b.dataset.seguro="1"; b.textContent="Pulsa otra vez para confirmar";} return;}
+});
+document.addEventListener("change",async ev=>{
+  const t=ev.target;
+  if(t.dataset&&t.dataset.subir&&t.files.length){await subir(t.dataset.subir,t.files); return;}
+  if(t.id==="inFoto"&&t.files[0]){await cargarFoto(t.files[0]); return;}
+  if(t.dataset&&t.dataset.campo){const v=t.dataset.campo==="calidad"?+t.value:t.value; upd(o=>{o.campos.tarjetas=o.campos.tarjetas||{}; o.campos.tarjetas[t.dataset.campo]=v;});}
+});
+document.addEventListener("input",ev=>{
+  const t=ev.target;
+  if(t.dataset&&t.dataset.texto){const v=t.value; upd(o=>{o.textos[t.dataset.texto]=v;}); return;}
+  if(t.dataset&&t.dataset.campo==="calidad"){upd(o=>{o.campos.tarjetas=o.campos.tarjetas||{}; o.campos.tarjetas.calidad=+t.value;}); return;}
+  if(t.id==="inAlumno"){const v=t.value; upd(o=>{o.alumno=v;}); const f=nombrePDF(v); $("nomPdf").textContent=f||"A04.01_Laboratorio_Nombre_Apellido.pdf"; $("btnPdf").disabled=!f; return;}
+});
+document.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target.id==="inEst"){ev.preventDefault(); estimar();}});
+/* acceso para pruebas automáticas */
+window.__lab={analizar,comprobar,comprobarLogo,comprobarTexto,problemasNombre,cargar,subir,probar,generar,cargarFoto,estimar,LOGO_ORIGINAL:()=>LOGO_ORIGINAL};
+
+/* ================= Arranque ================= */
+if(!stoOk)$("avisoSto").hidden=false;
+pintar();
+</script>
+</body>
+</html>

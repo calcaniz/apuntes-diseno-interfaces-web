@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 280" width="700" height="280" role="img" aria-label="Flujo de preparación de un recurso multimedia en siete pasos">
+<title>Flujo de preparación de un recurso multimedia en siete pasos</title>
+<rect x="0" y="0" width="700" height="280" rx="12" fill="#FDF0E3"/>
+<rect x="25" y="40" width="140" height="80" rx="10" fill="#ffffff" stroke="#FF9944" stroke-width="2.5"/>
+<circle cx="47" cy="62" r="14" fill="#FF9944"/>
+<text x="47" y="68" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#0B1120" text-anchor="middle">1</text>
+<text x="105" y="90" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0B1120" text-anchor="middle">Seleccionar</text>
+<text x="105" y="108" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="500" fill="#0B1120" text-anchor="middle">o crear</text>
+<rect x="190" y="40" width="140" height="80" rx="10" fill="#ffffff" stroke="#FF9944" stroke-width="2.5"/>
+<circle cx="212" cy="62" r="14" fill="#FF9944"/>
+<text x="212" y="68" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#0B1120" text-anchor="middle">2</text>
+<text x="270" y="90" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0B1120" text-anchor="middle">Comprobar</text>
+<text x="270" y="108" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="500" fill="#0B1120" text-anchor="middle">licencia</text>
+<rect x="355" y="40" width="140" height="80" rx="10" fill="#ffffff" stroke="#FF9944" stroke-width="2.5"/>
+<circle cx="377" cy="62" r="14" fill="#FF9944"/>
+<text x="377" y="68" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#0B1120" text-anchor="middle">3</text>
+<text x="435" y="90" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0B1120" text-anchor="middle">Editar</text>
+<text x="435" y="108" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="500" fill="#0B1120" text-anchor="middle">y adaptar</text>
+<rect x="520" y="40" width="140" height="80" rx="10" fill="#ffffff" stroke="#FF9944" stroke-width="2.5"/>
+<circle cx="542" cy="62" r="14" fill="#FF9944"/>
+<text x="542" y="68" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#0B1120" text-anchor="middle">4</text>
+<text x="600" y="90" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0B1120" text-anchor="middle">Elegir</text>
+<text x="600" y="108" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="500" fill="#0B1120" text-anchor="middle">formato</text>
+<rect x="437.5" y="170" width="140" height="80" rx="10" fill="#ffffff" stroke="#FF9944" stroke-width="2.5"/>
+<circle cx="459.5" cy="192" r="14" fill="#FF9944"/>
+<text x="459.5" y="198" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#0B1120" text-anchor="middle">5</text>
+<text x="517.5" y="220" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0B1120" text-anchor="middle">Optimizar</text>
+<text x="517.5" y="238" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="500" fill="#0B1120" text-anchor="middle">peso</text>
+<rect x="272.5" y="170" width="140" height="80" rx="10" fill="#ffffff" stroke="#FF9944" stroke-width="2.5"/>
+<circle cx="294.5" cy="192" r="14" fill="#FF9944"/>
+<text x="294.5" y="198" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#0B1120" text-anchor="middle">6</text>
+<text x="352.5" y="220" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0B1120" text-anchor="middle">Revisar</text>
+<text x="352.5" y="238" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="500" fill="#0B1120" text-anchor="middle">resultado</text>
+<rect x="107.5" y="170" width="140" height="80" rx="10" fill="#ffffff" stroke="#FF9944" stroke-width="2.5"/>
+<circle cx="129.5" cy="192" r="14" fill="#FF9944"/>
+<text x="129.5" y="198" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#0B1120" text-anchor="middle">7</text>
+<text x="187.5" y="220" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0B1120" text-anchor="middle">Nombrar</text>
+<text x="187.5" y="238" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="500" fill="#0B1120" text-anchor="middle">y guardar</text>
+<line x1="167" y1="80" x2="187" y2="80" stroke="#B45309" stroke-width="3"/><polygon points="187,80 178.3,85.0 178.3,75.0" fill="#B45309"/>
+<line x1="332" y1="80" x2="352" y2="80" stroke="#B45309" stroke-width="3"/><polygon points="352,80 343.3,85.0 343.3,75.0" fill="#B45309"/>
+<line x1="497" y1="80" x2="517" y2="80" stroke="#B45309" stroke-width="3"/><polygon points="517,80 508.3,85.0 508.3,75.0" fill="#B45309"/>
+<line x1="590" y1="122" x2="547.5" y2="167" stroke="#B45309" stroke-width="3"/><polygon points="547.5,167 549.8,157.3 557.1,164.1" fill="#B45309"/>
+<line x1="435.5" y1="210" x2="415.5" y2="210" stroke="#B45309" stroke-width="3"/><polygon points="415.5,210 424.2,205.0 424.2,215.0" fill="#B45309"/>
+<line x1="270.5" y1="210" x2="250.5" y2="210" stroke="#B45309" stroke-width="3"/><polygon points="250.5,210 259.2,205.0 259.2,215.0" fill="#B45309"/>
+</svg>

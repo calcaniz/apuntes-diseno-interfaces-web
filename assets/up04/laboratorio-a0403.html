@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de la ficha de evento · A04.03</title>
+<style>
+:root{
+  --principal:#ff9944; --secundario:#81501c; --claro:#fdf4e9; --borde:#d9c9b6;
+  --ok:#2e7d32; --okbg:#e8f5e9; --ko:#b3261e; --kobg:#fdecea; --texto:#2b2118; --gris:#6b6258;
+  --azul:#1565c0; --mono:Consolas,"Cascadia Code",Menlo,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:#fff;font-size:15px;line-height:1.45}
+header.lab{background:var(--secundario);color:#fff;padding:8px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header.lab h1{font-size:16px;margin:0;font-weight:600}
+.prog{font-size:14px;display:flex;gap:10px;align-items:center}
+.barra{width:140px;height:8px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--principal);width:0;transition:width .3s}
+.aviso{background:#fff3cd;border-bottom:1px solid #e0b100;color:#5a4300;padding:5px 14px;font-size:13px}
+main.lab{max-width:1100px;margin:0 auto;padding:12px}
+.btn{font:inherit;border:1px solid #b9ad9f;background:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;color:var(--texto)}
+.btn:hover{background:#f8f1e8}
+.btn.pri{background:var(--principal);border-color:var(--secundario);font-weight:700;color:#2b1a05}
+.btn.mini{font-size:12px;padding:2px 8px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.tabs button{font:inherit;font-size:13.5px;border:1px solid var(--borde);background:#f6eee2;color:var(--secundario);padding:6px 10px;border-radius:6px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--secundario);color:#fff;border-color:var(--secundario);font-weight:600}
+.tabs button .c{font-size:12px;opacity:.85}
+.intro{background:var(--claro);border-left:4px solid var(--principal);padding:8px 12px;border-radius:4px;margin:0 0 10px;font-size:14px}
+code{font-family:var(--mono);background:#f1e9dd;padding:0 4px;border-radius:3px}
+.reto{border:1px solid var(--borde);border-radius:8px;padding:10px;margin-bottom:10px}
+.reto.ok{border-color:var(--ok);background:#fafdf9}
+.reto h3{margin:0 0 6px;font-size:14.5px;display:flex;justify-content:space-between;gap:8px}
+.reto h3 small{font-weight:400;color:var(--gris);font-size:12.5px;white-space:nowrap}
+.etq{display:inline-block;font-size:11.5px;font-weight:700;background:#e3f2fd;color:#0d47a1;border-radius:99px;padding:0 8px;margin-left:6px;vertical-align:middle}
+.req{background:#eef6ee;border:1px solid #9ccc9f;border-left:4px solid var(--ok);border-radius:6px;padding:6px 10px;margin:0 0 8px;font-size:13.5px}
+.req ul{margin:4px 0 2px;padding-left:20px}.req li{margin:2px 0}
+.req code{background:#dcebdc}
+.acc{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.fb{margin-top:8px;font-size:13.5px;border-radius:6px;padding:7px 10px}
+.fb.ok{background:var(--okbg);color:#1b5e20;border:1px solid var(--ok)}
+.fb.ko{background:var(--kobg);color:#7a1a14;border:1px solid var(--ko)}
+.fb.neutro{background:#f4f4f4;border:1px solid #ccc}
+table.casos{border-collapse:collapse;width:100%;margin-top:6px;font-size:13px;background:#fff;color:var(--texto)}
+table.casos td{border-top:1px solid #e8e2da;padding:4px 6px;vertical-align:top}
+table.casos td:first-child{width:1.6em;font-weight:700}
+table.casos .bien{color:var(--ok)} table.casos .mal{color:var(--ko)}
+table.casos .obt{display:block;font-family:var(--mono);font-size:12.5px;color:#5c4f43;margin-top:2px}
+.pista{margin-top:8px;font-size:13.5px;background:#fff8e1;border:1px solid #e0b100;border-radius:6px;padding:7px 10px}
+.opc{display:flex;gap:6px;flex-wrap:wrap}
+.opc button{font:inherit;font-size:13.5px;text-align:left;border:1px solid #b9ad9f;background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer}
+.opc button.bien{border-color:var(--ok);background:var(--okbg);font-weight:600}
+.opc button.mal{border-color:var(--ko);background:var(--kobg)}
+.caso{border:1px solid #e8e2da;border-radius:8px;padding:8px 10px;margin:8px 0;display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:start}
+@media (max-width:640px){.caso{grid-template-columns:1fr}}
+.mini-img{width:110px;height:70px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:30px}
+.lic{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:700;border:1px solid #333;border-radius:4px;padding:0 6px;background:#fff}
+.caso p{margin:2px 0;font-size:13.5px}
+.caso .explica{font-size:13px;color:#1b5e20;margin-top:4px}
+.caso .explica.mal{color:#7a1a14}
+.ficha{border:1px dashed #b9ad9f;border-radius:8px;padding:8px 12px;background:#fffdf9;font-size:13.5px;margin:6px 0 8px}
+.ficha dt{font-weight:700;float:left;clear:left;width:150px}
+.ficha dd{margin:0 0 3px 150px}
+textarea.txt{display:block;width:100%;min-height:90px;font-family:var(--mono);font-size:13px;line-height:1.5;border:1px solid #b9ad9f;border-radius:6px;padding:6px 8px;resize:vertical}
+textarea.txt:focus,input:focus,select:focus{outline:2px solid var(--principal)}
+.campos{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0;font-size:13.5px;align-items:center}
+.campos label{font-weight:600}
+.campos select,.campos input{font:inherit;font-size:13.5px;padding:3px 6px;border:1px solid #b9ad9f;border-radius:6px}
+.campos input[type=number]{width:90px}
+.subir{border:2px dashed #c9b9a6;border-radius:8px;padding:10px;background:#fcf9f5;font-size:13.5px}
+.subir input[type=file]{font:inherit;font-size:13px}
+.fichas-arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:8px}
+.arch{border:1px solid #e2d6c8;border-radius:8px;overflow:hidden;background:#fff;font-size:12.5px}
+.arch .vista{height:120px;background:repeating-conic-gradient(#e6e6e6 0 25%,#fff 0 50%) 0 0/16px 16px;display:flex;align-items:center;justify-content:center}
+.arch .vista img{max-width:100%;max-height:120px}
+.arch .datos{padding:6px 8px}
+.arch .datos b{font-family:var(--mono);font-size:12px;word-break:break-all}
+.barras{margin:8px 0}
+.barras .fila{display:grid;grid-template-columns:70px 1fr 90px;gap:8px;align-items:center;font-size:13px;margin:3px 0}
+.barras .fila i{display:block;height:14px;background:var(--principal);border-radius:3px}
+.juego{border:2px solid var(--principal);border-radius:10px;padding:10px 12px;background:#fffaf3}
+.juego .pregunta{font-size:16px;font-weight:600;margin:4px 0 8px}
+.juego .marcador{font-size:22px;font-weight:800;color:var(--secundario)}
+.rondas{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.rondas span{border:1px solid #ccc;border-radius:99px;padding:2px 10px;font-size:13px;background:#fff}
+.rondas span.hecha{border-color:var(--ok);background:var(--okbg)}
+.rondas span.act{border-color:var(--secundario);font-weight:700}
+.exif{background:#fff;border:1px solid #e2d6c8;border-radius:8px;padding:8px 10px;font-size:13.5px;margin:8px 0}
+.exif .alerta{color:var(--ko);font-weight:700}
+.lupa{max-height:340px;overflow:auto;border:1px solid #ccc;border-radius:6px;margin-top:8px;background:#eee}
+.lupa img{display:block;max-width:none}
+.informe label{display:block;font-weight:600;margin:8px 0 4px}
+.informe input[type=text]{font:inherit;padding:6px 8px;border:1px solid #b9ad9f;border-radius:6px;width:100%;max-width:420px}
+table.res{border-collapse:collapse;width:100%;font-size:13.5px;margin:8px 0}
+table.res th,table.res td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+.nombre-pdf{font-family:var(--mono);background:#f4f4f4;border:1px solid #ccc;border-radius:6px;padding:6px 10px;margin:6px 0;font-size:13.5px}
+.nota{font-size:13px;color:#6b6258;margin:0 0 10px}
+</style>
+<style>
+.editor textarea{display:block;width:100%;min-height:420px;font-family:var(--mono);font-size:13px;line-height:1.5;background:#1f1b16;color:#f3eadf;border:0;border-radius:6px;padding:8px 10px;resize:vertical;tab-size:2;white-space:pre}
+.editor textarea:focus{outline:2px solid var(--principal)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+@media (max-width:900px){.dos{grid-template-columns:1fr}}
+.vista-prev{border:1px solid var(--borde);border-radius:8px;overflow:hidden;background:#fff}
+.vista-prev h4{margin:0;padding:5px 10px;font-size:13px;background:var(--claro);color:var(--secundario);border-bottom:1px solid var(--borde)}
+.vista-prev iframe{display:block;width:100%;height:560px;border:0}
+.arbol{font-family:var(--mono);font-size:12.5px;background:#faf7f3;border:1px solid #e2d6c8;border-radius:6px;padding:6px 10px;max-height:260px;overflow:auto;white-space:pre;margin-top:8px}
+.item-guia{border-top:1px solid #eee;padding:8px 0}
+.item-guia b{display:block;margin-bottom:4px;font-size:14px}
+.marco{font-size:13px;color:var(--gris)}
+</style>
+</head>
+<body>
+<header class="lab">
+  <h1>🧪 Laboratorio de la ficha de evento · A04.03 · FestWeb</h1>
+  <div class="prog"><span id="progTxt">0 retos</span><div class="barra"><i id="progBar"></i></div></div>
+</header>
+<div class="aviso" id="avisoSto" hidden>El navegador no permite guardar el progreso. No cierres esta página hasta descargar el informe.</div>
+<main class="lab">
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div id="contenido"></div>
+</main>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const num=(x,d)=>Number(x).toLocaleString("es-ES",{maximumFractionDigits:d==null?1:d});
+const KB=b=>num(b/1024,b<10240?1:0)+" KB";
+const TAM=b=>b>=1048576?num(b/1048576)+" MB":KB(b);
+const sinTildes=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+
+/* ================= Estado ================= */
+const KEY="diw-a0403-lab";
+let stoOk=true, mem=null;
+const HTML_INI=`<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Festival Mediterráneo · FestWeb</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 0 auto; padding: 1rem; color: #213FC2; }
+    img, video { max-width: 100%; height: auto; }
+    .tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="assets/img/iconos/logo-festweb.svg" alt="FestWeb" width="240" height="80">
+  </header>
+
+  <main>
+    <!-- 1. Portada: <picture> con AVIF o WebP. Es la primera imagen del contenido: sin loading="lazy" -->
+
+    <h1>Festival Mediterráneo</h1>
+
+    <!-- 2. Banner animado, con su alternativa para quien prefiere menos movimiento -->
+
+    <section class="tarjetas">
+      <!-- 3. Las tres imágenes de las tarjetas -->
+    </section>
+
+    <h2>Entrevista a la organización</h2>
+    <!-- 4. Reproductor de audio con Opus y MP3, y enlace a la transcripción -->
+
+    <h2>Tráiler</h2>
+    <!-- 5. Vídeo con póster y subtítulos -->
+  </main>
+
+  <footer>
+    <!-- 6. Enlace a los créditos -->
+  </footer>
+</body>
+</html>
+`;
+function vacio(){return {alumno:"",retos:{},archivos:{},html:HTML_INI,carpeta:null,guia:{}};}
+function cargar(){
+  let o=null; try{const s=localStorage.getItem(KEY); if(s)o=JSON.parse(s);}catch(e){stoOk=false;}
+  if(!o)o=mem||vacio(); const v=vacio(); for(const k in v)if(o[k]===undefined)o[k]=v[k]; return o;
+}
+function guardar(o){mem=o; try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){stoOk=false; $("avisoSto").hidden=false;}}
+function upd(fn){const o=cargar(); fn(o); guardar(o); return o;}
+function estado(o,id){return o.retos[id]||{n:0,ok:false,pista:false};}
+function tocar(id,fn){return upd(o=>{const e=o.retos[id]||(o.retos[id]={n:0,ok:false,pista:false}); fn(e);});}
+function ahora(){const d=new Date(),z=n=>(n<10?"0":"")+n; return z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+" "+z(d.getHours())+":"+z(d.getMinutes());}
+
+/* ================= Contenido ================= */
+const BLOQUES=[
+  {id:"banner",titulo:"1. Banner animado",intro:"Crea con GIMP un banner animado a partir de las tres imágenes de las tarjetas de la A04.01, siguiendo la práctica guiada del apartado 6.3."},
+  {id:"pagina",titulo:"2. Página de evento",intro:"Selecciona tu carpeta <code>festweb</code> y escribe la página <code>evento.html</code> que incorpora todos los recursos de la unidad (apartado 7.5). La vista previa usa tus archivos reales."},
+  {id:"entrega",titulo:"3. Entrega organizada",intro:"Comprueba que la carpeta que vas a entregar está organizada como en el apartado 7.3, que no contiene originales y que todos los recursos tienen sus créditos."},
+  {id:"guia",titulo:"4. Guía de estilo",intro:"<b>Tarea posterior a la sesión.</b> Revisa tus recursos con la lista de coherencia del apartado 8.4 y justifica cada punto. Si alguno no se cumple, corrígelo antes de entregar."}
+];
+const RETOS=[
+  {id:"banner",b:"banner",t:"1.1. Banner animado en WebP",tipo:"banner",peso:15,
+   req:["Un <b>WebP animado</b> de <code>1200 × 750 px</code>.","Al menos <b>3 fotogramas de 2000 ms</b> o más (las fotografías). Los fotogramas de transición pueden ser más cortos.","Se repite en <b>bucle infinito</b>.","De <b>800 KB</b> como máximo.","Nombre correcto, por ejemplo <code>festival-mediterraneo-banner.webp</code>."],
+   pista:"En GIMP, añade <code>(2000ms)</code> al final del nombre de cada capa de fotografía y, al exportar a WebP, marca «Como animación» y «Bucle infinito». Si pesa demasiado, baja la calidad o quita fotogramas de transición."},
+  {id:"html",b:"pagina",t:"2.1. Página evento.html",tipo:"html",peso:30,
+   req:["Portada en un <code>&lt;picture&gt;</code> con <code>&lt;source&gt;</code> AVIF o WebP y un <code>&lt;img&gt;</code> de reserva, sin <code>loading=\"lazy\"</code>.","Banner animado con alternativa estática para <code>prefers-reduced-motion: reduce</code>.","Las tres imágenes de las tarjetas.","Todas las <code>&lt;img&gt;</code> con <code>alt</code> descriptivo y con <code>width</code> y <code>height</code>. Las que van después de la portada, con <code>loading=\"lazy\"</code>.","<code>&lt;audio controls&gt;</code> con dos <code>&lt;source&gt;</code> (Opus y MP3) y un enlace a la transcripción.","<code>&lt;video controls&gt;</code> con <code>poster</code>, <code>&lt;source&gt;</code> MP4 y <code>&lt;track kind=\"subtitles\"&gt;</code> con <code>srclang</code> y <code>label</code>.","Enlace a los créditos.","Todas las rutas apuntan a archivos que existen en tu carpeta."],
+   pista:"Mira los ejemplos del apartado 7.5. Para la alternativa del banner: <code>&lt;picture&gt;&lt;source srcset=\"…foto-fija.webp\" media=\"(prefers-reduced-motion: reduce)\"&gt;&lt;img src=\"…banner.webp\" …&gt;&lt;/picture&gt;</code>. Las rutas son relativas a <code>evento.html</code>, que está junto a la carpeta <code>assets</code>."},
+  {id:"srcset",b:"pagina",t:"2.2. Tarjetas en varios tamaños",tipo:"srcset",peso:10,post:true,
+   req:["Las tres imágenes de las tarjetas con <code>srcset</code> de al menos <b>dos versiones</b> con descriptor <code>w</code> (por ejemplo, <code>600w</code> y <code>1200w</code>), y con <code>sizes</code>.","Cada versión mide realmente lo que indica su descriptor.","Los archivos de las nuevas versiones están en tu carpeta."],
+   pista:"Exporta de nuevo cada tarjeta a 600 × 375 px con un nombre como <code>festival-escenario-tarjeta-600.webp</code>. Ejemplo: <code>srcset=\"…-600.webp 600w, ….webp 1200w\" sizes=\"(min-width: 64em) 33vw, 100vw\"</code> (apartado 7.5)."},
+  {id:"carpeta",b:"entrega",t:"3.1. Carpeta de entrega",tipo:"carpeta",peso:20,
+   req:["<code>evento.html</code> en la raíz y las carpetas <code>assets/img/eventos</code>, <code>assets/img/portadas</code>, <code>assets/img/iconos</code>, <code>assets/audio</code> y <code>assets/video</code>, con <code>assets/creditos.txt</code>.","Ningún original ni archivo de proyecto (<code>.wav</code>, <code>.mov</code>, <code>.xcf</code>, <code>.aup3</code>…).","Nombres en minúsculas, con guiones y sin tildes.","Pesos máximos: tarjetas 150 KB, portada 300 KB, banner 800 KB, póster 100 KB, SVG 10 KB. Imágenes sin EXIF.","Una línea en <code>creditos.txt</code> por cada imagen, audio y vídeo, con su procedencia, su permiso y los cambios."],
+   pista:"El banner va en <code>assets/img/portadas</code> y el póster junto al vídeo, en <code>assets/video</code>. Los originales y los proyectos se quedan en tu carpeta <code>originales</code>, fuera de la entrega."},
+  {id:"guia",b:"guia",t:"4.1. Revisión de la guía de estilo",tipo:"guia",peso:25,post:true,
+   req:["Valora los seis puntos de la lista de coherencia.","Justifica cada valoración con al menos una frase completa, refiriéndote a tus archivos concretos.","Indica qué has corregido después de la revisión."],
+   pista:"Una buena justificación es concreta: «Las tres tarjetas tienen proporción 16:10 y el mismo brillo; la de público era más oscura y la he aclarado en GIMP»."}
+];
+const porId={}; RETOS.forEach(r=>porId[r.id]=r);
+const GUIA=[
+  "Encaja con la identidad visual de FestWeb: colores, tono y estilo.",
+  "Cada imagen usa la proporción que le corresponde según su tipo.",
+  "Los recursos de un mismo grupo tienen el mismo tratamiento.",
+  "Ninguna imagen contiene texto que debería estar en HTML.",
+  "Los rótulos y subtítulos tienen contraste suficiente y se leen bien.",
+  "Las animaciones no tienen destellos y tienen alternativa o control."
+];
+const VALOR=["Se cumple","Se cumple tras corregirlo","No se cumple"];
+
+/* ================= Análisis de archivos ================= */
+const ascii=(u8,o,n)=>{let s="";for(let i=0;i<n&&o+i<u8.length;i++)s+=String.fromCharCode(u8[o+i]);return s;};
+const le24=(u8,o)=>u8[o]|(u8[o+1]<<8)|(u8[o+2]<<16);
+function formato(u8){
+  if(u8[0]===0xFF&&u8[1]===0xD8&&u8[2]===0xFF)return "JPEG";
+  if(u8[0]===0x89&&ascii(u8,1,3)==="PNG")return "PNG";
+  if(ascii(u8,0,4)==="RIFF"&&ascii(u8,8,4)==="WEBP")return "WebP";
+  if(ascii(u8,0,4)==="RIFF"&&ascii(u8,8,4)==="WAVE")return "WAV";
+  if(ascii(u8,4,4)==="ftyp"){const c=ascii(u8,8,32); if(/avif|avis/.test(c))return "AVIF"; if(/^qt  /.test(c))return "MOV"; return "MP4";}
+  if(ascii(u8,0,4)==="GIF8")return "GIF";
+  if(ascii(u8,0,4)==="OggS")return "Opus";
+  if(ascii(u8,0,3)==="ID3"||(u8[0]===0xFF&&(u8[1]&0xE0)===0xE0))return "MP3";
+  if(u8[0]===0x1A&&u8[1]===0x45&&u8[2]===0xDF&&u8[3]===0xA3)return "WebM";
+  const t=new TextDecoder().decode(u8.slice(0,1024)); if(/<svg[\s>]/i.test(t))return "SVG"; if(/^﻿?WEBVTT/.test(t))return "VTT";
+  return "otro";
+}
+function webpInfo(u8){
+  const r={exif:false,animado:false,fotogramas:[],bucle:null,w:0,h:0}; let o=12;
+  while(o+8<=u8.length){const cc=ascii(u8,o,4), len=(u8[o+4]|(u8[o+5]<<8)|(u8[o+6]<<16)|(u8[o+7]<<24))>>>0, p=o+8;
+    if(cc==="VP8X"){r.animado=!!(u8[p]&0x02); r.w=1+le24(u8,p+4); r.h=1+le24(u8,p+7);}
+    if(cc==="ANIM"){r.bucle=u8[p+4]|(u8[p+5]<<8);}
+    if(cc==="ANMF"){r.fotogramas.push(le24(u8,p+12));}
+    if(cc==="EXIF")r.exif=true;
+    o=p+len+(len&1);}
+  return r;
+}
+function tieneExif(u8,f){
+  if(f==="JPEG"){let o=2; while(o+4<u8.length&&u8[o]===0xFF){const m=u8[o+1]; if(m===0xDA)break; const len=(u8[o+2]<<8)|u8[o+3]; if(m===0xE1&&ascii(u8,o+4,4)==="Exif")return true; o+=2+len;} return false;}
+  if(f==="WebP")return webpInfo(u8).exif;
+  if(f==="PNG"||f==="AVIF"){const n=Math.min(u8.length,262144),t=f==="PNG"?"eXIf":"Exif"; for(let i=0;i<n-4;i++)if(ascii(u8,i,4)===t)return true;}
+  return false;
+}
+async function analizar(file,ruta){
+  const lee=file.size>32*1048576?file.slice(0,1048576):file;
+  const u8=new Uint8Array(await lee.arrayBuffer());
+  const m={ruta:ruta||file.name,nombre:file.name,bytes:file.size,formato:formato(u8)};
+  if(["JPEG","PNG","WebP","AVIF","GIF"].includes(m.formato)){
+    m.exif=tieneExif(u8,m.formato);
+    if(m.formato==="WebP"){const w=webpInfo(u8); if(w.animado){m.animado=true; m.fotogramas=w.fotogramas; m.bucle=w.bucle; m.w=w.w; m.h=w.h;}}
+    if(!m.w){try{const bm=await createImageBitmap(file); m.w=bm.width; m.h=bm.height; bm.close();}catch(e){m.w=0;m.h=0;}}
+  }
+  return m;
+}
+const EXT={WebP:["webp"],AVIF:["avif"],JPEG:["jpg","jpeg"],PNG:["png"],SVG:["svg"],GIF:["gif"],MP4:["mp4"],WebM:["webm"],Opus:["opus","ogg"],MP3:["mp3"],VTT:["vtt"]};
+const LIBRES=["evento.html","creditos.txt","index.html"];
+function problemasNombre(nombre,fmt){
+  if(LIBRES.includes(nombre))return [];
+  const p=[]; const i=nombre.lastIndexOf("."), base=i>0?nombre.slice(0,i):nombre, ext=i>0?nombre.slice(i+1):"";
+  if(/\s/.test(nombre))p.push("tiene espacios");
+  if(/[A-Z]/.test(nombre))p.push("tiene mayúsculas");
+  if(/[^\x00-\x7F]/.test(nombre))p.push("tiene tildes, ñ u otros caracteres especiales");
+  else if(/[^a-z0-9-]/i.test(base))p.push("usa caracteres que no son letras, números o guiones");
+  if(base.split("-").filter(Boolean).length<2)p.push("no es descriptivo");
+  if(/(^|-)(original|copia|img|dsc|image|imagen|untitled|sin-titulo|whatsapp|captura|final|nuevo)(\d*)(-|$)/i.test(base))p.push("contiene palabras como original, copia o img");
+  if(EXT[fmt]&&!EXT[fmt].includes(ext.toLowerCase()))p.push("la extensión ."+ext+" no corresponde al formato real ("+fmt+")");
+  return p;
+}
+
+/* ================= Carpeta ================= */
+let mapa={}; /* ruta relativa -> File (solo en esta visita) */
+function rutaRelativa(f){const p=(f.webkitRelativePath||f.name).split("/"); return (p[0]==="assets"?p:p.slice(1)).join("/");}
+async function cargarCarpeta(files){
+  files=Array.from(files).filter(f=>!/(^|\/)(\.|Thumbs\.db$|desktop\.ini$)/i.test(f.webkitRelativePath||f.name));
+  mapa={}; const metas=[];
+  for(const f of files){const r=rutaRelativa(f); mapa[r]=f; metas.push(await analizar(f,r));}
+  const cred=mapa["assets/creditos.txt"]?await mapa["assets/creditos.txt"].text():null;
+  const html=mapa["evento.html"]?await mapa["evento.html"].text():null;
+  upd(o=>{o.carpeta={metas,creditos:cred,fecha:ahora()}; if(html&&(!o.html||o.html===HTML_INI))o.html=html;});
+}
+const normRuta=s=>{s=String(s||"").trim().replace(/^\.\//,""); try{s=decodeURI(s);}catch(e){} return s.split(/[?#]/)[0];};
+function urlsDe(doc){
+  const L=[]; const add=(el,attr,v)=>{if(v&&!/^(https?:|data:|blob:|mailto:|#)/i.test(v.trim()))L.push({el,attr,ruta:normRuta(v)});};
+  doc.querySelectorAll("[src]").forEach(e=>add(e,"src",e.getAttribute("src")));
+  doc.querySelectorAll("[poster]").forEach(e=>add(e,"poster",e.getAttribute("poster")));
+  doc.querySelectorAll("a[href]").forEach(e=>add(e,"href",e.getAttribute("href")));
+  doc.querySelectorAll("[srcset]").forEach(e=>e.getAttribute("srcset").split(",").forEach(c=>{const u=c.trim().split(/\s+/)[0]; add(e,"srcset",u);}));
+  return L;
+}
+
+/* ================= Comprobaciones ================= */
+function compBanner(m){
+  const L=[]; const add=(ok,desc,obt)=>L.push({ok,desc,obt:obt||""});
+  add(m.formato==="WebP"&&m.animado,"WebP animado",m.formato==="WebP"?"es un WebP estático":m.formato);
+  if(!m.animado)return L;
+  add(m.w===1200&&m.h===750,"Dimensiones 1200 × 750 px",m.w+" × "+m.h+" px");
+  const largos=m.fotogramas.filter(d=>d>=2000).length;
+  add(largos>=3,"Al menos 3 fotogramas de 2000 ms o más",m.fotogramas.length+" fotogramas; de 2000 ms o más: "+largos+" (duraciones: "+m.fotogramas.slice(0,8).join(", ")+(m.fotogramas.length>8?"…":"")+" ms)");
+  add(m.bucle===0,"Bucle infinito",m.bucle==null?"sin información de bucle":"se repite "+m.bucle+" veces");
+  add(m.bytes<=800*1024,"Peso máximo 800 KB",KB(m.bytes));
+  const pn=problemasNombre(m.nombre,"WebP"); add(!pn.length,"Nombre correcto",pn.length?m.nombre+": "+pn.join("; "):"");
+  return L;
+}
+function parsear(html){return new DOMParser().parseFromString(html,"text/html");}
+function compHtml(html,o){
+  const L=[]; const add=(ok,desc,obt)=>L.push({ok,desc,obt:obt||""}); const d=parsear(html);
+  const c=o.carpeta; const rutas=c?new Set(c.metas.map(m=>m.ruta)):null;
+  add(!!d.documentElement.getAttribute("lang")&&!!d.querySelector("title"),"Documento con lang y title","falta el atributo lang o el título");
+  const main=d.querySelector("main")||d.body;
+  const pics=[...main.querySelectorAll("picture")];
+  const portada=pics.find(p=>p.querySelector('source[type="image/avif"],source[type="image/webp"]'));
+  add(!!portada&&!!portada.querySelector("img"),"Portada en <picture> con <source> AVIF o WebP y <img> de reserva","no hay ningún <picture> con un <source type=\"image/avif\"> o \"image/webp\"");
+  const imgs=[...d.querySelectorAll("img")];
+  const pimg=portada&&portada.querySelector("img");
+  add(!!pimg&&pimg.getAttribute("loading")!=="lazy","La portada no usa loading=\"lazy\"",pimg?"la portada tiene loading=\"lazy\"":"");
+  const despues=pimg?imgs.slice(imgs.indexOf(pimg)+1):[];
+  const sinLazy=despues.filter(i=>i.getAttribute("loading")!=="lazy");
+  add(!!pimg&&despues.length>0&&!sinLazy.length,"Las imágenes posteriores a la portada usan loading=\"lazy\"",sinLazy.length?sinLazy.length+" imagen(es) sin lazy: "+sinLazy.map(i=>i.getAttribute("src")).join(", "):"");
+  const sinAlt=imgs.filter(i=>(i.getAttribute("alt")||"").trim().length<3);
+  add(imgs.length>0&&!sinAlt.length,"Todas las <img> tienen alt descriptivo",sinAlt.map(i=>i.getAttribute("src")||"(sin src)").join(", "));
+  const sinDim=imgs.filter(i=>!/^\d+$/.test(i.getAttribute("width")||"")||!/^\d+$/.test(i.getAttribute("height")||""));
+  add(imgs.length>0&&!sinDim.length,"Todas las <img> tienen width y height numéricos",sinDim.map(i=>i.getAttribute("src")||"(sin src)").join(", "));
+  const refs=urlsDe(d);
+  const banner=c&&c.metas.find(m=>m.animado);
+  const usaBanner=banner&&refs.some(r=>r.ruta===banner.ruta);
+  const redu=[...d.querySelectorAll('picture source[media]')].find(s=>/prefers-reduced-motion\s*:\s*reduce/.test(s.getAttribute("media")));
+  add(!!usaBanner,"Incluye el banner animado",banner?"no se usa "+banner.ruta:"no hay ningún WebP animado en tu carpeta");
+  add(!!redu&&(!banner||redu.parentElement.querySelector("img")&&normRuta(redu.parentElement.querySelector("img").getAttribute("src"))===banner.ruta),"El banner tiene alternativa estática para prefers-reduced-motion","no hay un <source media=\"(prefers-reduced-motion: reduce)\"> en el <picture> del banner");
+  const tarjetas=new Set(refs.filter(r=>/^assets\/img\/eventos\//.test(r.ruta)&&!(banner&&r.ruta===banner.ruta)).map(r=>r.ruta.replace(/-\d+(?=\.\w+$)/,"")));
+  add(tarjetas.size>=3,"Incluye las tres imágenes de las tarjetas (assets/img/eventos)",tarjetas.size+" distinta(s)");
+  const au=d.querySelector("audio");
+  const ausrc=au?[...au.querySelectorAll("source")]:[];
+  add(!!au&&au.hasAttribute("controls"),"<audio> con controls",au?"falta controls":"no hay <audio>");
+  add(ausrc.some(s=>/ogg|opus/i.test(s.getAttribute("type")||""))&&ausrc.some(s=>/mpeg|mp3/i.test(s.getAttribute("type")||"")),"<audio> con dos <source> con type: Opus y MP3",ausrc.map(s=>s.getAttribute("type")||"(sin type)").join(", ")||"sin <source>");
+  const trans=[...d.querySelectorAll("a[href]")].find(a=>/transcripci|\.txt$/i.test(a.getAttribute("href")+" "+a.textContent)&&!/creditos/i.test(a.getAttribute("href")));
+  add(!!trans,"Enlace a la transcripción","no hay ningún enlace a la transcripción");
+  const vi=d.querySelector("video"); const vsrc=vi?[...vi.querySelectorAll("source")]:[]; const tr=vi&&vi.querySelector("track");
+  add(!!vi&&vi.hasAttribute("controls")&&!!vi.getAttribute("poster"),"<video> con controls y poster",vi?"falta controls o poster":"no hay <video>");
+  add(vsrc.some(s=>/video\/mp4/.test(s.getAttribute("type")||"")),"<video> con <source type=\"video/mp4\">",vsrc.map(s=>s.getAttribute("type")||"(sin type)").join(", ")||"sin <source>");
+  add(!!tr&&tr.getAttribute("kind")==="subtitles"&&!!tr.getAttribute("srclang")&&!!tr.getAttribute("label")&&/\.vtt$/i.test(tr.getAttribute("src")||""),"<track kind=\"subtitles\"> con srclang, label y archivo .vtt",tr?"revisa kind, srclang, label y src":"no hay <track>");
+  add([...d.querySelectorAll("a[href]")].some(a=>/creditos\.txt$/i.test(a.getAttribute("href"))),"Enlace a los créditos (assets/creditos.txt)","no hay ningún enlace a creditos.txt");
+  if(rutas){const rotas=[...new Set(refs.filter(r=>!rutas.has(r.ruta)).map(r=>r.ruta))]; add(!rotas.length,"Todas las rutas apuntan a archivos de tu carpeta","no existen: "+rotas.join(", "));}
+  else add(false,"Todas las rutas apuntan a archivos de tu carpeta","selecciona antes tu carpeta festweb");
+  return L;
+}
+function compSrcset(html,o){
+  const L=[]; const add=(ok,desc,obt)=>L.push({ok,desc,obt:obt||""}); const d=parsear(html); const c=o.carpeta;
+  if(!c)return [{ok:false,desc:"Carpeta seleccionada",obt:"selecciona antes tu carpeta festweb"}];
+  const porRuta={}; c.metas.forEach(m=>porRuta[m.ruta]=m);
+  const conSrcset=[...d.querySelectorAll("img[srcset],source[srcset]")].filter(e=>/assets\/img\/eventos\//.test(e.getAttribute("srcset"))&&/\s\d+w/.test(e.getAttribute("srcset")));
+  add(conSrcset.length>=3,"Las tres tarjetas con srcset y descriptores w",conSrcset.length+" elemento(s)");
+  conSrcset.forEach((e,k)=>{
+    const cand=e.getAttribute("srcset").split(",").map(x=>x.trim().split(/\s+/)).filter(x=>x[0]);
+    const img=e.tagName==="IMG"?e:e.parentElement.querySelector("img");
+    const P="Tarjeta "+(k+1)+" · ";
+    add(cand.length>=2,P+"al menos dos versiones",cand.length+" versión(es)");
+    add(!!(img&&img.getAttribute("sizes")),P+"atributo sizes","falta sizes en el <img>");
+    cand.forEach(([u,desc])=>{const r=normRuta(u), m=porRuta[r], w=parseInt(desc,10);
+      if(!m)add(false,P+r,"no existe en tu carpeta");
+      else add(/^\d+w$/.test(desc||"")&&m.w===w,P+r+" mide "+(desc||"?"),"mide "+m.w+" px");});
+  });
+  return L;
+}
+function compCarpeta(o){
+  const L=[]; const add=(ok,desc,obt)=>L.push({ok,desc,obt:obt||""}); const c=o.carpeta;
+  if(!c)return [{ok:false,desc:"Carpeta seleccionada",obt:"selecciona tu carpeta festweb"}];
+  const M=c.metas, hay=p=>M.some(m=>m.ruta===p||m.ruta.startsWith(p+"/"));
+  const faltan=["evento.html","assets/img/eventos","assets/img/portadas","assets/img/iconos","assets/audio","assets/video","assets/creditos.txt"].filter(p=>!hay(p));
+  add(!faltan.length,"Estructura de carpetas","faltan: "+faltan.join(", "));
+  const fuera=M.filter(m=>!(m.ruta==="evento.html"||m.ruta.startsWith("assets/"))); add(!fuera.length,"Todo dentro de assets, salvo evento.html","sobran: "+fuera.map(m=>m.ruta).join(", "));
+  const orig=M.filter(m=>/\.(wav|mov|xcf|aup3|aup|mlt|psd|kdenlive|flac|avi)$/i.test(m.nombre)||/original/i.test(m.nombre)||m.formato==="WAV"||m.formato==="MOV");
+  add(!orig.length,"Sin originales ni archivos de proyecto",orig.map(m=>m.ruta).join(", "));
+  const malos=M.map(m=>[m,problemasNombre(m.nombre,m.formato)]).filter(x=>x[1].length);
+  add(!malos.length,"Nombres correctos",malos.slice(0,4).map(x=>x[0].nombre+": "+x[1].join("; ")).join(" · "));
+  const lim=m=>m.ruta.startsWith("assets/img/eventos/")?150:m.ruta.startsWith("assets/img/portadas/")?(m.animado?800:300):m.ruta.startsWith("assets/img/iconos/")?10:(m.ruta.startsWith("assets/video/")&&["WebP","AVIF","JPEG","PNG"].includes(m.formato))?100:null;
+  const pesados=M.filter(m=>lim(m)&&m.bytes>lim(m)*1024); add(!pesados.length,"Pesos dentro de los límites",pesados.map(m=>m.nombre+" ("+KB(m.bytes)+" > "+lim(m)+" KB)").join(", "));
+  const exif=M.filter(m=>m.exif); add(!exif.length,"Imágenes sin EXIF",exif.map(m=>m.nombre).join(", "));
+  const recursos=M.filter(m=>/^assets\/(img|audio|video)\//.test(m.ruta)&&!["VTT"].includes(m.formato)&&!/\.(txt|vtt)$/i.test(m.nombre));
+  if(c.creditos==null)add(false,"creditos.txt","no existe assets/creditos.txt");
+  else{const lineas=c.creditos.split(/\r?\n/); const mal=[];
+    recursos.forEach(m=>{const l=lineas.find(x=>x.toLowerCase().includes(m.nombre.toLowerCase())); const ln=sinTildes(l||"");
+      if(!l){mal.push(m.nombre+": sin línea");return;} const f=[];
+      if(!/material|profesor|equipo|autor|autora|fotografia|logotipo|de [a-z]/.test(ln))f.push("procedencia");
+      if(!/autoriz|licencia|cc[ -]?by|cc0|propi|dominio publico|permiso/.test(ln))f.push("permiso");
+      if(!/recortad|redimensionad|convertid|optimizad|comprimid|modificad|exportad|reducid|editad|creado|cread|animad|capturad|recodificad/.test(ln))f.push("cambios");
+      if(f.length)mal.push(m.nombre+": falta "+f.join(", "));});
+    add(!mal.length,"creditos.txt con una línea completa por recurso ("+recursos.length+")",mal.slice(0,5).join(" · ")+(mal.length>5?" …":""));}
+  return L;
+}
+function compGuia(o){
+  const g=o.guia||{}, L=[];
+  GUIA.forEach((t,i)=>{const v=g["v"+i], j=(g["j"+i]||"").trim(); L.push({ok:v!=null&&v!==""&&j.length>=40,desc:(i+1)+". "+t,obt:v==null||v===""?"sin valorar":"justificación demasiado corta ("+j.length+" caracteres)"});});
+  L.push({ok:(g.cambios||"").trim().length>=40,desc:"Correcciones realizadas tras la revisión",obt:"explica qué has corregido (o por qué no ha hecho falta)"});
+  return L;
+}
+
+/* ================= Interfaz ================= */
+let pestana="banner", urlsPrev=[], fileBanner=null, tmr=null;
+function puntosReto(o,id){const e=estado(o,id); return e.res?e.res.ok/e.res.total:0;}
+function progreso(){
+  const o=cargar(), hechos=RETOS.filter(r=>estado(o,r.id).ok).length;
+  $("progTxt").textContent=hechos+" de "+RETOS.length+" retos"; $("progBar").style.width=(hechos/RETOS.length*100)+"%"; return o;
+}
+function pintarTabs(o){
+  $("tabs").innerHTML=BLOQUES.map(b=>{const rs=RETOS.filter(r=>r.b===b.id), ok=rs.filter(r=>estado(o,r.id).ok).length;
+    return '<button role="tab" data-tab="'+b.id+'" aria-selected="'+(pestana===b.id)+'">'+b.titulo+' <span class="c">'+ok+'/'+rs.length+'</span></button>';}).join("")+
+    '<button role="tab" data-tab="informe" aria-selected="'+(pestana==="informe")+'">Informe</button>';
+}
+function cajaReq(r){return '<div class="req"><b>✅ Para superar este reto</b><ul>'+r.req.map(x=>'<li>'+x+'</li>').join("")+'</ul></div>';}
+function cabeza(r,e){return '<h3><span>'+(e.ok?"✔ ":"")+esc(r.t)+(r.post?'<span class="etq">Tarea posterior</span>':'')+'</span><small>'+(e.res?e.res.ok+"/"+e.res.total+" · ":"")+(e.n?e.n+" intento"+(e.n===1?"":"s"):"sin intentar")+'</small></h3>';}
+function botones(r,e,extra){
+  let h='<div class="acc"><button class="btn pri" data-probar="'+r.id+'">Comprobar</button>'+(extra||"");
+  if(!e.ok&&e.n>=2&&!e.pista&&r.pista)h+='<button class="btn" data-pista="'+r.id+'">Ver una pista</button>';
+  h+='</div><div id="fb-'+r.id+'"></div>'; if(e.pista&&!e.ok)h+='<div class="pista">💡 '+r.pista+'</div>'; return h;
+}
+function tablaCasos(L){return '<table class="casos">'+L.map(x=>'<tr><td class="'+(x.ok?"bien":"mal")+'">'+(x.ok?"✔":"✖")+'</td><td>'+esc(x.desc)+(x.ok||!x.obt?"":'<span class="obt">'+esc(x.obt)+'</span>')+'</td></tr>').join("")+'</table>';}
+function selCarpeta(o){
+  const c=o.carpeta, viva=Object.keys(mapa).length>0;
+  return '<div class="subir"><label for="inCarpeta"><b>Carpeta festweb:</b></label> <input type="file" id="inCarpeta" webkitdirectory multiple>'+
+    (c?'<div class="nota" style="margin:4px 0 0">'+c.metas.length+' archivos analizados el '+esc(c.fecha)+'.'+(viva?'':' <b>Vuelve a seleccionarla</b> para ver la vista previa con tus archivos: el navegador no los guarda entre visitas.')+'</div>':'<div class="nota" style="margin:4px 0 0">Selecciona la carpeta que contiene <code>evento.html</code> y <code>assets</code>. El navegador pedirá confirmación: los archivos no salen de tu ordenador.</div>')+'</div>';
+}
+function arbol(c){return '<div class="arbol">'+c.metas.slice().sort((a,b)=>a.ruta.localeCompare(b.ruta)).map(m=>esc(m.ruta)+"  ·  "+TAM(m.bytes)+(m.w?"  ·  "+m.w+"×"+m.h:"")+(m.animado?"  ·  animado ("+m.fotogramas.length+" fot.)":"")).join("\n")+'</div>';}
+function htmlReto(r,o){
+  const e=estado(o,r.id); let h='<div class="reto'+(e.ok?" ok":"")+'" id="reto-'+r.id+'">'+cabeza(r,e)+cajaReq(r);
+  if(r.tipo==="banner"){const m=(o.archivos.banner||[])[0];
+    h+='<div class="subir"><label for="inBanner"><b>Selecciona el banner:</b></label> <input type="file" id="inBanner" accept=".webp,image/webp"></div>';
+    if(m)h+='<p class="nota" style="margin:6px 0"><code>'+esc(m.nombre)+' · '+esc(m.formato)+(m.animado?" animado · "+m.fotogramas.length+" fotogramas · "+num(m.fotogramas.reduce((a,b)=>a+b,0)/1000)+" s por vuelta":"")+' · '+(m.w||0)+' × '+(m.h||0)+' px · '+KB(m.bytes)+'</code></p>'+(fileBanner?'<img src="'+URL.createObjectURL(fileBanner)+'" alt="Vista previa del banner" style="max-width:420px;display:block;border-radius:6px">':'');
+    h+=botones(r,e);}
+  else if(r.tipo==="html"){
+    h+=selCarpeta(o)+'<div class="dos" style="margin-top:8px"><div class="editor"><textarea id="edHtml" spellcheck="false" autocomplete="off" aria-label="Código de evento.html">'+esc(o.html)+'</textarea></div><div class="vista-prev"><h4>Vista previa</h4><iframe id="prev" title="Vista previa de evento.html"></iframe></div></div>'+
+       botones(r,e,' <button class="btn" data-act="bajar-html">Descargar evento.html</button> <button class="btn" data-act="restaurar-html">Restaurar la plantilla</button>');}
+  else if(r.tipo==="srcset"){h+='<p class="nota">Se comprueba el código del editor del reto 2.1 y los archivos de tu carpeta. Después de exportar las nuevas versiones, vuelve a seleccionar la carpeta.</p>'+botones(r,e);}
+  else if(r.tipo==="carpeta"){h+=selCarpeta(o)+(o.carpeta?arbol(o.carpeta):"")+botones(r,e);}
+  else if(r.tipo==="guia"){const g=o.guia||{};
+    h+=GUIA.map((t,i)=>'<div class="item-guia"><b>'+(i+1)+'. '+esc(t)+'</b><div class="opc">'+VALOR.map((v,k)=>'<button data-guia="'+i+'" data-v="'+k+'" class="'+(String(g["v"+i])===String(k)?(k===2?"mal":"bien"):"")+'">'+esc(v)+'</button>').join("")+'</div><textarea class="txt" data-guiaj="'+i+'" style="min-height:54px;margin-top:6px" aria-label="Justificación del punto '+(i+1)+'" placeholder="Justifica con ejemplos de tus archivos">'+esc(g["j"+i]||"")+'</textarea></div>').join("")+
+       '<div class="item-guia"><b>¿Qué has corregido después de la revisión?</b><textarea class="txt" data-guiaj="cambios" style="min-height:70px" aria-label="Correcciones realizadas">'+esc(g.cambios||"")+'</textarea></div>'+botones(r,e);}
+  return h+'</div>';
+}
+function pintar(){
+  const o=progreso(); pintarTabs(o);
+  if(pestana==="informe"){pintarInforme(); return;}
+  const b=BLOQUES.find(x=>x.id===pestana);
+  $("contenido").innerHTML='<p class="intro">'+b.intro+'</p>'+RETOS.filter(r=>r.b===b.id).map(r=>htmlReto(r,o)).join("");
+  if(pestana==="pagina")vistaPrevia();
+}
+function vistaPrevia(){
+  const f=$("prev"); if(!f)return; urlsPrev.forEach(u=>URL.revokeObjectURL(u)); urlsPrev=[];
+  const d=parsear(cargar().html); const TIPOS={svg:"image/svg+xml",webp:"image/webp",avif:"image/avif",jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",mp4:"video/mp4",webm:"video/webm",vtt:"text/vtt",opus:"audio/ogg",ogg:"audio/ogg",mp3:"audio/mpeg",txt:"text/plain;charset=utf-8"};
+  const url=r=>{const file=mapa[r]; if(!file)return null; const ext=r.split(".").pop().toLowerCase(); const u=URL.createObjectURL(file.type?file:new Blob([file],{type:TIPOS[ext]||""})); urlsPrev.push(u); return u;};
+  d.querySelectorAll("[src],[poster],a[href]").forEach(e=>["src","poster","href"].forEach(a=>{const v=e.getAttribute(a); if(v&&!/^(https?:|data:|blob:|mailto:|#)/i.test(v)){const u=url(normRuta(v)); if(u)e.setAttribute(a,u);}}));
+  d.querySelectorAll("[srcset]").forEach(e=>e.setAttribute("srcset",e.getAttribute("srcset").split(",").map(c=>{const p=c.trim().split(/\s+/); const u=url(normRuta(p[0])); if(u)p[0]=u; return p.join(" ");}).join(", ")));
+  d.querySelectorAll("a[href]").forEach(a=>a.setAttribute("target","_blank"));
+  f.srcdoc="<!DOCTYPE html>"+d.documentElement.outerHTML;
+}
+
+/* ================= Acciones ================= */
+async function probar(id){
+  const o=cargar(); let L;
+  if(id==="banner"){const m=(o.archivos.banner||[])[0]; if(!m){$("fb-banner").innerHTML='<div class="fb ko">Primero selecciona el banner.</div>';return;} L=compBanner(m);}
+  else if(id==="html")L=compHtml(o.html,o);
+  else if(id==="srcset")L=compSrcset(o.html,o);
+  else if(id==="carpeta")L=compCarpeta(o);
+  else if(id==="guia")L=compGuia(o);
+  const ok=L.length&&L.every(x=>x.ok), n=L.filter(x=>x.ok).length;
+  tocar(id,e=>{e.n++; e.res={ok:n,total:L.length}; e.ok=ok; if(ok)e.t=ahora(); e.ultimo=L.filter(x=>!x.ok).map(x=>x.desc).join("; ");});
+  pintar();
+  $("fb-"+id).innerHTML='<div class="fb '+(ok?"ok":"ko")+'">'+(ok?"✔ ¡Reto superado!":"✖ "+n+" de "+L.length+" comprobaciones superadas. Revisa lo marcado en rojo.")+tablaCasos(L)+'</div>';
+}
+
+/* ================= Informe ================= */
+function norm(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]/g,"");}
+function nombrePDF(a){const p=String(a||"").trim().split(/\s+/).filter(Boolean); return p.length<2?null:"A04.03_Laboratorio_"+norm(p[0])+"_"+norm(p.slice(1).join(""))+".pdf";}
+function pintarInforme(){
+  const o=cargar(), f=nombrePDF(o.alumno);
+  let h='<div class="informe"><p class="intro">Esta actividad es <b>calificable</b>. El informe recoge el resultado de cada comprobación, tu código, el contenido de tu carpeta y tu revisión de la guía de estilo. Entrégalo junto con el ZIP de tu carpeta <code>festweb</code>.</p>';
+  h+='<table class="res"><tr><th>Reto</th><th>Comprobaciones superadas</th><th>Peso</th></tr>'+RETOS.map(r=>{const e=estado(o,r.id); return '<tr><td>'+esc(r.t)+(r.post?" (tarea posterior)":"")+'</td><td>'+(e.res?e.res.ok+" de "+e.res.total:"sin comprobar")+'</td><td>'+r.peso+' %</td></tr>';}).join("")+'</table>';
+  h+='<p class="nota">La revisión de la guía de estilo la valora el profesorado. El resto de apartados se valoran a partir de las comprobaciones y de los archivos entregados.</p>';
+  h+='<label for="inAlumno">Nombre y apellidos</label><input type="text" id="inAlumno" value="'+esc(o.alumno)+'" placeholder="Nombre Apellido1 Apellido2">';
+  h+='<div class="nombre-pdf" id="nomPdf">'+esc(f||"A04.03_Laboratorio_Nombre_Apellido.pdf")+'</div><div class="acc"><button class="btn pri" id="btnPdf"'+(f?"":" disabled")+'>Descargar informe (PDF)</button> <button class="btn" id="btnBorrar">Borrar mi progreso</button></div><div id="fbInf"></div></div>';
+  $("contenido").innerHTML=h;
+}
+function cp1252(s){const map={"—":"\x97","–":"\x96","“":"\x93","”":"\x94","‘":"\x91","’":"\x92","•":"\x95","…":"\x85","€":"\x80","→":"->","✔":"[x]","✖":"[ ]","«":"\xab","»":"\xbb","×":"\xd7","🎯":""};
+  s=String(s).normalize("NFC"); let out=""; for(const ch of s){const c=ch.codePointAt(0); if(Object.prototype.hasOwnProperty.call(map,ch))out+=map[ch]; else if(c<32)out+=" "; else if(c<127||(c>=160&&c<256))out+=ch; else out+="?";} return out;}
+function pdfEsc(s){return s.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");}
+function envolver(texto,size,sangria,mono){const max=Math.floor(495/((mono?0.6:0.53)*size))-(sangria||0);
+  if(mono){const t=cp1252(texto),l=[];for(let i=0;i<Math.max(1,t.length);i+=max)l.push(t.slice(i,i+max));return l;}
+  const pal=cp1252(texto).split(" "),l=[];let act="";pal.forEach(w=>{while(w.length>max){if(act){l.push(act);act="";}l.push(w.slice(0,max));w=w.slice(max);}if((act+" "+w).trim().length>max){l.push(act);act=w;}else act=(act?act+" ":"")+w;});l.push(act);return l;}
+function construyePDF(lineas){
+  const pags=[[]];let y=792;const M=50;
+  lineas.forEach(L=>{const size=L.s||10,lh=size*1.45,sang=L.i||0,fuente=L.m?"F3":(L.b?"F2":"F1");const partes=L.t===""?[""]:envolver(L.t,size,sang,L.m);
+    partes.forEach(txt=>{if(y-lh<M){pags.push([]);y=792;}y-=lh;pags[pags.length-1].push("BT /"+fuente+" "+size+" Tf "+(M+sang*size*0.53).toFixed(1)+" "+y.toFixed(1)+" Td ("+pdfEsc(txt)+") Tj ET");});});
+  const n=pags.length,total=5+n*2;
+  const lista=[null,"<< /Type /Catalog /Pages 2 0 R >>",null,"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>","<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>"];
+  const kids=[];pags.forEach((p,i)=>{const idc=6+i*2,idp=7+i*2,cont=p.join("\n");lista[idc]="<< /Length "+cont.length+" >>\nstream\n"+cont+"\nendstream";lista[idp]="<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents "+idc+" 0 R >>";kids.push(idp+" 0 R");});
+  lista[2]="<< /Type /Pages /Kids ["+kids.join(" ")+"] /Count "+n+" >>";
+  let pdf="%PDF-1.4\n";const offs=[];for(let k=1;k<=total;k++){offs[k]=pdf.length;pdf+=k+" 0 obj\n"+lista[k]+"\nendobj\n";}
+  const xref=pdf.length;pdf+="xref\n0 "+(total+1)+"\n0000000000 65535 f \n";for(let k=1;k<=total;k++)pdf+=("0000000000"+offs[k]).slice(-10)+" 00000 n \n";
+  pdf+="trailer\n<< /Size "+(total+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+  const bytes=new Uint8Array(pdf.length);for(let b=0;b<pdf.length;b++)bytes[b]=pdf.charCodeAt(b)&255;return bytes;
+}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return ("00000000"+(h>>>0).toString(16)).slice(-8).toUpperCase();}
+function informe(o){
+  const L=[],canon=[];const t=(x,s,b,i,m)=>{L.push({t:x,s,b,i,m});canon.push(x);};
+  t("A04.03 · Ficha de evento de FestWeb (calificable)",14,true);t("Diseño de Interfaces Web · UP04",10);t("");
+  t("Alumno/a: "+o.alumno.trim(),11,true);t("Fecha del informe: "+ahora(),10);t("");
+  t("Resumen",11,true);
+  RETOS.forEach(r=>{const e=estado(o,r.id); t(r.t+(r.post?" (tarea posterior)":"")+" — "+(e.res?e.res.ok+" de "+e.res.total+" comprobaciones":"sin comprobar")+" · peso "+r.peso+" %"+(e.n?" · "+e.n+" intento"+(e.n===1?"":"s"):"")+(e.pista?" · con pista":""),10,false,1);});
+  t("");
+  RETOS.forEach(r=>{const e=estado(o,r.id); t(r.t,11,true);
+    if(e.ultimo)t("Pendiente: "+e.ultimo,9,false,1);
+    if(r.id==="banner"){const m=(o.archivos.banner||[])[0]; if(m)t(m.nombre+" · "+(m.animado?"animado, "+m.fotogramas.length+" fotogramas ("+m.fotogramas.join(", ")+" ms), bucle "+(m.bucle===0?"infinito":m.bucle):"no animado")+" · "+m.w+" x "+m.h+" px · "+KB(m.bytes),9,false,1,true);}
+    if(r.id==="html")String(o.html).split("\n").forEach(l=>t(l||" ",7,false,1,true));
+    if(r.id==="carpeta"&&o.carpeta){o.carpeta.metas.slice().sort((a,b)=>a.ruta.localeCompare(b.ruta)).forEach(m=>t(m.ruta+" · "+KB(m.bytes)+(m.w?" · "+m.w+"x"+m.h:"")+(m.exif?" · EXIF":""),8,false,1,true)); if(o.carpeta.creditos){t("creditos.txt:",9,true,1); o.carpeta.creditos.split(/\r?\n/).forEach(l=>t(l||" ",8,false,1,true));}}
+    if(r.id==="guia"){const g=o.guia||{}; GUIA.forEach((x,i)=>{t((i+1)+". "+x+" — "+(g["v"+i]!=null&&g["v"+i]!==""?VALOR[g["v"+i]]:"sin valorar"),9,true,1); t(g["j"+i]||"(sin justificar)",9,false,3);}); t("Correcciones:",9,true,1); t(g.cambios||"(sin respuesta)",9,false,3);}
+    t("");
+  });
+  t("Código de comprobación: "+hash(canon.join("|")),9,true);return L;
+}
+function bajar(blob,nombre){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=nombre;document.body.appendChild(a);a.click();setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url);},500);}
+function descargar(){const o=cargar(),f=nombrePDF(o.alumno);if(!f)return; bajar(new Blob([construyePDF(informe(o))],{type:"application/pdf"}),f); $("fbInf").innerHTML='<div class="fb ok">Informe descargado como <code>'+esc(f)+'</code>. Súbelo a Aules junto con el ZIP de tu carpeta.</div>';}
+
+/* ================= Eventos ================= */
+document.addEventListener("click",async ev=>{
+  const b=ev.target.closest("button"); if(!b)return;
+  if(b.dataset.tab){pestana=b.dataset.tab; pintar(); return;}
+  if(b.dataset.probar){await probar(b.dataset.probar); return;}
+  if(b.dataset.pista){tocar(b.dataset.pista,e=>{e.pista=true;}); pintar(); return;}
+  if(b.dataset.guia!==undefined){upd(o=>{o.guia["v"+b.dataset.guia]=+b.dataset.v;}); document.querySelectorAll('[data-guia="'+b.dataset.guia+'"]').forEach(x=>{x.className=x===b?(+b.dataset.v===2?"mal":"bien"):"";}); return;}
+  if(b.dataset.act==="bajar-html"){bajar(new Blob([cargar().html],{type:"text/html;charset=utf-8"}),"evento.html"); return;}
+  if(b.dataset.act==="restaurar-html"){if(b.dataset.seguro){upd(o=>{o.html=HTML_INI;}); pintar();} else {b.dataset.seguro="1"; b.textContent="Pulsa otra vez para confirmar";} return;}
+  if(b.id==="btnPdf"){descargar(); return;}
+  if(b.id==="btnBorrar"){if(b.dataset.seguro){guardar(Object.assign(vacio(),{alumno:cargar().alumno})); mapa={}; fileBanner=null; pintar();} else {b.dataset.seguro="1"; b.textContent="Pulsa otra vez para confirmar";} return;}
+});
+document.addEventListener("change",async ev=>{
+  const t=ev.target;
+  if(t.id==="inCarpeta"&&t.files.length){const fb=t.closest(".reto").querySelector("[id^=fb-]"); if(fb)fb.innerHTML='<div class="fb neutro">Analizando '+t.files.length+' archivos…</div>'; await cargarCarpeta(t.files); pintar(); return;}
+  if(t.id==="inBanner"&&t.files[0]){fileBanner=t.files[0]; const m=await analizar(t.files[0]); upd(o=>{o.archivos.banner=[m];}); pintar(); return;}
+});
+document.addEventListener("input",ev=>{
+  const t=ev.target;
+  if(t.id==="edHtml"){const v=t.value; upd(o=>{o.html=v;}); clearTimeout(tmr); tmr=setTimeout(vistaPrevia,500); return;}
+  if(t.dataset&&t.dataset.guiaj!==undefined){const k=t.dataset.guiaj==="cambios"?"cambios":"j"+t.dataset.guiaj, v=t.value; upd(o=>{o.guia[k]=v;}); return;}
+  if(t.id==="inAlumno"){const v=t.value; upd(o=>{o.alumno=v;}); const f=nombrePDF(v); $("nomPdf").textContent=f||"A04.03_Laboratorio_Nombre_Apellido.pdf"; $("btnPdf").disabled=!f;}
+});
+document.addEventListener("keydown",ev=>{const t=ev.target; if(t.id==="edHtml"&&ev.key==="Tab"){ev.preventDefault(); const s=t.selectionStart; t.value=t.value.slice(0,s)+"  "+t.value.slice(t.selectionEnd); t.selectionStart=t.selectionEnd=s+2; upd(o=>{o.html=t.value;});}});
+window.__lab={cargar,probar,analizar,cargarCarpeta,compBanner,compHtml,compSrcset,compCarpeta,compGuia,webpInfo,vistaPrevia,HTML_INI};
+
+/* ================= Arranque ================= */
+if(!stoOk)$("avisoSto").hidden=false;
+pintar();
+</script>
+</body>
+</html>
