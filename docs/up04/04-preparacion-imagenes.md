@@ -168,3 +168,5 @@ Responde cada pregunta antes de abrir su solución.
 ??? question "8. ¿Por qué conviene eliminar los metadatos EXIF de una fotografía antes de publicarla?"
 
     Porque ocupan espacio innecesario y pueden revelar información privada, como el modelo de cámara o la ubicación GPS donde se hizo la foto (apartado 3.5).
+
+!!! salto-pagina-pdf ""

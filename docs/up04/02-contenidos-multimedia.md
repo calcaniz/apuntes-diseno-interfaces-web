@@ -95,3 +95,5 @@ Antes de utilizar un recurso multimedia conviene seguir siempre el mismo proceso
 7. **Guardarlo con un nombre organizado** (apartado 7.3).
 
 Este proceso permite mantener una web más rápida, coherente y fácil de mantener. En los apartados siguientes lo aplicaremos a cada tipo de recurso.
+
+!!! salto-pagina-pdf ""

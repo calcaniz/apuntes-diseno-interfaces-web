@@ -109,3 +109,5 @@ Un banner animado que muestre en bucle tres fotografías del festival puede crea
 En cambio, un vídeo promocional de un festival debe exportarse como vídeo, porque tendrá más duración, calidad y sonido.
 
 Las animaciones de la propia interfaz, como confirmar que se ha guardado un evento, no se hacen con imágenes animadas, sino con CSS. Las veremos en la UP05.
+
+!!! salto-pagina-pdf ""

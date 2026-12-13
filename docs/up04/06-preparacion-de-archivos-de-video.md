@@ -174,3 +174,5 @@ Responde cada pregunta antes de abrir su solución.
 ??? question "7. ¿Qué formato de archivo se usa para los subtítulos de un vídeo web y por qué son necesarios?"
 
     WebVTT (`.vtt`). Permiten seguir el vídeo a personas que no pueden oírlo y a quien lo ve sin sonido (apartado 5.5).
+
+!!! salto-pagina-pdf ""

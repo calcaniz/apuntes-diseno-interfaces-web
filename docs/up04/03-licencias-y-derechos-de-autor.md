@@ -123,3 +123,5 @@ Conviene:
 El Reglamento europeo de inteligencia artificial obliga a señalar las imágenes, audios y vídeos generados con IA que parezcan reales, sobre todo si muestran personas.
 
 En FestWeb, todos los recursos multimedia deberán tener una procedencia identificada y una licencia o autorización adecuada.
+
+!!! salto-pagina-pdf ""

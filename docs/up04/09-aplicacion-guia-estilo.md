@@ -121,3 +121,5 @@ Responde cada pregunta antes de abrir su solución.
 ??? question "8. Te entregan una tarjeta de evento con el título y la fecha escritos dentro de la fotografía. ¿Qué problema tiene según la guía de estilo?"
 
     El texto incrustado no se puede leer con un lector de pantalla, ni traducir, ni buscar, ni adaptar al tamaño de la pantalla. El título y la fecha deben ir en HTML (apartado 8.1).
+
+!!! salto-pagina-pdf ""

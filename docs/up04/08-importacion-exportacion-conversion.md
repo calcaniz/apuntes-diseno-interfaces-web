@@ -170,3 +170,5 @@ Una vez preparados, los recursos se incorporan con HTML. Así es como el navegad
     Los navegadores solo permiten la reproducción automática (`autoplay`) si el vídeo está silenciado (`muted`). Si además dura más de 5 segundos, el usuario debe poder pausarlo (apartado 6.5), así que conviene mantener `controls`.
 
 Las **animaciones** en WebP o GIF se incorporan como cualquier imagen, con `<img>` y su texto alternativo.
+
+!!! salto-pagina-pdf ""

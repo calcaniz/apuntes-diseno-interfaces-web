@@ -99,3 +99,5 @@ El archivo original puede conservarse en `WAV` o `FLAC` para futuras modificacio
 !!! info "Accesibilidad: transcripción"
 
     Las personas sordas o que no pueden activar el sonido no tienen acceso a una entrevista en audio. Por eso, junto al reproductor, se publica su **transcripción**: el texto de lo que se dice. Además, los buscadores pueden indexarla.
+
+!!! salto-pagina-pdf ""
