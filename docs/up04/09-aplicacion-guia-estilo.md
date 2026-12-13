@@ -55,6 +55,8 @@ Las animaciones deben tener una función clara (destacar un evento, mostrar una 
 - **Botón de pausa** si se repiten o duran más de 5 segundos.
 - Las mismas proporciones y tratamiento que las imágenes fijas.
 
+!!! salto-pagina-pdf ""
+
 ## 8.4. Revisión de coherencia
 
 Además de la comprobación técnica del apartado 7.4, antes de publicar un recurso revisa que:

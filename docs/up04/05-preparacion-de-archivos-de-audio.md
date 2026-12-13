@@ -37,6 +37,8 @@ En el audio comprimido, el peso depende de la tasa de bits y de la duración. Pa
 7680 kilobits ÷ 8 = 960 KB ≈ 1 MB
 ```
 
+!!! salto-pagina-pdf ""
+
 ## 4.2. Contenedor y códec
 
 Igual que ocurre con el vídeo (apartado 5.2), hay que distinguir entre:

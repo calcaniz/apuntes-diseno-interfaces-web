@@ -28,6 +28,8 @@ Puede utilizarse para:
 - Crear una transición visual.
 - Presentar una pequeña ilustración animada.
 
+!!! salto-pagina-pdf ""
+
 ## 6.1. Fotogramas, duración y bucle
 
 Cada imagen de la secuencia se denomina **fotograma**. Cada fotograma tiene una **duración**, que se expresa en milisegundos (`1000 ms = 1 s`).
@@ -48,6 +50,8 @@ Cuantos más fotogramas por segundo, más fluido es el movimiento, pero el archi
 - Las dimensiones de las imágenes.
 - La repetición de la animación.
 - La cantidad de colores.
+
+!!! salto-pagina-pdf ""
 
 ## 6.2. Formatos de animación
 
@@ -93,6 +97,8 @@ Para reducir el peso de una animación podemos:
 - Reducir la cantidad de colores.
 - Limitar el número de repeticiones.
 - Utilizar WebP o vídeo en lugar de GIF cuando sea posible.
+
+!!! salto-pagina-pdf ""
 
 ## 6.5. Animaciones accesibles
 

@@ -65,6 +65,8 @@ Por este motivo, la preparación multimedia busca un equilibrio entre:
 
     Esos 36 MB son lo que ocupa la imagen sin comprimir. Al guardarla en `JPEG`, la cámara la comprime y se queda entre 3 y 5 MB, aunque sigue siendo demasiado para la web. Una página de eventos con 12 tarjetas con fotografías así obligaría a descargar más de 40 MB. Preparadas correctamente, esas mismas 12 imágenes pueden ocupar menos de 1,5 MB en total.
 
+!!! salto-pagina-pdf ""
+
 ## 1.2. Compresión con pérdida y sin pérdida
 
 Casi todos los formatos multimedia **comprimen** la información para ocupar menos espacio. Hay dos tipos de compresión:
@@ -79,6 +81,8 @@ En la compresión con pérdida elegimos un **nivel de calidad** (normalmente de 
 !!! warning "Conserva siempre el original"
 
     Cada vez que se vuelve a comprimir con pérdida un archivo que ya la tenía, la calidad empeora. Por eso se guarda el **original** (fotografía de la cámara, `WAV`, proyecto de edición) y se exporta la versión web a partir de él.
+
+!!! salto-pagina-pdf ""
 
 ## 1.3. Flujo de preparación
 
