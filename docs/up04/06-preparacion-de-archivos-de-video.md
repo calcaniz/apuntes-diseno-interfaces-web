@@ -25,6 +25,8 @@ El peso se calcula igual que en el audio (apartado 4.1), sumando la tasa de bits
 
 Un solo minuto de vídeo pesa tanto como más de cien fotografías optimizadas. Por eso el vídeo es el recurso que más hay que cuidar.
 
+!!! salto-pagina-pdf ""
+
 ## 5.2. Contenedor y códec
 
 El contenedor y el códec son conceptos diferentes. Un archivo `MP4` es un contenedor: en su interior guarda una pista de vídeo comprimida con un códec, como `H.264`, y una pista de audio comprimida con otro, como `AAC`.
@@ -39,6 +41,8 @@ Por eso dos archivos `.mp4` pueden comportarse de forma diferente: si uno usa un
 | **H.265 (HEVC)** | Comprime más que H.264, pero no funciona en todos los navegadores. |
 | **VP9** | Abierto. Comprime más que H.264. |
 | **AV1** | Abierto y el más eficiente, pero tarda más en codificarse. |
+
+!!! salto-pagina-pdf ""
 
 ## 5.3. Formatos habituales
 

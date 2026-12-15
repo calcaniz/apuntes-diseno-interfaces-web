@@ -136,6 +136,8 @@ Una vez preparados, los recursos se incorporan con HTML. Así es como el navegad
 - `sizes` indica cuánto ocupará la imagen: un tercio de la pantalla (`33vw`) en escritorio, a partir de `64em`, y toda la anchura (`100vw`) en pantallas más pequeñas.
 - Con esos datos y la densidad de la pantalla (apartado 3.3), el navegador **descarga solo la versión que necesita**.
 
+!!! salto-pagina-pdf ""
+
 ### Audio
 
 ```html

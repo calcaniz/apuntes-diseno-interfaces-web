@@ -118,6 +118,8 @@ Photoshop e Illustrator son las alternativas profesionales de pago a GIMP e Inks
     5. Ve a **Imagen › Escalar imagen** y ajusta la anchura a `1200 px`. La altura quedará en `750 px`.
     6. Ve a **Archivo › Exportar como**, escribe un nombre terminado en `.webp` y, en el diálogo, ajusta la calidad y desmarca **Guardar datos Exif** y **Guardar datos XMP**.
 
+!!! salto-pagina-pdf ""
+
 ## 3.7. Ejemplo en FestWeb
 
 Las imágenes de las tarjetas de eventos se muestran con proporción `16 / 10` (A03.03). Una fotografía de un evento puede recortarse a esa proporción y exportarse como `WebP` con unas dimensiones de `1200 × 750 px` y un peso inferior a 150 KB.
