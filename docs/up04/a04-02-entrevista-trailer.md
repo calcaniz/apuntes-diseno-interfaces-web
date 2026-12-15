@@ -33,6 +33,8 @@ Descarga el material original. Son recursos del profesorado de DIW, con uso auto
 | [entrevista-original.wav](../assets/up04/a0402/entrevista-original.wav){ download="" } | Entrevista a la organización del festival, tal como sale de la grabadora. |
 | [trailer-original.mp4](../assets/up04/a0402/trailer-original.mp4){ download="" } | Tráiler del festival, tal como sale de la cámara. |
 
+La entrevista es ficticia y las voces son sintéticas, generadas con Gemini: no pertenecen a personas reales. Indícalo en tu archivo `creditos.txt` (apartado 2.6).
+
 Herramientas: [Audacity](https://www.audacityteam.org/) y [HandBrake](https://handbrake.fr/) instalados, y [Squoosh](https://squoosh.app/) en el navegador. Para escribir los subtítulos basta con cualquier editor de texto, como VS Code.
 
 !!! warning "Guarda los originales aparte"
