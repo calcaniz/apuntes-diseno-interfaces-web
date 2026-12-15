@@ -145,4 +145,4 @@ Al final de la sesión comentaremos:
 
 - ¿Qué calidad habéis elegido para las tarjetas? ¿Coincide entre compañeros?
 - ¿En qué ronda de «¿Cuánto pesa?» habéis fallado más? ¿Por qué?
-- ¿Qué información contenía el EXIF de las fotografías originales?
+- Mira las propiedades de una fotografía hecha con tu móvil. ¿Qué datos EXIF contiene? ¿Incluye la ubicación? ¿Y las fotografías de la actividad?

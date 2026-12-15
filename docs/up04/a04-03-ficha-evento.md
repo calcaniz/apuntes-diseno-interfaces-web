@@ -164,13 +164,13 @@ Sube a la tarea de Aules:
 
 ## 9. Evaluación
 
-| Apartado { .table-full-container .table-cl-secundario .table-bg-principal } | Criterio { .table-cl-secundario .table-bg-principal } | Peso { .table-cl-secundario .table-bg-principal } | Cómo se valora { .table-cl-secundario .table-bg-principal } |
-|---|---|:---:|---|
-| Banner animado | CE03-f | 15 % | Proporción de comprobaciones superadas en el reto 1.1. |
-| Página de evento | CE03-g | 30 % | Proporción de comprobaciones superadas en el reto 2.1. |
-| Tarjetas en varios tamaños | CE03-g | 10 % | Proporción de comprobaciones superadas en el reto 2.2. |
-| Entrega organizada y créditos | CE03-a, CE03-g | 20 % | Proporción de comprobaciones superadas en el reto 3.1. |
-| Revisión de la guía de estilo | CE03-h | 25 % | Valoración del profesorado según la tabla siguiente. |
+| Apartado { .table-full-container .table-cl-secundario .table-bg-principal } | Criterio { .table-cl-secundario .table-bg-principal } | Cómo se valora { .table-cl-secundario .table-bg-principal } |
+|---|---|---|
+| Banner animado | CE03-f | Proporción de comprobaciones superadas en el reto 1.1. |
+| Página de evento | CE03-g | Proporción de comprobaciones superadas en el reto 2.1. |
+| Tarjetas en varios tamaños | CE03-g | Proporción de comprobaciones superadas en el reto 2.2. |
+| Entrega organizada y créditos | CE03-a, CE03-g | Proporción de comprobaciones superadas en el reto 3.1. |
+| Revisión de la guía de estilo | CE03-h | Valoración del profesorado según la tabla siguiente. |
 
 Para la revisión de la guía de estilo:
 
