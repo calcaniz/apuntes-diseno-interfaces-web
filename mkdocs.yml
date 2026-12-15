@@ -144,3 +144,21 @@ nav:
           - 9. Verificación en distintos navegadores: up05/10-verificacion-en-navegadores.md
           - A05.03. Interactuar y verificar: up05/a05-03-interactuar-y-verificar.md
           - A05.04. Plano interactivo del recinto: up05/a05-04-plano-interactivo.md
+  - UP06:
+      - Relación Curricular: up06/01-index.md
+      - "Sesión 1 · Reconocer y analizar":
+          - 1. Por qué diseñar una web accesible: up06/02-por-que-accesible.md
+          - 2. Las pautas WCAG: up06/03-pautas-wcag.md
+          - 3. Errores frecuentes y prioridades: up06/04-errores-y-prioridades.md
+          - A06.01. Auditar la accesibilidad de una web: up06/a06-01-auditar.md
+      - "Sesión 2 · Corregir":
+          - 4. Estructura y contenido accesibles: up06/05-estructura-y-contenido.md
+          - 5. Formularios accesibles: up06/06-formularios.md
+          - 6. Teclado, foco y componentes: up06/07-teclado-foco-componentes.md
+          - A06.02. Corregir las barreras de una web: up06/a06-02-corregir.md
+      - "Sesión 3 · Verificar y posicionar":
+          - 7. Verificar con herramientas: up06/08-herramientas-de-verificacion.md
+          - 8. Probar con teclado, zoom y lectores de pantalla: up06/09-pruebas-manuales.md
+          - 9. Visibilidad en los buscadores: up06/10-visibilidad-en-buscadores.md
+          - A06.03. Verificar y preparar la web para los buscadores: up06/a06-03-verificar.md
+          - A06.04. FestWeb para todas las personas: up06/a06-04-festweb-para-todos.md

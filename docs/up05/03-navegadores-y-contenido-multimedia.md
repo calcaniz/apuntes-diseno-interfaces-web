@@ -23,6 +23,8 @@ De aquí sale la regla que aplicamos en FestWeb: se puede ofrecer un formato má
 
     Muchos móviles guardan sus vídeos en H.265, porque ocupan menos. Si subes ese archivo sin convertir, se verá en Safari y puede quedarse en negro en otros navegadores. Pásalo antes por HandBrake (UP04, apartado 5.6).
 
+!!! salto-pagina-pdf ""
+
 ### Preguntar al navegador
 
 El método `canPlayType()` indica si el navegador cree que podrá reproducir un formato:
@@ -52,6 +54,8 @@ Los navegadores bloquean los vídeos que empiezan solos **con sonido**. Las regl
 - La persona usuaria puede cambiar estas reglas para cada web, y el modo de ahorro de batería también puede impedir la reproducción.
 
 Nunca des por hecho que un vídeo automático empezará: prepara un `poster` que tenga sentido por sí solo.
+
+!!! salto-pagina-pdf ""
 
 ## 2.3. Configuración y preferencias
 

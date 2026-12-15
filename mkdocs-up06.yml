@@ -1,0 +1,49 @@
+INHERIT: mkdocs.yml
+
+plugins:
+  - search:
+      lang: es
+
+  - print-site:
+      add_to_navigation: true
+      print_page_title: "Versión imprimible de la UP06"
+      print_page_basename: "imprimir-up06"
+
+      add_table_of_contents: true
+      toc_title: "Índice"
+      toc_depth: 2
+
+      enumerate_headings: false
+      enumerate_figures: false
+
+      add_cover_page: true
+      cover_page_template: "docs/assets/templates/portada-pdf.tpl"
+
+      add_print_site_banner: false
+      add_full_urls: false
+      include_css: true
+
+nav:
+  - UP06:
+      - Relación Curricular: up06/01-index.md
+      - "Sesión 1 · Reconocer y analizar":
+          - 1. Por qué diseñar una web accesible: up06/02-por-que-accesible.md
+          - 2. Las pautas WCAG: up06/03-pautas-wcag.md
+          - 3. Errores frecuentes y prioridades: up06/04-errores-y-prioridades.md
+      - "Sesión 2 · Corregir":
+          - 4. Estructura y contenido accesibles: up06/05-estructura-y-contenido.md
+          - 5. Formularios accesibles: up06/06-formularios.md
+          - 6. Teclado, foco y componentes: up06/07-teclado-foco-componentes.md
+      - "Sesión 3 · Verificar y posicionar":
+          - 7. Verificar con herramientas: up06/08-herramientas-de-verificacion.md
+          - 8. Probar con teclado, zoom y lectores de pantalla: up06/09-pruebas-manuales.md
+          - 9. Visibilidad en los buscadores: up06/10-visibilidad-en-buscadores.md
+
+extra:
+  generator: false
+
+  pdf:
+    modulo: "Diseño de Interfaces Web"
+    codigo_up: "UP06"
+    titulo_up: "Accesibilidad web y verificación WCAG"
+    curso: "2026-2027"

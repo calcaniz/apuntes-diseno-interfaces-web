@@ -35,6 +35,8 @@ Sin transición, un cambio de estado es instantáneo. Con `transition`, el naveg
 }
 ```
 
+!!! salto-pagina-pdf ""
+
 | Parte { .table-full-container .table-cl-secundario .table-bg-principal } | En el ejemplo { .table-cl-secundario .table-bg-principal } | Qué indica { .table-cl-secundario .table-bg-principal } |
 |---|---|---|
 | **Propiedad** | `transform` | Qué se anima. Es mejor nombrarla que usar `all`. |
@@ -57,6 +59,8 @@ La transición se escribe en el **estado normal**, no en `:hover`. Así se aplic
 | `rotate(45deg)` | Lo gira 45 grados. |
 
 Se pueden combinar en una misma declaración: `transform: translateY(-4px) scale(1.02)`.
+
+!!! salto-pagina-pdf ""
 
 ## 4.3. Animaciones con `@keyframes`
 
@@ -81,6 +85,8 @@ Los pasos son **fotogramas clave**, como los de la UP04 (apartado 6.1). El naveg
 
 Cuando se marca un evento como favorito, el corazón late una vez y la persona sabe que su acción ha funcionado.
 
+!!! salto-pagina-pdf ""
+
 | Propiedad { .table-full-container .table-cl-secundario .table-bg-principal } | Valores habituales { .table-cl-secundario .table-bg-principal } | Qué controla { .table-cl-secundario .table-bg-principal } |
 |---|---|---|
 | `animation-name` | `latido` | Qué `@keyframes` se usa. |
@@ -92,6 +98,8 @@ Cuando se marca un evento como favorito, el corazón late una vez y la persona s
 | `animation-play-state` | `running`, `paused` | Si está en marcha o en pausa. |
 
 `animation` es la forma abreviada: `animation: latido 0.4s ease-out 0.1s 1 both`. El primer tiempo es la duración y el segundo, el retardo.
+
+!!! salto-pagina-pdf ""
 
 ## 4.4. Cuándo y cuánto
 
@@ -115,6 +123,8 @@ Una animación de interfaz que pasa de medio segundo hace esperar: la primera ve
       --ritmo: ease-out;
     }
     ```
+
+!!! salto-pagina-pdf ""
 
 ## 4.5. Animar sin frenar la página
 

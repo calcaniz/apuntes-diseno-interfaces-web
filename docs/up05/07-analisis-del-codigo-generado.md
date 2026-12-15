@@ -20,6 +20,8 @@ Quien lo publica es responsable de ese código, lo haya escrito o no. Lo mismo o
 | **Peso** | ¿Cuánto descarga para lo que hace? |
 | **Accesibilidad** | ¿Respeta el movimiento reducido, el teclado y los lectores de pantalla? |
 
+!!! salto-pagina-pdf ""
+
 ## 6.2. Ejemplo: una animación de Animista
 
 Un generador puede darnos un CSS como este:
@@ -67,6 +69,8 @@ Lo analizamos:
 - **El nombre describe el efecto**, no el componente.
 - **No respeta** `prefers-reduced-motion`.
 - **La licencia** permite usarlo y pide conservar el aviso.
+
+!!! salto-pagina-pdf ""
 
 Y lo adaptamos:
 
@@ -160,6 +164,8 @@ El banner del apartado 5.5 no se puede resumir en un fragmento: genera una pági
 5. **El texto.** ¿Se puede seleccionar? ¿El título es un encabezado?
 
 Una pieza así tiene sentido como banner aislado, que se incluye con un `<iframe>`. Para una parte de nuestra página, suele compensar usar la herramienta como **boceto** y escribir después nuestro propio HTML y CSS.
+
+!!! salto-pagina-pdf ""
 
 ## 6.5. Decidir qué hacer
 

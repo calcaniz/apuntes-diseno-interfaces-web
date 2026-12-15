@@ -24,6 +24,8 @@ boton.addEventListener("click", () => {              // 2. Escuchar el evento
 });
 ```
 
+!!! salto-pagina-pdf ""
+
 Los eventos que más usaremos:
 
 | Evento { .table-full-container .table-cl-secundario .table-bg-principal } | Cuándo se produce { .table-cl-secundario .table-bg-principal } |
@@ -152,6 +154,8 @@ fondo.addEventListener("pause", () => { botonFondo.textContent = "Reproducir ví
 
 El texto se cambia en los eventos `play` y `pause`, no en el `click`. Así coincide siempre con lo que hace el vídeo, aunque el navegador haya bloqueado el inicio automático. Para que eso se cumpla desde el principio, el botón se escribe en el HTML con el texto «Reproducir vídeo».
 
+!!! salto-pagina-pdf ""
+
 ## 8.5. Filtrar por categoría
 
 ```html
@@ -229,6 +233,8 @@ document.querySelectorAll(".fachada").forEach((fachada) => {
 ```
 
 `preventDefault()` anula lo que haría el enlace: abrir otra página. El foco pasa al reproductor para que quien usa el teclado no lo pierda al desaparecer el enlace.
+
+!!! salto-pagina-pdf ""
 
 ## 8.7. Ampliar una fotografía
 

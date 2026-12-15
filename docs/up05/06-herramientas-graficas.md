@@ -44,6 +44,8 @@ Animista ofrece un catálogo de animaciones. Se elige una, se ajustan su duraci�
     5. Aplica la clase al aviso y comprueba el resultado.
     6. **No cambies nada más.** En el apartado 6 analizaremos lo que has pegado.
 
+!!! salto-pagina-pdf ""
+
 ## 5.4. Inkscape: un dibujo con partes
 
 Un icono se dibuja con figuras sencillas. Si una de sus partes va a moverse, lo importante es **cómo se nombra**, porque ese nombre llega al código:

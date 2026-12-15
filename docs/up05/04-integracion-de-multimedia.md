@@ -46,6 +46,8 @@ El vídeo se adapta igual que una imagen:
 
 Los atributos `width` y `height` del HTML dan la proporción, y el navegador reserva el hueco antes de descargar nada. Así la página no salta.
 
+!!! salto-pagina-pdf ""
+
 ## 3.3. Las pistas de texto
 
 `<track>` no sirve solo para traducir. El atributo `kind` indica qué contiene el archivo `.vtt`:
@@ -104,6 +106,8 @@ Un `<iframe>` muestra una página dentro de otra. Es la forma habitual de inclui
 
 El dominio `youtube-nocookie.com` es el modo de **privacidad mejorada** de YouTube.
 
+!!! salto-pagina-pdf ""
+
 ### Un mapa
 
 En [OpenStreetMap](https://www.openstreetmap.org/), el botón **Compartir** genera el código de un mapa con licencia abierta:
@@ -135,6 +139,8 @@ Un `<iframe>` no conoce la proporción de su contenido, así que se la indicamos
   border-radius: var(--radio-md);
 }
 ```
+
+!!! salto-pagina-pdf ""
 
 ## 3.6. ¿Archivo propio o contenido incrustado?
 

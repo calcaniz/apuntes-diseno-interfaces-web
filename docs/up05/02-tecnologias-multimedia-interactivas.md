@@ -63,6 +63,8 @@ Para cada necesidad suele haber varias soluciones. Empieza por la primera de est
 
 Cada paso hacia abajo añade código que descargar, que mantener y que puede fallar. Una solución de HTML funciona con teclado y con lectores de pantalla sin hacer nada más.
 
+!!! salto-pagina-pdf ""
+
 ## 1.4. Valorar lo que aporta
 
 Antes de añadir un contenido multimedia o interactivo, responde a estas preguntas:
