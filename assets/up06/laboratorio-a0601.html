@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de auditoría de accesibilidad · A06.01</title>
+<style>
+:root{
+  --principal:#ff9944; --secundario:#81501c; --claro:#fdf4e9; --borde:#d9c9b6;
+  --ok:#2e7d32; --okbg:#e8f5e9; --ko:#b3261e; --kobg:#fdecea; --texto:#2b2118; --gris:#6b6258;
+  --azul:#1565c0; --mono:Consolas,"Cascadia Code",Menlo,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:#fff;font-size:15px;line-height:1.45}
+header.lab{background:var(--secundario);color:#fff;padding:8px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header.lab h1{font-size:16px;margin:0;font-weight:600}
+.prog{font-size:14px;display:flex;gap:10px;align-items:center}
+.barra{width:140px;height:8px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--principal);width:0;transition:width .3s}
+.aviso{background:#fff3cd;border-bottom:1px solid #e0b100;color:#5a4300;padding:5px 14px;font-size:13px}
+main.lab{max-width:1100px;margin:0 auto;padding:12px}
+.btn{font:inherit;border:1px solid #b9ad9f;background:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;color:var(--texto)}
+.btn:hover{background:#f8f1e8}
+.btn.pri{background:var(--principal);border-color:var(--secundario);font-weight:700;color:#2b1a05}
+.btn.mini{font-size:12px;padding:2px 8px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.tabs button{font:inherit;font-size:13.5px;border:1px solid var(--borde);background:#f6eee2;color:var(--secundario);padding:6px 10px;border-radius:6px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--secundario);color:#fff;border-color:var(--secundario);font-weight:600}
+.tabs button .c{font-size:12px;opacity:.85}
+.intro{background:var(--claro);border-left:4px solid var(--principal);padding:8px 12px;border-radius:4px;margin:0 0 10px;font-size:14px}
+code{font-family:var(--mono);background:#f1e9dd;padding:0 4px;border-radius:3px}
+.reto{border:1px solid var(--borde);border-radius:8px;padding:10px;margin-bottom:10px}
+.reto.ok{border-color:var(--ok);background:#fafdf9}
+.reto h3{margin:0 0 6px;font-size:14.5px;display:flex;justify-content:space-between;gap:8px}
+.reto h3 small{font-weight:400;color:var(--gris);font-size:12.5px;white-space:nowrap}
+.etq{display:inline-block;font-size:11.5px;font-weight:700;background:#e3f2fd;color:#0d47a1;border-radius:99px;padding:0 8px;margin-left:6px;vertical-align:middle}
+.req{background:#eef6ee;border:1px solid #9ccc9f;border-left:4px solid var(--ok);border-radius:6px;padding:6px 10px;margin:0 0 8px;font-size:13.5px}
+.req ul{margin:4px 0 2px;padding-left:20px}.req li{margin:2px 0}
+.req code{background:#dcebdc}
+.acc{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.fb{margin-top:8px;font-size:13.5px;border-radius:6px;padding:7px 10px}
+.fb.ok{background:var(--okbg);color:#1b5e20;border:1px solid var(--ok)}
+.fb.ko{background:var(--kobg);color:#7a1a14;border:1px solid var(--ko)}
+.fb.neutro{background:#f4f4f4;border:1px solid #ccc}
+table.casos{border-collapse:collapse;width:100%;margin-top:6px;font-size:13px;background:#fff;color:var(--texto)}
+table.casos td{border-top:1px solid #e8e2da;padding:4px 6px;vertical-align:top}
+table.casos td:first-child{width:1.6em;font-weight:700}
+table.casos .bien{color:var(--ok)} table.casos .mal{color:var(--ko)}
+table.casos .obt{display:block;font-family:var(--mono);font-size:12.5px;color:#5c4f43;margin-top:2px}
+.pista{margin-top:8px;font-size:13.5px;background:#fff8e1;border:1px solid #e0b100;border-radius:6px;padding:7px 10px}
+.opc{display:flex;gap:6px;flex-wrap:wrap}
+.opc button{font:inherit;font-size:13.5px;text-align:left;border:1px solid #b9ad9f;background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer}
+.opc button.bien{border-color:var(--ok);background:var(--okbg);font-weight:600}
+.opc button.mal{border-color:var(--ko);background:var(--kobg)}
+.caso{border:1px solid #e8e2da;border-radius:8px;padding:8px 10px;margin:8px 0;display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:start}
+@media (max-width:640px){.caso{grid-template-columns:1fr}}
+.mini-img{width:110px;height:70px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:30px}
+.lic{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:700;border:1px solid #333;border-radius:4px;padding:0 6px;background:#fff}
+.caso p{margin:2px 0;font-size:13.5px}
+.caso .explica{font-size:13px;color:#1b5e20;margin-top:4px}
+.caso .explica.mal{color:#7a1a14}
+.ficha{border:1px dashed #b9ad9f;border-radius:8px;padding:8px 12px;background:#fffdf9;font-size:13.5px;margin:6px 0 8px}
+.ficha dt{font-weight:700;float:left;clear:left;width:150px}
+.ficha dd{margin:0 0 3px 150px}
+textarea.txt{display:block;width:100%;min-height:90px;font-family:var(--mono);font-size:13px;line-height:1.5;border:1px solid #b9ad9f;border-radius:6px;padding:6px 8px;resize:vertical}
+textarea.txt:focus,input:focus,select:focus{outline:2px solid var(--principal)}
+.campos{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0;font-size:13.5px;align-items:center}
+.campos label{font-weight:600}
+.campos select,.campos input{font:inherit;font-size:13.5px;padding:3px 6px;border:1px solid #b9ad9f;border-radius:6px}
+.campos input[type=number]{width:90px}
+.subir{border:2px dashed #c9b9a6;border-radius:8px;padding:10px;background:#fcf9f5;font-size:13.5px}
+.subir input[type=file]{font:inherit;font-size:13px}
+.fichas-arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:8px}
+.arch{border:1px solid #e2d6c8;border-radius:8px;overflow:hidden;background:#fff;font-size:12.5px}
+.arch .vista{height:120px;background:repeating-conic-gradient(#e6e6e6 0 25%,#fff 0 50%) 0 0/16px 16px;display:flex;align-items:center;justify-content:center}
+.arch .vista img{max-width:100%;max-height:120px}
+.arch .datos{padding:6px 8px}
+.arch .datos b{font-family:var(--mono);font-size:12px;word-break:break-all}
+.barras{margin:8px 0}
+.barras .fila{display:grid;grid-template-columns:70px 1fr 90px;gap:8px;align-items:center;font-size:13px;margin:3px 0}
+.barras .fila i{display:block;height:14px;background:var(--principal);border-radius:3px}
+.juego{border:2px solid var(--principal);border-radius:10px;padding:10px 12px;background:#fffaf3}
+.juego .pregunta{font-size:16px;font-weight:600;margin:4px 0 8px}
+.juego .marcador{font-size:22px;font-weight:800;color:var(--secundario)}
+.rondas{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.rondas span{border:1px solid #ccc;border-radius:99px;padding:2px 10px;font-size:13px;background:#fff}
+.rondas span.hecha{border-color:var(--ok);background:var(--okbg)}
+.rondas span.act{border-color:var(--secundario);font-weight:700}
+.exif{background:#fff;border:1px solid #e2d6c8;border-radius:8px;padding:8px 10px;font-size:13.5px;margin:8px 0}
+.exif .alerta{color:var(--ko);font-weight:700}
+.lupa{max-height:340px;overflow:auto;border:1px solid #ccc;border-radius:6px;margin-top:8px;background:#eee}
+.lupa img{display:block;max-width:none}
+.informe label{display:block;font-weight:600;margin:8px 0 4px}
+.informe input[type=text]{font:inherit;padding:6px 8px;border:1px solid #b9ad9f;border-radius:6px;width:100%;max-width:420px}
+table.res{border-collapse:collapse;width:100%;font-size:13.5px;margin:8px 0}
+table.res th,table.res td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+.nombre-pdf{font-family:var(--mono);background:#f4f4f4;border:1px solid #ccc;border-radius:6px;padding:6px 10px;margin:6px 0;font-size:13.5px}
+.nota{font-size:13px;color:#6b6258;margin:0 0 10px}
+</style>
+<style>
+.editor textarea{display:block;width:100%;min-height:420px;font-family:var(--mono);font-size:13px;line-height:1.5;background:#1f1b16;color:#f3eadf;border:0;border-radius:6px;padding:8px 10px;resize:vertical;tab-size:2;white-space:pre}
+.editor textarea:focus{outline:2px solid var(--principal)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+@media (max-width:900px){.dos{grid-template-columns:1fr}}
+.vista-prev{border:1px solid var(--borde);border-radius:8px;overflow:hidden;background:#fff}
+.vista-prev h4{margin:0;padding:5px 10px;font-size:13px;background:var(--claro);color:var(--secundario);border-bottom:1px solid var(--borde)}
+.vista-prev iframe{display:block;width:100%;height:560px;border:0}
+.arbol{font-family:var(--mono);font-size:12.5px;background:#faf7f3;border:1px solid #e2d6c8;border-radius:6px;padding:6px 10px;max-height:260px;overflow:auto;white-space:pre;margin-top:8px}
+.item-guia{border-top:1px solid #eee;padding:8px 0}
+.item-guia b{display:block;margin-bottom:4px;font-size:14px}
+.caso.uno{display:block}
+.opc button.sel{background:var(--secundario);color:#fff;border-color:var(--secundario)}
+.vista-prev h4{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.marco{font-size:13px;color:var(--gris)}
+</style>
+<style>
+.inspector{border:1px solid var(--borde);border-radius:8px;padding:10px;background:var(--claro)}
+.inspector h4{margin:0 0 6px;font-size:14px}
+.codigo{font-family:var(--mono);font-size:12.5px;line-height:1.5;background:#1f1b16;color:#f3eadf;border-radius:6px;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:230px;overflow:auto;margin:6px 0}
+.datos-el{font-size:13px;margin:6px 0;padding-left:18px}
+.vista-prev iframe.alta{height:720px}
+.campos.col{display:grid;grid-template-columns:auto 1fr;gap:6px 10px}
+.campos.col select{width:100%;min-width:0}
+.pri-critico{color:#7a1a14;font-weight:700}.pri-importante{color:#7a4a00;font-weight:700}.pri-menor{color:#3d5a3d;font-weight:700}
+.tabla-ancha{overflow-x:auto}
+.serp{border:1px solid var(--borde);border-radius:8px;padding:12px 14px;max-width:600px;font-family:Arial,sans-serif}
+.serp small{color:#4d5156}.serp b{display:block;color:#1a0dab;font-size:19px;font-weight:400;margin:2px 0}.serp p{margin:0;color:#4d5156;font-size:14px}
+.tarjeta-red{border:1px solid var(--borde);border-radius:8px;max-width:420px;overflow:hidden;font-size:13.5px}
+.tarjeta-red .img{height:120px;background:#c6d8ff;display:flex;align-items:center;justify-content:center;color:#213fc2;padding:8px;text-align:center;font-size:12px;overflow-wrap:anywhere}
+.tarjeta-red div:last-child{padding:8px 12px}
+.dos>*{min-width:0}
+.ficha dd,.ficha code,.serp,.serp b{overflow-wrap:anywhere}
+.campos select,.campos input{max-width:100%}
+.campos.col>*{min-width:0}
+@media (max-width:640px){.ficha dt{float:none;width:auto}.ficha dd{margin-left:0}.campos.col{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="lab">
+  <h1>🧪 Laboratorio de auditoría de accesibilidad · A06.01 · FestWeb</h1>
+  <div class="prog"><span id="progTxt">0 retos</span><div class="barra"><i id="progBar"></i></div></div>
+</header>
+<div class="aviso" id="avisoSto" hidden>El navegador no permite guardar el progreso. No cierres esta página hasta descargar el informe.</div>
+<main class="lab">
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div id="contenido"></div>
+</main>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const num=(x,d)=>Number(x).toLocaleString("es-ES",{maximumFractionDigits:d==null?1:d});
+const KB=b=>num(b/1024,b<10240?1:0)+" KB";
+const TAM=b=>b>=1048576?num(b/1048576)+" MB":KB(b);
+const sinTildes=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+
+const LAB={cod:"A06.01",titulo:"Auditar la accesibilidad de una web",informe:"El informe recoge tus hallazgos, las correcciones que harías primero, el análisis del otro documento y tus respuestas."};
+const ARCHIVOS={"evento.html": "<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"robots\" content=\"noindex\">\n  <title>Documento sin título</title>\n  <link rel=\"stylesheet\" href=\"estilos.css\">\n  <script src=\"menu.js\" defer><\/script>\n</head>\n<body>\n  <div class=\"cabecera\">\n    <a class=\"logo\" href=\"evento.html\"><img src=\"img/logo-festweb.svg\" width=\"150\" height=\"50\"></a>\n    <div class=\"menu\">\n      <div class=\"menu__boton\">☰</div>\n      <ul id=\"menu\" class=\"menu__lista\">\n        <li><a href=\"evento.html\">Noche de Jazz</a></li>\n        <li><a href=\"evento.html#programa\">Programa</a></li>\n        <li><a href=\"reserva.html\">Reservas</a></li>\n      </ul>\n    </div>\n  </div>\n\n  <div class=\"contenedor\">\n    <p class=\"aviso-prueba\">Página de práctica, con errores a propósito. El evento es ficticio.</p>\n\n    <img class=\"banner\" src=\"img/banner.webp\" alt=\"banner.webp\" width=\"1200\" height=\"750\">\n\n    <h1>Noche de Jazz en el Faro</h1>\n    <p class=\"datos\">18 de septiembre · 20:00 · Explanada del faro</p>\n    <p class=\"entradilla\">Tres bandas tocan al aire libre junto al puerto. La entrada es gratuita, pero hay que reservar.</p>\n\n    <a class=\"boton\" href=\"reserva.html\">Reservar plaza</a>\n    <button class=\"boton-icono\" type=\"button\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M10 17 3 10a4 4 0 0 1 7-5 4 4 0 0 1 7 5z\" fill=\"currentColor\"/></svg></button>\n\n    <img class=\"adorno\" src=\"img/onda.svg\" alt=\"\" width=\"320\" height=\"24\">\n\n    <h4 id=\"programa\">Programa</h4>\n    <table>\n      <caption>Horario de las actuaciones</caption>\n      <tr><th scope=\"col\">Hora</th><th scope=\"col\">Banda</th></tr>\n      <tr><td>20:00</td><td>Quinteto Salitre</td></tr>\n      <tr><td>21:30</td><td>Marea Baja</td></tr>\n      <tr><td>23:00</td><td>Lola Faro Trío</td></tr>\n    </table>\n\n    <p class=\"titulo\">Cómo llegar</p>\n    <p class=\"transporte\">Hay un autobús gratuito desde la estación, a las 19:15. Para reservar tu asiento, pulsa <a href=\"reserva.html\">aquí</a>.</p>\n\n    <p class=\"consejo\">Trae una chaqueta: cuando se pone el sol, en el faro refresca y sopla el viento.</p>\n  </div>\n\n  <div class=\"pie\">\n    <p>Proyecto educativo FestWeb · <a href=\"creditos.txt\">Créditos de los recursos</a></p>\n  </div>\n</body>\n</html>\n", "reserva.html": "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"robots\" content=\"noindex\">\n  <title>Reservar plaza · Noche de Jazz · FestWeb</title>\n  <link rel=\"stylesheet\" href=\"estilos.css\">\n  <script src=\"menu.js\" defer><\/script>\n  <script src=\"reserva.js\" defer><\/script>\n</head>\n<body>\n  <div class=\"cabecera\">\n    <a class=\"logo\" href=\"evento.html\"><img src=\"img/logo-festweb.svg\" width=\"150\" height=\"50\"></a>\n    <div class=\"menu\">\n      <div class=\"menu__boton\">☰</div>\n      <ul id=\"menu\" class=\"menu__lista\">\n        <li><a href=\"evento.html\">Noche de Jazz</a></li>\n        <li><a href=\"evento.html#programa\">Programa</a></li>\n        <li><a href=\"reserva.html\">Reservas</a></li>\n      </ul>\n    </div>\n  </div>\n\n  <div class=\"contenedor\">\n    <p class=\"aviso-prueba\">Página de práctica, con errores a propósito. No envía ningún dato.</p>\n\n    <h1>Reserva tu plaza</h1>\n    <p class=\"instrucciones\">Los campos con el borde rojo son obligatorios.</p>\n\n    <form id=\"reserva\" novalidate>\n      <div class=\"campo\">\n        <input id=\"nombre\" class=\"obligatorio\" name=\"nombre\" type=\"text\" placeholder=\"Nombre y apellidos\" required>\n      </div>\n\n      <div class=\"campo\">\n        <label for=\"correo\">Correo electrónico</label>\n        <input id=\"correo\" class=\"obligatorio\" name=\"correo\" type=\"email\" autocomplete=\"email\" required>\n      </div>\n\n      <div class=\"campo\">\n        <label for=\"telefono\">Teléfono (opcional)</label>\n        <input id=\"telefono\" name=\"telefono\" type=\"tel\" autocomplete=\"tel\" aria-describedby=\"ayuda-telefono\">\n        <p id=\"ayuda-telefono\" class=\"campo__ayuda\">Solo lo usaremos si cambia la hora.</p>\n      </div>\n\n      <div class=\"campo zona\">\n        <p>¿Dónde prefieres sentarte?</p>\n        <label><input type=\"radio\" name=\"zona\" value=\"mesa\"> Mesa</label>\n        <label><input type=\"radio\" name=\"zona\" value=\"grada\"> Grada</label>\n      </div>\n\n      <p class=\"entradas\">\n        Entradas:\n        <button class=\"mini\" id=\"menos\" type=\"button\" aria-label=\"Quitar una entrada\">−</button>\n        <output id=\"cantidad\">1</output>\n        <button class=\"mini\" id=\"mas\" type=\"button\" aria-label=\"Añadir una entrada\">+</button>\n      </p>\n\n      <div class=\"boton\" id=\"enviar\">Enviar reserva</div>\n      <p id=\"mensaje\"></p>\n    </form>\n  </div>\n\n  <div class=\"pie\">\n    <p>Proyecto educativo FestWeb · <a href=\"creditos.txt\">Créditos de los recursos</a></p>\n  </div>\n</body>\n</html>\n", "estilos.css": "/* FestWeb · Página de práctica con barreras */\n\n:root {\n  --color-principal: #50c9e9;\n  --color-secundario: #3b82e6;\n  --color-fondo: #c6d8ff;\n  --color-texto: #213fc2;\n  --color-advertencia: #e8b718;\n  --color-superficie: #ffffff;\n}\n\n*, *::before, *::after { box-sizing: border-box; }\n\n* { outline: none; }\n\nbody {\n  margin: 0;\n  color: var(--color-texto);\n  font-family: \"Poppins\", Arial, sans-serif;\n  line-height: 1.5;\n}\n\nimg { display: block; max-width: 100%; height: auto; }\n\na { color: var(--color-texto); }\n\n/* Estructura */\n\n.cabecera {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 1rem;\n  padding: 0.75rem 1rem;\n  border-bottom: 4px solid var(--color-principal);\n}\n\n.contenedor { max-width: 48rem; margin: 0 auto; padding: 1rem; }\n\n.aviso-prueba {\n  margin-top: 0;\n  padding: 0.5rem 1rem;\n  border-left: 4px solid var(--color-advertencia);\n  background-color: #fff6d6;\n}\n\n.pie { padding: 0.5rem 1rem; background-color: var(--color-texto); color: var(--color-superficie); }\n\n.pie a { color: var(--color-superficie); }\n\n/* Menú */\n\n.menu__boton { display: none; padding: 0.25rem 0.75rem; font-size: 1.5rem; cursor: pointer; }\n\n.menu__lista { display: flex; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }\n\n@media (max-width: 47.99em) {\n  .menu__boton { display: block; }\n  .menu__lista { display: none; flex-direction: column; gap: 0.75rem; }\n  .menu--abierto .menu__lista { display: flex; }\n}\n\n/* Contenido */\n\n.datos { color: #8fa3ea; font-size: 1.1rem; }\n\n.titulo { margin-bottom: 0; font-size: 1.5rem; font-weight: 700; }\n\n.adorno { margin: 1.5rem 0; }\n\n.consejo { width: 44rem; padding: 1rem; background-color: var(--color-fondo); }\n\ntable { border-collapse: collapse; }\n\ncaption { padding-bottom: 0.5rem; text-align: left; }\n\nth, td { padding: 0.5rem 1rem; border: 1px solid var(--color-secundario); text-align: left; }\n\n/* Botones */\n\n.boton {\n  display: inline-block;\n  padding: 0.5rem 1rem;\n  border: 2px solid var(--color-texto);\n  border-radius: 0.375rem;\n  background-color: var(--color-texto);\n  color: var(--color-superficie);\n  font: inherit;\n  font-weight: 600;\n  text-decoration: none;\n  cursor: pointer;\n}\n\n.boton-icono {\n  width: 2.75rem;\n  height: 2.75rem;\n  border: 2px solid var(--color-texto);\n  border-radius: 0.375rem;\n  background-color: var(--color-superficie);\n  color: var(--color-texto);\n  vertical-align: middle;\n}\n\n.mini {\n  width: 16px;\n  height: 16px;\n  padding: 0;\n  border: 1px solid var(--color-texto);\n  background-color: var(--color-superficie);\n  color: var(--color-texto);\n  font-size: 12px;\n  line-height: 1;\n}\n\n/* Formulario */\n\n.campo { max-width: 28rem; margin-bottom: 1.25rem; }\n\n.campo > label { display: block; font-weight: 600; }\n\n.campo input:not([type=\"radio\"]) {\n  width: 100%;\n  padding: 0.5rem;\n  border: 2px solid var(--color-secundario);\n  font: inherit;\n}\n\n.campo input.obligatorio { border-color: #c62828; }\n\n.campo__ayuda { margin: 0.25rem 0 0; font-size: 0.9rem; }\n", "menu.js": "// Abre y cierra el menú en pantallas pequeñas\nconst botonMenu = document.querySelector(\".menu__boton\");\n\nbotonMenu.addEventListener(\"click\", () => {\n  document.querySelector(\".menu\").classList.toggle(\"menu--abierto\");\n});\n", "reserva.js": "const correo = document.querySelector(\"#correo\");\nconst mensaje = document.querySelector(\"#mensaje\");\nconst cantidad = document.querySelector(\"#cantidad\");\n\n// Cantidad de entradas: de 1 a 6\nfunction cambiarCantidad(suma) {\n  const nueva = Number(cantidad.textContent) + suma;\n  if (nueva >= 1 && nueva <= 6) cantidad.textContent = nueva;\n}\n\ndocument.querySelector(\"#menos\").addEventListener(\"click\", () => cambiarCantidad(-1));\ndocument.querySelector(\"#mas\").addEventListener(\"click\", () => cambiarCantidad(1));\n\n// Envío de la reserva (no se envía ningún dato)\ndocument.querySelector(\"#enviar\").addEventListener(\"click\", () => {\n  if (correo.validity.valid) {\n    mensaje.textContent = \"Reserva recibida.\";\n  } else {\n    mensaje.textContent = \"Error 422\";\n  }\n});\n"};
+/* ================= Contenido ================= */
+const BLOQUES=[
+  {id:"base",titulo:"1. Personas y pautas",intro:"Antes de buscar errores, repasa a quién afectan y qué piden las normas (apartados 1 y 2)."},
+  {id:"audita",titulo:"2. Audita",intro:"Esta web tiene barreras a propósito. Elige un elemento, mira su código y decide: <b>¿hay una barrera?</b> Cuidado: también hay elementos que están bien (apartados 3.1 y 3.2)."},
+  {id:"decide",titulo:"3. Decide",intro:"Una lista de errores no basta: hay que decir por dónde se empieza (apartado 3.3). Después, aplica el mismo método a una web real."}
+];
+const RETOS=[
+  {id:"personas",b:"base",t:"1.1. ¿A quién afecta?",tipo:"quiz",req:["La respuesta adecuada en los cinco casos."]},
+  {id:"pautas",b:"base",t:"1.2. Principios y niveles",tipo:"quiz",req:["La respuesta adecuada en los seis casos."]},
+  {id:"evento",b:"audita",t:"2.1. Audita la página del evento",tipo:"audita",
+   req:["Al menos <b>8</b> barreras registradas en <code>evento.html</code>, con su criterio, a quién afectan y su prioridad.","Al menos <b>2</b> elementos reconocidos como correctos."],
+   pista:"Sigue los ocho pasos del apartado 3.2. Empieza por la lista de elementos: el idioma y el título no se ven en la página, pero están en el código."},
+  {id:"reserva",b:"audita",t:"2.2. Audita el formulario",tipo:"audita",
+   req:["Al menos <b>5</b> barreras registradas en <code>reserva.html</code>.","Al menos <b>1</b> elemento reconocido como correcto."],
+   pista:"Pulsa «Usar la página» y rellena el formulario solo con el teclado. ¿Llegas a todo? ¿Ves dónde estás? Envíalo con el correo mal escrito."},
+  {id:"primero",b:"decide",t:"3.1. ¿Qué corriges primero?",tipo:"primero",
+   req:["Dos barreras <b>críticas</b> de las que has registrado.","Una justificación de al menos 120 caracteres que diga <b>qué tarea</b> impiden y <b>a quién</b>."],
+   pista:"Crítico es lo que impide terminar la tarea. ¿Qué le ocurre a quien no usa ratón cuando quiere moverse por la web o enviar la reserva?"},
+  {id:"casos",b:"decide",t:"3.2. Ordena por prioridad",tipo:"quiz",req:["La respuesta adecuada en los cuatro casos."]},
+  {id:"real",b:"decide",t:"3.3. Otro documento, otros problemas",tipo:"real",
+   req:["Una página real de un tipo <b>distinto</b> de los dos anteriores, con su dirección.","Tres observaciones: qué ocurre, criterio y a quién afecta. Una puede ser algo que está <b>bien resuelto</b>.","Una frase que compare sus problemas con los de la página del evento."],
+   pista:"Haz solo los pasos 1, 2, 4 y 6 del apartado 3.2: título, encabezados, teclado y zoom. Son los más rápidos y no necesitas mirar el código."}
+];
+const porId={}; RETOS.forEach(r=>porId[r.id]=r);
+const QUIZ={
+ personas:{nota:"Elige la mejor respuesta en cada caso.",casos:[
+  {t:"Ves el tráiler en el autobús, sin auriculares, y lees los subtítulos. ¿Qué tipo de limitación es?",o:["Permanente","Temporal","Situacional"],ok:2,e:"Depende del momento. La misma solución sirve a una persona sorda.",a:"1.2"},
+  {t:"Un botón muestra «Comprar», pero en el código se llama «Adquirir entrada». ¿Quién tendrá problemas?",o:["Quien usa control por voz","Quien ve poco","Quien no oye"],ok:0,e:"Dirá «clic en Comprar», y ese nombre no existe para el programa.",a:"1.3"},
+  {t:"Alguien navega con un pulsador, que imita el tabulador. ¿Qué necesita de la página?",o:["Subtítulos","Un orden lógico y un foco visible","Una letra mayor"],ok:1,e:"Recorre los elementos uno a uno: tiene que saber en cuál está.",a:"1.3"},
+  {t:"¿Qué norma obliga a la web de un ayuntamiento?",o:["El Real Decreto 1112/2018","La Ley 11/2023","Ninguna: es una recomendación"],ok:0,e:"Es la norma del sector público. Exige además una declaración de accesibilidad.",a:"1.4"},
+  {t:"Una empresa de 60 trabajadores vende entradas por Internet a cualquier persona. ¿Le afecta alguna norma?",o:["No, porque es privada","Sí, la Ley 11/2023","Solo si recibe dinero público"],ok:1,e:"Es comercio electrónico dirigido a consumidores, y no es una microempresa.",a:"1.4"}]},
+ pautas:{nota:"Elige la mejor respuesta en cada caso.",casos:[
+  {t:"¿A qué principio pertenece el criterio 2.4.7 Foco visible?",o:["Perceptible","Operable","Comprensible"],ok:1,e:"La primera cifra indica el principio: 2, operable.",a:"2.1"},
+  {t:"Un mensaje de error dice «Error 422». ¿Qué principio falla?",o:["Comprensible","Robusto","Operable"],ok:0,e:"Se percibe, pero no se entiende qué ha pasado ni cómo arreglarlo.",a:"2.2"},
+  {t:"Una página cumple 54 de los 55 criterios A y AA. Falla uno de nivel A. ¿Qué nivel puede declarar?",o:["AA, con una excepción","A","Ninguno"],ok:2,e:"Los niveles se suman: sin todos los A no se alcanza ninguno.",a:"2.3"},
+  {t:"Un informe antiguo pide cumplir las prioridades 1 y 2 de las WCAG 1.0. ¿A qué nivel equivale hoy?",o:["A","AA","AAA"],ok:1,e:"La prioridad 1 daba el nivel A; la 1 y la 2, el AA; las tres, el AAA.",a:"2.3"},
+  {t:"La ficha del evento cumple el nivel AA, pero el pago no. ¿El proceso de compra es conforme?",o:["No","Sí, la ficha sí lo es","Solo en el móvil"],ok:0,e:"Para declarar conforme una página de un proceso, deben serlo todas.",a:"2.4"},
+  {t:"¿Cuál de estos criterios es nuevo en la versión 2.2?",o:["1.4.3 Contraste","2.1.1 Teclado","2.5.8 Tamaño del objetivo"],ok:2,e:"Pide al menos 24 × 24 px, o espacio alrededor.",a:"2.5"}]},
+ casos:{nota:"¿Qué prioridad o qué decisión corresponde?",casos:[
+  {t:"La fotografía de un patrocinador repite en su alt el texto de al lado.",o:["Crítico","Importante","Menor"],ok:2,e:"El lector de pantalla lo dice dos veces: molesta, pero no impide nada.",a:"3.3"},
+  {t:"El botón «Pagar» solo responde al ratón.",o:["Crítico","Importante","Menor"],ok:0,e:"Impide terminar la compra a quien usa el teclado o un lector de pantalla.",a:"3.3"},
+  {t:"Cuarenta tarjetas tienen la fecha en un gris poco legible. ¿Cuántas correcciones hacen falta?",o:["Cuarenta","Una, en el CSS de la tarjeta","Una por cada página"],ok:1,e:"Se corrige en el origen: es el mismo error, repetido.",a:"3.3"},
+  {t:"Solo hay tiempo para uno antes de publicar. Los dos son de nivel A. ¿Cuál?",o:["El menú, que no funciona con teclado","El alt que falta en la foto de una noticia","Da igual: tienen el mismo nivel"],ok:0,e:"Impide navegar y está en todas las páginas. El nivel orienta, pero decide la consecuencia.",a:"3.3"}]}
+};
+const CRIT={"1.1.1":"Contenido no textual (A)","1.3.1":"Información y relaciones (A)","1.4.1":"Uso del color (A)","1.4.3":"Contraste (AA)","1.4.10":"Reajuste (AA)","2.1.1":"Teclado (A)","2.4.1":"Evitar bloques (A)","2.4.2":"Título de la página (A)","2.4.4":"Propósito de los enlaces (A)","2.4.7":"Foco visible (AA)","2.5.8":"Tamaño del objetivo (AA)","3.1.1":"Idioma de la página (A)","3.3.1":"Identificación de errores (A)","3.3.2":"Etiquetas o instrucciones (A)","4.1.2":"Nombre, función, valor (A)"};
+const AFECTA={L:"Quien usa lector de pantalla",T:"Quien usa teclado o control por voz",V:"Quien ve poco o no distingue los colores",P:"Quien tiene poca precisión al pulsar",C:"Quien tiene dificultades para entender o concentrarse"};
+const PRI={critico:"Crítico",importante:"Importante",menor:"Menor"};
+/* cr, af y pr: respuestas que se aceptan. Sin cr, el elemento está bien. */
+const EL=[
+ {id:"idioma",p:"evento",s:"html",n:"Idioma de la página",cr:["3.1.1"],af:["L"],pr:["importante","critico"],e:"La voz puede leer el castellano con pronunciación de otro idioma."},
+ {id:"titulo",p:"evento",s:"title",n:"Título de la pestaña",cr:["2.4.2"],af:["L","C"],pr:["importante","menor"],e:"Es lo primero que se anuncia al entrar, y no dice dónde estamos."},
+ {id:"zonas",p:"evento",s:".cabecera",n:"Cabecera, menú y contenido",cr:["2.4.1","1.3.1"],af:["L","T"],pr:["importante","critico"],e:"Todo son <div>: no hay regiones ni enlace para saltar el menú."},
+ {id:"logo",p:"evento",s:".logo",n:"Logotipo con enlace",cr:["1.1.1","2.4.4","4.1.2"],af:["L","T"],pr:["importante","critico"],e:"El enlace no tiene nombre: el lector lee el nombre del archivo. Está en todas las páginas."},
+ {id:"menu",p:"evento",s:".menu__boton",n:"Botón del menú",cr:["2.1.1","4.1.2"],af:["T","L"],pr:["critico"],e:"Un <div> no recibe el foco ni se anuncia como botón: con teclado no se llega a los enlaces."},
+ {id:"banner",p:"evento",s:".banner",n:"Fotografía principal",cr:["1.1.1"],af:["L"],pr:["importante","menor"],e:"El nombre del archivo no describe la imagen."},
+ {id:"h1",p:"evento",s:"h1",n:"Encabezado «Noche de Jazz en el Faro»",e:"Es el único h1 y dice de qué trata la página."},
+ {id:"fecha",p:"evento",s:".datos",n:"Fecha y lugar",cr:["1.4.3"],af:["V"],pr:["importante","critico"],e:"El contraste es de 2,4:1 y necesita 4,5:1. Además, es el dato que más se busca."},
+ {id:"reservar",p:"evento",s:"a.boton",n:"Enlace «Reservar plaza»",e:"Es un enlace real, con buen contraste y un texto que dice adónde lleva."},
+ {id:"favorito",p:"evento",s:".boton-icono",n:"Botón con un corazón",cr:["4.1.2","1.1.1"],af:["L","T"],pr:["importante","menor"],e:"Solo se oye «botón»: falta el nombre."},
+ {id:"adorno",p:"evento",s:".adorno",n:"Línea ondulada",e:"Es un adorno, y el alt vacío hace que el lector la ignore."},
+ {id:"programa",p:"evento",s:"h4",n:"Encabezado «Programa»",cr:["1.3.1"],af:["L"],pr:["importante","menor"],e:"Salta de h1 a h4: el índice parece incompleto."},
+ {id:"tabla",p:"evento",s:"table",n:"Tabla de horarios",e:"Tiene título y celdas de encabezado con scope."},
+ {id:"llegar",p:"evento",s:".titulo",n:"«Cómo llegar»",cr:["1.3.1"],af:["L"],pr:["importante","menor"],e:"Parece un título, pero es un párrafo: no sale en la lista de encabezados."},
+ {id:"aqui",p:"evento",s:".transporte a",n:"Enlace «aquí»",cr:["2.4.4"],af:["L","C"],pr:["importante","menor"],e:"Fuera de su frase no dice adónde lleva."},
+ {id:"consejo",p:"evento",s:".consejo",n:"Recuadro «Trae una chaqueta»",cr:["1.4.10"],af:["V"],pr:["importante","menor"],e:"Mide siempre 704 px: en el móvil, o con mucho zoom, obliga a desplazarse en horizontal."},
+ {id:"titulo2",p:"reserva",s:"title",n:"Título de la pestaña",e:"Empieza por lo propio de la página y termina con el nombre del sitio."},
+ {id:"instr",p:"reserva",s:".instrucciones",n:"Instrucciones del formulario",cr:["1.4.1","3.3.2"],af:["V","L"],pr:["importante","critico"],e:"Los obligatorios se indican solo con el color."},
+ {id:"nombre",p:"reserva",s:"#nombre",n:"Campo del nombre",cr:["1.3.1","3.3.2","4.1.2"],af:["L","C","T"],pr:["importante","critico"],e:"El placeholder no es una etiqueta: desaparece al escribir."},
+ {id:"telefono",p:"reserva",s:"#telefono",n:"Campo del teléfono",e:"Tiene etiqueta, dice que es opcional y explica para qué se usa."},
+ {id:"zona",p:"reserva",s:".zona",n:"Pregunta «¿Dónde prefieres sentarte?»",cr:["1.3.1","3.3.2"],af:["L"],pr:["importante","menor"],e:"La pregunta no está unida a las opciones: faltan fieldset y legend."},
+ {id:"mini",p:"reserva",s:".entradas",n:"Botones − y +",cr:["2.5.8"],af:["P"],pr:["importante","menor"],e:"Miden 16 × 16 px y están muy juntos. Necesitan 24 × 24 px."},
+ {id:"enviar",p:"reserva",s:"#enviar",n:"Botón «Enviar reserva»",cr:["2.1.1","4.1.2"],af:["T","L"],pr:["critico"],e:"Es un <div>: sin ratón no se puede terminar la reserva."},
+ {id:"error",p:"reserva",s:"#mensaje",n:"Mensaje al enviar con el correo mal escrito",cr:["3.3.1"],af:["C","L"],pr:["importante","critico"],e:"«Error 422» no dice qué campo falla ni cómo arreglarlo, y tampoco se anuncia."},
+ {id:"foco",p:"reserva",s:"#correo",n:"Aspecto de los campos al recibir el foco",cr:["2.4.7"],af:["T","V"],pr:["critico","importante"],e:"El CSS quita el contorno con outline: none. Con teclado no se sabe dónde se está."}
+];
+const elem={}; EL.forEach(x=>elem[x.id]=x);
+const MIN={evento:[8,2],reserva:[5,1]};
+function vacioPropio(){return {hall:{},bien:{},falsas:0,elegido:{evento:"",reserva:""},pag:"evento"};}
+
+/* ================= Estado ================= */
+const KEY="diw-"+LAB.cod.toLowerCase().replace(".","")+"-lab";
+let stoOk=true, mem=null;
+function vacio(){const q={}; Object.keys(QUIZ).forEach(k=>q[k]={}); return Object.assign({alumno:"",retos:{},quiz:q,quizFallos:{},campos:{}},vacioPropio());}
+function cargar(){
+  let o=null; try{const s=localStorage.getItem(KEY); if(s)o=JSON.parse(s);}catch(e){stoOk=false;}
+  if(!o)o=mem||vacio(); const v=vacio(); for(const k in v)if(o[k]===undefined)o[k]=v[k]; return o;
+}
+function guardar(o){mem=o; try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){stoOk=false; $("avisoSto").hidden=false;}}
+function upd(fn){const o=cargar(); fn(o); guardar(o); return o;}
+function estado(o,id){return o.retos[id]||{n:0,ok:false,pista:false};}
+function tocar(id,fn){return upd(o=>{const e=o.retos[id]||(o.retos[id]={n:0,ok:false,pista:false}); fn(e);});}
+function ahora(){const d=new Date(),z=n=>(n<10?"0":"")+n; return z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+" "+z(d.getHours())+":"+z(d.getMinutes());}
+function parsear(html){return new DOMParser().parseFromString(html,"text/html");}
+function lista(){const L=[]; return {L,add:(ok,desc,obt)=>L.push({ok:!!ok,desc,obt:obt||""})};}
+const texto=e=>(e.textContent||"").replace(/\s+/g," ").trim();
+const largo=(o,k)=>(o.campos[k]||"").trim().length;
+const espera=t=>new Promise(r=>setTimeout(r,t));
+
+/* ================= Color ================= */
+function rgba(s){const m=String(s).match(/[\d.]+/g); return m?[+m[0],+m[1],+m[2],m[3]==null?1:+m[3]]:[0,0,0,0];}
+function luz(c){const f=x=>{x/=255; return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4);}; return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2]);}
+function razon(a,b){const x=luz(a),y=luz(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
+function fondo(w,e){for(let n=e;n&&n.nodeType===1;n=n.parentElement){const c=rgba(w.getComputedStyle(n).backgroundColor); if(c[3]>.99)return c;} return [255,255,255,1];}
+
+/* ================= Páginas ================= */
+const RUTA_IMG="festweb-barreras/";
+/* Une los archivos de una página en un solo documento. Las imágenes se toman de la carpeta publicada junto al laboratorio. */
+function montar(F,pag,modo){
+  const d=parsear(F[pag]);
+  d.querySelectorAll("link[rel~=stylesheet]").forEach(l=>{const t=F[(l.getAttribute("href")||"").replace(/^\.\//,"")]; if(t!=null){const s=d.createElement("style"); s.textContent=modo==="foco"?t.replace(/:focus(-visible)?(?![\w-])/g,".lab-foco"):t; l.replaceWith(s);} else l.remove();});
+  const fin=[]; d.querySelectorAll("script").forEach(s=>{const h=s.getAttribute("src"); if(!h)return; const t=F[h.replace(/^\.\//,"")]; if(t==null){s.remove(); return;} const n=d.createElement("script"); n.textContent=t.replace(/<\/script/gi,"<\\/script"); if(s.defer||s.type==="module"){s.remove(); fin.push(n);} else s.replaceWith(n);});
+  fin.forEach(n=>d.body.appendChild(n));
+  d.querySelectorAll("img[src]").forEach(i=>{const r=i.getAttribute("src"); if(!/^(https?:|data:|\/)/.test(r)){i.setAttribute("data-src",r); i.setAttribute("src",RUTA_IMG+r);}});
+  const s=d.createElement("script");
+  s.textContent='window.__err=[];addEventListener("error",e=>{if(e.message)__err.push(e.message)});'+(modo==="inspeccion"?"":'addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a)return;const h=a.getAttribute("href");e.preventDefault();const p=h.split("#");if((p[0]===""||p[0]==='+JSON.stringify(pag)+')&&p[1]){const x=document.getElementById(p[1]);if(x){x.scrollIntoView();x.focus({preventScroll:true});}}else if(/^[\\w-]+\\.html$/.test(p[0]))parent.postMessage({pagina:p[0]},"*");});');
+  d.head.prepend(s); return "<!DOCTYPE html>"+d.documentElement.outerHTML;
+}
+function abrir(html,ancho){return new Promise(res=>{const f=document.createElement("iframe"); f.style.cssText="position:fixed;left:-3000px;top:0;border:0;width:"+(ancho||1000)+"px;height:800px"; f.tabIndex=-1; f.title="Comprobación"; let h=false; const fin=()=>{if(h)return; h=true; setTimeout(()=>res(f),150);}; f.addEventListener("load",fin); setTimeout(fin,5000); f.srcdoc=html; document.body.appendChild(f);});}
+async function enPagina(F,pag,ancho,fn,modo){const f=await abrir(montar(F,pag,modo),ancho); try{return await fn(f.contentDocument,f.contentWindow);} finally{f.remove();}}
+const seVe=(w,e)=>{const r=e.getBoundingClientRect(); return e.getClientRects().length>0&&w.getComputedStyle(e).visibility!=="hidden"&&r.width>0;};
+/* Nombre accesible, en los casos que usamos en la unidad */
+function nombre(e){
+  const d=e.ownerDocument, dentro=n=>[...n.childNodes].map(c=>c.nodeType===3?c.data:c.nodeType!==1||c.getAttribute("aria-hidden")==="true"||c.hidden?"":c.tagName==="IMG"?c.alt:c.getAttribute("aria-label")||(c.tagName.toLowerCase()==="svg"?(c.querySelector("title")||{textContent:""}).textContent:dentro(c))).join(" ");
+  const l=e.getAttribute("aria-labelledby"); let t=l?l.split(/\s+/).map(i=>d.getElementById(i)).filter(Boolean).map(texto).join(" "):"";
+  t=t||e.getAttribute("aria-label")||(e.labels&&e.labels.length?[...e.labels].map(dentro).join(" "):"")||(/^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName)?"":dentro(e))||e.getAttribute("title")||""; return t.replace(/\s+/g," ").trim();
+}
+const focos=E=>[...E.querySelectorAll('a[href],button,input,select,textarea,summary,[tabindex]')].filter(e=>!e.disabled&&e.tabIndex>=0);
+
+/* ================= Interfaz ================= */
+let pestana=BLOQUES[0].id;
+function progreso(){
+  const o=cargar(), B=RETOS.filter(r=>!r.ampliacion), hechos=B.filter(r=>estado(o,r.id).ok).length;
+  $("progTxt").textContent=hechos+" de "+B.length+" retos"; $("progBar").style.width=(hechos/B.length*100)+"%"; return o;
+}
+function pintarTabs(o){
+  $("tabs").innerHTML=BLOQUES.map(b=>{const rs=RETOS.filter(r=>r.b===b.id&&!r.ampliacion), ok=rs.filter(r=>estado(o,r.id).ok).length;
+    return '<button role="tab" data-tab="'+b.id+'" aria-selected="'+(pestana===b.id)+'">'+b.titulo+' <span class="c">'+ok+'/'+rs.length+'</span></button>';}).join("")+
+    '<button role="tab" data-tab="informe" aria-selected="'+(pestana==="informe")+'">Informe</button>';
+}
+function cajaReq(r){return '<div class="req"><b>✅ Para superar este reto</b><ul>'+r.req.map(x=>'<li>'+x+'</li>').join("")+'</ul></div>';}
+function cabeza(r,e){return '<h3><span>'+(e.ok?"✔ ":"")+esc(r.t)+(r.ampliacion?'<span class="etq">Ampliación</span>':'')+'</span><small>'+(e.n?e.n+(r.tipo==="quiz"?" respuesta":" intento")+(e.n===1?"":"s"):"sin intentar")+'</small></h3>';}
+function botones(r,e){
+  let h='<div class="acc"><button class="btn pri" data-probar="'+r.id+'">Comprobar</button>';
+  if(!e.ok&&e.n>=2&&!e.pista&&r.pista)h+='<button class="btn" data-pista="'+r.id+'">Ver una pista</button>';
+  h+='</div><div id="fb-'+r.id+'" role="status"></div>'; if(e.pista&&!e.ok)h+='<div class="pista">💡 '+r.pista+'</div>'; return h;
+}
+function tablaCasos(L){return '<table class="casos">'+L.map(x=>'<tr><td class="'+(x.ok?"bien":"mal")+'">'+(x.ok?"✔":"✖")+'</td><td>'+esc(x.desc)+(x.ok||!x.obt?"":'<span class="obt">'+esc(x.obt)+'</span>')+'</td></tr>').join("")+'</table>';}
+function htmlQuiz(id,o){const Q=QUIZ[id], R=o.quiz[id];
+  return '<p class="nota">'+esc(Q.nota)+' Correctas: <b>'+Q.casos.filter((c,i)=>R[i]===c.ok).length+' de '+Q.casos.length+'</b>.</p>'+Q.casos.map((c,i)=>{const v=R[i], bien=v===c.ok;
+    return '<div class="caso uno" id="q-'+id+'-'+i+'"><div><p><b>'+(i+1)+'.</b> '+esc(c.t)+'</p><div class="opc" role="group" aria-label="Caso '+(i+1)+'">'+c.o.map((t,k)=>'<button data-quiz="'+id+'" data-i="'+i+'" data-v="'+k+'" aria-pressed="'+(v===k)+'" class="'+(v===k?(bien?"bien":"mal"):"")+'">'+(v===k?(bien?"✔ ":"✖ "):"")+esc(t)+'</button>').join("")+'</div>'+
+      (v==null?"":bien?'<p class="explica">'+esc(c.e)+'</p>':'<p class="explica mal">No es la mejor opción. Repasa el apartado '+c.a+' y prueba otra vez.</p>')+'</div></div>';}).join("");}
+const selO=(o,k,et,O)=>'<select data-campo="'+k+'" aria-label="'+esc(et)+'"><option value="">—</option>'+O.map(q=>'<option'+(o.campos[k]===q?" selected":"")+'>'+esc(q)+'</option>').join("")+'</select>';
+const area=(o,k,et,alto)=>'<textarea class="txt" style="min-height:'+(alto||52)+'px;font-family:inherit" data-campo="'+k+'" aria-label="'+esc(et)+'">'+esc(o.campos[k]||"")+'</textarea>';
+const entrada=(o,k,et,n)=>'<input data-campo="'+k+'" aria-label="'+esc(et)+'" size="'+(n||20)+'" value="'+esc(o.campos[k]||"")+'">';
+function htmlReto(r,o){
+  const e=estado(o,r.id); return '<div class="reto'+(e.ok?" ok":"")+'" id="reto-'+r.id+'">'+cabeza(r,e)+cajaReq(r)+(r.tipo==="quiz"?htmlQuiz(r.id,o):(htmlPropio(r,o)||"")+botones(r,e))+'</div>';
+}
+function pintar(){
+  const o=progreso(); pintarTabs(o);
+  if(pestana==="informe"){pintarInforme(); return;}
+  const b=BLOQUES.find(x=>x.id===pestana);
+  $("contenido").innerHTML='<p class="intro">'+b.intro+'</p>'+(htmlBloque(b,o)||"")+RETOS.filter(r=>r.b===b.id).map(r=>htmlReto(r,o)).join(""); trasPintar(b);
+}
+
+/* ================= Acciones ================= */
+function repintar(id){const o=progreso(); pintarTabs(o); const y=$("reto-"+id); if(y)y.outerHTML=htmlReto(porId[id],o); return !!y;}
+async function probar(id){
+  let L; try{L=await COMP[id](cargar());}catch(x){L=[{ok:false,desc:"Probar la página",obt:"no se ha podido: "+x.message}];}
+  const n=L.filter(x=>x.ok).length, ok=L.length>0&&n===L.length;
+  tocar(id,e=>{e.n++; e.res={ok:n,total:L.length}; e.ok=ok; if(ok)e.t=ahora(); e.ultimo=L.filter(x=>!x.ok).map(x=>x.desc).join("; ");});
+  if(!repintar(id))return L;
+  $("fb-"+id).innerHTML='<div class="fb '+(ok?"ok":"ko")+'">'+(ok?"✔ ¡Reto superado!":"✖ "+n+" de "+L.length+" comprobaciones superadas. Revisa lo marcado en rojo.")+tablaCasos(L)+'</div>';
+  const bt=document.querySelector('[data-probar="'+id+'"]'); if(bt)bt.focus({preventScroll:true}); return L;
+}
+
+/* ================= Informe ================= */
+function norm(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]/g,"");}
+function nombrePDF(a){const p=String(a||"").trim().split(/\s+/).filter(Boolean); return p.length<2?null:LAB.cod+"_Laboratorio_"+norm(p[0])+"_"+norm(p.slice(1).join(""))+".pdf";}
+function pintarInforme(){
+  const o=cargar(), f=nombrePDF(o.alumno);
+  $("contenido").innerHTML='<div class="informe"><p class="intro">'+LAB.informe+'</p>'+
+    '<table class="res"><tr><th>Reto</th><th>Estado</th></tr>'+RETOS.map(r=>{const e=estado(o,r.id); return '<tr><td>'+esc(r.t)+(r.ampliacion?" (ampliación)":"")+'</td><td>'+(e.ok?"✔ Superado":e.n?"En curso":"Sin intentar")+'</td></tr>';}).join("")+'</table>'+
+    '<label for="inAlumno">Nombre y apellidos</label><input type="text" id="inAlumno" value="'+esc(o.alumno)+'" placeholder="Nombre Apellido1 Apellido2">'+
+    '<div class="nombre-pdf" id="nomPdf">'+esc(f||LAB.cod+"_Laboratorio_Nombre_Apellido.pdf")+'</div><div class="acc"><button class="btn pri" id="btnPdf"'+(f?"":" disabled")+'>Descargar informe (PDF)</button> <button class="btn" id="btnBorrar">Borrar mi progreso</button></div><div id="fbInf" role="status"></div></div>';
+}
+function cp1252(s){const map={"—":"\x97","–":"\x96","“":"\x93","”":"\x94","‘":"\x91","’":"\x92","•":"\x95","…":"\x85","€":"\x80","→":"->","✔":"[x]","✖":"[ ]","«":"\xab","»":"\xbb","×":"\xd7","−":"-","🎯":""};
+  s=String(s).normalize("NFC"); let out=""; for(const ch of s){const c=ch.codePointAt(0); if(Object.prototype.hasOwnProperty.call(map,ch))out+=map[ch]; else if(c<32)out+=" "; else if(c<127||(c>=160&&c<256))out+=ch; else out+="?";} return out;}
+function pdfEsc(s){return s.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");}
+function envolver(texto,size,sangria,mono){const max=Math.floor(495/((mono?0.6:0.53)*size))-(sangria||0);
+  if(mono){const t=cp1252(texto),l=[];for(let i=0;i<Math.max(1,t.length);i+=max)l.push(t.slice(i,i+max));return l;}
+  const pal=cp1252(texto).split(" "),l=[];let act="";pal.forEach(w=>{while(w.length>max){if(act){l.push(act);act="";}l.push(w.slice(0,max));w=w.slice(max);}if((act+" "+w).trim().length>max){l.push(act);act=w;}else act=(act?act+" ":"")+w;});l.push(act);return l;}
+function construyePDF(lineas){
+  const pags=[[]];let y=792;const M=50;
+  lineas.forEach(L=>{const size=L.s||10,lh=size*1.45,sang=L.i||0,fuente=L.m?"F3":(L.b?"F2":"F1");const partes=L.t===""?[""]:envolver(L.t,size,sang,L.m);
+    partes.forEach(txt=>{if(y-lh<M){pags.push([]);y=792;}y-=lh;pags[pags.length-1].push("BT /"+fuente+" "+size+" Tf "+(M+sang*size*0.53).toFixed(1)+" "+y.toFixed(1)+" Td ("+pdfEsc(txt)+") Tj ET");});});
+  const n=pags.length,total=5+n*2;
+  const lista=[null,"<< /Type /Catalog /Pages 2 0 R >>",null,"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>","<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>"];
+  const kids=[];pags.forEach((p,i)=>{const idc=6+i*2,idp=7+i*2,cont=p.join("\n");lista[idc]="<< /Length "+cont.length+" >>\nstream\n"+cont+"\nendstream";lista[idp]="<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents "+idc+" 0 R >>";kids.push(idp+" 0 R");});
+  lista[2]="<< /Type /Pages /Kids ["+kids.join(" ")+"] /Count "+n+" >>";
+  let pdf="%PDF-1.4\n";const offs=[];for(let k=1;k<=total;k++){offs[k]=pdf.length;pdf+=k+" 0 obj\n"+lista[k]+"\nendobj\n";}
+  const xref=pdf.length;pdf+="xref\n0 "+(total+1)+"\n0000000000 65535 f \n";for(let k=1;k<=total;k++)pdf+=("0000000000"+offs[k]).slice(-10)+" 00000 n \n";
+  pdf+="trailer\n<< /Size "+(total+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+  const bytes=new Uint8Array(pdf.length);for(let b=0;b<pdf.length;b++)bytes[b]=pdf.charCodeAt(b)&255;return bytes;
+}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return ("00000000"+(h>>>0).toString(16)).slice(-8).toUpperCase();}
+function informe(o){
+  const L=[],canon=[];const t=(x,s,b,i,m)=>{L.push({t:x,s,b,i,m});canon.push(x);};
+  t(LAB.cod+" · "+LAB.titulo,14,true);t("Diseño de Interfaces Web · UP06",10);t("");
+  t("Alumno/a: "+o.alumno.trim(),11,true);t("Fecha del informe: "+ahora(),10);t("");t("Resumen",11,true);
+  RETOS.forEach(r=>{const e=estado(o,r.id); t(r.t+(r.ampliacion?" (ampliación)":"")+" — "+(e.ok?"superado":e.n?"en curso":"sin intentar")+(r.tipo!=="quiz"&&e.res?" · "+e.res.ok+" de "+e.res.total+" · "+e.n+" intento"+(e.n===1?"":"s"):"")+(e.pista?" · con pista":""),10,false,1);}); t("");
+  RETOS.forEach(r=>{const e=estado(o,r.id); if(r.tipo!=="quiz"&&!e.ok&&e.ultimo)t(r.t+" · pendiente: "+e.ultimo,9);}); t("");
+  informePropio(t,o);
+  Object.keys(QUIZ).forEach(id=>{const Q=QUIZ[id]; t(porId[id].t,11,true); t("Correctas: "+Q.casos.filter((c,i)=>o.quiz[id][i]===c.ok).length+" de "+Q.casos.length+" · respuestas incorrectas: "+(o.quizFallos[id]||0),9,false,1); Q.casos.forEach((c,i)=>{const v=o.quiz[id][i]; t((i+1)+". "+c.t+" -> "+(v==null?"sin responder":c.o[v]+(v===c.ok?"":" (incorrecta)")),9,false,2);}); t("");});
+  informeCodigo(t,o);
+  t("Código de comprobación: "+hash(canon.join("|")),9,true);return L;
+}
+function bajar(blob,nombre){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=nombre;document.body.appendChild(a);a.click();setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url);},500);}
+function descargar(){const o=cargar(),f=nombrePDF(o.alumno);if(!f)return; bajar(new Blob([construyePDF(informe(o))],{type:"application/pdf"}),f); $("fbInf").innerHTML='<div class="fb ok">Informe descargado como <code>'+esc(f)+'</code>. Súbelo a la tarea de Aules.</div>';}
+
+/* ================= Eventos ================= */
+document.addEventListener("click",async ev=>{
+  const b=ev.target.closest("button"); if(!b)return;
+  if(b.dataset.tab){pestana=b.dataset.tab; pintar(); return;}
+  if(b.dataset.probar){b.disabled=true; await probar(b.dataset.probar); return;}
+  if(b.dataset.pista){const id=b.dataset.pista; tocar(id,e=>{e.pista=true;}); b.closest(".acc").insertAdjacentHTML("afterend",'<div class="pista">💡 '+porId[id].pista+'</div>'); b.remove(); return;}
+  if(b.dataset.quiz){const id=b.dataset.quiz,i=+b.dataset.i,v=+b.dataset.v,C=QUIZ[id].casos;
+    if(cargar().quiz[id][i]===C[i].ok)return;
+    upd(o=>{o.quiz[id][i]=v; if(v!==C[i].ok)o.quizFallos[id]=(o.quizFallos[id]||0)+1;});
+    const o=cargar(), todo=C.every((c,k)=>o.quiz[id][k]===c.ok); tocar(id,e=>{e.n++; if(todo&&!e.ok){e.ok=true; e.t=ahora();}});
+    const n=progreso(); pintarTabs(n); $("reto-"+id).outerHTML=htmlReto(porId[id],n); const g=document.querySelector("#q-"+id+"-"+i+' [data-v="'+v+'"]'); if(g)g.focus(); return;}
+  if(b.id==="btnPdf"){descargar(); return;}
+  if(b.id==="btnBorrar"){if(b.dataset.seguro){guardar(Object.assign(vacio(),{alumno:cargar().alumno})); pintar();} else {b.dataset.seguro="1"; b.textContent="Pulsa otra vez para confirmar";} return;}
+  clicPropio(b);
+});
+document.addEventListener("change",ev=>{const t=ev.target; if(t.tagName==="SELECT"&&t.dataset.campo){const v=t.value; upd(o=>{o.campos[t.dataset.campo]=v;}); return;} cambioPropio(t);});
+document.addEventListener("input",ev=>{const t=ev.target;
+  if(t.id==="ed"){escribir(t.value); return;}
+  if(t.dataset.campo&&t.tagName!=="SELECT"){const v=t.value; upd(o=>{o.campos[t.dataset.campo]=v;}); return;}
+  if(t.id==="inAlumno"){const v=t.value; upd(o=>{o.alumno=v;}); const f=nombrePDF(v); $("nomPdf").textContent=f||LAB.cod+"_Laboratorio_Nombre_Apellido.pdf"; $("btnPdf").disabled=!f;}
+});
+/* Tabulador: sangra el código. Escape y después Tabulador: salir del editor con el teclado */
+let libre=false;
+document.addEventListener("keydown",ev=>{const t=ev.target; if(t.id!=="ed")return;
+  if(ev.key==="Escape"){libre=true; return;}
+  if(ev.key==="Tab"&&!ev.shiftKey&&!libre){ev.preventDefault(); const s=t.selectionStart; t.value=t.value.slice(0,s)+"  "+t.value.slice(t.selectionEnd); t.selectionStart=t.selectionEnd=s+2; escribir(t.value);} else if(ev.key!=="Shift")libre=false;});
+window.__lab=null;
+window.addEventListener("message",ev=>{if(ev.data&&ev.data.pagina&&typeof irPagina==="function")irPagina(ev.data.pagina);});
+
+
+
+/* ================= Auditoría ================= */
+let modo="inspeccion", cuadro=null, aviso={t:"",k:""};
+function datosDe(x){
+  const d=cuadro&&cuadro.contentDocument, w=cuadro&&cuadro.contentWindow; if(!d||!d.body)return null; const e=d.querySelector(x.s); if(!e)return null;
+  const src=parsear(ARCHIVOS[x.p+".html"]).querySelector(x.s); let cod=x.s==="html"?ARCHIVOS[x.p+".html"].split("\n").slice(0,8).join("\n")+"\n…":x.id==="zonas"?"<body>\n"+ARCHIVOS[x.p+".html"].split("<body>\n")[1].split("\n").slice(0,10).join("\n")+"\n  …\n\n  <div class=\"contenedor\">\n  …":src.outerHTML;
+  const D=[], r=e.getBoundingClientRect();
+  if(x.s==="html"||x.s==="title")return {cod:x.s==="title"?src.outerHTML:cod,D:["Está en el código, no en el contenido de la página."]};
+  if(/^(A|BUTTON|INPUT)$/.test(e.tagName)||x.id==="menu"||x.id==="enviar"){D.push("Recibe el foco con el tabulador: <b>"+(e.tabIndex>=0?"sí":"no")+"</b>"); D.push(e.tagName==="INPUT"?"Etiqueta (label): <b>"+(e.labels.length?"«"+esc(nombre(e))+"»":"no tiene")+"</b>":"Nombre accesible: <b>"+(esc(nombre(e))||"(vacío)")+"</b>");}
+  if(e.tagName==="IMG")D.push("Atributo alt: <b>"+(e.hasAttribute("alt")?(e.alt?"«"+esc(e.alt)+"»":"vacío"):"no tiene")+"</b>");
+  if(x.id==="mini"){const b=d.querySelector(".mini").getBoundingClientRect(); D.push("Cada botón mide <b>"+Math.round(b.width)+" × "+Math.round(b.height)+" px</b>");}
+  else if(r.width)D.push("Tamaño: <b>"+Math.round(r.width)+" × "+Math.round(r.height)+" px</b> (la ventana mide "+w.innerWidth+" px de ancho)");
+  if(/^(P|H1|H4|A)$/.test(e.tagName)&&texto(e)){const c=razon(rgba(w.getComputedStyle(e).color),fondo(w,e)); D.push("Contraste del texto: <b>"+num(c)+":1</b>");}
+  if(x.id==="foco")cod="* { outline: none; }        /* estilos.css */\n\n"+cod;
+  if(x.id==="error")cod=cod+'\n\n// reserva.js\nif (correo.validity.valid) {\n  mensaje.textContent = "Reserva recibida.";\n} else {\n  mensaje.textContent = "Error 422";\n}';
+  return {cod,D};
+}
+function estadoEl(o,x){return o.hall[x.id]?"▲ ":o.bien[x.id]?"✔ ":"";}
+function htmlInspector(o){
+  const p=o.pag, x=elem[o.elegido[p]];
+  let h='<div class="inspector"><h4><label for="selEl">Elemento de '+p+'.html</label></h4><select id="selEl" style="font:inherit;font-size:13.5px;width:100%;padding:4px 6px"><option value="">Elige uno, o púlsalo en la página</option>'+EL.filter(y=>y.p===p).map(y=>'<option value="'+y.id+'"'+(x===y?" selected":"")+'>'+estadoEl(o,y)+esc(y.n)+'</option>').join("")+'</select><div role="status">'+(aviso.t?'<div class="fb '+aviso.k+'">'+aviso.t+'</div>':'')+'</div>';
+  if(!x)return h+'</div>'; const d=datosDe(x); if(d)h+='<div class="codigo" tabindex="0" role="group" aria-label="Código del elemento">'+esc(d.cod)+'</div><ul class="datos-el">'+d.D.map(t=>'<li>'+t+'</li>').join("")+'</ul>';
+  if(o.hall[x.id])return h+'<div class="fb ok">▲ Barrera registrada. '+esc(x.e)+'</div></div>'; if(o.bien[x.id])return h+'<div class="fb ok">✔ Correcto. '+esc(x.e)+'</div></div>';
+  const S=(k,et,O)=>'<label for="h_'+k+'">'+et+'</label><select id="h_'+k+'"><option value="">—</option>'+Object.keys(O).map(v=>'<option value="'+v+'">'+esc(k==="cr"?v+" "+O[v]:O[v])+'</option>').join("")+'</select>';
+  return h+'<div class="campos col">'+S("cr","Criterio",CRIT)+S("af","Afecta sobre todo a",AFECTA)+S("pr","Prioridad",PRI)+'</div><div class="acc"><button class="btn pri" id="btnReg">Registrar la barrera</button><button class="btn" id="btnBien">Está bien</button></div></div>';
+}
+function htmlBloque(b,o){
+  if(b.id!=="audita")return "";
+  return '<div class="reto"><div class="opc" style="margin-bottom:8px">'+["evento","reserva"].map(p=>'<button data-pag="'+p+'" class="'+(o.pag===p?"sel":"")+'" aria-pressed="'+(o.pag===p)+'">'+p+'.html</button>').join("")+'<button id="btnModo" aria-pressed="'+(modo==="uso")+'" class="'+(modo==="uso"?"sel":"")+'">Usar la página</button></div><p class="nota">'+(modo==="uso"?"Ahora la página funciona: pruébala con el ratón y con el tabulador. Vuelve a pulsar «Usar la página» para seguir eligiendo elementos.":"Pulsa un elemento de la página o elígelo en la lista. Con «Usar la página» puedes probarla.")+'</p><div class="dos"><div class="vista-prev"><h4>'+o.pag+'.html en un móvil</h4><iframe class="alta" id="cuadro" title="Página '+o.pag+'.html"></iframe></div><div id="inspector">'+htmlInspector(o)+'</div></div></div>';
+}
+function tablaHall(o,p){const H=EL.filter(x=>x.p===p&&o.hall[x.id]), B=EL.filter(x=>x.p===p&&o.bien[x.id]); return '<p class="nota">Barreras: <b>'+H.length+'</b> de '+MIN[p][0]+' necesarias · Elementos correctos: <b>'+B.length+'</b> de '+MIN[p][1]+'</p>'+(H.length?'<div class="tabla-ancha"><table class="res"><tr><th>Elemento</th><th>Criterio</th><th>Afecta a</th><th>Prioridad</th></tr>'+H.map(x=>{const h=o.hall[x.id]; return '<tr><td>'+esc(x.n)+'</td><td>'+h.cr+' '+esc(CRIT[h.cr])+'</td><td>'+esc(AFECTA[h.af])+'</td><td class="pri-'+h.pr+'">'+PRI[h.pr]+'</td></tr>';}).join("")+'</table></div>':'');}
+function htmlPropio(r,o){
+  if(r.tipo==="audita")return '<div id="hall-'+r.id+'">'+tablaHall(o,r.id)+'</div>';
+  if(r.tipo==="primero"){const O=EL.filter(x=>o.hall[x.id]).map(x=>x.n+" ("+x.p+".html)"); return (O.length?'':'<p class="nota">Registra antes alguna barrera en el bloque 2.</p>')+'<div class="campos col"><span>Primera corrección</span>'+selO(o,"p1","Primera corrección",O)+'<span>Segunda corrección</span>'+selO(o,"p2","Segunda corrección",O)+'</div><p style="margin:8px 0 4px"><b>¿Por qué estas dos?</b></p>'+area(o,"pjus","Justificación",90);}
+  if(r.tipo==="real")return '<div class="campos col"><span>Tipo de documento</span>'+selO(o,"tipo","Tipo de documento",["Portada","Noticia o artículo","Listado o buscador","Mapa","Documento PDF","Tienda","Otro"])+'<span>Dirección</span>'+entrada(o,"url","Dirección de la página",50)+'</div><div class="tabla-ancha"><table class="res"><tr><th>Qué ocurre</th><th>Criterio</th><th>Afecta a</th><th>¿Cómo está?</th></tr>'+[1,2,3].map(i=>'<tr><td>'+area(o,"r"+i,"Observación "+i)+'</td><td>'+selO(o,"rc"+i,"Criterio de la observación "+i,Object.keys(CRIT).map(c=>c+" "+CRIT[c]))+'</td><td>'+selO(o,"ra"+i,"A quién afecta la observación "+i,Object.values(AFECTA))+'</td><td>'+selO(o,"rb"+i,"Resultado de la observación "+i,["Barrera","Bien resuelto"])+'</td></tr>').join("")+'</table></div><p style="margin:8px 0 4px"><b>¿Qué problemas son distintos de los de la página del evento?</b></p>'+area(o,"comp","Comparación",60);
+}
+function marcar(){const d=cuadro&&cuadro.contentDocument; if(!d||!d.body)return; const o=cargar(), x=elem[o.elegido[o.pag]];
+  d.querySelectorAll("[data-lab-sel]").forEach(e=>{e.removeAttribute("data-lab-sel"); e.style.boxShadow="";}); if(x&&!/^(html|title)$/.test(x.s)&&modo!=="uso"){const e=d.querySelector(x.s); if(e){e.setAttribute("data-lab-sel",""); e.style.boxShadow="0 0 0 4px #ff9944"; e.scrollIntoView({block:"nearest"});}}}
+function trasPintar(b){
+  if(b.id!=="audita"){cuadro=null; return;} cuadro=$("cuadro"); const o=cargar();
+  cuadro.onload=()=>{const d=cuadro.contentDocument; if(modo!=="uso")d.addEventListener("click",ev=>{ev.preventDefault(); ev.stopPropagation(); const p=cargar().pag, C=EL.filter(x=>x.p===p&&!/^(html|title)$/.test(x.s)); let n=ev.target; while(n&&n.nodeType===1){const x=C.find(y=>{try{return n.matches(y.s);}catch(e){return false;}}); if(x){elegir(x.id); return;} n=n.parentElement;} aviso={k:"neutro",t:"Ese elemento no está en la lista. Elige otro."}; refrescar();},true); refrescar();};
+  const F=Object.assign({},ARCHIVOS); cuadro.srcdoc=montar(F,o.pag+".html",modo==="uso"?null:"inspeccion");
+}
+function refrescar(){const o=progreso(); pintarTabs(o); if($("inspector"))$("inspector").innerHTML=htmlInspector(o); marcar();}
+function elegir(id){const p=cargar().pag; upd(o=>{o.elegido[p]=id;}); aviso={t:"",k:""}; refrescar();}
+function irPagina(h){const p=h.replace(".html",""); if(!MIN[p]||pestana!=="audita")return; aviso={t:"",k:""}; upd(o=>{o.pag=p;}); pintar();}
+function registrar(id,v){
+  const x=elem[id]; if(!v.cr||!v.af||!v.pr){aviso={k:"ko",t:"Completa los tres datos: criterio, a quién afecta y prioridad."}; return false;}
+  if(!x.cr){upd(o=>{o.falsas++;}); aviso={k:"ko",t:"Aquí no hay una barrera. Vuelve a mirar el código y sus datos."}; return false;}
+  const mal=[!x.cr.includes(v.cr)&&"el criterio",!x.af.includes(v.af)&&"a quién afecta sobre todo",!x.pr.includes(v.pr)&&"la prioridad"].filter(Boolean);
+  if(mal.length){upd(o=>{o.falsas++;}); aviso={k:"ko",t:"Sí hay una barrera, pero revisa "+mal.join(" y ")+"."}; return false;}
+  upd(o=>{o.hall[id]=v;}); aviso={t:"",k:""}; return true;
+}
+function darBien(id){const x=elem[id]; if(x.cr){upd(o=>{o.falsas++;}); aviso={k:"ko",t:"Este elemento tiene una barrera. Pregúntate cómo lo usaría alguien que no ve la pantalla, no usa ratón o amplía mucho el texto."}; return false;} upd(o=>{o.bien[id]=true;}); aviso={t:"",k:""}; return true;}
+function trasRegistro(p){refrescar(); const n=$("hall-"+p); if(n)n.innerHTML=tablaHall(cargar(),p); const s=$("selEl"); if(s)s.focus({preventScroll:true});}
+
+/* ================= Comprobaciones ================= */
+function compAudita(p){return o=>{const {L,add}=lista(), n=EL.filter(x=>x.p===p&&o.hall[x.id]).length, b=EL.filter(x=>x.p===p&&o.bien[x.id]).length, m=MIN[p]; add(n>=m[0],"Al menos "+m[0]+" barreras registradas","llevas "+n); add(b>=m[1],"Al menos "+m[1]+(m[1]===1?" elemento reconocido":" elementos reconocidos")+" como correctos","llevas "+b); return L;};}
+function compPrimero(o){const {L,add}=lista(), c=o.campos, de=v=>EL.find(x=>o.hall[x.id]&&x.n+" ("+x.p+".html)"===v), a=de(c.p1), b=de(c.p2);
+  add(a&&b,"Dos barreras elegidas","falta alguna"); add(a&&b&&a!==b,"Son distintas",a&&b?"has elegido la misma dos veces":""); const no=[a,b].filter(x=>x&&!x.pr.includes("critico")); add(a&&b&&!no.length,"Las dos pueden ser críticas",no.length?"«"+no[0].n+"» molesta, pero no impide terminar una tarea":""); const n=largo(o,"pjus"); add(n>=120,"Justificación de al menos 120 caracteres","lleva "+n); return L;}
+function compReal(o){const {L,add}=lista(), c=o.campos; add(c.tipo,"Tipo de documento","sin elegir"); add(/^https?:\/\/[^\s.]+\.[^\s]{2,}/i.test((c.url||"").trim()),"Dirección de la página","copia la dirección completa, con https://");
+  [1,2,3].forEach(i=>add(largo(o,"r"+i)>=25&&c["rc"+i]&&c["ra"+i]&&c["rb"+i],"Observación "+i,largo(o,"r"+i)<25?"explica qué ocurre y dónde (25 caracteres o más)":"falta algún dato")); const n=largo(o,"comp"); add(n>=60,"Comparación de al menos 60 caracteres","lleva "+n); return L;}
+const COMP={evento:compAudita("evento"),reserva:compAudita("reserva"),primero:compPrimero,real:compReal};
+
+function clicPropio(b){
+  if(b.dataset.pag){aviso={t:"",k:""}; upd(o=>{o.pag=b.dataset.pag;}); pintar(); return;}
+  if(b.id==="btnModo"){modo=modo==="uso"?"inspeccion":"uso"; pintar(); $("btnModo").focus(); return;}
+  const p=cargar().pag, id=cargar().elegido[p];
+  if(b.id==="btnReg"){const v={cr:$("h_cr").value,af:$("h_af").value,pr:$("h_pr").value}; if(registrar(id,v))trasRegistro(p); else {refrescar(); ["cr","af","pr"].forEach(k=>$("h_"+k).value=v[k]); $("btnReg").focus();} return;}
+  if(b.id==="btnBien"){darBien(id); trasRegistro(p);}
+}
+function cambioPropio(t){if(t.id==="selEl"){const v=t.value; elegir(v); $("selEl").focus();}}
+function escribir(){}
+function informePropio(t,o){const c=o.campos;
+  ["evento","reserva"].forEach(p=>{t("Auditoría de "+p+".html",11,true); EL.filter(x=>x.p===p&&o.hall[x.id]).forEach(x=>{const h=o.hall[x.id]; t(h.cr+" "+CRIT[h.cr]+" · "+PRI[h.pr]+" · "+x.n,9,true,1); t("Afecta a: "+AFECTA[h.af]+". "+x.e,9,false,2);}); const B=EL.filter(x=>x.p===p&&o.bien[x.id]).map(x=>x.n); t("Elementos correctos: "+(B.join("; ")||"-"),9,false,1); t("");});
+  t("Registros corregidos durante la auditoría: "+o.falsas,9); t("");
+  t("Qué se corrige primero",11,true); t("1. "+(c.p1||"-"),9,false,1); t("2. "+(c.p2||"-"),9,false,1); t("Justificación: "+(c.pjus||"-"),9,false,1); t("");
+  t("Otro documento",11,true); t((c.tipo||"-")+" · "+(c.url||"-"),9,false,1); [1,2,3].forEach(i=>t(i+". "+(c["r"+i]||"-")+" · "+(c["rc"+i]||"-")+" · "+(c["ra"+i]||"-")+" · "+(c["rb"+i]||"-"),9,false,1)); t("Comparación: "+(c.comp||"-"),9,false,1); t("");
+}
+function informeCodigo(){}
+
+/* ================= Arranque ================= */
+Object.assign(window,typeof EL==="undefined"?{}:{EL});window.__lab={cargar,upd,probar,COMP,QUIZ,RETOS,informe,construyePDF,pintar,estado};
+if(!stoOk)$("avisoSto").hidden=false;
+pintar();
+</script>
+</body>
+</html>
