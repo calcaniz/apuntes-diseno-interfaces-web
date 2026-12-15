@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" width="700" height="340" role="img" aria-label="Capas HTML, CSS y JavaScript de una página, tecnologías para gráficos y contenido externo">
+<title>Capas HTML, CSS y JavaScript de una página, tecnologías para gráficos y contenido externo</title>
+<rect width="700" height="340" rx="12" fill="#FDF0E3"/>
+<text x="225" y="38" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#0B1120" text-anchor="middle">Las tres capas de la página</text>
+<text x="565" y="38" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#0B1120" text-anchor="middle">Con funciones propias</text>
+<rect x="40" y="58" width="370" height="68" rx="8" fill="#FF9944" stroke="#0B1120" stroke-width="2"/>
+<text x="225" y="87" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#0B1120" text-anchor="middle">JavaScript</text>
+<text x="225" y="110" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="600" fill="#0B1120" text-anchor="middle">Comportamiento: responde y cambia</text>
+<rect x="40" y="138" width="370" height="68" rx="8" fill="#50C9E9" stroke="#0B1120" stroke-width="2"/>
+<text x="225" y="167" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#0B1120" text-anchor="middle">CSS</text>
+<text x="225" y="190" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="600" fill="#0B1120" text-anchor="middle">Apariencia y movimiento</text>
+<rect x="40" y="218" width="370" height="68" rx="8" fill="#213FC2" stroke="#0B1120" stroke-width="2"/>
+<text x="225" y="247" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#ffffff" text-anchor="middle">HTML</text>
+<text x="225" y="270" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">Contenido y controles</text>
+<rect x="450" y="58" width="210" height="108" rx="8" fill="#ffffff" stroke="#0B1120" stroke-width="2"/>
+<text x="555" y="88" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#0B1120" text-anchor="middle">Gráficos</text>
+<text x="555" y="114" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#0B1120" text-anchor="middle">SVG · Canvas</text>
+<text x="555" y="138" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#0B1120" text-anchor="middle">WebGL · WebGPU</text>
+<rect x="450" y="178" width="210" height="108" rx="8" fill="#ffffff" stroke="#0B1120" stroke-width="2"/>
+<text x="555" y="208" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#0B1120" text-anchor="middle">Contenido externo</text>
+<text x="555" y="234" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#0B1120" text-anchor="middle">&lt;iframe&gt;</text>
+<text x="555" y="258" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="600" fill="#6B7280" text-anchor="middle">vídeos, mapas, música</text>
+<text x="350" y="318" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="600" fill="#B45309" text-anchor="middle">Cada capa se apoya en la de abajo: si falla la superior, las demás siguen funcionando</text>
+</svg>

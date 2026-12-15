@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 225" width="700" height="225" role="img" aria-label="Acción de la persona, evento del navegador y respuesta del código">
+<title>Acción de la persona, evento del navegador y respuesta del código</title>
+<rect width="700" height="225" rx="12" fill="#FDF0E3"/>
+<rect x="35" y="40" width="186" height="120" rx="8" fill="#50C9E9" stroke="#0B1120" stroke-width="2"/>
+<text x="128" y="74" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="18" font-weight="800" fill="#0B1120" text-anchor="middle">1. Acción</text>
+<text x="128" y="108" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#0B1120" text-anchor="middle">La persona pulsa</text>
+<text x="128" y="130" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#0B1120" text-anchor="middle">el botón de favorito</text>
+<line x1="226" y1="100" x2="245" y2="100" stroke="#B45309" stroke-width="3"/><polygon points="254,100 244,94 244,106" fill="#B45309"/>
+<rect x="257" y="40" width="186" height="120" rx="8" fill="#FF9944" stroke="#0B1120" stroke-width="2"/>
+<text x="350" y="74" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="18" font-weight="800" fill="#0B1120" text-anchor="middle">2. Evento</text>
+<text x="350" y="108" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#0B1120" text-anchor="middle">El navegador</text>
+<text x="350" y="130" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#0B1120" text-anchor="middle">avisa: «click»</text>
+<line x1="448" y1="100" x2="467" y2="100" stroke="#B45309" stroke-width="3"/><polygon points="476,100 466,94 466,106" fill="#B45309"/>
+<rect x="479" y="40" width="186" height="120" rx="8" fill="#213FC2" stroke="#0B1120" stroke-width="2"/>
+<text x="572" y="74" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="18" font-weight="800" fill="#ffffff" text-anchor="middle">3. Respuesta</text>
+<text x="572" y="108" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">El código cambia</text>
+<text x="572" y="130" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">aria-pressed a «true»</text>
+<text x="350" y="200" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#B45309" text-anchor="middle">CSS detecta el nuevo estado y el corazón late</text>
+</svg>

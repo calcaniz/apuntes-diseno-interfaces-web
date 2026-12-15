@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 345" width="700" height="345" role="img" aria-label="Una transición pasa entre dos estados; una animación recorre los fotogramas clave 0, 50 y 100 por ciento">
+<title>Una transición pasa entre dos estados; una animación recorre los fotogramas clave 0, 50 y 100 por ciento</title>
+<rect width="700" height="345" rx="12" fill="#FDF0E3"/>
+<text x="40" y="36" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#0B1120" text-anchor="start">Transición: dos estados</text>
+<rect x="60" y="78" width="120" height="60" rx="8" fill="#50C9E9" stroke="#0B1120" stroke-width="2"/>
+<text x="120" y="114" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#0B1120" text-anchor="middle">Normal</text>
+<rect x="280" y="66" width="120" height="60" rx="8" fill="#213FC2" stroke="#0B1120" stroke-width="2"/>
+<text x="340" y="102" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">:hover</text>
+<line x1="190" y1="90" x2="263" y2="90" stroke="#B45309" stroke-width="3"/><polygon points="272,90 262,84 262,96" fill="#B45309"/>
+<text x="231" y="78" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#B45309" text-anchor="middle">entra</text>
+<line x1="199" y1="122" x2="272" y2="122" stroke="#B45309" stroke-width="3"/><polygon points="190,122 200,116 200,128" fill="#B45309"/>
+<text x="231" y="143" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#B45309" text-anchor="middle">sale</text>
+<text x="440" y="92" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="600" fill="#6B7280" text-anchor="start">Necesita un cambio de estado</text>
+<text x="440" y="114" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="600" fill="#6B7280" text-anchor="start">para ponerse en marcha</text>
+<line x1="40" y1="170" x2="660" y2="170" stroke="#D9C9B6" stroke-width="2"/>
+<text x="40" y="204" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#0B1120" text-anchor="start">Animación: varios fotogramas clave</text>
+<path d="M0 10 C-6 -6 -28 -4 -24 14 C-21 27 -6 34 0 42 C6 34 21 27 24 14 C28 -4 6 -6 0 10Z" transform="translate(110 242) scale(1)" fill="#FF9944" stroke="#0B1120" stroke-width="2.00"/>
+<text x="110" y="322" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#B45309" text-anchor="middle">0 %</text>
+<path d="M0 10 C-6 -6 -28 -4 -24 14 C-21 27 -6 34 0 42 C6 34 21 27 24 14 C28 -4 6 -6 0 10Z" transform="translate(290 232.0) scale(1.5)" fill="#FF9944" stroke="#0B1120" stroke-width="1.33"/>
+<text x="290" y="322" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#B45309" text-anchor="middle">50 %</text>
+<path d="M0 10 C-6 -6 -28 -4 -24 14 C-21 27 -6 34 0 42 C6 34 21 27 24 14 C28 -4 6 -6 0 10Z" transform="translate(470 242) scale(1)" fill="#FF9944" stroke="#0B1120" stroke-width="2.00"/>
+<text x="470" y="322" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#B45309" text-anchor="middle">100 %</text>
+<line x1="150" y1="264" x2="231" y2="264" stroke="#B45309" stroke-width="3"/><polygon points="240,264 230,258 230,270" fill="#B45309"/>
+<line x1="340" y1="264" x2="421" y2="264" stroke="#B45309" stroke-width="3"/><polygon points="430,264 420,258 420,270" fill="#B45309"/>
+<text x="530" y="256" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="600" fill="#6B7280" text-anchor="start">Puede empezar sola</text>
+<text x="530" y="278" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="600" fill="#6B7280" text-anchor="start">y repetirse</text>
+</svg>
