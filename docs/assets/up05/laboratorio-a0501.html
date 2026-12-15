@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de integración multimedia · A05.01</title>
+<style>
+:root{
+  --principal:#ff9944; --secundario:#81501c; --claro:#fdf4e9; --borde:#d9c9b6;
+  --ok:#2e7d32; --okbg:#e8f5e9; --ko:#b3261e; --kobg:#fdecea; --texto:#2b2118; --gris:#6b6258;
+  --azul:#1565c0; --mono:Consolas,"Cascadia Code",Menlo,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:#fff;font-size:15px;line-height:1.45}
+header.lab{background:var(--secundario);color:#fff;padding:8px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header.lab h1{font-size:16px;margin:0;font-weight:600}
+.prog{font-size:14px;display:flex;gap:10px;align-items:center}
+.barra{width:140px;height:8px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--principal);width:0;transition:width .3s}
+.aviso{background:#fff3cd;border-bottom:1px solid #e0b100;color:#5a4300;padding:5px 14px;font-size:13px}
+main.lab{max-width:1100px;margin:0 auto;padding:12px}
+.btn{font:inherit;border:1px solid #b9ad9f;background:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;color:var(--texto)}
+.btn:hover{background:#f8f1e8}
+.btn.pri{background:var(--principal);border-color:var(--secundario);font-weight:700;color:#2b1a05}
+.btn.mini{font-size:12px;padding:2px 8px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.tabs button{font:inherit;font-size:13.5px;border:1px solid var(--borde);background:#f6eee2;color:var(--secundario);padding:6px 10px;border-radius:6px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--secundario);color:#fff;border-color:var(--secundario);font-weight:600}
+.tabs button .c{font-size:12px;opacity:.85}
+.intro{background:var(--claro);border-left:4px solid var(--principal);padding:8px 12px;border-radius:4px;margin:0 0 10px;font-size:14px}
+code{font-family:var(--mono);background:#f1e9dd;padding:0 4px;border-radius:3px}
+.reto{border:1px solid var(--borde);border-radius:8px;padding:10px;margin-bottom:10px}
+.reto.ok{border-color:var(--ok);background:#fafdf9}
+.reto h3{margin:0 0 6px;font-size:14.5px;display:flex;justify-content:space-between;gap:8px}
+.reto h3 small{font-weight:400;color:var(--gris);font-size:12.5px;white-space:nowrap}
+.etq{display:inline-block;font-size:11.5px;font-weight:700;background:#e3f2fd;color:#0d47a1;border-radius:99px;padding:0 8px;margin-left:6px;vertical-align:middle}
+.req{background:#eef6ee;border:1px solid #9ccc9f;border-left:4px solid var(--ok);border-radius:6px;padding:6px 10px;margin:0 0 8px;font-size:13.5px}
+.req ul{margin:4px 0 2px;padding-left:20px}.req li{margin:2px 0}
+.req code{background:#dcebdc}
+.acc{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.fb{margin-top:8px;font-size:13.5px;border-radius:6px;padding:7px 10px}
+.fb.ok{background:var(--okbg);color:#1b5e20;border:1px solid var(--ok)}
+.fb.ko{background:var(--kobg);color:#7a1a14;border:1px solid var(--ko)}
+.fb.neutro{background:#f4f4f4;border:1px solid #ccc}
+table.casos{border-collapse:collapse;width:100%;margin-top:6px;font-size:13px;background:#fff;color:var(--texto)}
+table.casos td{border-top:1px solid #e8e2da;padding:4px 6px;vertical-align:top}
+table.casos td:first-child{width:1.6em;font-weight:700}
+table.casos .bien{color:var(--ok)} table.casos .mal{color:var(--ko)}
+table.casos .obt{display:block;font-family:var(--mono);font-size:12.5px;color:#5c4f43;margin-top:2px}
+.pista{margin-top:8px;font-size:13.5px;background:#fff8e1;border:1px solid #e0b100;border-radius:6px;padding:7px 10px}
+.opc{display:flex;gap:6px;flex-wrap:wrap}
+.opc button{font:inherit;font-size:13.5px;text-align:left;border:1px solid #b9ad9f;background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer}
+.opc button.bien{border-color:var(--ok);background:var(--okbg);font-weight:600}
+.opc button.mal{border-color:var(--ko);background:var(--kobg)}
+.caso{border:1px solid #e8e2da;border-radius:8px;padding:8px 10px;margin:8px 0;display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:start}
+@media (max-width:640px){.caso{grid-template-columns:1fr}}
+.mini-img{width:110px;height:70px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:30px}
+.lic{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:700;border:1px solid #333;border-radius:4px;padding:0 6px;background:#fff}
+.caso p{margin:2px 0;font-size:13.5px}
+.caso .explica{font-size:13px;color:#1b5e20;margin-top:4px}
+.caso .explica.mal{color:#7a1a14}
+.ficha{border:1px dashed #b9ad9f;border-radius:8px;padding:8px 12px;background:#fffdf9;font-size:13.5px;margin:6px 0 8px}
+.ficha dt{font-weight:700;float:left;clear:left;width:150px}
+.ficha dd{margin:0 0 3px 150px}
+textarea.txt{display:block;width:100%;min-height:90px;font-family:var(--mono);font-size:13px;line-height:1.5;border:1px solid #b9ad9f;border-radius:6px;padding:6px 8px;resize:vertical}
+textarea.txt:focus,input:focus,select:focus{outline:2px solid var(--principal)}
+.campos{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0;font-size:13.5px;align-items:center}
+.campos label{font-weight:600}
+.campos select,.campos input{font:inherit;font-size:13.5px;padding:3px 6px;border:1px solid #b9ad9f;border-radius:6px}
+.campos input[type=number]{width:90px}
+.subir{border:2px dashed #c9b9a6;border-radius:8px;padding:10px;background:#fcf9f5;font-size:13.5px}
+.subir input[type=file]{font:inherit;font-size:13px}
+.fichas-arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:8px}
+.arch{border:1px solid #e2d6c8;border-radius:8px;overflow:hidden;background:#fff;font-size:12.5px}
+.arch .vista{height:120px;background:repeating-conic-gradient(#e6e6e6 0 25%,#fff 0 50%) 0 0/16px 16px;display:flex;align-items:center;justify-content:center}
+.arch .vista img{max-width:100%;max-height:120px}
+.arch .datos{padding:6px 8px}
+.arch .datos b{font-family:var(--mono);font-size:12px;word-break:break-all}
+.barras{margin:8px 0}
+.barras .fila{display:grid;grid-template-columns:70px 1fr 90px;gap:8px;align-items:center;font-size:13px;margin:3px 0}
+.barras .fila i{display:block;height:14px;background:var(--principal);border-radius:3px}
+.juego{border:2px solid var(--principal);border-radius:10px;padding:10px 12px;background:#fffaf3}
+.juego .pregunta{font-size:16px;font-weight:600;margin:4px 0 8px}
+.juego .marcador{font-size:22px;font-weight:800;color:var(--secundario)}
+.rondas{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.rondas span{border:1px solid #ccc;border-radius:99px;padding:2px 10px;font-size:13px;background:#fff}
+.rondas span.hecha{border-color:var(--ok);background:var(--okbg)}
+.rondas span.act{border-color:var(--secundario);font-weight:700}
+.exif{background:#fff;border:1px solid #e2d6c8;border-radius:8px;padding:8px 10px;font-size:13.5px;margin:8px 0}
+.exif .alerta{color:var(--ko);font-weight:700}
+.lupa{max-height:340px;overflow:auto;border:1px solid #ccc;border-radius:6px;margin-top:8px;background:#eee}
+.lupa img{display:block;max-width:none}
+.informe label{display:block;font-weight:600;margin:8px 0 4px}
+.informe input[type=text]{font:inherit;padding:6px 8px;border:1px solid #b9ad9f;border-radius:6px;width:100%;max-width:420px}
+table.res{border-collapse:collapse;width:100%;font-size:13.5px;margin:8px 0}
+table.res th,table.res td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+.nombre-pdf{font-family:var(--mono);background:#f4f4f4;border:1px solid #ccc;border-radius:6px;padding:6px 10px;margin:6px 0;font-size:13.5px}
+.nota{font-size:13px;color:#6b6258;margin:0 0 10px}
+</style>
+<style>
+.editor textarea{display:block;width:100%;min-height:420px;font-family:var(--mono);font-size:13px;line-height:1.5;background:#1f1b16;color:#f3eadf;border:0;border-radius:6px;padding:8px 10px;resize:vertical;tab-size:2;white-space:pre}
+.editor textarea:focus{outline:2px solid var(--principal)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+@media (max-width:900px){.dos{grid-template-columns:1fr}}
+.vista-prev{border:1px solid var(--borde);border-radius:8px;overflow:hidden;background:#fff}
+.vista-prev h4{margin:0;padding:5px 10px;font-size:13px;background:var(--claro);color:var(--secundario);border-bottom:1px solid var(--borde)}
+.vista-prev iframe{display:block;width:100%;height:560px;border:0}
+.arbol{font-family:var(--mono);font-size:12.5px;background:#faf7f3;border:1px solid #e2d6c8;border-radius:6px;padding:6px 10px;max-height:260px;overflow:auto;white-space:pre;margin-top:8px}
+.item-guia{border-top:1px solid #eee;padding:8px 0}
+.item-guia b{display:block;margin-bottom:4px;font-size:14px}
+.caso.uno{display:block}
+.opc button.sel{background:var(--secundario);color:#fff;border-color:var(--secundario)}
+.vista-prev h4{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.marco{font-size:13px;color:var(--gris)}
+</style>
+</head>
+<body>
+<header class="lab">
+  <h1>🧪 Laboratorio de integración multimedia · A05.01 · FestWeb</h1>
+  <div class="prog"><span id="progTxt">0 retos</span><div class="barra"><i id="progBar"></i></div></div>
+</header>
+<div class="aviso" id="avisoSto" hidden>El navegador no permite guardar el progreso. No cierres esta página hasta descargar el informe.</div>
+<main class="lab">
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div id="contenido"></div>
+</main>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const num=(x,d)=>Number(x).toLocaleString("es-ES",{maximumFractionDigits:d==null?1:d});
+const KB=b=>num(b/1024,b<10240?1:0)+" KB";
+const TAM=b=>b>=1048576?num(b/1048576)+" MB":KB(b);
+const sinTildes=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+
+/* ================= Estado ================= */
+const KEY="diw-a0501-lab";
+let stoOk=true, mem=null;
+const CSS_INI="/* assets/css/multimedia.css · Recursos multimedia de la ficha */\n\n/* 1. El tráiler: ocupa todo el ancho y mantiene su proporción */\n\n\n/* 2. El mapa: ocupa todo el ancho, proporción 16 / 9 y sin borde */\n\n\n/* 3. La fachada del vídeo externo */\n\n";
+function vacio(){return {alumno:"",retos:{},quiz:{tec:{},fallos:{},decide:{}},quizFallos:{},campos:{},html:"",css:CSS_INI,tocado:false,carpeta:null};}
+function cargar(){
+  let o=null; try{const s=localStorage.getItem(KEY); if(s)o=JSON.parse(s);}catch(e){stoOk=false;}
+  if(!o)o=mem||vacio(); const v=vacio(); for(const k in v)if(o[k]===undefined)o[k]=v[k]; return o;
+}
+function guardar(o){mem=o; try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){stoOk=false; $("avisoSto").hidden=false;}}
+function upd(fn){const o=cargar(); fn(o); guardar(o); return o;}
+function estado(o,id){return o.retos[id]||{n:0,ok:false,pista:false};}
+function tocar(id,fn){return upd(o=>{const e=o.retos[id]||(o.retos[id]={n:0,ok:false,pista:false}); fn(e);});}
+function ahora(){const d=new Date(),z=n=>(n<10?"0":"")+n; return z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+" "+z(d.getHours())+":"+z(d.getMinutes());}
+
+
+
+/* ================= Contenido ================= */
+const BLOQUES=[
+  {id:"tecno",titulo:"1. ¿Qué tecnología?",intro:"FestWeb quiere añadir contenidos a la ficha del festival. Para cada necesidad, elige la opción <b>más sencilla que la resuelve</b> (apartados 1.1 a 1.3)."},
+  {id:"naveg",titulo:"2. Interroga al navegador",intro:"Un vídeo puede funcionar en tu ordenador y fallar en el de otra persona. Averigua qué admite tu navegador y diagnostica seis incidencias (apartado 2)."},
+  {id:"integra",titulo:"3. Integra en la ficha",intro:"Selecciona tu carpeta <code>festweb</code> y añade a <code>evento.html</code> el tráiler con su contexto, el mapa y un vídeo externo con fachada (apartado 3). Puedes escribir aquí o en Visual Studio Code y volver a seleccionar la carpeta."},
+  {id:"valora",titulo:"4. ¿Compensa?",intro:"Cada contenido externo tiene un coste. Decide cuándo merece la pena y mide el de tu página (apartados 1.4 y 3.6)."}
+];
+const RETOS=[
+  {id:"tec",b:"tecno",t:"1.1. Ocho necesidades",tipo:"quiz",req:["Las ocho necesidades resueltas con la tecnología adecuada."]},
+  {id:"codecs",b:"naveg",t:"2.1. ¿Qué formatos admite tu navegador?",tipo:"codecs",
+   req:["Las cuatro respuestas coinciden con lo que contesta <code>canPlayType()</code> en <b>este mismo navegador</b>."],
+   pista:"Si la consola muestra <code>''</code> o <code>\"\"</code>, la respuesta es una cadena vacía: no puede reproducirlo. Comprueba que has copiado las comillas simples de fuera y las dobles de dentro."},
+  {id:"fallos",b:"naveg",t:"2.2. Seis incidencias",tipo:"quiz",req:["La causa correcta de las seis incidencias."]},
+  {id:"trailer",b:"integra",t:"3.1. El tráiler con su contexto",tipo:"html",
+   req:["El <code>&lt;video&gt;</code> dentro de un <code>&lt;figure&gt;</code> con <code>&lt;figcaption&gt;</code>, que indica la <b>duración</b>.","<code>controls</code>, <code>poster</code>, <code>width</code> y <code>height</code>.","Todas las <code>&lt;source&gt;</code> con <code>type</code>. La última, un MP4 con códec <b>H.264</b>.","Una pista de subtítulos con <code>srclang</code> y <code>label</code>.","Un enlace al vídeo dentro de <code>&lt;video&gt;</code>, para los navegadores que no conocen la etiqueta.","Todos los archivos existen en tu carpeta."],
+   pista:"Parte del ejemplo del apartado 3.1 y sustituye el <code>&lt;video&gt;</code> que ya tienes. El pie puede ser «Tráiler del Festival Mediterráneo (30 segundos)»."},
+  {id:"mapa",b:"integra",t:"3.2. Cómo llegar",tipo:"codigo",
+   req:["Una <code>&lt;section&gt;</code> al final de <code>&lt;main&gt;</code> con un título «Cómo llegar».","Un <code>&lt;iframe&gt;</code> de OpenStreetMap con un recinto de tu elección, <b>no el del ejemplo</b>.","<code>title</code> descriptivo, <code>loading=\"lazy\"</code>, <code>width</code>, <code>height</code> y la clase <code>incrustado</code>.","Sin el atributo <code>style</code> que trae el código copiado.","La dirección escrita en un <code>&lt;p&gt;</code> y un enlace para abrir el mapa en OpenStreetMap."],
+   pista:"En OpenStreetMap: <b>Compartir</b> › <b>HTML</b>. Copia el <code>&lt;iframe&gt;</code> completo y ajusta sus atributos como en el apartado 3.5. La dirección va fuera del enlace: «Paseo Marítimo, 12, Valencia.»"},
+  {id:"fachada",b:"integra",t:"3.3. Un vídeo externo con fachada",tipo:"codigo",
+   req:["Un enlace con la clase <code>fachada</code> a un vídeo de YouTube <b>publicado en un canal oficial</b> de un festival o una sala.","<code>data-video</code> con el mismo identificador que la dirección.","Dentro, una imagen de tu carpeta con <code>alt=\"\"</code>, <code>width</code>, <code>height</code> y <code>loading=\"lazy\"</code>.","Un texto que explica qué se verá y que se abre en YouTube.","Ningún <code>&lt;iframe&gt;</code> de YouTube en la página."],
+   pista:"En <code>https://www.youtube.com/watch?v=abcdefghijk</code>, el identificador es lo que va detrás de <code>v=</code>: once caracteres. La imagen puede ser <code>assets/img/eventos/resumen-edicion-anterior.webp</code>, que está en el proyecto base de la unidad."},
+  {id:"adapta",b:"integra",t:"3.4. Se adapta a la pantalla",tipo:"css",
+   req:["<code>evento.html</code> enlaza <code>assets/css/multimedia.css</code>.","A <b>360 px</b> y a <b>1280 px</b> de anchura, el tráiler y el mapa ocupan todo el ancho de su contenedor.","El tráiler conserva su proporción y el mapa es <code>16 / 9</code>, sin borde.","La página no tiene desplazamiento horizontal a 360 px."],
+   pista:"Son las reglas <code>.recurso</code>, <code>.recurso__video</code> e <code>.incrustado</code> de los apartados 3.2 y 3.5. El <code>&lt;link&gt;</code> va en el <code>&lt;head&gt;</code>, después de tus otros estilos. Comprueba que has puesto las clases en el HTML."},
+  {id:"captions",b:"integra",t:"3.5. Subtítulos para personas sordas",tipo:"codigo",ampliacion:true,
+   req:["Un archivo <code>festival-mediterraneo-trailer-captions.vtt</code> en <code>assets/video</code>, con los diálogos y al menos <b>dos sonidos</b> entre corchetes, como <code>[música alegre]</code>.","Una segunda <code>&lt;track&gt;</code> con <code>kind=\"captions\"</code>, <code>srclang</code> y un <code>label</code> distinto.","Solo una pista lleva <code>default</code>."],
+   pista:"Copia el <code>.vtt</code> que ya tienes y añade bloques con los sonidos en los huecos sin diálogo. Los tiempos llevan punto, no coma: <code>00:00:04.000 --&gt; 00:00:07.500</code>."},
+  {id:"decide",b:"valora",t:"4.1. ¿Propio, con fachada o fuera?",tipo:"quiz",req:["La decisión adecuada en los cuatro casos."]},
+  {id:"medir",b:"valora",t:"4.2. El coste del mapa",tipo:"medir",
+   req:["Lo transferido al recargar <b>sin desplazarte</b> y después de <b>bajar hasta el mapa</b>, en MB.","A cuántos dominios distintos del tuyo se conecta la página al mostrar el mapa.","Una conclusión de al menos 100 caracteres: ¿compensa el mapa? ¿Qué has hecho para reducir su coste?"],
+   pista:"En el panel <b>Red</b>, marca <b>Inhabilitar caché</b> y mira la cifra «transferidos» de la parte inferior. Para ver los dominios, pulsa con el botón derecho en la cabecera de la tabla y activa la columna <b>Dominio</b>."}
+];
+const porId={}; RETOS.forEach(r=>porId[r.id]=r);
+const TEC=["HTML","CSS","JavaScript","SVG","Canvas o WebGL","<iframe>"];
+const DEC=["Archivo propio con <video>","Incrustado con fachada","No incluirlo"];
+const QUIZ={
+  tec:{nota:"Elige una tecnología para cada necesidad.",casos:[
+    {t:"Preguntas frecuentes que se despliegan al pulsarlas.",o:TEC,ok:0,e:"HTML ya tiene <details> y <summary>, que funcionan con teclado sin escribir nada más.",a:"1.3"},
+    {t:"La tarjeta de un evento se eleva un poco al pasar el ratón o recibir el foco.",o:TEC,ok:1,e:"Es solo un cambio de aspecto según el estado.",a:"1.1"},
+    {t:"Un plano sencillo del recinto: cada escenario se pulsa, recibe el foco y tiene su nombre.",o:TEC,ok:3,e:"En SVG cada escenario es un elemento de la página. En Canvas solo habría píxeles.",a:"1.1"},
+    {t:"Al elegir «Música», el listado muestra solo esos eventos, sin recargar la página.",o:TEC,ok:2,e:"Hay que responder a una acción y modificar la página.",a:"1.1"},
+    {t:"Una visita virtual en 3D por el escenario principal.",o:TEC,ok:4,e:"El 3D se dibuja con la tarjeta gráfica mediante WebGL o WebGPU, normalmente con una biblioteca.",a:"1.1"},
+    {t:"El mapa de calles de OpenStreetMap, dentro de nuestra página.",o:TEC,ok:5,e:"Es otra página web mostrada dentro de la nuestra.",a:"1.1"},
+    {t:"El tráiler, con controles de reproducción y subtítulos.",o:TEC,ok:0,e:"<video controls> y <track> lo resuelven sin programar.",a:"1.1"},
+    {t:"Una cuenta atrás hasta el festival. En la web antigua era <embed src=\"cuenta.swf\">. ¿Con qué la rehacemos?",o:TEC,ok:2,e:"Flash ya no funciona en ningún navegador actual. Hay que calcular el tiempo que falta y cambiar el texto cada segundo: es trabajo de JavaScript.",a:"1.2"}]},
+  fallos:{nota:"Elige la causa más probable de cada incidencia.",casos:[
+    {t:"Un vídeo grabado con el móvil y subido sin convertir se ve en Safari, pero se queda en negro en el portátil de una compañera.",o:["Falta el atributo controls","Está comprimido con H.265","El póster pesa demasiado"],ok:1,e:"No todos los navegadores y dispositivos admiten H.265. Hay que convertirlo a MP4 con H.264.",a:"2.1"},
+    {t:"<video autoplay loop playsinline> no empieza solo al entrar en la página.",o:["Falta muted","Falta preload","Falta width"],ok:0,e:"Los navegadores bloquean el inicio automático con sonido.",a:"2.2"},
+    {t:"Los subtítulos no aparecen. La dirección de la página empieza por file:///.",o:["El archivo .vtt está mal escrito","El navegador no admite subtítulos","La página se ha abierto con doble clic, sin servidor"],ok:2,e:"Sin servidor, el navegador bloquea la pista de texto. Se abre con Live Server.",a:"2.4"},
+    {t:"El tráiler funciona con Live Server, pero no en el servidor nuevo. En Red, su Content-Type es text/plain.",o:["El servidor envía un tipo MIME equivocado","El vídeo está dañado","Falta el atributo poster"],ok:0,e:"El archivo es correcto, pero el servidor lo anuncia como texto. Debe enviar video/mp4.",a:"2.4"},
+    {t:"En el iPhone, el vídeo de la portada se abre a pantalla completa en lugar de verse dentro de la página.",o:["Falta loop","Falta playsinline","Falta loading=\"lazy\""],ok:1,e:"En el iPhone, playsinline mantiene el vídeo dentro de la página.",a:"2.2"},
+    {t:"El vídeo tiene una sola <source>, un WebM con AV1, y no se ve en un iPhone antiguo.",o:["Hay que añadir otra <source> con MP4 y H.264 al final","Hay que cambiar la extensión a .mp4","Hay que quitar el atributo type"],ok:0,e:"La última <source> es siempre un MP4 con H.264. Cambiar la extensión no cambia el códec.",a:"2.1"}]},
+  decide:{nota:"¿Qué harías en FestWeb?",casos:[
+    {t:"El tráiler de 30 segundos que hemos preparado, en la parte principal de la ficha.",o:DEC,ok:0,e:"Es corto, es nuestro y encaja con la guía de estilo, sin enviar datos a nadie.",a:"3.6"},
+    {t:"El concierto completo de la edición anterior: 90 minutos, ya publicado en el canal oficial del festival.",o:DEC,ok:1,e:"Es un vídeo largo y ya publicado: la plataforma ofrece varias calidades, y la fachada evita cargarla si nadie lo pide.",a:"3.6"},
+    {t:"Un videoclip del grupo principal que ha subido a YouTube una persona aficionada.",o:DEC,ok:2,e:"Que se pueda incrustar no demuestra que quien lo subió tuviera los derechos. Se busca el del canal oficial.",a:"3.6"},
+    {t:"Fuegos artificiales en 3D sobre la portada, con una biblioteca de 600 KB.",o:DEC,ok:2,e:"No ayudan a entender ni a decidir nada, distraen y cuestan peso.",a:"1.4"}]}
+};
+const COD=[
+  {k:"h264",n:"H.264 con AAC",f:'video/mp4; codecs="avc1.42E01E, mp4a.40.2"'},
+  {k:"vp9",n:"VP9 con Opus",f:'video/webm; codecs="vp9, opus"'},
+  {k:"hevc",n:"H.265",f:'video/mp4; codecs="hvc1.1.6.L93.B0"'},
+  {k:"mp4",n:"MP4 sin indicar el códec",f:'video/mp4'}
+];
+const RESP=[["probably","\"probably\""],["maybe","\"maybe\""],["no","\"\" (cadena vacía)"]];
+const pregunta=f=>document.createElement("video").canPlayType(f)||"no";
+function navegador(){const u=navigator.userAgent; const m=u.match(/Edg\/(\d+)/)||u.match(/OPR\/(\d+)/)||u.match(/Firefox\/(\d+)/)||u.match(/Chrome\/(\d+)/)||u.match(/Version\/(\d+).*Safari/); return m?(/Edg/.test(m[0])?"Edge":/OPR/.test(m[0])?"Opera":/Firefox/.test(m[0])?"Firefox":/Chrome/.test(m[0])?"Chrome":"Safari")+" "+m[1]:"navegador desconocido";}
+
+/* ================= Análisis de archivos ================= */
+const ascii=(u8,o,n)=>{let s="";for(let i=0;i<n&&o+i<u8.length;i++)s+=String.fromCharCode(u8[o+i]);return s;};
+
+/* Códec de vídeo de un MP4: tipo de la primera entrada de cada tabla stsd */
+function codecMp4(u8){
+  for(let i=0;i<u8.length-20;i++)if(u8[i]===0x73&&u8[i+1]===0x74&&u8[i+2]===0x73&&u8[i+3]===0x64){const c=ascii(u8,i+16,4); if(/^(avc[13]|hvc1|hev1|av01|vp09|mp4v)$/.test(c))return {avc1:"H.264",avc3:"H.264",hvc1:"H.265",hev1:"H.265",av01:"AV1",vp09:"VP9",mp4v:"MPEG-4"}[c];}
+  return null;
+}
+
+/* ================= Carpeta ================= */
+let mapa={}; /* ruta relativa -> File (solo en esta visita) */
+function rutaRelativa(f){const p=(f.webkitRelativePath||f.name).split("/"); return (p[0]==="assets"?p:p.slice(1)).join("/");}
+const RUTA_CSS="assets/css/multimedia.css";
+async function cargarCarpeta(files,forzar){
+  files=Array.from(files).filter(f=>!/(^|\/)(\.|node_modules\/|Thumbs\.db$|desktop\.ini$)/i.test(f.webkitRelativePath||f.name));
+  mapa={}; const metas=[];
+  for(const f of files){const r=rutaRelativa(f); mapa[r]=f; const m={ruta:r,bytes:f.size};
+    if(/\.mp4$/i.test(r))m.codec=codecMp4(new Uint8Array(await f.arrayBuffer()));
+    if(/\.vtt$/i.test(r))m.texto=(await f.text()).slice(0,20000);
+    metas.push(m);}
+  upd(o=>{o.carpeta={metas,fecha:ahora()};});
+  if(forzar||!cargar().tocado)await leerCodigo();
+}
+async function leerCodigo(){
+  const html=mapa["evento.html"]?await mapa["evento.html"].text():null, css=mapa[RUTA_CSS]?await mapa[RUTA_CSS].text():null;
+  upd(o=>{if(html)o.html=html; if(css)o.css=css; o.tocado=false;});
+}
+const normRuta=s=>{s=String(s||"").trim().replace(/^\.\//,""); try{s=decodeURI(s);}catch(e){} return s.split(/[?#]/)[0];};
+const externa=v=>/^(https?:|\/\/|data:|blob:|mailto:|#|about:)/i.test(String(v||"").trim());
+
+/* ================= Comprobaciones ================= */
+function parsear(html){return new DOMParser().parseFromString(html,"text/html");}
+function lista(){const L=[]; return {L,add:(ok,desc,obt)=>L.push({ok:!!ok,desc,obt:obt||""})};}
+const numerico=(e,a)=>/^\d+$/.test(e.getAttribute(a)||"");
+const texto=e=>(e.textContent||"").replace(/\s+/g," ").trim();
+const meta=(o,r)=>o.carpeta&&o.carpeta.metas.find(m=>m.ruta===normRuta(r));
+function elTrailer(d){return [...d.querySelectorAll("video")].find(v=>v.hasAttribute("controls"))||d.querySelector("video");}
+function previa(o){return !o.carpeta?[{ok:false,desc:"Carpeta seleccionada",obt:"selecciona antes tu carpeta festweb en el reto 3.1"}]:!o.html.trim()?[{ok:false,desc:"Archivo evento.html",obt:"tu carpeta no contiene evento.html: ¿has seleccionado la carpeta festweb?"}]:null;}
+function compTrailer(o){
+  const p=previa(o); if(p)return p; const {L,add}=lista(), d=parsear(o.html), v=elTrailer(d);
+  add(v,"Hay un <video> en la página","no se encuentra ninguno"); if(!v)return L;
+  const f=v.closest("figure"), c=f&&f.querySelector("figcaption"), tc=c?texto(c):"";
+  add(f,"El <video> está dentro de un <figure>","no tiene ningún <figure> alrededor");
+  add(tc.length>=10,"<figcaption> con una explicación",c?"es demasiado corto: «"+tc+"»":"no hay <figcaption>");
+  add(/\d+\s*(s|seg|segundos?|min|minutos?)\b|\d+:\d\d/i.test(tc),"El pie indica la duración",tc?"no aparece en «"+tc+"»":"");
+  add(v.hasAttribute("controls")&&v.getAttribute("poster"),"controls y poster","falta "+[!v.hasAttribute("controls")&&"controls",!v.getAttribute("poster")&&"poster"].filter(Boolean).join(" y "));
+  add(numerico(v,"width")&&numerico(v,"height"),"width y height numéricos","faltan o no son números enteros");
+  const s=[...v.querySelectorAll("source")], u=s[s.length-1], mu=u&&meta(o,u.getAttribute("src"));
+  add(s.length&&s.every(x=>x.getAttribute("type")),"Todas las <source> con type",s.length?"hay alguna sin type":"no hay ninguna <source>");
+  add(u&&/^video\/mp4/.test(u.getAttribute("type")||"")&&mu&&mu.codec==="H.264","La última <source> es un MP4 con H.264",!u?"no hay <source>":!mu?"el archivo no está en tu carpeta":"el archivo usa "+(mu.codec||"un códec no reconocido")+" y su type es "+(u.getAttribute("type")||"(vacío)"));
+  const t=[...v.querySelectorAll("track")].find(x=>/^(subtitles|captions)$/.test(x.getAttribute("kind")||"subtitles"));
+  add(t&&t.getAttribute("srclang")&&t.getAttribute("label"),"<track> con srclang y label",t?"falta srclang o label":"no hay <track>");
+  add([...v.querySelectorAll("a[href]")].some(a=>/\.mp4$/i.test(a.getAttribute("href"))),"Enlace al vídeo dentro de <video>","no hay ningún enlace al .mp4");
+  const R=[v.getAttribute("poster"),...s.map(x=>x.getAttribute("src")),...[...v.querySelectorAll("track")].map(x=>x.getAttribute("src")),...[...v.querySelectorAll("a[href]")].map(x=>x.getAttribute("href"))].filter(x=>x&&!externa(x)), rotas=R.filter(x=>!meta(o,x));
+  add(R.length&&!rotas.length,"Los archivos existen en tu carpeta","no existen: "+rotas.join(", "));
+  return L;
+}
+const anfitrion=u=>{try{return new URL(u,"https://x.invalid/").hostname;}catch(e){return "";}};
+const esOsm=u=>/(^|\.)(openstreetmap\.org|osm\.org)$/.test(anfitrion(u));
+const esYt=u=>/(^|\.)(youtube\.com|youtube-nocookie\.com|youtu\.be)$/.test(anfitrion(u));
+function elMapa(d){return [...d.querySelectorAll("iframe")].find(i=>esOsm(i.getAttribute("src")));}
+function compMapa(o){
+  const p=previa(o); if(p)return p; const {L,add}=lista(), d=parsear(o.html), m=elMapa(d);
+  add(m&&/embed/.test(m.getAttribute("src")),"<iframe> de OpenStreetMap",m?"la dirección no es la de insertar: usa Compartir › HTML":"no hay ningún <iframe> de openstreetmap.org"); if(!m)return L;
+  let bb=""; try{bb=new URL(m.getAttribute("src")).searchParams.get("bbox")||"";}catch(e){}
+  const n=bb.split(",").map(Number), ej=[-0.356,39.45,-0.336,39.462];
+  add(n.length===4&&n.every(isFinite)&&!n.every((x,i)=>Math.abs(x-ej[i])<1e-4),"Mapa de un recinto elegido por ti",bb?"es el mapa del ejemplo de los apuntes":"la dirección no incluye la zona del mapa (bbox)");
+  const s=m.closest("section"), h=s&&[...s.querySelectorAll("h2,h3")].find(x=>/como llegar/.test(sinTildes(texto(x))));
+  add(s&&h,"Dentro de una <section> con el título «Cómo llegar»",s?"la sección no tiene ese título":"el mapa no está en ninguna <section>");
+  const ti=(m.getAttribute("title")||"").trim();
+  add(ti.length>=12&&/mapa|plano|situaci|ubicaci|llegar/i.test(ti),"title descriptivo",ti?"«"+ti+"»: indica que es un mapa y de qué lugar":"falta title: es lo que anuncia un lector de pantalla");
+  add(m.getAttribute("loading")==="lazy","loading=\"lazy\"","falta");
+  add(numerico(m,"width")&&numerico(m,"height"),"width y height numéricos","faltan o no son números enteros");
+  add(m.classList.contains("incrustado"),"Clase incrustado","clases actuales: "+(m.className||"ninguna"));
+  add(!m.hasAttribute("style"),"Sin atributo style","tiene style=\""+m.getAttribute("style")+"\"");
+  const z=s||d.body;
+  add([...z.querySelectorAll("a[href]")].some(a=>esOsm(a.getAttribute("href"))&&texto(a).length>=5),"Enlace para abrir el mapa en OpenStreetMap","no hay ninguno junto al mapa");
+  const dir=[...z.querySelectorAll("p,address")].map(x=>{const c=x.cloneNode(true); c.querySelectorAll("a,iframe").forEach(a=>a.remove()); return texto(c);}).sort((a,b)=>b.length-a.length)[0]||"";
+  add(dir.length>=10,"La dirección está escrita en texto",dir?"el texto es muy corto: «"+dir+"»":"no hay ningún <p> con la dirección");
+  return L;
+}
+function idYt(u){try{const x=new URL(u); return x.hostname==="youtu.be"?x.pathname.slice(1):x.searchParams.get("v")||"";}catch(e){return "";}}
+function compFachada(o){
+  const p=previa(o); if(p)return p; const {L,add}=lista(), d=parsear(o.html), f=d.querySelector("a.fachada");
+  add(f,"Enlace <a> con la clase fachada","no hay ninguno"); 
+  const yt=[...d.querySelectorAll("iframe")].filter(i=>esYt(i.getAttribute("src")));
+  add(!yt.length,"Ningún <iframe> de YouTube en la página","hay "+yt.length+": se cargaría sin que nadie lo pida"); if(!f)return L;
+  const u=f.getAttribute("href")||"", id=idYt(u), dv=f.dataset.video||"", val=/^[\w-]{11}$/;
+  add(esYt(u)&&val.test(id),"href con la dirección de un vídeo de YouTube",u?"«"+u+"»: el identificador debe tener once caracteres":"falta href");
+  add(val.test(dv)&&dv===id,"data-video con el mismo identificador",dv?"data-video es «"+dv+"» y el de la dirección, «"+id+"»":"falta data-video");
+  const i=f.querySelector("img");
+  add(i&&i.getAttribute("alt")==="","Imagen dentro del enlace con alt=\"\"",i?(i.hasAttribute("alt")?"alt repite información: el texto del enlace ya lo explica":"falta el atributo alt"):"no hay ninguna <img> dentro");
+  add(i&&numerico(i,"width")&&numerico(i,"height")&&i.getAttribute("loading")==="lazy","Imagen con width, height y loading=\"lazy\"",i?"falta alguno de los tres":"");
+  add(i&&meta(o,i.getAttribute("src")),"La imagen está en tu carpeta",i?(externa(i.getAttribute("src"))?"es una imagen externa: se enviarían datos a otra web":"no existe "+i.getAttribute("src")):"");
+  const t=texto(f); add(t.length>=15&&/youtube/i.test(t),"Texto que explica qué se verá y que se abre en YouTube",t?"texto actual: «"+t+"»":"el enlace no tiene texto");
+  return L;
+}
+/* Construye la página con los archivos de la carpeta y el CSS del editor */
+let urls={prev:[],med:[]};
+const TIPOS={css:"text/css",js:"text/javascript",svg:"image/svg+xml",webp:"image/webp",avif:"image/avif",jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",mp4:"video/mp4",webm:"video/webm",vtt:"text/vtt",opus:"audio/ogg",ogg:"audio/ogg",mp3:"audio/mpeg",txt:"text/plain;charset=utf-8"};
+function montar(o,uso,medir){
+  urls[uso].forEach(u=>URL.revokeObjectURL(u)); urls[uso]=[];
+  const d=parsear(o.html);
+  const url=r=>{const f=mapa[r]; if(!f)return null; const u=URL.createObjectURL(new Blob([f],{type:TIPOS[r.split(".").pop().toLowerCase()]||f.type||""})); urls[uso].push(u); return u;};
+  d.querySelectorAll("link[rel~=stylesheet]").forEach(l=>{const r=normRuta(l.getAttribute("href")); if(r===RUTA_CSS){const s=d.createElement("style"); s.textContent=o.css; l.replaceWith(s);} else if(!externa(l.getAttribute("href"))){const u=url(r); if(u)l.setAttribute("href",u);}});
+  d.querySelectorAll("[src],[poster],a[href]").forEach(e=>["src","poster","href"].forEach(a=>{const v=e.getAttribute(a); if(v&&!externa(v)){const u=url(normRuta(v)); if(u)e.setAttribute(a,u);}}));
+  d.querySelectorAll("[srcset]").forEach(e=>e.setAttribute("srcset",e.getAttribute("srcset").split(",").map(c=>{const p=c.trim().split(/\s+/); const u=url(normRuta(p[0])); if(u)p[0]=u; return p.join(" ");}).join(", ")));
+  d.querySelectorAll('a[href]:not([href^="#"])').forEach(a=>{a.setAttribute("target","_blank"); a.setAttribute("rel","noopener");});
+  if(medir){d.querySelectorAll("iframe").forEach(i=>i.setAttribute("src","about:blank")); d.querySelectorAll("script").forEach(s=>s.remove());}
+  return "<!DOCTYPE html>"+d.documentElement.outerHTML;
+}
+function abrirA(html,ancho){return new Promise(res=>{const f=document.createElement("iframe"); f.style.cssText="position:absolute;left:-9999px;top:0;border:0;visibility:hidden;width:"+ancho+"px;height:900px"; f.setAttribute("aria-hidden","true"); let hecho=false; const fin=()=>{if(hecho)return; hecho=true; setTimeout(()=>res(f),150);}; f.addEventListener("load",fin); setTimeout(fin,5000); f.srcdoc=html; document.body.appendChild(f);});}
+async function compAdapta(o){
+  const p=previa(o); if(p)return p; const {L,add}=lista(), d=parsear(o.html);
+  add([...d.querySelectorAll("link[rel~=stylesheet]")].some(l=>normRuta(l.getAttribute("href"))===RUTA_CSS),"evento.html enlaza "+RUTA_CSS,"falta <link rel=\"stylesheet\" href=\""+RUTA_CSS+"\">");
+  if(!elTrailer(d)||!elMapa(d)){add(false,"Tráiler y mapa en la página","completa antes los retos 3.1 y 3.2"); return L;}
+  if(!Object.keys(mapa).length){add(false,"Carpeta disponible para medir","vuelve a seleccionar tu carpeta: el navegador no la guarda entre visitas"); return L;}
+  for(const a of [360,1280]){
+    const f=await abrirA(montar(o,"med",true),a), D=f.contentDocument, w=f.contentWindow;
+    const iv=[...d.querySelectorAll("video")].indexOf(elTrailer(d)), im=[...d.querySelectorAll("iframe")].indexOf(elMapa(d));
+    const v=D.querySelectorAll("video")[iv], m=D.querySelectorAll("iframe")[im];
+    const anchoUtil=e=>{const c=w.getComputedStyle(e); return e.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);};
+    const px=x=>Math.round(x)+" px", P="A "+a+" px · ";
+    const rv=v.getBoundingClientRect(), rm=m.getBoundingClientRect();
+    const fig=v.closest("figure"), base=fig&&fig.parentElement?fig.parentElement:v.parentElement;
+    add(Math.abs(rv.width-anchoUtil(base))<=2,P+"el tráiler ocupa todo el ancho","mide "+px(rv.width)+" y su contenedor, "+px(anchoUtil(base)));
+    const pr=(+v.getAttribute("width")||16)/(+v.getAttribute("height")||9);
+    add(Math.abs(rv.width/rv.height/pr-1)<.03,P+"el tráiler conserva su proporción","mide "+px(rv.width)+" × "+px(rv.height));
+    add(Math.abs(rm.width-anchoUtil(m.parentElement))<=2,P+"el mapa ocupa todo el ancho","mide "+px(rm.width)+" y su contenedor, "+px(anchoUtil(m.parentElement)));
+    add(Math.abs(rm.width/rm.height/(16/9)-1)<.03,P+"el mapa es 16 / 9","mide "+px(rm.width)+" × "+px(rm.height));
+    if(a===360){add(parseFloat(w.getComputedStyle(m).borderTopWidth)===0,"El mapa no tiene borde","tiene un borde de "+w.getComputedStyle(m).borderTopWidth);
+      const sw=D.documentElement.scrollWidth, cu=sw>a?[...D.body.querySelectorAll("*")].filter(e=>e.getBoundingClientRect().right>a+1).slice(0,3).map(e=>"<"+e.tagName.toLowerCase()+(e.className&&typeof e.className==="string"?" class=\""+e.className+"\"":"")+">"):[];
+      add(sw<=a,"A 360 px no hay desplazamiento horizontal","la página mide "+px(sw)+(cu.length?"; sobresale "+cu.join(", "):""));}
+    f.remove();
+  }
+  return L;
+}
+function compCaptions(o){
+  const p=previa(o); if(p)return p; const {L,add}=lista(), d=parsear(o.html), v=elTrailer(d), T=v?[...v.querySelectorAll("track")]:[], c=T.find(t=>t.getAttribute("kind")==="captions");
+  add(c,"<track kind=\"captions\">","no hay ninguna"); if(!c)return L;
+  add(c.getAttribute("srclang")&&c.getAttribute("label"),"srclang y label","falta alguno");
+  add(T.length>=2&&new Set(T.map(t=>(t.getAttribute("label")||"").trim().toLowerCase())).size===T.length,"Dos pistas con label distinto",T.length<2?"solo hay una pista: conserva también la de subtítulos":"hay dos iguales");
+  add(T.filter(t=>t.hasAttribute("default")).length===1,"Solo una pista con default","la llevan "+T.filter(t=>t.hasAttribute("default")).length);
+  const m=meta(o,c.getAttribute("src")); add(m&&m.texto!=null,"El archivo está en tu carpeta","no existe "+c.getAttribute("src")+" (si lo acabas de crear, vuelve a seleccionar la carpeta)"); if(!m||m.texto==null)return L;
+  const x=m.texto.replace(/^﻿/,"").replace(/\r\n?/g,"\n"); add(/^WEBVTT(\s|$)/.test(x),"Empieza por WEBVTT","la primera línea es «"+x.split("\n")[0]+"»");
+  const ti=x.split("\n").filter(l=>l.includes("-->")), re=/^(\d{2,}:)?[0-5]\d:[0-5]\d\.\d{3} +--> +(\d{2,}:)?[0-5]\d:[0-5]\d\.\d{3}(\s.*)?$/, mal=ti.filter(l=>!re.test(l.trim()));
+  add(ti.length>=3&&!mal.length,"Al menos tres bloques con tiempos correctos",mal.length?"revisa: "+mal[0]:"hay "+ti.length);
+  const cue=x.split(/\n{2,}/).filter(b=>b.includes("-->")), son=cue.filter(b=>/\[[^\]]{3,}\]/.test(b)).length, dia=cue.filter(b=>b.slice(b.indexOf("-->")).split("\n").slice(1).join(" ").replace(/\[[^\]]*\]/g,"").trim().length>3).length;
+  add(son>=2,"Al menos dos sonidos entre corchetes","hay "+son); add(dia>=2,"Incluye también los diálogos","hay "+dia+" bloques con diálogo");
+  return L;
+}
+const decimal=s=>{s=String(s||"").trim().replace(",","."); return /^\d+(\.\d+)?$/.test(s)?parseFloat(s):NaN;};
+function compMedir(o){
+  const {L,add}=lista(), c=o.campos, a=decimal(c.antes), b=decimal(c.despues), n=decimal(c.dominios), t=(c.conclusion||"").trim();
+  add(a>0,"Transferido sin desplazarte","escribe un número, por ejemplo 0,9"); add(b>0,"Transferido después de bajar hasta el mapa","escribe un número, por ejemplo 1,4");
+  add(a>0&&b>=a,"La segunda medida no es menor que la primera",a>0&&b>0?"has escrito "+c.antes+" y "+c.despues+": las cifras de Red se van acumulando":"");
+  add(Number.isInteger(n)&&n>=1,"Dominios externos","al menos hay uno: el de OpenStreetMap");
+  add(t.length>=100,"Conclusión de al menos 100 caracteres","lleva "+t.length); return L;
+}
+function compCodecs(o){const {L,add}=lista(); COD.forEach(x=>{const v=o.campos["c_"+x.k]; add(v&&v===pregunta(x.f),x.n,!v?"sin responder":"no es lo que contesta este navegador: vuelve a ejecutarlo en la consola");}); return L;}
+
+/* ================= Interfaz ================= */
+let pestana="tecno", tmr=null, editor="html", ancho="100%";
+function progreso(){
+  const o=cargar(), B=RETOS.filter(r=>!r.ampliacion), hechos=B.filter(r=>estado(o,r.id).ok).length;
+  $("progTxt").textContent=hechos+" de "+B.length+" retos"; $("progBar").style.width=(hechos/B.length*100)+"%"; return o;
+}
+function pintarTabs(o){
+  $("tabs").innerHTML=BLOQUES.map(b=>{const rs=RETOS.filter(r=>r.b===b.id&&!r.ampliacion), ok=rs.filter(r=>estado(o,r.id).ok).length;
+    return '<button role="tab" data-tab="'+b.id+'" aria-selected="'+(pestana===b.id)+'">'+b.titulo+' <span class="c">'+ok+'/'+rs.length+'</span></button>';}).join("")+
+    '<button role="tab" data-tab="informe" aria-selected="'+(pestana==="informe")+'">Informe</button>';
+}
+function cajaReq(r){return '<div class="req"><b>✅ Para superar este reto</b><ul>'+r.req.map(x=>'<li>'+x+'</li>').join("")+'</ul></div>';}
+function cabeza(r,e){return '<h3><span>'+(e.ok?"✔ ":"")+esc(r.t)+(r.ampliacion?'<span class="etq">Ampliación</span>':'')+'</span><small>'+(e.n?e.n+(r.tipo==="quiz"?" respuesta":" intento")+(e.n===1?"":"s"):"sin intentar")+'</small></h3>';}
+function botones(r,e){
+  let h='<div class="acc"><button class="btn pri" data-probar="'+r.id+'">Comprobar</button>';
+  if(!e.ok&&e.n>=2&&!e.pista&&r.pista)h+='<button class="btn" data-pista="'+r.id+'">Ver una pista</button>';
+  h+='</div><div id="fb-'+r.id+'" role="status"></div>'; if(e.pista&&!e.ok)h+='<div class="pista">💡 '+r.pista+'</div>'; return h;
+}
+function tablaCasos(L){return '<table class="casos">'+L.map(x=>'<tr><td class="'+(x.ok?"bien":"mal")+'">'+(x.ok?"✔":"✖")+'</td><td>'+esc(x.desc)+(x.ok||!x.obt?"":'<span class="obt">'+esc(x.obt)+'</span>')+'</td></tr>').join("")+'</table>';}
+function htmlQuiz(id,o){const Q=QUIZ[id], R=o.quiz[id];
+  return '<p class="nota">'+esc(Q.nota)+' Correctas: <b>'+Q.casos.filter((c,i)=>R[i]===c.ok).length+' de '+Q.casos.length+'</b>.</p>'+Q.casos.map((c,i)=>{const v=R[i], bien=v===c.ok;
+    return '<div class="caso uno" id="q-'+id+'-'+i+'"><div><p><b>'+(i+1)+'.</b> '+esc(c.t)+'</p><div class="opc" role="group" aria-label="Caso '+(i+1)+'">'+c.o.map((t,k)=>'<button data-quiz="'+id+'" data-i="'+i+'" data-v="'+k+'" aria-pressed="'+(v===k)+'" class="'+(v===k?(bien?"bien":"mal"):"")+'">'+(v===k?(bien?"✔ ":"✖ "):"")+esc(t)+'</button>').join("")+'</div>'+
+      (v==null?"":bien?'<p class="explica">'+esc(c.e)+'</p>':'<p class="explica mal">No es la mejor opción. Repasa el apartado '+c.a+' y prueba otra vez.</p>')+'</div></div>';}).join("");}
+function selCarpeta(o){
+  const c=o.carpeta, viva=Object.keys(mapa).length>0;
+  return '<div class="subir"><label for="inCarpeta"><b>Carpeta festweb:</b></label> <input type="file" id="inCarpeta" webkitdirectory multiple>'+
+    '<div class="nota" style="margin:4px 0 0">'+(c?c.metas.length+' archivos leídos el '+esc(c.fecha)+'.'+(viva?'':' <b>Vuelve a seleccionarla</b> para ver la vista previa y medir la página: el navegador no guarda los archivos entre visitas.'):'Selecciona la carpeta que contiene <code>evento.html</code> y <code>assets</code>. El navegador pedirá confirmación: los archivos no salen de tu ordenador.')+'</div>'+
+    (o.tocado&&viva?'<div class="acc"><span class="nota" style="margin:0">Has escrito en el editor de esta página. </span><button class="btn mini" data-act="leer">Usar el código de la carpeta en su lugar</button></div>':'')+'</div>';
+}
+function htmlEditor(o){const h=editor==="html";
+  return '<div class="dos" style="margin-top:8px"><div class="editor"><div class="opc" style="margin-bottom:6px"><button data-ed="html" aria-pressed="'+h+'" class="'+(h?"sel":"")+'">evento.html</button><button data-ed="css" aria-pressed="'+!h+'" class="'+(h?"":"sel")+'">assets/css/multimedia.css</button></div><textarea id="ed" spellcheck="false" autocomplete="off" aria-label="Código de '+(h?"evento.html":"multimedia.css")+'" placeholder="Selecciona tu carpeta para cargar evento.html">'+esc(h?o.html:o.css)+'</textarea><div class="acc"><button class="btn mini" data-act="bajar-html">Descargar evento.html</button><button class="btn mini" data-act="bajar-css">Descargar multimedia.css</button></div></div>'+
+    '<div class="vista-prev"><h4>Vista previa <button class="btn mini" data-ancho="360px">Móvil (360 px)</button> <button class="btn mini" data-ancho="100%">Ancho completo</button></h4><iframe id="prev" title="Vista previa de evento.html" style="width:'+ancho+'"></iframe></div></div>';}
+function htmlReto(r,o){
+  const e=estado(o,r.id), c=o.campos; let h='<div class="reto'+(e.ok?" ok":"")+'" id="reto-'+r.id+'">'+cabeza(r,e)+cajaReq(r);
+  if(r.tipo==="quiz")h+=htmlQuiz(r.id,o);
+  else if(r.tipo==="codecs"){
+    h+='<p class="nota">1. Abre las herramientas de desarrollo en esta misma pestaña (<code>F12</code>) y entra en la <b>Consola</b>. 2. Ejecuta cada línea. 3. Anota la respuesta.</p><table class="res"><tr><th>Formato</th><th>Código para la consola</th><th>Respuesta</th></tr>'+COD.map(x=>'<tr><td>'+esc(x.n)+'</td><td><code style="word-break:break-word">'+esc("document.createElement(\"video\").canPlayType('"+x.f+"')")+'</code></td><td><select data-campo="c_'+x.k+'" aria-label="Respuesta para '+esc(x.n)+'"><option value="">—</option>'+RESP.map(q=>'<option value="'+q[0]+'"'+(c["c_"+x.k]===q[0]?" selected":"")+'>'+esc(q[1])+'</option>').join("")+'</select></td></tr>').join("")+'</table><p class="nota">Navegador detectado: <b>'+esc(navegador())+'</b>. Compara después tus respuestas con las de alguien que use otro.</p>'+botones(r,e);}
+  else if(r.tipo==="html")h+=selCarpeta(o)+htmlEditor(o)+botones(r,e);
+  else if(r.tipo==="codigo"||r.tipo==="css")h+='<p class="nota">'+(r.tipo==="css"?"Escribe las reglas en la pestaña <code>multimedia.css</code> del editor. El laboratorio abre tu página a las dos anchuras y la mide.":"Se comprueba el código del editor del reto 3.1.")+'</p>'+botones(r,e);
+  else if(r.tipo==="medir"){
+    h+='<p class="nota">Abre tu <code>evento.html</code> con <b>Live Server</b>, entra en el panel <b>Red</b>, marca <b>Inhabilitar caché</b> y recarga. Anota la cifra, baja hasta el mapa y vuelve a mirarla.</p><div class="campos"><label for="mA">Sin desplazarte (MB)</label><input id="mA" data-campo="antes" inputmode="decimal" size="6" value="'+esc(c.antes||"")+'"><label for="mB">Con el mapa visible (MB)</label><input id="mB" data-campo="despues" inputmode="decimal" size="6" value="'+esc(c.despues||"")+'"><label for="mC">Dominios externos</label><input id="mC" data-campo="dominios" inputmode="numeric" size="4" value="'+esc(c.dominios||"")+'"></div>'+
+      '<label for="mD"><b>¿Compensa el mapa? ¿Qué has hecho para reducir su coste?</b></label><textarea class="txt" id="mD" data-campo="conclusion">'+esc(c.conclusion||"")+'</textarea>'+botones(r,e);}
+  return h+'</div>';
+}
+function pintar(){
+  const o=progreso(); pintarTabs(o);
+  if(pestana==="informe"){pintarInforme(); return;}
+  const b=BLOQUES.find(x=>x.id===pestana);
+  $("contenido").innerHTML='<p class="intro">'+b.intro+'</p>'+RETOS.filter(r=>r.b===b.id).map(r=>htmlReto(r,o)).join("");
+  if(pestana==="integra")vistaPrevia();
+}
+function vistaPrevia(){const f=$("prev"); if(!f)return; const o=cargar(); f.srcdoc=o.html.trim()?montar(o,"prev"):'<p style="font-family:system-ui;padding:1rem;color:#6b6258">Selecciona tu carpeta festweb para ver la página.</p>';}
+
+/* ================= Acciones ================= */
+const COMP={codecs:compCodecs,trailer:compTrailer,mapa:compMapa,fachada:compFachada,adapta:compAdapta,captions:compCaptions,medir:compMedir};
+async function probar(id){
+  const L=await COMP[id](cargar()), n=L.filter(x=>x.ok).length, ok=L.length>0&&n===L.length;
+  tocar(id,e=>{e.n++; e.res={ok:n,total:L.length}; e.ok=ok; if(ok)e.t=ahora(); e.ultimo=L.filter(x=>!x.ok).map(x=>x.desc).join("; ");});
+  const o=progreso(); pintarTabs(o); const y=$("reto-"+id), r=porId[id]; if(!y)return L;
+  if(id==="trailer"){y.classList.toggle("ok",ok); y.querySelector("h3").outerHTML=cabeza(r,estado(o,id)); const t=document.createElement("div"); t.innerHTML=botones(r,estado(o,id)); const acc=$("fb-trailer").previousElementSibling; y.querySelectorAll(":scope > .pista").forEach(x=>x.remove()); $("fb-trailer").remove(); acc.replaceWith(...t.childNodes);}
+  else y.outerHTML=htmlReto(r,o);
+  $("fb-"+id).innerHTML='<div class="fb '+(ok?"ok":"ko")+'">'+(ok?"✔ ¡Reto superado!":"✖ "+n+" de "+L.length+" comprobaciones superadas. Revisa lo marcado en rojo.")+tablaCasos(L)+'</div>';
+  const bt=document.querySelector('[data-probar="'+id+'"]'); if(bt)bt.focus({preventScroll:true});
+  return L;
+}
+
+/* ================= Informe ================= */
+function norm(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]/g,"");}
+function nombrePDF(a){const p=String(a||"").trim().split(/\s+/).filter(Boolean); return p.length<2?null:"A05.01_Laboratorio_"+norm(p[0])+"_"+norm(p.slice(1).join(""))+".pdf";}
+function pintarInforme(){
+  const o=cargar(), f=nombrePDF(o.alumno);
+  $("contenido").innerHTML='<div class="informe"><p class="intro">El informe recoge tus respuestas, el código de <code>evento.html</code> y <code>multimedia.css</code>, y tu conclusión.</p>'+
+    '<table class="res"><tr><th>Reto</th><th>Estado</th></tr>'+RETOS.map(r=>{const e=estado(o,r.id); return '<tr><td>'+esc(r.t)+(r.ampliacion?" (ampliación)":"")+'</td><td>'+(e.ok?"✔ Superado":e.n?"En curso":"Sin intentar")+'</td></tr>';}).join("")+'</table>'+
+    '<label for="inAlumno">Nombre y apellidos</label><input type="text" id="inAlumno" value="'+esc(o.alumno)+'" placeholder="Nombre Apellido1 Apellido2">'+
+    '<div class="nombre-pdf" id="nomPdf">'+esc(f||"A05.01_Laboratorio_Nombre_Apellido.pdf")+'</div><div class="acc"><button class="btn pri" id="btnPdf"'+(f?"":" disabled")+'>Descargar informe (PDF)</button> <button class="btn" id="btnBorrar">Borrar mi progreso</button></div><div id="fbInf" role="status"></div></div>';
+}
+function cp1252(s){const map={"—":"\x97","–":"\x96","“":"\x93","”":"\x94","‘":"\x91","’":"\x92","•":"\x95","…":"\x85","€":"\x80","→":"->","✔":"[x]","✖":"[ ]","«":"\xab","»":"\xbb","×":"\xd7","🎯":""};
+  s=String(s).normalize("NFC"); let out=""; for(const ch of s){const c=ch.codePointAt(0); if(Object.prototype.hasOwnProperty.call(map,ch))out+=map[ch]; else if(c<32)out+=" "; else if(c<127||(c>=160&&c<256))out+=ch; else out+="?";} return out;}
+function pdfEsc(s){return s.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");}
+function envolver(texto,size,sangria,mono){const max=Math.floor(495/((mono?0.6:0.53)*size))-(sangria||0);
+  if(mono){const t=cp1252(texto),l=[];for(let i=0;i<Math.max(1,t.length);i+=max)l.push(t.slice(i,i+max));return l;}
+  const pal=cp1252(texto).split(" "),l=[];let act="";pal.forEach(w=>{while(w.length>max){if(act){l.push(act);act="";}l.push(w.slice(0,max));w=w.slice(max);}if((act+" "+w).trim().length>max){l.push(act);act=w;}else act=(act?act+" ":"")+w;});l.push(act);return l;}
+function construyePDF(lineas){
+  const pags=[[]];let y=792;const M=50;
+  lineas.forEach(L=>{const size=L.s||10,lh=size*1.45,sang=L.i||0,fuente=L.m?"F3":(L.b?"F2":"F1");const partes=L.t===""?[""]:envolver(L.t,size,sang,L.m);
+    partes.forEach(txt=>{if(y-lh<M){pags.push([]);y=792;}y-=lh;pags[pags.length-1].push("BT /"+fuente+" "+size+" Tf "+(M+sang*size*0.53).toFixed(1)+" "+y.toFixed(1)+" Td ("+pdfEsc(txt)+") Tj ET");});});
+  const n=pags.length,total=5+n*2;
+  const lista=[null,"<< /Type /Catalog /Pages 2 0 R >>",null,"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>","<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>"];
+  const kids=[];pags.forEach((p,i)=>{const idc=6+i*2,idp=7+i*2,cont=p.join("\n");lista[idc]="<< /Length "+cont.length+" >>\nstream\n"+cont+"\nendstream";lista[idp]="<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents "+idc+" 0 R >>";kids.push(idp+" 0 R");});
+  lista[2]="<< /Type /Pages /Kids ["+kids.join(" ")+"] /Count "+n+" >>";
+  let pdf="%PDF-1.4\n";const offs=[];for(let k=1;k<=total;k++){offs[k]=pdf.length;pdf+=k+" 0 obj\n"+lista[k]+"\nendobj\n";}
+  const xref=pdf.length;pdf+="xref\n0 "+(total+1)+"\n0000000000 65535 f \n";for(let k=1;k<=total;k++)pdf+=("0000000000"+offs[k]).slice(-10)+" 00000 n \n";
+  pdf+="trailer\n<< /Size "+(total+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+  const bytes=new Uint8Array(pdf.length);for(let b=0;b<pdf.length;b++)bytes[b]=pdf.charCodeAt(b)&255;return bytes;
+}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return ("00000000"+(h>>>0).toString(16)).slice(-8).toUpperCase();}
+
+function informe(o){
+  const L=[],canon=[];const t=(x,s,b,i,m)=>{L.push({t:x,s,b,i,m});canon.push(x);};
+  t("A05.01 · Integrar multimedia en FestWeb",14,true);t("Diseño de Interfaces Web · UP05",10);t("");
+  t("Alumno/a: "+o.alumno.trim(),11,true);t("Fecha del informe: "+ahora()+" · "+navegador(),10);t("");t("Resumen",11,true);
+  RETOS.forEach(r=>{const e=estado(o,r.id); t(r.t+(r.ampliacion?" (ampliación)":"")+" — "+(e.ok?"superado":e.n?"en curso":"sin intentar")+(r.tipo!=="quiz"&&e.res?" · "+e.res.ok+" de "+e.res.total:"")+(r.tipo!=="quiz"&&e.n?" · "+e.n+" intento"+(e.n===1?"":"s"):"")+(e.pista?" · con pista":""),10,false,1);});
+  t("");
+  Object.keys(QUIZ).forEach(id=>{const Q=QUIZ[id]; t(porId[id].t,11,true); t("Correctas: "+Q.casos.filter((c,i)=>o.quiz[id][i]===c.ok).length+" de "+Q.casos.length+" · respuestas incorrectas: "+(o.quizFallos[id]||0),9,false,1); Q.casos.forEach((c,i)=>{const v=o.quiz[id][i]; t((i+1)+". "+c.t+" -> "+(v==null?"sin responder":c.o[v]+(v===c.ok?"":" (incorrecta)")),9,false,2);}); t("");});
+  t(porId.codecs.t,11,true); COD.forEach(x=>t(x.n+": "+(o.campos["c_"+x.k]==="no"?"cadena vacía":o.campos["c_"+x.k]||"sin responder"),9,false,1)); t("");
+  ["trailer","mapa","fachada","adapta","captions"].forEach(id=>{const e=estado(o,id); if(e.ultimo)t(porId[id].t+" · pendiente: "+e.ultimo,9);}); 
+  t("evento.html",11,true); String(o.html||"(vacío)").split("\n").forEach(l=>t(l||" ",7,false,1,true)); t("");
+  t("assets/css/multimedia.css",11,true); String(o.css).split("\n").forEach(l=>t(l||" ",7,false,1,true)); t("");
+  t(porId.medir.t,11,true); t("Sin desplazarse: "+(o.campos.antes||"-")+" MB · con el mapa: "+(o.campos.despues||"-")+" MB · dominios externos: "+(o.campos.dominios||"-"),9,false,1); t(o.campos.conclusion||"(sin conclusión)",9,false,1); t("");
+  t("Código de comprobación: "+hash(canon.join("|")),9,true);return L;
+}
+function bajar(blob,nombre){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=nombre;document.body.appendChild(a);a.click();setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url);},500);}
+function descargar(){const o=cargar(),f=nombrePDF(o.alumno);if(!f)return; bajar(new Blob([construyePDF(informe(o))],{type:"application/pdf"}),f); $("fbInf").innerHTML='<div class="fb ok">Informe descargado como <code>'+esc(f)+'</code>. Súbelo a la tarea de Aules.</div>';}
+
+/* ================= Eventos ================= */
+document.addEventListener("click",async ev=>{
+  const b=ev.target.closest("button"); if(!b)return; const a=b.dataset.act;
+  if(b.dataset.tab){pestana=b.dataset.tab; pintar(); return;}
+  if(b.dataset.probar){b.disabled=true; await probar(b.dataset.probar); return;}
+  if(b.dataset.pista){const id=b.dataset.pista; tocar(id,e=>{e.pista=true;}); b.closest(".acc").insertAdjacentHTML("afterend",'<div class="pista">💡 '+porId[id].pista+'</div>'); b.remove(); return;}
+  if(b.dataset.quiz){const id=b.dataset.quiz,i=+b.dataset.i,v=+b.dataset.v,C=QUIZ[id].casos;
+    if(cargar().quiz[id][i]===C[i].ok)return;
+    upd(o=>{o.quiz[id][i]=v; if(v!==C[i].ok)o.quizFallos[id]=(o.quizFallos[id]||0)+1;});
+    const o=cargar(), todo=C.every((c,k)=>o.quiz[id][k]===c.ok); tocar(id,e=>{e.n++; if(todo&&!e.ok){e.ok=true; e.t=ahora();}});
+    const n=progreso(); pintarTabs(n); $("reto-"+id).outerHTML=htmlReto(porId[id],n); const g=document.querySelector("#q-"+id+"-"+i+' [data-v="'+v+'"]'); if(g)g.focus(); return;}
+  if(b.dataset.ed){editor=b.dataset.ed; const o=cargar(), e=$("ed"); e.value=editor==="html"?o.html:o.css; e.setAttribute("aria-label","Código de "+(editor==="html"?"evento.html":"multimedia.css")); document.querySelectorAll("[data-ed]").forEach(x=>{const s=x.dataset.ed===editor; x.className=s?"sel":""; x.setAttribute("aria-pressed",s);}); return;}
+  if(b.dataset.ancho){ancho=b.dataset.ancho; $("prev").style.width=ancho; return;}
+  if(a==="leer"){await leerCodigo(); pintar(); return;}
+  if(a==="bajar-html"){bajar(new Blob([cargar().html],{type:"text/html;charset=utf-8"}),"evento.html"); return;}
+  if(a==="bajar-css"){bajar(new Blob([cargar().css],{type:"text/css;charset=utf-8"}),"multimedia.css"); return;}
+  if(b.id==="btnPdf"){descargar(); return;}
+  if(b.id==="btnBorrar"){if(b.dataset.seguro){guardar(Object.assign(vacio(),{alumno:cargar().alumno})); mapa={}; pintar();} else {b.dataset.seguro="1"; b.textContent="Pulsa otra vez para confirmar";}}
+});
+document.addEventListener("change",async ev=>{const t=ev.target;
+  if(t.id==="inCarpeta"&&t.files.length){$("fb-trailer").innerHTML='<div class="fb neutro">Leyendo '+t.files.length+' archivos…</div>'; await cargarCarpeta(t.files); pintar(); return;}
+  if(t.tagName==="SELECT"&&t.dataset.campo){const v=t.value; upd(o=>{o.campos[t.dataset.campo]=v;});}
+});
+function escribir(v){upd(o=>{if(editor==="html")o.html=v; else o.css=v; o.tocado=true;}); clearTimeout(tmr); tmr=setTimeout(vistaPrevia,600);}
+document.addEventListener("input",ev=>{const t=ev.target;
+  if(t.id==="ed"){escribir(t.value); return;}
+  if(t.dataset&&t.dataset.campo&&t.tagName!=="SELECT"){const v=t.value; upd(o=>{o.campos[t.dataset.campo]=v;}); return;}
+  if(t.id==="inAlumno"){const v=t.value; upd(o=>{o.alumno=v;}); const f=nombrePDF(v); $("nomPdf").textContent=f||"A05.01_Laboratorio_Nombre_Apellido.pdf"; $("btnPdf").disabled=!f;}
+});
+/* Tabulador: sangra el código. Escape y después Tabulador: salir del editor con el teclado */
+let libre=false;
+document.addEventListener("keydown",ev=>{const t=ev.target; if(t.id!=="ed")return;
+  if(ev.key==="Escape"){libre=true; return;}
+  if(ev.key==="Tab"&&!ev.shiftKey&&!libre){ev.preventDefault(); const s=t.selectionStart; t.value=t.value.slice(0,s)+"  "+t.value.slice(t.selectionEnd); t.selectionStart=t.selectionEnd=s+2; escribir(t.value);} else if(ev.key!=="Shift")libre=false;});
+window.__lab={cargar,upd,probar,cargarCarpeta,COMP,QUIZ,COD,pregunta,informe,construyePDF,pintar};
+
+/* ================= Arranque ================= */
+if(!stoOk)$("avisoSto").hidden=false;
+pintar();
+</script>
+</body>
+</html>

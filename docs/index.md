@@ -40,7 +40,7 @@ A lo largo del curso aprenderemos a:
 | **[UP02](up02/01-index.md)** | CSS, selectores y estilos homogéneos | RA2 | 20 h |
 | **[UP03](up03/01-index.md)** | Diseño responsive, frameworks CSS y preprocesadores | RA2 | 18 h |
 | **[UP04](up04/01-index.md)** | Preparación y optimización de contenidos multimedia | RA3 | 16 h |
-| **UP05** | Integración multimedia e interactividad web | RA4 | 16 h |
+| **[UP05](up05/01-index.md)** | Integración multimedia e interactividad web | RA4 | 16 h |
 | **UP06** | Accesibilidad web y verificación WCAG | RA5 | 18 h |
 | **UP07** | Usabilidad web, navegación y validación | RA6 | 17 h |
 |  | **Total** |  | **133 h** |

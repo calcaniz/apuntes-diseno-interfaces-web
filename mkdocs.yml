@@ -126,3 +126,19 @@ nav:
           - 7. Importación, exportación e incorporación: up04/08-importacion-exportacion-conversion.md
           - 8. Aplicación de la guía de estilo: up04/09-aplicacion-guia-estilo.md
           - A04.03. Ficha de evento de FestWeb: up04/a04-03-ficha-evento.md
+  - UP05:
+      - Relación Curricular: up05/01-index.md
+      - "Sesión 1 · Integrar multimedia":
+          - 1. Tecnologías multimedia e interactivas: up05/02-tecnologias-multimedia-interactivas.md
+          - 2. El navegador y el contenido multimedia: up05/03-navegadores-y-contenido-multimedia.md
+          - 3. Integración de contenido multimedia: up05/04-integracion-de-multimedia.md
+          - A05.01. Integrar multimedia en FestWeb: up05/a05-01-integrar-multimedia.md
+      - "Sesión 2 · Animar y analizar":
+          - 4. Transiciones y animaciones con CSS: up05/05-animaciones-css.md
+          - 5. Herramientas gráficas: up05/06-herramientas-graficas.md
+          - 6. Análisis del código generado: up05/07-analisis-del-codigo-generado.md
+          - A05.02. Animar y analizar código generado: up05/a05-02-animar-y-analizar.md
+      - "Sesión 3 · Interactuar y verificar":
+          - 7. Interactividad con HTML y CSS: up05/08-interactividad-html-css.md
+          - 8. Interactividad con JavaScript: up05/09-interactividad-javascript.md
+          - 9. Verificación en distintos navegadores: up05/10-verificacion-en-navegadores.md
