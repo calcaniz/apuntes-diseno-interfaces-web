@@ -1,0 +1,152 @@
+/* FestWeb Entradas · Web de práctica de la UP07 */
+
+:root {
+  --color-principal: #50c9e9;
+  --color-secundario: #3b82e6;
+  --color-fondo: #c6d8ff;
+  --color-texto: #213fc2;
+  --color-advertencia: #e8b718;
+  --color-superficie: #ffffff;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  color: var(--color-texto);
+  font-family: "Poppins", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+a { color: var(--color-texto); }
+
+:focus-visible { outline: 3px solid var(--color-texto); outline-offset: 3px; }
+
+/* Estructura */
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 4px solid var(--color-principal);
+}
+
+.logo img { display: block; height: auto; }
+
+.menu { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0; padding: 0; list-style: none; }
+
+.menu a { display: inline-block; padding: 0.25rem 0; text-decoration: none; }
+
+.contenedor { max-width: 60rem; margin: 0 auto; padding: 1rem; }
+
+.aviso-prueba {
+  margin-top: 0;
+  padding: 0.5rem 1rem;
+  border-left: 4px solid var(--color-advertencia);
+  background-color: #fff6d6;
+}
+
+.pie { padding: 0.5rem 1rem; background-color: var(--color-texto); color: var(--color-superficie); }
+
+.pie a { color: var(--color-superficie); }
+
+.pie a:focus-visible { outline-color: var(--color-superficie); }
+
+/* Portada */
+
+.promo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 26rem;
+  padding: 2rem;
+  background-color: var(--color-texto);
+  color: var(--color-superficie);
+  text-align: center;
+}
+
+.promo__lema { margin: 0; font-size: 2.5rem; font-weight: 700; line-height: 1.2; }
+
+.filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+
+.filtro {
+  min-height: 2.5rem;
+  padding: 0.25rem 1rem;
+  border: 2px solid var(--color-texto);
+  border-radius: 99px;
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  font: inherit;
+  cursor: pointer;
+}
+
+.listado { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1rem; }
+
+.tarjeta {
+  position: relative;
+  padding-bottom: 3rem;
+  border: 1px solid var(--color-secundario);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.tarjeta__imagen { padding: 1rem; background-color: var(--color-fondo); font-size: 3rem; text-align: center; }
+
+.tarjeta__titulo { margin: 0.75rem 1rem 0.25rem; font-size: 1.15rem; line-height: 1.25; }
+
+.fecha, .precio { margin: 0 1rem; }
+
+.precio { font-weight: 700; }
+
+.mas {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 2px solid var(--color-texto);
+  border-radius: 50%;
+  line-height: 1.5rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Ficha y compra */
+
+.datos { font-weight: 600; }
+
+.campo { max-width: 24rem; margin-bottom: 1rem; }
+
+.campo label { display: block; font-weight: 600; }
+
+.campo input, .campo select {
+  width: 100%;
+  padding: 0.5rem;
+  border: 2px solid var(--color-secundario);
+  background-color: var(--color-superficie);
+  color: inherit;
+  font: inherit;
+}
+
+.acciones { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+.boton {
+  padding: 0.5rem 1.25rem;
+  border: 2px solid var(--color-texto);
+  border-radius: 0.375rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.boton--principal { background-color: var(--color-texto); color: var(--color-superficie); }
+
+.boton--secundario { background-color: var(--color-superficie); color: var(--color-texto); }
+
+.boton:disabled { opacity: 0.7; cursor: wait; }

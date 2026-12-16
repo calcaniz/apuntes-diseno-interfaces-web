@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 400" width="730" height="400" role="img" aria-label="Pistas que orientan en una página">
+<title>Pistas que orientan en una página</title>
+<defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#0B1120"/></marker></defs>
+<rect width="730" height="400" rx="12" fill="#FDF0E3"/>
+<rect x="40" y="30" width="430" height="340" rx="8" fill="#fff" stroke="#0B1120" stroke-width="2"/>
+<path d="M40 90H470" stroke="#50C9E9" stroke-width="4"/>
+<text x="60" y="67" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="18" font-weight="800" fill="#213FC2" text-anchor="start">FestWeb</text>
+<text x="215" y="66" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="13" font-weight="500" fill="#213FC2" text-anchor="middle">Inicio</text>
+<text x="300" y="66" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="13" font-weight="800" fill="#213FC2" text-anchor="middle">Programa</text>
+<path d="M264 74H336" stroke="#213FC2" stroke-width="3"/>
+<text x="410" y="66" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="13" font-weight="500" fill="#213FC2" text-anchor="middle">Reservas</text>
+<text x="60" y="120" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="13" font-weight="500" fill="#213FC2" text-anchor="start">Inicio › Programa</text>
+<text x="60" y="156" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#213FC2" text-anchor="start">Programa del festival</text>
+<rect x="60" y="176" width="80" height="32" rx="16" fill="#fff" stroke="#213FC2" stroke-width="2"/>
+<text x="100.0" y="197" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#213FC2" text-anchor="middle">Música</text>
+<rect x="150" y="176" width="80" height="32" rx="16" fill="#213FC2" stroke="#213FC2" stroke-width="2"/>
+<text x="190.0" y="197" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Teatro</text>
+<rect x="240" y="176" width="80" height="32" rx="16" fill="#fff" stroke="#213FC2" stroke-width="2"/>
+<text x="280.0" y="197" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#213FC2" text-anchor="middle">Talleres</text>
+<text x="60" y="236" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="13" font-weight="500" fill="#213FC2" text-anchor="start">3 eventos de teatro</text>
+<rect x="60" y="252" width="120" height="98" rx="6" fill="#C6D8FF" stroke="#3B82E6"/><rect x="60" y="252" width="120" height="50" rx="6" fill="#3B82E6"/><path d="M72 320h80M72 336h54" stroke="#213FC2" stroke-width="5"/>
+<rect x="195" y="252" width="120" height="98" rx="6" fill="#C6D8FF" stroke="#3B82E6"/><rect x="195" y="252" width="120" height="50" rx="6" fill="#3B82E6"/><path d="M207 320h80M207 336h54" stroke="#213FC2" stroke-width="5"/>
+<rect x="330" y="252" width="120" height="98" rx="6" fill="#C6D8FF" stroke="#3B82E6"/><rect x="330" y="252" width="120" height="50" rx="6" fill="#3B82E6"/><path d="M342 320h80M342 336h54" stroke="#213FC2" stroke-width="5"/>
+<path d="M446 62H486" stroke="#FF9944" stroke-width="2" stroke-dasharray="4 4"/><circle cx="446" cy="62" r="4" fill="#FF9944"/>
+<text x="494" y="67" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0B1120" text-anchor="start">Menú con la página marcada</text>
+<path d="M176 116H486" stroke="#FF9944" stroke-width="2" stroke-dasharray="4 4"/><circle cx="176" cy="116" r="4" fill="#FF9944"/>
+<text x="494" y="121" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0B1120" text-anchor="start">Migas: el camino de vuelta</text>
+<path d="M300 150H486" stroke="#FF9944" stroke-width="2" stroke-dasharray="4 4"/><circle cx="300" cy="150" r="4" fill="#FF9944"/>
+<text x="494" y="155" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0B1120" text-anchor="start">Título: confirma dónde estás</text>
+<path d="M326 192H486" stroke="#FF9944" stroke-width="2" stroke-dasharray="4 4"/><circle cx="326" cy="192" r="4" fill="#FF9944"/>
+<text x="494" y="197" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0B1120" text-anchor="start">Filtro activo, distinto</text>
+<path d="M200 232H486" stroke="#FF9944" stroke-width="2" stroke-dasharray="4 4"/><circle cx="200" cy="232" r="4" fill="#FF9944"/>
+<text x="494" y="237" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0B1120" text-anchor="start">Número de resultados</text>
+</svg>

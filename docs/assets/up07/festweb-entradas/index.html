@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Programa de octubre · FestWeb</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="programa.js" defer></script>
+</head>
+<body>
+  <header class="cabecera">
+    <a class="logo" href="index.html"><img src="img/logo-festweb.svg" alt="FestWeb, ir al inicio" width="150" height="50"></a>
+    <nav aria-label="Principal">
+      <ul class="menu">
+        <li><a href="index.html">Explora</a></li>
+        <li><a href="no-disponible.html">Mi zona</a></li>
+        <li><a href="no-disponible.html">Universo FestWeb</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <p class="aviso-prueba">Web de práctica, con problemas de usabilidad a propósito. Nada es real ni se vende nada.</p>
+
+    <div class="promo">
+      <p class="promo__lema">Vive. Siente. Descubre.</p>
+      <p>Donde la emoción encuentra su escenario. Código LUNA27: 10 % de descuento en el circo.</p>
+    </div>
+
+    <h1>Programa de octubre</h1>
+
+    <div class="filtros">
+      <button class="filtro" type="button" data-categoria="musica">Música</button>
+      <button class="filtro" type="button" data-categoria="teatro">Teatro</button>
+      <button class="filtro" type="button" data-categoria="circo">Circo</button>
+      <button class="filtro" type="button" data-categoria="danza">Danza</button>
+    </div>
+
+    <div class="listado">
+      <article class="tarjeta" data-categoria="circo">
+        <div class="tarjeta__imagen" aria-hidden="true">🎪</div>
+        <h2 class="tarjeta__titulo">Circo Bajo la Luna</h2>
+        <p class="fecha">09/10/2027</p>
+        <p class="precio">Desde 8 €</p>
+        <a class="mas" href="circo.html" aria-label="Ver Circo Bajo la Luna">+</a>
+      </article>
+      <article class="tarjeta" data-categoria="musica">
+        <div class="tarjeta__imagen" aria-hidden="true">🎻</div>
+        <h2 class="tarjeta__titulo">Cuarteto Levante</h2>
+        <p class="fecha">Sábado 9 oct.</p>
+        <p class="precio">15 €</p>
+        <a class="mas" href="no-disponible.html" aria-label="Ver Cuarteto Levante">+</a>
+      </article>
+      <article class="tarjeta" data-categoria="teatro">
+        <div class="tarjeta__imagen" aria-hidden="true">🎭</div>
+        <h2 class="tarjeta__titulo">La isla dormida</h2>
+        <p class="fecha">2027-10-10</p>
+        <p class="precio">14 €</p>
+        <a class="mas" href="no-disponible.html" aria-label="Ver La isla dormida">+</a>
+      </article>
+      <article class="tarjeta" data-categoria="musica">
+        <div class="tarjeta__imagen" aria-hidden="true">🎤</div>
+        <h2 class="tarjeta__titulo">Micro abierto</h2>
+        <p class="fecha">Viernes 15 oct.</p>
+        <p class="precio">Gratis</p>
+        <a class="mas" href="no-disponible.html" aria-label="Ver Micro abierto">+</a>
+      </article>
+      <article class="tarjeta" data-categoria="circo">
+        <div class="tarjeta__imagen" aria-hidden="true">🤹</div>
+        <h2 class="tarjeta__titulo">Acrobacias de papel</h2>
+        <p class="fecha">16/10/2027</p>
+        <p class="precio">10 €</p>
+        <a class="mas" href="no-disponible.html" aria-label="Ver Acrobacias de papel">+</a>
+      </article>
+      <article class="tarjeta" data-categoria="teatro">
+        <div class="tarjeta__imagen" aria-hidden="true">🧸</div>
+        <h2 class="tarjeta__titulo">Títeres del puerto</h2>
+        <p class="fecha">2027-10-17</p>
+        <p class="precio">6 €</p>
+        <a class="mas" href="no-disponible.html" aria-label="Ver Títeres del puerto">+</a>
+      </article>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <p>¿Dudas? Llámanos al <a href="tel:+34000000000">000 000 000</a>, de 9 a 14 h · <a href="creditos.txt">Créditos</a></p>
+  </footer>
+</body>
+</html>

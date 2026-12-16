@@ -1,0 +1,49 @@
+INHERIT: mkdocs.yml
+
+plugins:
+  - search:
+      lang: es
+
+  - print-site:
+      add_to_navigation: true
+      print_page_title: "Versión imprimible de la UP07"
+      print_page_basename: "imprimir-up07"
+
+      add_table_of_contents: true
+      toc_title: "Índice"
+      toc_depth: 2
+
+      enumerate_headings: false
+      enumerate_figures: false
+
+      add_cover_page: true
+      cover_page_template: "docs/assets/templates/portada-pdf.tpl"
+
+      add_print_site_banner: false
+      add_full_urls: false
+      include_css: true
+
+nav:
+  - UP07:
+      - Relación Curricular: up07/01-index.md
+      - "Sesión 1 · Analizar":
+          - 1. Qué es una web usable: up07/02-que-es-una-web-usable.md
+          - 2. Estándares y convenciones: up07/03-estandares-y-convenciones.md
+          - 3. Evaluación heurística: up07/04-evaluacion-heuristica.md
+      - "Sesión 2 · Mejorar":
+          - 4. Una navegación que se reconoce: up07/05-navegacion.md
+          - 5. Contenido y acciones: up07/06-contenido-y-acciones.md
+          - 6. Respuesta, errores y velocidad: up07/07-respuesta-errores-y-velocidad.md
+      - "Sesión 3 · Probar":
+          - 7. Técnicas para evaluar la usabilidad: up07/08-tecnicas-de-evaluacion.md
+          - 8. La prueba con personas: up07/09-prueba-con-personas.md
+          - 9. Periféricos, navegadores y tecnologías: up07/10-perifericos-navegadores-tecnologias.md
+
+extra:
+  generator: false
+
+  pdf:
+    modulo: "Diseño de Interfaces Web"
+    codigo_up: "UP07"
+    titulo_up: "Usabilidad web, navegación y validación"
+    curso: "2026-2027"

@@ -162,3 +162,22 @@ nav:
           - 9. Visibilidad en los buscadores: up06/10-visibilidad-en-buscadores.md
           - A06.03. Verificar y preparar la web para los buscadores: up06/a06-03-verificar.md
           - A06.04. FestWeb para todas las personas: up06/a06-04-festweb-para-todos.md
+
+  - UP07:
+      - Relación Curricular: up07/01-index.md
+      - "Sesión 1 · Analizar":
+          - 1. Qué es una web usable: up07/02-que-es-una-web-usable.md
+          - 2. Estándares y convenciones: up07/03-estandares-y-convenciones.md
+          - 3. Evaluación heurística: up07/04-evaluacion-heuristica.md
+          - A07.01. Evaluar la usabilidad de una web: up07/a07-01-evaluar.md
+      - "Sesión 2 · Mejorar":
+          - 4. Una navegación que se reconoce: up07/05-navegacion.md
+          - 5. Contenido y acciones: up07/06-contenido-y-acciones.md
+          - 6. Respuesta, errores y velocidad: up07/07-respuesta-errores-y-velocidad.md
+          - A07.02. Mejorar la usabilidad de una web: up07/a07-02-mejorar.md
+      - "Sesión 3 · Probar":
+          - 7. Técnicas para evaluar la usabilidad: up07/08-tecnicas-de-evaluacion.md
+          - 8. La prueba con personas: up07/09-prueba-con-personas.md
+          - 9. Periféricos, navegadores y tecnologías: up07/10-perifericos-navegadores-tecnologias.md
+          - A07.03. Probar la web con personas y en distintos navegadores: up07/a07-03-probar.md
+          - A07.04. FestWeb a prueba: up07/a07-04-festweb-a-prueba.md

@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de pruebas con personas · A07.03</title>
+<style>
+:root{
+  --principal:#ff9944; --secundario:#81501c; --claro:#fdf4e9; --borde:#d9c9b6;
+  --ok:#2e7d32; --okbg:#e8f5e9; --ko:#b3261e; --kobg:#fdecea; --texto:#2b2118; --gris:#6b6258;
+  --azul:#1565c0; --mono:Consolas,"Cascadia Code",Menlo,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:#fff;font-size:15px;line-height:1.45}
+header.lab{background:var(--secundario);color:#fff;padding:8px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header.lab h1{font-size:16px;margin:0;font-weight:600}
+.prog{font-size:14px;display:flex;gap:10px;align-items:center}
+.barra{width:140px;height:8px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--principal);width:0;transition:width .3s}
+.aviso{background:#fff3cd;border-bottom:1px solid #e0b100;color:#5a4300;padding:5px 14px;font-size:13px}
+main.lab{max-width:1100px;margin:0 auto;padding:12px}
+.btn{font:inherit;border:1px solid #b9ad9f;background:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;color:var(--texto)}
+.btn:hover{background:#f8f1e8}
+.btn.pri{background:var(--principal);border-color:var(--secundario);font-weight:700;color:#2b1a05}
+.btn.mini{font-size:12px;padding:2px 8px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.tabs button{font:inherit;font-size:13.5px;border:1px solid var(--borde);background:#f6eee2;color:var(--secundario);padding:6px 10px;border-radius:6px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--secundario);color:#fff;border-color:var(--secundario);font-weight:600}
+.tabs button .c{font-size:12px;opacity:.85}
+.intro{background:var(--claro);border-left:4px solid var(--principal);padding:8px 12px;border-radius:4px;margin:0 0 10px;font-size:14px}
+code{font-family:var(--mono);background:#f1e9dd;padding:0 4px;border-radius:3px}
+.reto{border:1px solid var(--borde);border-radius:8px;padding:10px;margin-bottom:10px}
+.reto.ok{border-color:var(--ok);background:#fafdf9}
+.reto h3{margin:0 0 6px;font-size:14.5px;display:flex;justify-content:space-between;gap:8px}
+.reto h3 small{font-weight:400;color:var(--gris);font-size:12.5px;white-space:nowrap}
+.etq{display:inline-block;font-size:11.5px;font-weight:700;background:#e3f2fd;color:#0d47a1;border-radius:99px;padding:0 8px;margin-left:6px;vertical-align:middle}
+.req{background:#eef6ee;border:1px solid #9ccc9f;border-left:4px solid var(--ok);border-radius:6px;padding:6px 10px;margin:0 0 8px;font-size:13.5px}
+.req ul{margin:4px 0 2px;padding-left:20px}.req li{margin:2px 0}
+.req code{background:#dcebdc}
+.acc{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.fb{margin-top:8px;font-size:13.5px;border-radius:6px;padding:7px 10px}
+.fb.ok{background:var(--okbg);color:#1b5e20;border:1px solid var(--ok)}
+.fb.ko{background:var(--kobg);color:#7a1a14;border:1px solid var(--ko)}
+.fb.neutro{background:#f4f4f4;border:1px solid #ccc}
+table.casos{border-collapse:collapse;width:100%;margin-top:6px;font-size:13px;background:#fff;color:var(--texto)}
+table.casos td{border-top:1px solid #e8e2da;padding:4px 6px;vertical-align:top}
+table.casos td:first-child{width:1.6em;font-weight:700}
+table.casos .bien{color:var(--ok)} table.casos .mal{color:var(--ko)}
+table.casos .obt{display:block;font-family:var(--mono);font-size:12.5px;color:#5c4f43;margin-top:2px}
+.pista{margin-top:8px;font-size:13.5px;background:#fff8e1;border:1px solid #e0b100;border-radius:6px;padding:7px 10px}
+.opc{display:flex;gap:6px;flex-wrap:wrap}
+.opc button{font:inherit;font-size:13.5px;text-align:left;border:1px solid #b9ad9f;background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer}
+.opc button.bien{border-color:var(--ok);background:var(--okbg);font-weight:600}
+.opc button.mal{border-color:var(--ko);background:var(--kobg)}
+.caso{border:1px solid #e8e2da;border-radius:8px;padding:8px 10px;margin:8px 0;display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:start}
+@media (max-width:640px){.caso{grid-template-columns:1fr}}
+.mini-img{width:110px;height:70px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:30px}
+.lic{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:700;border:1px solid #333;border-radius:4px;padding:0 6px;background:#fff}
+.caso p{margin:2px 0;font-size:13.5px}
+.caso .explica{font-size:13px;color:#1b5e20;margin-top:4px}
+.caso .explica.mal{color:#7a1a14}
+.ficha{border:1px dashed #b9ad9f;border-radius:8px;padding:8px 12px;background:#fffdf9;font-size:13.5px;margin:6px 0 8px}
+.ficha dt{font-weight:700;float:left;clear:left;width:150px}
+.ficha dd{margin:0 0 3px 150px}
+textarea.txt{display:block;width:100%;min-height:90px;font-family:var(--mono);font-size:13px;line-height:1.5;border:1px solid #b9ad9f;border-radius:6px;padding:6px 8px;resize:vertical}
+textarea.txt:focus,input:focus,select:focus{outline:2px solid var(--principal)}
+.campos{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0;font-size:13.5px;align-items:center}
+.campos label{font-weight:600}
+.campos select,.campos input{font:inherit;font-size:13.5px;padding:3px 6px;border:1px solid #b9ad9f;border-radius:6px}
+.campos input[type=number]{width:90px}
+.subir{border:2px dashed #c9b9a6;border-radius:8px;padding:10px;background:#fcf9f5;font-size:13.5px}
+.subir input[type=file]{font:inherit;font-size:13px}
+.fichas-arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:8px}
+.arch{border:1px solid #e2d6c8;border-radius:8px;overflow:hidden;background:#fff;font-size:12.5px}
+.arch .vista{height:120px;background:repeating-conic-gradient(#e6e6e6 0 25%,#fff 0 50%) 0 0/16px 16px;display:flex;align-items:center;justify-content:center}
+.arch .vista img{max-width:100%;max-height:120px}
+.arch .datos{padding:6px 8px}
+.arch .datos b{font-family:var(--mono);font-size:12px;word-break:break-all}
+.barras{margin:8px 0}
+.barras .fila{display:grid;grid-template-columns:70px 1fr 90px;gap:8px;align-items:center;font-size:13px;margin:3px 0}
+.barras .fila i{display:block;height:14px;background:var(--principal);border-radius:3px}
+.juego{border:2px solid var(--principal);border-radius:10px;padding:10px 12px;background:#fffaf3}
+.juego .pregunta{font-size:16px;font-weight:600;margin:4px 0 8px}
+.juego .marcador{font-size:22px;font-weight:800;color:var(--secundario)}
+.rondas{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.rondas span{border:1px solid #ccc;border-radius:99px;padding:2px 10px;font-size:13px;background:#fff}
+.rondas span.hecha{border-color:var(--ok);background:var(--okbg)}
+.rondas span.act{border-color:var(--secundario);font-weight:700}
+.exif{background:#fff;border:1px solid #e2d6c8;border-radius:8px;padding:8px 10px;font-size:13.5px;margin:8px 0}
+.exif .alerta{color:var(--ko);font-weight:700}
+.lupa{max-height:340px;overflow:auto;border:1px solid #ccc;border-radius:6px;margin-top:8px;background:#eee}
+.lupa img{display:block;max-width:none}
+.informe label{display:block;font-weight:600;margin:8px 0 4px}
+.informe input[type=text]{font:inherit;padding:6px 8px;border:1px solid #b9ad9f;border-radius:6px;width:100%;max-width:420px}
+table.res{border-collapse:collapse;width:100%;font-size:13.5px;margin:8px 0}
+table.res th,table.res td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+.nombre-pdf{font-family:var(--mono);background:#f4f4f4;border:1px solid #ccc;border-radius:6px;padding:6px 10px;margin:6px 0;font-size:13.5px}
+.nota{font-size:13px;color:#6b6258;margin:0 0 10px}
+</style>
+<style>
+.editor textarea{display:block;width:100%;min-height:420px;font-family:var(--mono);font-size:13px;line-height:1.5;background:#1f1b16;color:#f3eadf;border:0;border-radius:6px;padding:8px 10px;resize:vertical;tab-size:2;white-space:pre}
+.editor textarea:focus{outline:2px solid var(--principal)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+@media (max-width:900px){.dos{grid-template-columns:1fr}}
+.vista-prev{border:1px solid var(--borde);border-radius:8px;overflow:hidden;background:#fff}
+.vista-prev h4{margin:0;padding:5px 10px;font-size:13px;background:var(--claro);color:var(--secundario);border-bottom:1px solid var(--borde)}
+.vista-prev iframe{display:block;width:100%;height:560px;border:0}
+.arbol{font-family:var(--mono);font-size:12.5px;background:#faf7f3;border:1px solid #e2d6c8;border-radius:6px;padding:6px 10px;max-height:260px;overflow:auto;white-space:pre;margin-top:8px}
+.item-guia{border-top:1px solid #eee;padding:8px 0}
+.item-guia b{display:block;margin-bottom:4px;font-size:14px}
+.caso.uno{display:block}
+.opc button.sel{background:var(--secundario);color:#fff;border-color:var(--secundario)}
+.vista-prev h4{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.marco{font-size:13px;color:var(--gris)}
+</style>
+<style>
+.inspector{border:1px solid var(--borde);border-radius:8px;padding:10px;background:var(--claro)}
+.inspector h4{margin:0 0 6px;font-size:14px}
+.codigo{font-family:var(--mono);font-size:12.5px;line-height:1.5;background:#1f1b16;color:#f3eadf;border-radius:6px;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:230px;overflow:auto;margin:6px 0}
+.datos-el{font-size:13px;margin:6px 0;padding-left:18px}
+.vista-prev iframe.alta{height:720px}
+.campos.col{display:grid;grid-template-columns:auto 1fr;gap:6px 10px}
+.campos.col select{width:100%;min-width:0}
+.pri-critico{color:#7a1a14;font-weight:700}.pri-importante{color:#7a4a00;font-weight:700}.pri-menor{color:#3d5a3d;font-weight:700}
+.tabla-ancha{overflow-x:auto}
+.serp{border:1px solid var(--borde);border-radius:8px;padding:12px 14px;max-width:600px;font-family:Arial,sans-serif}
+.serp small{color:#4d5156}.serp b{display:block;color:#1a0dab;font-size:19px;font-weight:400;margin:2px 0}.serp p{margin:0;color:#4d5156;font-size:14px}
+.tarjeta-red{border:1px solid var(--borde);border-radius:8px;max-width:420px;overflow:hidden;font-size:13.5px}
+.tarjeta-red .img{height:120px;background:#c6d8ff;display:flex;align-items:center;justify-content:center;color:#213fc2;padding:8px;text-align:center;font-size:12px;overflow-wrap:anywhere}
+.tarjeta-red div:last-child{padding:8px 12px}
+.dos>*{min-width:0}
+.ficha dd,.ficha code,.serp,.serp b{overflow-wrap:anywhere}
+.campos select,.campos input{max-width:100%}
+.campos.col>*{min-width:0}
+@media (max-width:640px){.ficha dt{float:none;width:auto}.ficha dd{margin-left:0}.campos.col{grid-template-columns:1fr}}
+
+.vista-prev.ancha iframe{height:640px}
+.crono{font-family:var(--mono);font-size:20px;font-weight:700}
+.tarea{border-left:4px solid var(--principal);background:var(--claro);padding:8px 12px;margin:8px 0;font-size:15px}
+.sus td:first-child{width:60%}.sus label{display:inline-flex;gap:3px;align-items:center;margin-right:10px}
+.grav{font-weight:700}
+
+[data-tab] .c{opacity:1!important}
+</style>
+</head>
+<body>
+<header class="lab">
+  <h1>🧪 Laboratorio de pruebas con personas · A07.03 · FestWeb</h1>
+  <div class="prog"><span id="progTxt">0 retos</span><div class="barra"><i id="progBar"></i></div></div>
+</header>
+<div class="aviso" id="avisoSto" hidden>El navegador no permite guardar el progreso. No cierres esta página hasta descargar el informe.</div>
+<main class="lab">
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div id="contenido"></div>
+</main>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const num=(x,d)=>Number(x).toLocaleString("es-ES",{maximumFractionDigits:d==null?1:d});
+const KB=b=>num(b/1024,b<10240?1:0)+" KB";
+const TAM=b=>b>=1048576?num(b/1048576)+" MB":KB(b);
+const sinTildes=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+
+const LAB={cod:"A07.03",titulo:"Probar la web con personas, periféricos y navegadores",informe:"El informe recoge la tarea que has escrito, los registros de las pruebas, los cuestionarios, los problemas observados y la verificación con periféricos y navegadores."};
+const ARCHIVOS={"index.html": "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"robots\" content=\"noindex\">\n  <title>Programa de octubre · FestWeb</title>\n  <link rel=\"stylesheet\" href=\"estilos.css\">\n  <script src=\"programa.js\" defer><\/script>\n</head>\n<body>\n  <header class=\"cabecera\">\n    <a class=\"logo\" href=\"index.html\"><img src=\"img/logo-festweb.svg\" alt=\"FestWeb, ir al inicio\" width=\"150\" height=\"50\"></a>\n    <nav aria-label=\"Principal\">\n      <ul class=\"menu\">\n        <li><a href=\"index.html\">Explora</a></li>\n        <li><a href=\"no-disponible.html\">Mi zona</a></li>\n        <li><a href=\"no-disponible.html\">Universo FestWeb</a></li>\n      </ul>\n    </nav>\n  </header>\n\n  <main class=\"contenedor\">\n    <p class=\"aviso-prueba\">Web de práctica, con problemas de usabilidad a propósito. Nada es real ni se vende nada.</p>\n\n    <div class=\"promo\">\n      <p class=\"promo__lema\">Vive. Siente. Descubre.</p>\n      <p>Donde la emoción encuentra su escenario. Código LUNA27: 10 % de descuento en el circo.</p>\n    </div>\n\n    <h1>Programa de octubre</h1>\n\n    <div class=\"filtros\">\n      <button class=\"filtro\" type=\"button\" data-categoria=\"musica\">Música</button>\n      <button class=\"filtro\" type=\"button\" data-categoria=\"teatro\">Teatro</button>\n      <button class=\"filtro\" type=\"button\" data-categoria=\"circo\">Circo</button>\n      <button class=\"filtro\" type=\"button\" data-categoria=\"danza\">Danza</button>\n    </div>\n\n    <div class=\"listado\">\n      <article class=\"tarjeta\" data-categoria=\"circo\">\n        <div class=\"tarjeta__imagen\" aria-hidden=\"true\">🎪</div>\n        <h2 class=\"tarjeta__titulo\">Circo Bajo la Luna</h2>\n        <p class=\"fecha\">09/10/2027</p>\n        <p class=\"precio\">Desde 8 €</p>\n        <a class=\"mas\" href=\"circo.html\" aria-label=\"Ver Circo Bajo la Luna\">+</a>\n      </article>\n      <article class=\"tarjeta\" data-categoria=\"musica\">\n        <div class=\"tarjeta__imagen\" aria-hidden=\"true\">🎻</div>\n        <h2 class=\"tarjeta__titulo\">Cuarteto Levante</h2>\n        <p class=\"fecha\">Sábado 9 oct.</p>\n        <p class=\"precio\">15 €</p>\n        <a class=\"mas\" href=\"no-disponible.html\" aria-label=\"Ver Cuarteto Levante\">+</a>\n      </article>\n      <article class=\"tarjeta\" data-categoria=\"teatro\">\n        <div class=\"tarjeta__imagen\" aria-hidden=\"true\">🎭</div>\n        <h2 class=\"tarjeta__titulo\">La isla dormida</h2>\n        <p class=\"fecha\">2027-10-10</p>\n        <p class=\"precio\">14 €</p>\n        <a class=\"mas\" href=\"no-disponible.html\" aria-label=\"Ver La isla dormida\">+</a>\n      </article>\n      <article class=\"tarjeta\" data-categoria=\"musica\">\n        <div class=\"tarjeta__imagen\" aria-hidden=\"true\">🎤</div>\n        <h2 class=\"tarjeta__titulo\">Micro abierto</h2>\n        <p class=\"fecha\">Viernes 15 oct.</p>\n        <p class=\"precio\">Gratis</p>\n        <a class=\"mas\" href=\"no-disponible.html\" aria-label=\"Ver Micro abierto\">+</a>\n      </article>\n      <article class=\"tarjeta\" data-categoria=\"circo\">\n        <div class=\"tarjeta__imagen\" aria-hidden=\"true\">🤹</div>\n        <h2 class=\"tarjeta__titulo\">Acrobacias de papel</h2>\n        <p class=\"fecha\">16/10/2027</p>\n        <p class=\"precio\">10 €</p>\n        <a class=\"mas\" href=\"no-disponible.html\" aria-label=\"Ver Acrobacias de papel\">+</a>\n      </article>\n      <article class=\"tarjeta\" data-categoria=\"teatro\">\n        <div class=\"tarjeta__imagen\" aria-hidden=\"true\">🧸</div>\n        <h2 class=\"tarjeta__titulo\">Títeres del puerto</h2>\n        <p class=\"fecha\">2027-10-17</p>\n        <p class=\"precio\">6 €</p>\n        <a class=\"mas\" href=\"no-disponible.html\" aria-label=\"Ver Títeres del puerto\">+</a>\n      </article>\n    </div>\n  </main>\n\n  <footer class=\"pie\">\n    <p>¿Dudas? Llámanos al <a href=\"tel:+34000000000\">000 000 000</a>, de 9 a 14 h · <a href=\"creditos.txt\">Créditos</a></p>\n  </footer>\n</body>\n</html>\n", "circo.html": "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"robots\" content=\"noindex\">\n  <title>Circo Bajo la Luna · FestWeb</title>\n  <link rel=\"stylesheet\" href=\"estilos.css\">\n  <script src=\"compra.js\" defer><\/script>\n</head>\n<body>\n  <header class=\"cabecera\">\n    <a class=\"logo\" href=\"index.html\"><img src=\"img/logo-festweb.svg\" alt=\"FestWeb, ir al inicio\" width=\"150\" height=\"50\"></a>\n    <nav aria-label=\"Principal\">\n      <ul class=\"menu\">\n        <li><a href=\"index.html\">Explora</a></li>\n        <li><a href=\"no-disponible.html\">Mi zona</a></li>\n        <li><a href=\"no-disponible.html\">Universo FestWeb</a></li>\n      </ul>\n    </nav>\n  </header>\n\n  <main class=\"contenedor\">\n    <p class=\"aviso-prueba\">Web de práctica, con problemas de usabilidad a propósito. Nada es real ni se vende nada.</p>\n\n    <h1>Circo Bajo la Luna</h1>\n    <p class=\"datos\">Sábado 9 y domingo 10 de octubre · 19:00 · Explanada del puerto</p>\n\n    <p class=\"texto\">Con motivo de la celebración de nuestra ya tradicional temporada de otoño, nos complace presentar un espectáculo que combina acrobacia, música en directo y humor, en un recorrido poético por la historia de una compañía que viaja de pueblo en pueblo. La duración es de 75 minutos, la carpa dispone de calefacción y el precio de la entrada es de 12 € para personas adultas y de 8 € para menores de 12 años, con acceso desde media hora antes del comienzo.</p>\n\n    <form id=\"compra\" novalidate>\n      <h2>Entradas</h2>\n\n      <div class=\"campo\">\n        <label for=\"fecha\">Fecha</label>\n        <input id=\"fecha\" name=\"fecha\" type=\"text\" required>\n      </div>\n\n      <div class=\"campo\">\n        <label for=\"adultos\">Personas adultas</label>\n        <input id=\"adultos\" name=\"adultos\" type=\"number\" min=\"0\" max=\"6\" value=\"1\">\n      </div>\n\n      <div class=\"campo\">\n        <label for=\"menores\">Menores de 12 años</label>\n        <input id=\"menores\" name=\"menores\" type=\"number\" min=\"0\" max=\"6\" value=\"0\">\n      </div>\n\n      <div class=\"campo campo-codigo\">\n        <label for=\"codigo\">Código de descuento (lo viste en la portada)</label>\n        <input id=\"codigo\" name=\"codigo\" type=\"text\">\n      </div>\n\n      <div class=\"campo\">\n        <label for=\"correo\">Correo electrónico</label>\n        <input id=\"correo\" name=\"correo\" type=\"email\" autocomplete=\"email\" required>\n      </div>\n\n      <p class=\"extra\">\n        <label><input id=\"seguro\" name=\"seguro\" type=\"checkbox\" checked> Seguro de cancelación (3,50 €)</label>\n      </p>\n\n      <p id=\"total\"></p>\n\n      <div class=\"acciones\">\n        <button id=\"vaciar\" class=\"boton boton--principal\" type=\"button\">Vaciar</button>\n        <button id=\"comprar\" class=\"boton boton--secundario\" type=\"submit\">Enviar</button>\n      </div>\n      <p id=\"estado\" role=\"status\"></p>\n    </form>\n  </main>\n\n  <footer class=\"pie\">\n    <p>¿Dudas? Llámanos al <a href=\"tel:+34000000000\">000 000 000</a>, de 9 a 14 h · <a href=\"creditos.txt\">Créditos</a></p>\n  </footer>\n</body>\n</html>\n", "estilos.css": "/* FestWeb Entradas · Web de práctica de la UP07 */\n\n:root {\n  --color-principal: #50c9e9;\n  --color-secundario: #3b82e6;\n  --color-fondo: #c6d8ff;\n  --color-texto: #213fc2;\n  --color-advertencia: #e8b718;\n  --color-superficie: #ffffff;\n}\n\n*, *::before, *::after { box-sizing: border-box; }\n\n[hidden] { display: none !important; }\n\nbody {\n  margin: 0;\n  color: var(--color-texto);\n  font-family: \"Poppins\", Arial, sans-serif;\n  line-height: 1.5;\n}\n\na { color: var(--color-texto); }\n\n:focus-visible { outline: 3px solid var(--color-texto); outline-offset: 3px; }\n\n/* Estructura */\n\n.cabecera {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 0.5rem 1.5rem;\n  padding: 0.75rem 1rem;\n  border-bottom: 4px solid var(--color-principal);\n}\n\n.logo img { display: block; height: auto; }\n\n.menu { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0; padding: 0; list-style: none; }\n\n.menu a { display: inline-block; padding: 0.25rem 0; text-decoration: none; }\n\n.contenedor { max-width: 60rem; margin: 0 auto; padding: 1rem; }\n\n.aviso-prueba {\n  margin-top: 0;\n  padding: 0.5rem 1rem;\n  border-left: 4px solid var(--color-advertencia);\n  background-color: #fff6d6;\n}\n\n.pie { padding: 0.5rem 1rem; background-color: var(--color-texto); color: var(--color-superficie); }\n\n.pie a { color: var(--color-superficie); }\n\n.pie a:focus-visible { outline-color: var(--color-superficie); }\n\n/* Portada */\n\n.promo {\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  min-height: 26rem;\n  padding: 2rem;\n  background-color: var(--color-texto);\n  color: var(--color-superficie);\n  text-align: center;\n}\n\n.promo__lema { margin: 0; font-size: 2.5rem; font-weight: 700; line-height: 1.2; }\n\n.filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }\n\n.filtro {\n  min-height: 2.5rem;\n  padding: 0.25rem 1rem;\n  border: 2px solid var(--color-texto);\n  border-radius: 99px;\n  background-color: var(--color-superficie);\n  color: var(--color-texto);\n  font: inherit;\n  cursor: pointer;\n}\n\n.listado { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1rem; }\n\n.tarjeta {\n  position: relative;\n  padding-bottom: 3rem;\n  border: 1px solid var(--color-secundario);\n  border-radius: 0.75rem;\n  overflow: hidden;\n  cursor: pointer;\n}\n\n.tarjeta__imagen { padding: 1rem; background-color: var(--color-fondo); font-size: 3rem; text-align: center; }\n\n.tarjeta__titulo { margin: 0.75rem 1rem 0.25rem; font-size: 1.15rem; line-height: 1.25; }\n\n.fecha, .precio { margin: 0 1rem; }\n\n.precio { font-weight: 700; }\n\n.mas {\n  position: absolute;\n  right: 0.75rem;\n  bottom: 0.75rem;\n  width: 1.75rem;\n  height: 1.75rem;\n  border: 2px solid var(--color-texto);\n  border-radius: 50%;\n  line-height: 1.5rem;\n  text-align: center;\n  text-decoration: none;\n}\n\n/* Ficha y compra */\n\n.datos { font-weight: 600; }\n\n.campo { max-width: 24rem; margin-bottom: 1rem; }\n\n.campo label { display: block; font-weight: 600; }\n\n.campo input, .campo select {\n  width: 100%;\n  padding: 0.5rem;\n  border: 2px solid var(--color-secundario);\n  background-color: var(--color-superficie);\n  color: inherit;\n  font: inherit;\n}\n\n.acciones { display: flex; flex-wrap: wrap; gap: 1rem; }\n\n.boton {\n  padding: 0.5rem 1.25rem;\n  border: 2px solid var(--color-texto);\n  border-radius: 0.375rem;\n  font: inherit;\n  font-weight: 600;\n  cursor: pointer;\n}\n\n.boton--principal { background-color: var(--color-texto); color: var(--color-superficie); }\n\n.boton--secundario { background-color: var(--color-superficie); color: var(--color-texto); }\n\n.boton:disabled { opacity: 0.7; cursor: wait; }\n", "programa.js": "// Filtra el programa por categoría\nconst filtros = document.querySelectorAll(\".filtro\");\nconst tarjetas = document.querySelectorAll(\".tarjeta\");\n\nfunction filtrar(categoria) {\n  tarjetas.forEach((tarjeta) => {\n    tarjeta.hidden = tarjeta.dataset.categoria !== categoria;\n  });\n}\n\nfiltros.forEach((filtro) => {\n  filtro.addEventListener(\"click\", () => filtrar(filtro.dataset.categoria));\n});\n", "compra.js": "const formulario = document.querySelector(\"#compra\");\nconst campoFecha = document.querySelector(\"#fecha\");\nconst campoAdultos = document.querySelector(\"#adultos\");\nconst campoMenores = document.querySelector(\"#menores\");\nconst campoCodigo = document.querySelector(\"#codigo\");\nconst campoCorreo = document.querySelector(\"#correo\");\nconst campoSeguro = document.querySelector(\"#seguro\");\nconst botonVaciar = document.querySelector(\"#vaciar\");\nconst botonComprar = document.querySelector(\"#comprar\");\nconst estado = document.querySelector(\"#estado\");\n\n// Simula la compra en el servidor: tarda dos segundos y medio. No la cambies.\nlet compras = 0;\n\nfunction enviarCompra() {\n  compras = compras + 1;\n  return new Promise((resolver) => setTimeout(resolver, 2500));\n}\n\n// Total, con 2,50 € de gastos de gestión\nfunction calcularTotal() {\n  let entradas = campoAdultos.value * 12 + campoMenores.value * 8;\n  if (campoCodigo.value === \"LUNA27\") entradas = entradas * 0.9;\n\n  let total = entradas + 2.5;\n  if (campoSeguro.checked) total = total + 3.5;\n  return total.toLocaleString(\"es-ES\", { minimumFractionDigits: 2 }) + \" €\";\n}\n\n// Compra\nformulario.addEventListener(\"submit\", (evento) => {\n  evento.preventDefault();\n  const fechaCorrecta = [\"09/10/2027\", \"10/10/2027\"].includes(campoFecha.value);\n\n  if (!fechaCorrecta || !campoCorreo.validity.valid) {\n    formulario.reset();\n    estado.textContent = \"Se ha producido un error.\";\n    return;\n  }\n\n  enviarCompra().then(() => {\n    estado.textContent = `Compras realizadas: ${compras}. Total: ${calcularTotal()}, gastos de gestión incluidos.`;\n  });\n});\n\n// Vaciar\nbotonVaciar.addEventListener(\"click\", () => {\n  formulario.reset();\n  campoAdultos.value = 0;\n});\n", "no-disponible.html": "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"robots\" content=\"noindex\">\n  <title>Página no incluida · FestWeb</title>\n  <link rel=\"stylesheet\" href=\"estilos.css\">\n</head>\n<body>\n  <header class=\"cabecera\">\n    <a class=\"logo\" href=\"index.html\"><img src=\"img/logo-festweb.svg\" alt=\"FestWeb, ir al inicio\" width=\"150\" height=\"50\"></a>\n    <nav aria-label=\"Principal\">\n      <ul class=\"menu\">\n        <li><a href=\"index.html\">Explora</a></li>\n        <li><a href=\"no-disponible.html\">Mi zona</a></li>\n        <li><a href=\"no-disponible.html\">Universo FestWeb</a></li>\n      </ul>\n    </nav>\n  </header>\n\n  <main class=\"contenedor\">\n    <p class=\"aviso-prueba\">Web de práctica, con problemas de usabilidad a propósito. Nada es real ni se vende nada.</p>\n\n    <h1>Esta página no forma parte de la práctica</h1>\n    <p>En una prueba, llegar aquí cuenta como un paso equivocado.</p>\n    <p><a href=\"index.html\">Volver al programa</a></p>\n\n  </main>\n\n  <footer class=\"pie\">\n    <p>¿Dudas? Llámanos al <a href=\"tel:+34000000000\">000 000 000</a>, de 9 a 14 h · <a href=\"creditos.txt\">Créditos</a></p>\n  </footer>\n</body>\n</html>\n"};
+/* ================= Contenido ================= */
+const BLOQUES=[
+  {id:"plan",titulo:"1. Planificar",intro:"Elige la técnica adecuada y prepara tareas que no den pistas (apartados 7 y 8.2)."},
+  {id:"prueba",titulo:"2. Probar con personas",intro:"Siéntate con otra persona, muéstrale la tarea y <b>observa sin ayudar</b> (apartado 8.3). El laboratorio mide el tiempo y cuenta los clics."},
+  {id:"perif",titulo:"3. Periféricos y navegadores",intro:"Repite tú <b>la misma compra</b> en cuatro combinaciones, con <b>tu versión mejorada</b> y fuera del laboratorio (apartado 9)."}
+];
+const RETOS=[
+  {id:"tecnicas",b:"plan",t:"1.1. ¿Qué técnica usarías?",tipo:"quiz",req:["La respuesta adecuada en los seis casos."]},
+  {id:"revisa",b:"plan",t:"1.2. Revisa estas tareas",tipo:"quiz",req:["La respuesta adecuada en los cinco casos."]},
+  {id:"propia",b:"plan",t:"1.3. Escribe tu tarea",tipo:"propia",
+   req:["Una <b>situación</b> para la web de FestWeb Entradas, de 60 caracteres o más, sin palabras de la interfaz ni instrucciones.","Cuándo se considera conseguida, de forma que otra persona pueda comprobarlo.","Cuánto esperas que cueste. Haz tú la tarea por el camino más corto y mídela."],
+   pista:"Empieza por lo que la persona quiere: «Te gusta…», «Tienes…», «Vas con…». En la web puedes averiguar fechas, precios, tipos de evento o un teléfono."},
+  {id:"pruebas",b:"prueba",t:"2.1. Las pruebas",tipo:"pruebas",
+   req:["Al menos <b>dos personas distintas</b>: una prueba la web original y otra, la mejorada.","Cada una hace al menos <b>dos tareas</b>.","Dos registros, como mínimo, llevan una <b>frase literal</b> o un momento de duda."],
+   pista:"Usa el panel «Moderar una prueba». Quien ya ha probado una versión no puede probar la otra: ya conoce la web."},
+  {id:"sus",b:"prueba",t:"2.2. El cuestionario SUS",tipo:"sus",
+   req:["Las diez respuestas de las dos personas, justo después de terminar sus tareas.","La puntuación de cada una, <b>calculada por ti</b>.","Qué se puede afirmar, y qué no, con estos dos resultados."],
+   pista:"Impares: la respuesta menos 1. Pares: 5 menos la respuesta. Suma y multiplica por 2,5. Para la última pregunta, piensa en cuántas personas hay."},
+  {id:"problemas",b:"prueba",t:"2.3. De lo observado a la mejora",tipo:"problemas",
+   req:["Dos problemas <b>observados</b> en las pruebas: lo que has visto, no lo que supones.","A cuántas personas les ha pasado, la gravedad y un cambio concreto."],
+   pista:"«Pulsó tres veces la foto» es una observación. «Pensaba que era un enlace» es una interpretación. Mira los clics sin efecto del registro."},
+  {id:"matriz",b:"perif",t:"3.1. La misma tarea, cuatro maneras",tipo:"matriz",
+   req:["Cuatro combinaciones con <b>ratón</b> o panel táctil, <b>teclado</b> y <b>dedo</b> (en un móvil o simulado), y al menos <b>dos motores</b>.","Éxito, tiempo, pasos y una observación en dos de ellas como mínimo.","Cuántas veces hay que pulsar el tabulador en la ficha del circo <b>original</b> para llegar al botón que compra."],
+   pista:"Descomprime la web de la A07.02 y abre <code>index.html</code> en cada navegador. Para usar el móvil, publícala en tu repositorio. Si no puedes, usa el modo de dispositivo de las herramientas de desarrollo. Cuenta los tabuladores en Chrome, Edge o Firefox."},
+  {id:"incidencia",b:"perif",t:"3.2. Incidencia y decisión",tipo:"incidencia",
+   req:["Qué ocurre y en qué combinación, con su gravedad.","La decisión, justificada con al menos 80 caracteres."],
+   pista:"Busca una diferencia que no debería existir: muchos más pasos, un control incómodo, algo que queda tapado."},
+  {id:"cierre",b:"perif",t:"3.3. Interpreta los resultados",tipo:"quiz",req:["La respuesta adecuada en los seis casos."]}
+];
+const porId={}; RETOS.forEach(r=>porId[r.id]=r);
+const QUIZ={
+ tecnicas:{nota:"Elige la mejor respuesta en cada caso.",casos:[
+  {t:"Solo tienes los nombres del menú. Quieres saber si la gente encontraría el precio del taller.",o:["Prueba A/B","Prueba de árbol","Mapa de calor"],ok:1,e:"Se hace con los nombres, sin diseño ni programación.",a:"7.2"},
+  {t:"La web está publicada y mucha gente abandona la compra. Quieres saber por qué.",o:["Prueba con tareas","Más analítica","Cuestionario SUS"],ok:0,e:"Hay que ver a alguien comprando. La analítica dice qué ocurre y el SUS, si gusta.",a:"7.4"},
+  {t:"Es lunes y la web sale el miércoles. No hay presupuesto ni personas para probarla.",o:["No se puede evaluar","Prueba A/B","Evaluación heurística"],ok:2,e:"Una o varias personas la revisan con los diez principios en una tarde.",a:"7.1"},
+  {t:"Quieres saber qué botón consigue más ventas, y la web tiene 50 000 visitas al mes.",o:["Entrevista","Prueba A/B","Card sorting"],ok:1,e:"La mitad de las visitas ve cada botón. Solo funciona con muchas visitas.",a:"7.3"},
+  {t:"Quieres saber si se entiende de qué trata la portada nada más verla.",o:["Analítica web","Recorrido cognitivo","Prueba de cinco segundos"],ok:2,e:"Se enseña durante cinco segundos y se pregunta qué se recuerda.",a:"7.2"},
+  {t:"Quieres comparar cómo se valora la facilidad de la versión antigua y la nueva.",o:["Cuestionario SUS en las dos","Prueba de árbol","Validador del W3C"],ok:0,e:"Da una puntuación comparable, si responden personas suficientes.",a:"7.4"}]},
+ revisa:{nota:"¿Qué dirías de cada tarea antes de usarla?",casos:[
+  {t:"«Pulsa en Teatro y dime cuántos eventos hay».",o:["Sirve: es clara","Da la solución: dice dónde pulsar","Es demasiado larga"],ok:1,e:"Comprueba si la persona obedece, no si encuentra el filtro.",a:"8.2"},
+  {t:"«Mira la web con calma y cuéntame qué te parece».",o:["Sirve: no da pistas","Sirve para medir el tiempo","No tiene un final que se pueda comprobar"],ok:2,e:"Recoge opiniones. No sabrás si alguien puede comprar.",a:"8.2"},
+  {t:"«Tu sobrina cumple ocho años el fin de semana del 16 de octubre y le encantan los malabares. Averigua cuánto costaría llevarla».",o:["Sirve: cuenta una situación y tiene una respuesta","Da la solución","Le falta decir qué página hay que abrir"],ok:0,e:"No usa palabras de la interfaz y se puede comprobar: 10 €.",a:"8.2"},
+  {t:"«¿Verdad que el formulario es fácil de rellenar?»",o:["Sirve como tarea final","No es una tarea, y empuja a decir que sí","Sirve si se responde del 1 al 5"],ok:1,e:"Observa lo que hace, no lo que opina. Y no sugieras la respuesta.",a:"8.2"},
+  {t:"«Compra entradas con tu correo y tu tarjeta de verdad».",o:["Sirve: es más realista","Sirve si hay confianza","No: se usan datos inventados"],ok:2,e:"No hacen falta datos personales para observar cómo se usa.",a:"8.3"}]},
+ cierre:{nota:"Elige la mejor respuesta en cada caso.",casos:[
+  {t:"Has probado con dos personas y la mejorada ha sido más rápida. ¿Qué puedes afirmar?",o:["Que es un 40 % más rápida para todo el mundo","Que en estas pruebas ha ido mejor, y qué problemas has visto","Nada: hay que repetirlo con cien"],ok:1,e:"Pocas personas sirven para encontrar problemas, no para calcular porcentajes.",a:"8.1"},
+  {t:"Una persona termina la tarea, pero tarda veinte segundos en ver que la tarjeta se pulsa.",o:["Es un problema, aunque lo haya conseguido","No es un problema: la ha terminado","Es culpa de la persona"],ok:0,e:"Los momentos de duda son de lo más valioso de una prueba.",a:"8.4"},
+  {t:"Con teclado se tarda el doble que con ratón en rellenar el formulario. ¿Qué haces?",o:["Nada: con teclado siempre es así","Quitar el formulario","Mirar si hay pasos que sobran y anotarlo"],ok:2,e:"Es normal que cueste algo más. Lo que se busca son pasos innecesarios.",a:"9.4"},
+  {t:"El precio solo aparece al pasar el ratón por encima. ¿A quién afecta?",o:["A quien usa Firefox","A quien usa el dedo o el teclado","Solo a quien usa un lector de pantalla"],ok:1,e:"Con un dedo no se puede pasar por encima sin pulsar.",a:"9.1"},
+  {t:"El control de la fecha se ve distinto en Safari y en Chrome, pero en los dos se elige sin dificultad.",o:["Se acepta: la tarea es igual de fácil","Es una incidencia grave","Se dibuja uno propio"],ok:0,e:"Las diferencias de aspecto son normales. Importa si sigue siendo fácil.",a:"9.3"},
+  {t:"Has corregido los dos problemas más graves. ¿Con quién vuelves a probar?",o:["Con las mismas personas","Contigo","Con personas que no conozcan la web"],ok:2,e:"Las de antes ya han aprendido dónde está todo.",a:"8.5"}]}
+};
+const FR=["Me gustaría usar esta web con frecuencia.","Me ha parecido más complicada de lo necesario.","Me ha parecido fácil de usar.","Necesitaría ayuda de alguien para usarla.","Sus partes están bien integradas.","He visto demasiadas incoherencias.","La mayoría aprendería a usarla muy rápido.","Me ha resultado incómoda de usar.","Me he sentido con seguridad al usarla.","He tenido que aprender muchas cosas antes."];
+const PER=["Ratón","Panel táctil","Teclado","Dedo en un móvil","Dedo simulado","Voz","Mando"], EX=["Conseguida","Con dudas","No conseguida"], VER=["Original","Mejorada"], PART=["P1","P2","P3","P4","P5"], GRAV=["1 · Estético","2 · Menor","3 · Grave","4 · Catástrofe"];
+const TAREAS=[["A","Quieres llevar a tu hermano pequeño al teatro en octubre. ¿Qué días podéis ir y qué obra es la más barata?"],["B","Vas al circo el domingo 10 con otra persona adulta y una niña de ocho años. Consigue las entradas gastando lo menos posible. Tu correo es ana@correo.es."],["C",""]];
+const tareaTxt=(o,k)=>k==="C"?(o.campos.p_si||"").trim():TAREAS.find(t=>t[0]===k)[1];
+const PAGS=["index.html","circo.html","no-disponible.html"];
+function vacioPropio(){return {regs:[],mej:null};}
+
+/* ================= Estado ================= */
+const KEY="diw-"+LAB.cod.toLowerCase().replace(".","")+"-lab";
+let stoOk=true, mem=null;
+function vacio(){const q={}; Object.keys(QUIZ).forEach(k=>q[k]={}); return Object.assign({alumno:"",retos:{},quiz:q,quizFallos:{},campos:{}},vacioPropio());}
+function cargar(){
+  let o=null; try{const s=localStorage.getItem(KEY); if(s)o=JSON.parse(s);}catch(e){stoOk=false;}
+  if(!o)o=mem||vacio(); const v=vacio(); for(const k in v)if(o[k]===undefined)o[k]=v[k]; return o;
+}
+function guardar(o){mem=o; try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){stoOk=false; $("avisoSto").hidden=false;}}
+function upd(fn){const o=cargar(); fn(o); guardar(o); return o;}
+function estado(o,id){return o.retos[id]||{n:0,ok:false,pista:false};}
+function tocar(id,fn){return upd(o=>{const e=o.retos[id]||(o.retos[id]={n:0,ok:false,pista:false}); fn(e);});}
+function ahora(){const d=new Date(),z=n=>(n<10?"0":"")+n; return z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+" "+z(d.getHours())+":"+z(d.getMinutes());}
+function parsear(html){return new DOMParser().parseFromString(html,"text/html");}
+function lista(){const L=[]; return {L,add:(ok,desc,obt)=>L.push({ok:!!ok,desc,obt:obt||""})};}
+const texto=e=>(e.textContent||"").replace(/\s+/g," ").trim();
+const largo=(o,k)=>(o.campos[k]||"").trim().length;
+const espera=t=>new Promise(r=>setTimeout(r,t));
+
+/* ================= Color ================= */
+function rgba(s){const m=String(s).match(/[\d.]+/g); return m?[+m[0],+m[1],+m[2],m[3]==null?1:+m[3]]:[0,0,0,0];}
+function luz(c){const f=x=>{x/=255; return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4);}; return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2]);}
+function razon(a,b){const x=luz(a),y=luz(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
+function fondo(w,e){for(let n=e;n&&n.nodeType===1;n=n.parentElement){const c=rgba(w.getComputedStyle(n).backgroundColor); if(c[3]>.99)return c;} return [255,255,255,1];}
+
+/* ================= Páginas ================= */
+const RUTA_IMG="festweb-entradas/";
+/* Une los archivos de una página en un solo documento. Las imágenes se toman de la carpeta publicada junto al laboratorio. */
+function montar(F,pag,modo){
+  const d=parsear(F[pag]);
+  d.querySelectorAll("link[rel~=stylesheet]").forEach(l=>{const t=F[(l.getAttribute("href")||"").replace(/^\.\//,"")]; if(t!=null){const s=d.createElement("style"); s.textContent=modo==="foco"?t.replace(/:focus(-visible)?(?![\w-])/g,".lab-foco"):t; l.replaceWith(s);} else l.remove();});
+  const fin=[]; d.querySelectorAll("script").forEach(s=>{const h=s.getAttribute("src"); if(!h)return; const t=F[h.replace(/^\.\//,"")]; if(t==null){s.remove(); return;} const n=d.createElement("script"); n.textContent=t.replace(/<\/script/gi,"<\\/script"); if(s.defer||s.type==="module"){s.remove(); fin.push(n);} else s.replaceWith(n);});
+  fin.forEach(n=>d.body.appendChild(n));
+  d.querySelectorAll("img[src]").forEach(i=>{const r=i.getAttribute("src"); if(!/^(https?:|data:|\/)/.test(r)){i.setAttribute("data-src",r); i.setAttribute("src",RUTA_IMG+r);}});
+  const s=d.createElement("script");
+  s.textContent='window.__err=[];addEventListener("error",e=>{if(e.message)__err.push(e.message)});'+(modo==="inspeccion"?"":'addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a)return;const h=a.getAttribute("href");e.preventDefault();const p=h.split("#");if((p[0]===""||p[0]==='+JSON.stringify(pag)+')&&p[1]){const x=document.getElementById(p[1]);if(x){x.scrollIntoView();x.focus({preventScroll:true});}}else if(/^[\\w-]+\\.html$/.test(p[0]))parent.postMessage({pagina:p[0]},"*");});');
+  d.head.prepend(s); return "<!DOCTYPE html>"+d.documentElement.outerHTML;
+}
+function abrir(html,ancho){return new Promise(res=>{const f=document.createElement("iframe"); f.style.cssText="position:fixed;left:-3000px;top:0;border:0;width:"+(ancho||1000)+"px;height:800px"; f.tabIndex=-1; f.title="Comprobación"; let h=false; const fin=()=>{if(h)return; h=true; setTimeout(()=>res(f),150);}; f.addEventListener("load",fin); setTimeout(fin,5000); f.srcdoc=html; document.body.appendChild(f);});}
+async function enPagina(F,pag,ancho,fn,modo){const f=await abrir(montar(F,pag,modo),ancho); try{return await fn(f.contentDocument,f.contentWindow);} finally{f.remove();}}
+const seVe=(w,e)=>{const r=e.getBoundingClientRect(); return e.getClientRects().length>0&&w.getComputedStyle(e).visibility!=="hidden"&&r.width>0;};
+/* Nombre accesible, en los casos que usamos en la unidad */
+function nombre(e){
+  const d=e.ownerDocument, dentro=n=>[...n.childNodes].map(c=>c.nodeType===3?c.data:c.nodeType!==1||c.getAttribute("aria-hidden")==="true"||c.hidden?"":c.tagName==="IMG"?c.alt:c.getAttribute("aria-label")||(c.tagName.toLowerCase()==="svg"?(c.querySelector("title")||{textContent:""}).textContent:dentro(c))).join(" ");
+  const l=e.getAttribute("aria-labelledby"); let t=l?l.split(/\s+/).map(i=>d.getElementById(i)).filter(Boolean).map(texto).join(" "):"";
+  t=t||e.getAttribute("aria-label")||(e.labels&&e.labels.length?[...e.labels].map(dentro).join(" "):"")||(/^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName)?"":dentro(e))||e.getAttribute("title")||""; return t.replace(/\s+/g," ").trim();
+}
+const focos=E=>[...E.querySelectorAll('a[href],button,input,select,textarea,summary,[tabindex]')].filter(e=>!e.disabled&&e.tabIndex>=0);
+
+/* ================= Interfaz ================= */
+let pestana=BLOQUES[0].id;
+function progreso(){
+  const o=cargar(), B=RETOS.filter(r=>!r.ampliacion), hechos=B.filter(r=>estado(o,r.id).ok).length;
+  $("progTxt").textContent=hechos+" de "+B.length+" retos"; $("progBar").style.width=(hechos/B.length*100)+"%"; return o;
+}
+function pintarTabs(o){
+  $("tabs").innerHTML=BLOQUES.map(b=>{const rs=RETOS.filter(r=>r.b===b.id&&!r.ampliacion), ok=rs.filter(r=>estado(o,r.id).ok).length;
+    return '<button role="tab" data-tab="'+b.id+'" aria-selected="'+(pestana===b.id)+'">'+b.titulo+' <span class="c">'+ok+'/'+rs.length+'</span></button>';}).join("")+
+    '<button role="tab" data-tab="informe" aria-selected="'+(pestana==="informe")+'">Informe</button>';
+}
+function cajaReq(r){return '<div class="req"><b>✅ Para superar este reto</b><ul>'+r.req.map(x=>'<li>'+x+'</li>').join("")+'</ul></div>';}
+function cabeza(r,e){return '<h3><span>'+(e.ok?"✔ ":"")+esc(r.t)+(r.ampliacion?'<span class="etq">Ampliación</span>':'')+'</span><small>'+(e.n?e.n+(r.tipo==="quiz"?" respuesta":" intento")+(e.n===1?"":"s"):"sin intentar")+'</small></h3>';}
+function botones(r,e){
+  let h='<div class="acc"><button class="btn pri" data-probar="'+r.id+'">Comprobar</button>';
+  if(!e.ok&&e.n>=2&&!e.pista&&r.pista)h+='<button class="btn" data-pista="'+r.id+'">Ver una pista</button>';
+  h+='</div><div id="fb-'+r.id+'" role="status"></div>'; if(e.pista&&!e.ok)h+='<div class="pista">💡 '+r.pista+'</div>'; return h;
+}
+function tablaCasos(L){return '<table class="casos">'+L.map(x=>'<tr><td class="'+(x.ok?"bien":"mal")+'">'+(x.ok?"✔":"✖")+'</td><td>'+esc(x.desc)+(x.ok||!x.obt?"":'<span class="obt">'+esc(x.obt)+'</span>')+'</td></tr>').join("")+'</table>';}
+function htmlQuiz(id,o){const Q=QUIZ[id], R=o.quiz[id];
+  return '<p class="nota">'+esc(Q.nota)+' Correctas: <b>'+Q.casos.filter((c,i)=>R[i]===c.ok).length+' de '+Q.casos.length+'</b>.</p>'+Q.casos.map((c,i)=>{const v=R[i], bien=v===c.ok;
+    return '<div class="caso uno" id="q-'+id+'-'+i+'"><div><p><b>'+(i+1)+'.</b> '+esc(c.t)+'</p><div class="opc" role="group" aria-label="Caso '+(i+1)+'">'+c.o.map((t,k)=>'<button data-quiz="'+id+'" data-i="'+i+'" data-v="'+k+'" aria-pressed="'+(v===k)+'" class="'+(v===k?(bien?"bien":"mal"):"")+'">'+(v===k?(bien?"✔ ":"✖ "):"")+esc(t)+'</button>').join("")+'</div>'+
+      (v==null?"":bien?'<p class="explica">'+esc(c.e)+'</p>':'<p class="explica mal">No es la mejor opción. Repasa el apartado '+c.a+' y prueba otra vez.</p>')+'</div></div>';}).join("");}
+const selO=(o,k,et,O)=>'<select data-campo="'+k+'" aria-label="'+esc(et)+'"><option value="">—</option>'+O.map(q=>'<option'+(o.campos[k]===q?" selected":"")+'>'+esc(q)+'</option>').join("")+'</select>';
+const area=(o,k,et,alto)=>'<textarea class="txt" style="min-height:'+(alto||52)+'px;font-family:inherit" data-campo="'+k+'" aria-label="'+esc(et)+'">'+esc(o.campos[k]||"")+'</textarea>';
+const entrada=(o,k,et,n)=>'<input data-campo="'+k+'" aria-label="'+esc(et)+'" size="'+(n||20)+'" value="'+esc(o.campos[k]||"")+'">';
+function htmlReto(r,o){
+  const e=estado(o,r.id); return '<div class="reto'+(e.ok?" ok":"")+'" id="reto-'+r.id+'">'+cabeza(r,e)+cajaReq(r)+(r.tipo==="quiz"?htmlQuiz(r.id,o):(htmlPropio(r,o)||"")+botones(r,e))+'</div>';
+}
+function pintar(){
+  const o=progreso(); pintarTabs(o);
+  if(pestana==="informe"){pintarInforme(); return;}
+  const b=BLOQUES.find(x=>x.id===pestana);
+  $("contenido").innerHTML='<p class="intro">'+b.intro+'</p>'+(htmlBloque(b,o)||"")+RETOS.filter(r=>r.b===b.id).map(r=>htmlReto(r,o)).join(""); trasPintar(b);
+}
+
+/* ================= Acciones ================= */
+function repintar(id){const o=progreso(); pintarTabs(o); const y=$("reto-"+id); if(y)y.outerHTML=htmlReto(porId[id],o); return !!y;}
+async function probar(id){
+  let L; try{L=await COMP[id](cargar());}catch(x){L=[{ok:false,desc:"Probar la página",obt:"no se ha podido: "+x.message}];}
+  const n=L.filter(x=>x.ok).length, ok=L.length>0&&n===L.length;
+  tocar(id,e=>{e.n++; e.res={ok:n,total:L.length}; e.ok=ok; if(ok)e.t=ahora(); e.ultimo=L.filter(x=>!x.ok).map(x=>x.desc).join("; ");});
+  if(!repintar(id))return L;
+  $("fb-"+id).innerHTML='<div class="fb '+(ok?"ok":"ko")+'">'+(ok?"✔ ¡Reto superado!":"✖ "+n+" de "+L.length+" comprobaciones superadas. Revisa lo marcado en rojo.")+tablaCasos(L)+'</div>';
+  const bt=document.querySelector('[data-probar="'+id+'"]'); if(bt)bt.focus({preventScroll:true}); return L;
+}
+
+/* ================= Informe ================= */
+function norm(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]/g,"");}
+function nombrePDF(a){const p=String(a||"").trim().split(/\s+/).filter(Boolean); return p.length<2?null:LAB.cod+"_Laboratorio_"+norm(p[0])+"_"+norm(p.slice(1).join(""))+".pdf";}
+function pintarInforme(){
+  const o=cargar(), f=nombrePDF(o.alumno);
+  $("contenido").innerHTML='<div class="informe"><p class="intro">'+LAB.informe+'</p>'+
+    '<table class="res"><tr><th>Reto</th><th>Estado</th></tr>'+RETOS.map(r=>{const e=estado(o,r.id); return '<tr><td>'+esc(r.t)+(r.ampliacion?" (ampliación)":"")+'</td><td>'+(e.ok?"✔ Superado":e.n?"En curso":"Sin intentar")+'</td></tr>';}).join("")+'</table>'+
+    '<label for="inAlumno">Nombre y apellidos</label><input type="text" id="inAlumno" value="'+esc(o.alumno)+'" placeholder="Nombre Apellido1 Apellido2">'+
+    '<div class="nombre-pdf" id="nomPdf">'+esc(f||LAB.cod+"_Laboratorio_Nombre_Apellido.pdf")+'</div><div class="acc"><button class="btn pri" id="btnPdf"'+(f?"":" disabled")+'>Descargar informe (PDF)</button> <button class="btn" id="btnBorrar">Borrar mi progreso</button></div><div id="fbInf" role="status"></div></div>';
+}
+function cp1252(s){const map={"—":"\x97","–":"\x96","“":"\x93","”":"\x94","‘":"\x91","’":"\x92","•":"\x95","…":"\x85","€":"\x80","→":"->","✔":"[x]","✖":"[ ]","«":"\xab","»":"\xbb","×":"\xd7","−":"-","🎯":""};
+  s=String(s).normalize("NFC"); let out=""; for(const ch of s){const c=ch.codePointAt(0); if(Object.prototype.hasOwnProperty.call(map,ch))out+=map[ch]; else if(c<32)out+=" "; else if(c<127||(c>=160&&c<256))out+=ch; else out+="?";} return out;}
+function pdfEsc(s){return s.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");}
+function envolver(texto,size,sangria,mono){const max=Math.floor(495/((mono?0.6:0.53)*size))-(sangria||0);
+  if(mono){const t=cp1252(texto),l=[];for(let i=0;i<Math.max(1,t.length);i+=max)l.push(t.slice(i,i+max));return l;}
+  const pal=cp1252(texto).split(" "),l=[];let act="";pal.forEach(w=>{while(w.length>max){if(act){l.push(act);act="";}l.push(w.slice(0,max));w=w.slice(max);}if((act+" "+w).trim().length>max){l.push(act);act=w;}else act=(act?act+" ":"")+w;});l.push(act);return l;}
+function construyePDF(lineas){
+  const pags=[[]];let y=792;const M=50;
+  lineas.forEach(L=>{const size=L.s||10,lh=size*1.45,sang=L.i||0,fuente=L.m?"F3":(L.b?"F2":"F1");const partes=L.t===""?[""]:envolver(L.t,size,sang,L.m);
+    partes.forEach(txt=>{if(y-lh<M){pags.push([]);y=792;}y-=lh;pags[pags.length-1].push("BT /"+fuente+" "+size+" Tf "+(M+sang*size*0.53).toFixed(1)+" "+y.toFixed(1)+" Td ("+pdfEsc(txt)+") Tj ET");});});
+  const n=pags.length,total=5+n*2;
+  const lista=[null,"<< /Type /Catalog /Pages 2 0 R >>",null,"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>","<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>"];
+  const kids=[];pags.forEach((p,i)=>{const idc=6+i*2,idp=7+i*2,cont=p.join("\n");lista[idc]="<< /Length "+cont.length+" >>\nstream\n"+cont+"\nendstream";lista[idp]="<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents "+idc+" 0 R >>";kids.push(idp+" 0 R");});
+  lista[2]="<< /Type /Pages /Kids ["+kids.join(" ")+"] /Count "+n+" >>";
+  let pdf="%PDF-1.4\n";const offs=[];for(let k=1;k<=total;k++){offs[k]=pdf.length;pdf+=k+" 0 obj\n"+lista[k]+"\nendobj\n";}
+  const xref=pdf.length;pdf+="xref\n0 "+(total+1)+"\n0000000000 65535 f \n";for(let k=1;k<=total;k++)pdf+=("0000000000"+offs[k]).slice(-10)+" 00000 n \n";
+  pdf+="trailer\n<< /Size "+(total+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+  const bytes=new Uint8Array(pdf.length);for(let b=0;b<pdf.length;b++)bytes[b]=pdf.charCodeAt(b)&255;return bytes;
+}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return ("00000000"+(h>>>0).toString(16)).slice(-8).toUpperCase();}
+function informe(o){
+  const L=[],canon=[];const t=(x,s,b,i,m)=>{L.push({t:x,s,b,i,m});canon.push(x);};
+  t(LAB.cod+" · "+LAB.titulo,14,true);t("Diseño de Interfaces Web · UP07",10);t("");
+  t("Alumno/a: "+o.alumno.trim(),11,true);t("Fecha del informe: "+ahora(),10);t("");t("Resumen",11,true);
+  RETOS.forEach(r=>{const e=estado(o,r.id); t(r.t+(r.ampliacion?" (ampliación)":"")+" — "+(e.ok?"superado":e.n?"en curso":"sin intentar")+(r.tipo!=="quiz"&&e.res?" · "+e.res.ok+" de "+e.res.total+" · "+e.n+" intento"+(e.n===1?"":"s"):"")+(e.pista?" · con pista":""),10,false,1);}); t("");
+  RETOS.forEach(r=>{const e=estado(o,r.id); if(r.tipo!=="quiz"&&!e.ok&&e.ultimo)t(r.t+" · pendiente: "+e.ultimo,9);}); t("");
+  informePropio(t,o);
+  Object.keys(QUIZ).forEach(id=>{const Q=QUIZ[id]; t(porId[id].t,11,true); t("Correctas: "+Q.casos.filter((c,i)=>o.quiz[id][i]===c.ok).length+" de "+Q.casos.length+" · respuestas incorrectas: "+(o.quizFallos[id]||0),9,false,1); Q.casos.forEach((c,i)=>{const v=o.quiz[id][i]; t((i+1)+". "+c.t+" -> "+(v==null?"sin responder":c.o[v]+(v===c.ok?"":" (incorrecta)")),9,false,2);}); t("");});
+  informeCodigo(t,o);
+  t("Código de comprobación: "+hash(canon.join("|")),9,true);return L;
+}
+function bajar(blob,nombre){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=nombre;document.body.appendChild(a);a.click();setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url);},500);}
+function descargar(){const o=cargar(),f=nombrePDF(o.alumno);if(!f)return; bajar(new Blob([construyePDF(informe(o))],{type:"application/pdf"}),f); $("fbInf").innerHTML='<div class="fb ok">Informe descargado como <code>'+esc(f)+'</code>. Súbelo a la tarea de Aules.</div>';}
+
+/* ================= Eventos ================= */
+document.addEventListener("click",async ev=>{
+  const b=ev.target.closest("button"); if(!b)return;
+  if(b.dataset.tab){pestana=b.dataset.tab; pintar(); return;}
+  if(b.dataset.probar){b.disabled=true; await probar(b.dataset.probar); return;}
+  if(b.dataset.pista){const id=b.dataset.pista; tocar(id,e=>{e.pista=true;}); b.closest(".acc").insertAdjacentHTML("afterend",'<div class="pista">💡 '+porId[id].pista+'</div>'); b.remove(); return;}
+  if(b.dataset.quiz){const id=b.dataset.quiz,i=+b.dataset.i,v=+b.dataset.v,C=QUIZ[id].casos;
+    if(cargar().quiz[id][i]===C[i].ok)return;
+    upd(o=>{o.quiz[id][i]=v; if(v!==C[i].ok)o.quizFallos[id]=(o.quizFallos[id]||0)+1;});
+    const o=cargar(), todo=C.every((c,k)=>o.quiz[id][k]===c.ok); tocar(id,e=>{e.n++; if(todo&&!e.ok){e.ok=true; e.t=ahora();}});
+    const n=progreso(); pintarTabs(n); $("reto-"+id).outerHTML=htmlReto(porId[id],n); const g=document.querySelector("#q-"+id+"-"+i+' [data-v="'+v+'"]'); if(g)g.focus(); return;}
+  if(b.id==="btnPdf"){descargar(); return;}
+  if(b.id==="btnBorrar"){if(b.dataset.seguro){guardar(Object.assign(vacio(),{alumno:cargar().alumno})); pintar();} else {b.dataset.seguro="1"; b.textContent="Pulsa otra vez para confirmar";} return;}
+  clicPropio(b);
+});
+document.addEventListener("change",ev=>{const t=ev.target; if(t.tagName==="SELECT"&&t.dataset.campo){const v=t.value; upd(o=>{o.campos[t.dataset.campo]=v;}); return;} cambioPropio(t);});
+document.addEventListener("input",ev=>{const t=ev.target;
+  if(t.id==="ed"){escribir(t.value); return;}
+  if(t.dataset.campo&&t.tagName!=="SELECT"){const v=t.value; upd(o=>{o.campos[t.dataset.campo]=v;}); return;}
+  if(t.id==="inAlumno"){const v=t.value; upd(o=>{o.alumno=v;}); const f=nombrePDF(v); $("nomPdf").textContent=f||LAB.cod+"_Laboratorio_Nombre_Apellido.pdf"; $("btnPdf").disabled=!f;}
+});
+/* Tabulador: sangra el código. Escape y después Tabulador: salir del editor con el teclado */
+let libre=false;
+document.addEventListener("keydown",ev=>{const t=ev.target; if(t.id!=="ed")return;
+  if(ev.key==="Escape"){libre=true; return;}
+  if(ev.key==="Tab"&&!ev.shiftKey&&!libre){ev.preventDefault(); const s=t.selectionStart; t.value=t.value.slice(0,s)+"  "+t.value.slice(t.selectionEnd); t.selectionStart=t.selectionEnd=s+2; escribir(t.value);} else if(ev.key!=="Shift")libre=false;});
+window.__lab=null;
+window.addEventListener("message",ev=>{if(ev.data&&ev.data.pagina&&typeof irPagina==="function")irPagina(ev.data.pagina);});
+
+
+
+/* ================= Versión mejorada ================= */
+const distinta=F=>F&&Object.keys(ARCHIVOS).some(k=>F[k]!=null&&F[k]!==ARCHIVOS[k]);
+function mejorada(o){if(distinta(o.mej))return {F:Object.assign({},ARCHIVOS,o.mej),de:"tu carpeta"}; try{const x=JSON.parse(localStorage.getItem("diw-a0702-lab")); if(x&&distinta(x.arch))return {F:Object.assign({},ARCHIVOS,x.arch),de:"la A07.02"};}catch(e){} return null;}
+async function leerMejorada(fs){const F={}; for(const f of fs)if(f.name in ARCHIVOS&&!(f.name in F))F[f.name]=await f.text(); const ok=distinta(F)&&F["index.html"]&&F["circo.html"]; if(ok)upd(o=>{o.mej=F;}); pintar(); if(!ok)avisa("No he encontrado una web mejorada: elige la carpeta descomprimida de la A07.02, con index.html y circo.html.");}
+
+/* ================= Panel de moderación ================= */
+let P={p:"",v:"",t:"",ok:false,fase:"prep"}, tic=null;
+const REG='<script>addEventListener("pointerup",e=>{if(e.isTrusted)parent.postMessage({uso:"clic",vacio:!(e.target.closest&&e.target.closest("a,button,input,select,textarea,label,summary"))},"*")},true);addEventListener("keydown",e=>{if(!e.isTrusted||e.repeat)return;const c=e.target.matches&&e.target.matches("input:not([type=checkbox]):not([type=radio]),textarea");if(!c||e.key==="Tab"||e.key==="Enter")parent.postMessage({uso:"tecla"},"*")},true);<\/script>';
+const boton=(g,v,n,t)=>'<button data-'+g+'="'+esc(v)+'" aria-pressed="'+(P[n]===v)+'" class="'+(P[n]===v?"sel":"")+'">'+esc(t||v)+'</button>';
+const avisa=t=>{const e=$("fbMod"); if(e)e.innerHTML='<div class="fb ko">'+esc(t)+'</div>';};
+function panel(o){
+  const m=mejorada(o);
+  if(P.fase==="leer")return '<div class="tarea"><b>Tu tarea</b><br>'+esc(tareaTxt(o,P.t))+'</div><p>Léela con calma. Puedes decir en voz alta lo que piensas.</p><div class="acc"><button class="btn" id="btnYa">La he leído: empezar</button><button class="btn mini" id="btnCancela">Cancelar</button></div>';
+  if(P.fase==="curso")return '<div class="tarea">'+esc(tareaTxt(o,P.t))+'</div><div class="vista-prev ancha"><iframe id="sesion" title="Web que se está probando"></iframe></div><div class="campos"><b>Quien modera:</b> <span class="crono" id="crono">0 s</span> <button class="btn mini" data-fin="Conseguida">Conseguida</button><button class="btn mini" data-fin="Con dudas">Con dudas o ayuda</button><button class="btn mini" data-fin="No conseguida">No conseguida</button><button class="btn mini" id="btnCancela">Cancelar</button></div><p class="intro">Si se queda parada: «¿Qué estás buscando?». Si pregunta: «¿Qué harías si yo no estuviera?».</p>';
+  if(P.fase==="nota")return '<p><b>'+esc(P.r.p)+' · tarea '+P.r.t+' · '+esc(P.r.ex)+'</b> en '+P.r.s+' s, con '+P.r.c+' clics ('+P.r.z+' sin efecto) y '+P.r.k+' pulsaciones de teclado.</p><p style="margin:8px 0 4px"><b>Frase literal o momento de duda</b></p><textarea class="txt" id="notaReg" style="min-height:60px;font-family:inherit" aria-label="Frase literal o momento de duda"></textarea><div class="acc"><button class="btn" id="btnGuarda">Guardar el registro</button></div>';
+  return '<div class="campos col"><b>Persona</b><div class="opc">'+PART.map(p=>boton("mp",p,"p")).join("")+'</div><b>Versión</b><div class="opc">'+VER.map(v=>boton("mv",v,"v")).join("")+'</div><b>Tarea</b><div class="opc">'+TAREAS.map(t=>boton("mt",t[0],"t",t[0]+(t[0]==="C"?" · la tuya":""))).join("")+'</div></div>'+
+    '<p class="datos-el" style="padding-left:0">'+(m?'La versión mejorada se lee de '+m.de+'.':'<b>No encuentro tu versión mejorada.</b> Elige la carpeta de la web que descargaste en la A07.02.')+' <label class="btn mini" style="display:inline-block;max-width:100%;white-space:normal;box-sizing:border-box">'+(m?"Usar otra carpeta":"Elegir carpeta")+' <input type="file" id="inCarpeta" webkitdirectory multiple style="width:100%;min-width:0;max-width:230px"></label></p>'+
+    '<p><label><input type="checkbox" id="chkOk"'+(P.ok?" checked":"")+'> Le he explicado que se prueba <b>la web y no a la persona</b>, qué se anota, y me ha dado permiso.</label></p><div class="acc"><button class="btn" id="btnPrepara">Mostrar la tarea</button></div>';
+}
+function tablaReg(o){
+  if(!o.regs.length)return '<p>Todavía no hay registros.</p>';
+  const R=v=>{const x=o.regs.filter(r=>r.v===v); return x.length?'<li><b>'+v+':</b> '+x.filter(r=>r.ex==="Conseguida").length+' de '+x.length+' conseguidas sin dudas · '+Math.round(x.reduce((a,r)=>a+r.s,0)/x.length)+' s y '+num(Math.round(10*x.reduce((a,r)=>a+r.c,0)/x.length)/10)+' clics de media</li>':'';};
+  return '<div class="tabla-ancha"><table class="res"><tr><th>Persona</th><th>Versión</th><th>Tarea</th><th>Resultado</th><th>Tiempo</th><th>Clics (sin efecto)</th><th>Teclas</th><th>Páginas</th><th>Anotación</th><th></th></tr>'+o.regs.map((r,i)=>'<tr><td>'+r.p+'</td><td>'+r.v+'</td><td>'+r.t+'</td><td>'+r.ex+'</td><td>'+r.s+' s</td><td>'+r.c+' ('+r.z+')</td><td>'+r.k+'</td><td>'+esc(r.g.map(x=>x.replace(".html","")).join(" › "))+'</td><td>'+esc(r.n)+'</td><td><button class="btn mini" data-borra="'+i+'" aria-label="Borrar el registro '+(i+1)+'">Borrar</button></td></tr>').join("")+'</table></div><ul class="datos-el">'+R("Original")+R("Mejorada")+'</ul>';
+}
+function htmlBloque(b,o){return b.id==="prueba"?'<div class="reto" id="moderar"><h3><span>Moderar una prueba</span><small style="white-space:normal">Datos inventados; P1, P2… en lugar de nombres</small></h3>'+(P.fase==="prep"?'<ul class="datos-el" id="lisTar">'+TAREAS.map(t=>'<li><b>Tarea '+t[0]+'.</b> '+(esc(tareaTxt(o,t[0]))||'La que escribas en el reto 1.3.')+'</li>').join("")+'</ul>':"")+'<div id="panel">'+panel(o)+'</div><div id="fbMod" role="status"></div></div>':"";}
+function trasPintar(){if(P.fase==="curso"||P.fase==="leer"){clearInterval(tic); P.fase="prep"; if($("moderar"))pintar();}}
+function redibuja(){const o=cargar(); $("panel").innerHTML=panel(o); const l=$("lisTar"); if(l)l.hidden=P.fase!=="prep"; $("fbMod").innerHTML="";}
+const limpiaSS=()=>{try{sessionStorage.clear();}catch(e){}};
+function abrePag(p){P.g.push(p); const f=$("sesion"); if(f)f.srcdoc=montar(P.F,p).replace("<head>","<head>"+REG);}
+function irPagina(p){if(P.fase==="curso"&&PAGS.includes(p))abrePag(p);}
+window.addEventListener("message",ev=>{const d=ev.data||{}; if(P.fase!=="curso"||!d.uso||!$("sesion")||ev.source!==$("sesion").contentWindow)return; if(d.uso==="clic"){P.c++; if(d.vacio)P.z++;} else P.k++;});
+function clicPropio(b){
+  const D=b.dataset, o=cargar();
+  if(D.mp){P.p=D.mp; redibuja();} else if(D.mv){P.v=D.mv; redibuja();} else if(D.mt){P.t=D.mt; redibuja();}
+  else if(b.id==="btnPrepara"){
+    if(!P.p||!P.v||!P.t)return avisa("Elige la persona, la versión y la tarea."); if(!P.ok)return avisa("Antes de empezar, explícale la prueba y pídele permiso.");
+    if(P.t==="C"&&!estado(o,"propia").ok)return avisa("Antes supera el reto 1.3: esta tarea es la que escribes allí."); if(P.v==="Mejorada"&&!mejorada(o))return avisa("Falta tu versión mejorada: elige la carpeta de la A07.02.");
+    const x=o.regs.find(r=>r.p===P.p&&r.v!==P.v); if(x)return avisa(P.p+" ya ha probado la versión "+x.v.toLowerCase()+" y conoce la web. Para esta versión necesitas a otra persona."); if(o.regs.some(r=>r.p===P.p&&r.t===P.t))return avisa(P.p+" ya ha hecho la tarea "+P.t+". Elige otra tarea o borra el registro.");
+    P.fase="leer"; redibuja(); $("panel").scrollIntoView({block:"nearest"});}
+  else if(b.id==="btnYa"){limpiaSS(); Object.assign(P,{fase:"curso",F:P.v==="Mejorada"?mejorada(o).F:ARCHIVOS,g:[],c:0,z:0,k:0,t0:Date.now()}); redibuja(); abrePag("index.html"); tic=setInterval(()=>{const c=$("crono"); if(c)c.textContent=Math.round((Date.now()-P.t0)/1000)+" s";},500); $("panel").scrollIntoView({block:"start"});}
+  else if(b.id==="btnCancela"){clearInterval(tic); P.fase="prep"; pintar();}
+  else if(D.fin){clearInterval(tic); limpiaSS(); P.r={p:P.p,v:P.v,t:P.t,ex:D.fin,s:Math.round((Date.now()-P.t0)/1000),c:P.c,z:P.z,k:P.k,g:P.g.slice(),n:""}; P.fase="nota"; redibuja(); $("notaReg").focus();}
+  else if(b.id==="btnGuarda"){P.r.n=$("notaReg").value.trim(); const r=P.r; upd(o=>{o.regs.push(r);}); P.fase="prep"; P.t=""; pintar();}
+  else if(D.borra!=null){if(D.seguro){upd(o=>{o.regs.splice(+D.borra,1);}); pintar();} else {b.dataset.seguro="1"; b.textContent="¿Seguro?";}}
+}
+function cambioPropio(t){if(t.id==="chkOk")P.ok=t.checked; if(t.id==="inCarpeta")leerMejorada([...t.files]);}
+function escribir(){}
+
+/* ================= Formularios ================= */
+const numero=(o,k,et)=>'<input type="number" min="0" data-campo="'+k+'" aria-label="'+esc(et)+'" style="width:70px;font:inherit" value="'+esc(o.campos[k]||"")+'">';
+const sep=t=>'<p style="margin:8px 0 4px"><b>'+t+'</b></p>';
+function htmlPropio(r,o){
+  if(r.tipo==="propia")return sep("La situación, tal como la leerá la persona")+area(o,"p_si","La situación",60)+sep("Se considera conseguida cuando…")+area(o,"p_ex","Se considera conseguida cuando",44)+'<div class="campos"><b>Esperado:</b> '+numero(o,"p_se","Segundos esperados")+' segundos y '+numero(o,"p_cl","Clics esperados")+' clics</div>';
+  if(r.tipo==="pruebas")return tablaReg(o);
+  if(r.tipo==="sus")return '<div class="campos">'+[1,2].map(k=>'<b>Cuestionario '+k+':</b> '+selO(o,"s_p"+k,"Persona del cuestionario "+k,PART)).join(" ")+'</div><div class="tabla-ancha"><table class="res sus"><tr><th>Del 1 (nada de acuerdo) al 5 (muy de acuerdo)</th><th>Cuest. 1</th><th>Cuest. 2</th></tr>'+FR.map((f,i)=>'<tr><td>'+(i+1)+'. '+f+'</td>'+[1,2].map(k=>'<td>'+selO(o,"s"+k+"_"+i,"Cuestionario "+k+", frase "+(i+1),["1","2","3","4","5"])+'</td>').join("")+'</tr>').join("")+'<tr><td><b>Puntuación SUS, calculada por ti</b></td>'+[1,2].map(k=>'<td>'+entrada(o,"s_r"+k,"Puntuación del cuestionario "+k,5)+'</td>').join("")+'</tr></table></div>'+sep("¿Qué se puede afirmar con estos dos resultados? ¿Y qué no?")+area(o,"s_in","Qué se puede afirmar y qué no",60);
+  if(r.tipo==="problemas")return [1,2].map(i=>sep("Problema "+i+": qué has visto")+area(o,"b_q"+i,"Problema "+i+": qué has visto",48)+'<div class="campos"><span>Les ha pasado a</span> '+numero(o,"b_n"+i,"Problema "+i+": a cuántas personas")+' <span>de</span> '+numero(o,"b_m"+i,"Problema "+i+": de cuántas")+' <span>Gravedad</span> '+selO(o,"b_g"+i,"Problema "+i+": gravedad",GRAV)+'</div>'+sep("Cambio que propones")+area(o,"b_c"+i,"Problema "+i+": cambio",44)).join("");
+  if(r.tipo==="matriz")return '<div class="tarea"><b>La tarea.</b> '+esc(TAREAS[1][1])+'</div><div class="tabla-ancha"><table class="res"><tr><th>Navegador y versión</th><th>Motor</th><th>Periférico</th><th>Resultado</th><th>Segundos</th><th>Pasos</th><th>Observación</th></tr>'+[1,2,3,4].map(i=>'<tr><td>'+entrada(o,"m_n"+i,"Navegador "+i,16)+'</td><td>'+selO(o,"m_m"+i,"Motor "+i,["Blink","Gecko","WebKit"])+'</td><td>'+selO(o,"m_p"+i,"Periférico "+i,PER)+'</td><td>'+selO(o,"m_x"+i,"Resultado "+i,EX)+'</td><td>'+numero(o,"m_s"+i,"Segundos "+i)+'</td><td>'+numero(o,"m_c"+i,"Pasos "+i)+'</td><td>'+entrada(o,"m_o"+i,"Observación "+i,26)+'</td></tr>').join("")+'</table></div><div class="campos"><span>En <a href="festweb-entradas/circo.html" target="_blank" rel="noopener">la ficha original</a>, recién cargada, hay que pulsar el tabulador</span> '+numero(o,"m_tab","Pulsaciones de tabulador hasta el botón que compra")+' <span>veces para llegar al botón que compra.</span></div>';
+  if(r.tipo==="incidencia")return '<div class="campos"><b>Combinación</b> '+selO(o,"i_co","Combinación",["1","2","3","4"])+' <b>Gravedad</b> '+selO(o,"i_gr","Gravedad",GRAV)+' <b>Decisión</b> '+selO(o,"i_de","Decisión",["Se corrige","Se acepta"])+'</div>'+sep("¿Qué ocurre?")+area(o,"i_qu","Qué ocurre",50)+sep("Justificación: qué harías, o por qué se acepta")+area(o,"i_ju","Justificación",60);
+  return "";
+}
+
+/* ================= Comprobaciones ================= */
+const v=(o,k)=>(o.campos[k]||"").trim(), n=(o,k)=>{const x=v(o,k).replace(",","."); return x===""?NaN:+x;};
+function compPropia(o){const {L,add}=lista(), s=v(o,"p_si"), pal=s.match(/(?<![a-záéíóúñ])(programa|filtr\w*|pulsa\w*|clic\w*|bot[oó]n\w*|men[uú]|enlace|p[aá]gina|explora\w*|tarjeta\w*|formulario|apartado|secci[oó]n|entra en|ve a)(?![a-záéíóúñ])/i);
+  add(s.length>=60,"La situación tiene 60 caracteres o más","lleva "+s.length); if(s)add(!pal,"No da pistas ni usa palabras de la interfaz",pal?"quita «"+pal[0]+"»":""); if(s)add(!/te (gusta|parece)[^.?]*\?|qu[eé] (opinas|te parece)/i.test(s),"Pide hacer algo, no una opinión","pregunta por una opinión"); add(!TAREAS.some(t=>t[1]&&t[1]===s),"Es distinta de las tareas A y B",""); add(v(o,"p_ex").length>=25,"Dice cuándo se considera conseguida","lleva "+v(o,"p_ex").length+" caracteres, y hacen falta 25"); add(n(o,"p_se")>=3&&n(o,"p_cl")>=1,"Tiempo y clics esperados","haz tú la tarea y mídela"); return L;}
+function compPruebas(o){const {L,add}=lista(), P0=x=>[...new Set(o.regs.filter(r=>r.v===x).map(r=>r.p))], dos=x=>P0(x).filter(p=>o.regs.filter(r=>r.v===x&&r.p===p&&r.s>=5).length>=2);
+  VER.forEach(x=>{add(P0(x).length,"Alguien ha probado la versión "+x.toLowerCase(),"no hay registros"); if(P0(x).length)add(dos(x).length,"Versión "+x.toLowerCase()+": una persona con dos tareas","falta otra tarea, de 5 segundos como mínimo");}); const q=o.regs.filter(r=>r.n.length>=15).length; add(q>=2,"Dos registros con una frase literal o una duda","hay "+q+" con 15 caracteres o más"); return L;}
+const calculaSus=(o,k)=>FR.reduce((t,f,i)=>t+(i%2?5-n(o,"s"+k+"_"+i):n(o,"s"+k+"_"+i)-1),0)*2.5;
+function compSus(o){const {L,add}=lista(), ps=[v(o,"s_p1"),v(o,"s_p2")], re=p=>o.regs.find(r=>r.p===p), r=ps.map(re);
+  add(ps[0]&&ps[1]&&ps[0]!==ps[1],"Dos personas distintas","elige a quién corresponde cada cuestionario"); if(ps[0]&&ps[1])add(r[0]&&r[1]&&r[0].v!==r[1].v,"Una ha probado la original y la otra, la mejorada",!r[0]||!r[1]?(r[0]?ps[1]:ps[0])+" no tiene pruebas registradas":"las dos han probado la misma versión");
+  [1,2].forEach(k=>{const f=FR.filter((x,i)=>!v(o,"s"+k+"_"+i)).length; add(!f,"Cuestionario "+k+": las diez respuestas","faltan "+f); if(!f)add(Math.abs(n(o,"s_r"+k)-calculaSus(o,k))<.01,"Cuestionario "+k+": puntuación bien calculada",isNaN(n(o,"s_r"+k))?"falta el resultado":"revisa el cálculo: no es "+v(o,"s_r"+k));}); add(v(o,"s_in").length>=80,"Qué se puede afirmar y qué no","lleva "+v(o,"s_in").length+" caracteres, y hacen falta 80"); return L;}
+function compProblemas(o){const {L,add}=lista(), tot=new Set(o.regs.map(r=>r.p)).size; [1,2].forEach(i=>{const q=v(o,"b_q"+i), it=q.match(/(?<![a-záéíóúñ])(pens(ó|aba)|cre(ía|e|yó)|supongo|seguramente|parece que|no le gust\w*)(?![a-záéíóúñ])/i); add(q.length>=40,"Problema "+i+": qué has visto","lleva "+q.length+" caracteres, y hacen falta 40"); if(q)add(!it||/«.+»|".+"/.test(q),"Problema "+i+": es una observación",it?"«"+it[0]+"» es una interpretación: cuenta lo que hizo o dijo":""); const a=n(o,"b_n"+i), m=n(o,"b_m"+i); add(a>=1&&a<=m&&m<=tot,"Problema "+i+": a cuántas personas",m>tot?"solo hay pruebas de "+tot+(tot===1?" persona":" personas"):"revisa los dos números"); add(v(o,"b_g"+i),"Problema "+i+": gravedad","sin elegir"); add(v(o,"b_c"+i).length>=40,"Problema "+i+": cambio concreto","lleva "+v(o,"b_c"+i).length+" caracteres, y hacen falta 40");}); add(v(o,"b_q1")!==v(o,"b_q2"),"Son dos problemas distintos",""); return L;}
+function compMatriz(o){const {L,add}=lista(), I=[1,2,3,4], falta=I.filter(i=>!v(o,"m_n"+i)||!v(o,"m_m"+i)||!v(o,"m_p"+i)||!v(o,"m_x"+i)||!(n(o,"m_s"+i)>0)||!(n(o,"m_c"+i)>0)); add(!falta.length,"Las cuatro filas, completas","falta algún dato en la "+falta.join(", la ")); const M=new Set(I.map(i=>v(o,"m_m"+i)).filter(Boolean)), Q=I.map(i=>v(o,"m_p"+i));
+  add(M.size>=2,"Dos motores diferentes como mínimo","hay "+M.size); const no=[["ratón o panel táctil",/Ratón|Panel/],["teclado",/Teclado/],["dedo",/Dedo/]].filter(x=>!Q.some(q=>x[1].test(q))).map(x=>x[0]); add(!no.length,"Ratón, teclado y dedo","falta "+no.join(" y "));
+  const mal=I.find(i=>{const a=v(o,"m_n"+i).toLowerCase(), m=v(o,"m_m"+i); if(!a||!m||/iphone|ipad|ios/.test(a))return false; return /chrome|edge|opera|brave|vivaldi|samsung/.test(a)?m!=="Blink":/firefox/.test(a)?m!=="Gecko":/safari/.test(a)?m!=="WebKit":false;}); add(!mal,"Cada navegador, con su motor",mal?"revisa la fila "+mal:""); add(I.filter(i=>v(o,"m_o"+i).length>=10).length>=2,"Dos observaciones como mínimo","escribe qué ha sido distinto en dos filas");
+  const t=n(o,"m_tab"); add(t>=11&&t<=13,"Tabuladores hasta el botón que compra",isNaN(t)?"falta contarlos":"no coincide: recarga la ficha original y cuenta de nuevo, desde el logotipo"); return L;}
+function compIncidencia(o){const {L,add}=lista(); add(v(o,"i_co")&&v(o,"m_n"+v(o,"i_co")),"Combinación de la tabla",v(o,"i_co")?"esa fila está vacía":"sin elegir"); add(v(o,"i_gr"),"Gravedad","sin elegir"); add(v(o,"i_qu").length>=50,"Qué ocurre","lleva "+v(o,"i_qu").length+" caracteres, y hacen falta 50"); add(v(o,"i_de"),"Decisión","sin elegir"); add(v(o,"i_ju").length>=80,"Justificación","lleva "+v(o,"i_ju").length+" caracteres, y hacen falta 80"); if(v(o,"i_de")==="Se acepta"&&v(o,"i_gr"))add(!/^[34]/.test(v(o,"i_gr")),"La decisión encaja con la gravedad","un problema de gravedad 3 o 4 no se acepta: se corrige"); return L;}
+const COMP={propia:compPropia,pruebas:compPruebas,sus:compSus,problemas:compProblemas,matriz:compMatriz,incidencia:compIncidencia};
+
+/* ================= Informe propio ================= */
+function informePropio(t,o){const x=k=>v(o,k)||"-";
+  t("Tarea propia (C)",11,true); t(x("p_si"),9,false,1); t("Conseguida cuando: "+x("p_ex")+" · esperado: "+x("p_se")+" s y "+x("p_cl")+" clics",9,false,1); t("");
+  t("Registros de las pruebas",11,true); if(!o.regs.length)t("Sin registros",9,false,1); o.regs.forEach(r=>{t(r.p+" · versión "+r.v.toLowerCase()+" · tarea "+r.t+" · "+r.ex+" · "+r.s+" s · "+r.c+" clics ("+r.z+" sin efecto) · "+r.k+" teclas · "+r.g.map(g=>g.replace(".html","")).join(" > "),9,false,1); if(r.n)t(r.n,9,false,2);}); t("");
+  t("Cuestionario SUS",11,true); [1,2].forEach(k=>t(x("s_p"+k)+": "+FR.map((f,i)=>v(o,"s"+k+"_"+i)||"-").join(", ")+" · puntuación: "+x("s_r"+k),9,false,1)); t(x("s_in"),9,false,1); t("");
+  t("Problemas observados",11,true); [1,2].forEach(i=>{t(i+". "+x("b_q"+i),9,false,1); t(x("b_n"+i)+" de "+x("b_m"+i)+" personas · gravedad "+x("b_g"+i)+" · cambio: "+x("b_c"+i),9,false,2);}); t("");
+  t("Periféricos y navegadores",11,true); [1,2,3,4].forEach(i=>{t(i+". "+x("m_n"+i)+" ("+x("m_m"+i)+") · "+x("m_p"+i)+" · "+x("m_x"+i)+" · "+x("m_s"+i)+" s · "+x("m_c"+i)+" pasos"+(v(o,"m_o"+i)?" · "+v(o,"m_o"+i):""),9,false,1);}); t("Tabuladores hasta el botón que compra, en la original: "+x("m_tab"),9,false,1); t("");
+  t("Incidencia y decisión",11,true); t("Combinación "+x("i_co")+" · gravedad "+x("i_gr")+" · "+x("i_de"),9,false,1); t(x("i_qu"),9,false,1); t(x("i_ju"),9,false,1); t("");
+}
+function informeCodigo(){}
+
+
+/* ================= Arranque ================= */
+Object.assign(window,typeof EL==="undefined"?{}:{EL});window.__lab={cargar,upd,probar,COMP,QUIZ,RETOS,informe,construyePDF,pintar,estado};
+if(!stoOk)$("avisoSto").hidden=false;
+pintar();
+</script>
+</body>
+</html>
