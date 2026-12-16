@@ -22,7 +22,7 @@ A lo largo de esta unidad aprenderemos a:
 - Utilizar herramientas gráficas para crear contenido animado e interactivo.
 - Analizar y limpiar el código que generan esas herramientas.
 - Añadir interactividad con HTML, CSS y un poco de JavaScript.
-- Verificar el resultado en distintos navegadores.
+- Verificar el resultado en distintos navegadores y dispositivos.
 
 !!! info "Idea clave"
 
@@ -44,7 +44,7 @@ En esta unidad se trabajarán los siguientes criterios de evaluación:
 | **CE04-d** | Se ha analizado el código generado por las herramientas de desarrollo de contenido interactivo. |
 | **CE04-e** | Se han agregado elementos multimedia a documentos web. |
 | **CE04-f** | Se ha añadido interactividad a elementos de un documento web. |
-| **CE04-g** | Se ha verificado el funcionamiento de los elementos multimedia e interactivos en distintos navegadores. |
+| **CE04-g** | Se ha verificado el funcionamiento de los elementos multimedia e interactivos en distintos navegadores y dispositivos. |
 
 ## Punto de partida
 

@@ -121,6 +121,7 @@ Añade una sección «Galería» con tres miniaturas y un solo `<dialog>` (apart
 3. Copia la dirección en el otro navegador y **repite las mismas pruebas**.
 4. Mira la **Consola** en los dos.
 5. Si algo falla, corrígelo y vuelve a probar en ambos.
+6. En casa, repite dos pruebas en un **móvil o una tableta** (UP03, apartado 5.8) y apunta el resultado. Te servirá para la A05.04.
 
 En el reto 3.2, busca en [Can I use](https://caniuse.com/) la característica más reciente que hayas utilizado. Si no has encontrado ninguna diferencia entre tus navegadores, explica qué ocurriría en uno antiguo que no la reconozca.
 

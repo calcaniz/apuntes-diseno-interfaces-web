@@ -8,7 +8,7 @@ title: A04.03. Ficha de evento de FestWeb
 **Modalidad:** Actividad **calificable**  
 **Realización:** Sesión síncrona, después de la sesión 3, y tarea posterior individual  
 **Entrega:** Informe PDF del laboratorio y ZIP de la carpeta `festweb`, en Aules, en la fecha indicada en la tarea  
-**Criterios trabajados:** CE03-a, CE03-f, CE03-g y CE03-h
+**Criterios evaluados:** CE03-d, CE03-e, CE03-f, CE03-g y CE03-h
 
 ## 1. Objetivo
 
@@ -164,22 +164,18 @@ Sube a la tarea de Aules:
 
 ## 9. Evaluación
 
+Esta actividad evalúa cinco criterios de la unidad. El CE03-a, el CE03-b y el CE03-c se evalúan en el examen.
+
 | Apartado { .table-full-container .table-cl-secundario .table-bg-principal } | Criterio { .table-cl-secundario .table-bg-principal } | Cómo se valora { .table-cl-secundario .table-bg-principal } |
 |---|---|---|
 | Banner animado | CE03-f | Proporción de comprobaciones superadas en el reto 1.1. |
 | Página de evento | CE03-g | Proporción de comprobaciones superadas en el reto 2.1. |
-| Tarjetas en varios tamaños | CE03-g | Proporción de comprobaciones superadas en el reto 2.2. |
-| Entrega organizada y créditos | CE03-a, CE03-g | Proporción de comprobaciones superadas en el reto 3.1. |
-| Revisión de la guía de estilo | CE03-h | Valoración del profesorado según la tabla siguiente. |
+| Tarjetas en varios tamaños | CE03-d | Proporción de comprobaciones superadas en el reto 2.2. |
+| Entrevista y tráiler | CE03-e | Revisión del profesorado de los archivos de audio y vídeo incluidos en el ZIP. |
+| Entrega organizada y créditos | CE03-g | Proporción de comprobaciones superadas en el reto 3.1. |
+| Revisión de la guía de estilo | CE03-h | Valoración del profesorado con la rúbrica de la actividad. |
 
-Para la revisión de la guía de estilo:
-
-| Nivel { .table-full-container .table-cl-secundario .table-bg-principal } | Descripción { .table-cl-secundario .table-bg-principal } |
-|---|---|
-| **Excelente (100 %)** | Los seis puntos están justificados con ejemplos concretos de los archivos, la valoración coincide con lo que se ve en la página y se han corregido los problemas detectados. |
-| **Adecuado (70 %)** | Los seis puntos están justificados, pero alguna justificación es genérica o queda algún problema visible sin corregir. |
-| **Mejorable (40 %)** | Las justificaciones son genéricas o no coinciden con los archivos entregados. |
-| **Insuficiente (0 %)** | La revisión no está hecha o está incompleta. |
+El profesorado te facilitará la rúbrica antes de empezar la actividad.
 
 !!! info "Comprobación de la entrega"
 

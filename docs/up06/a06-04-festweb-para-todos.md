@@ -6,9 +6,9 @@ title: A06.04. FestWeb para todas las personas
 
 **Duración:** 90 minutos  
 **Modalidad:** Actividad **calificable**  
-**Realización:** En casa, individual, con posible validación oral  
+**Realización:** En casa, individual, con una validación de 3 minutos en clase  
 **Entrega:** ZIP del proyecto e informe en PDF, en Aules, en la fecha indicada en la tarea  
-**Criterios evaluados:** CE05-e, CE05-f, CE05-g y CE05-h
+**Criterios evaluados:** CE05-e, CE05-f y CE05-h. Las pruebas con navegadores son la evidencia alternativa del CE05-g
 
 ## 1. Objetivo
 
@@ -22,11 +22,11 @@ Al finalizar deberás haber:
 - Preparado la ficha para los buscadores.
 - Publicado una declaración de accesibilidad sincera.
 
-!!! warning "Puede haber una validación oral"
+!!! warning "Hay una validación individual"
 
-    Después de la entrega, el profesorado puede pedirte una validación de unos **3 minutos**: explicarás una corrección y harás en directo un cambio pequeño, por ejemplo añadir un campo con su etiqueta y su error.
+    En las sesiones posteriores a la entrega harás una validación de unos **3 minutos**: explicarás una corrección y harás en directo un cambio pequeño, por ejemplo añadir un campo con su etiqueta y su error.
 
-    No tiene nota propia. Sirve para comprobar que el trabajo es tuyo: los apartados que no sepas explicar se valorarán según lo que demuestres. Entrega solo código que entiendas.
+    No tiene nota propia: sirve para comprobar que el trabajo es tuyo. Solo se califica lo que demuestres. Si no la superas, los criterios afectados quedan **pendientes** hasta que revises el trabajo y hagas una nueva comprobación. Entrega solo código que entiendas.
 
 ## 2. Punto de partida
 
@@ -117,6 +117,7 @@ Prepara un PDF de **cuatro páginas como máximo**, sin contar las capturas, con
 5. **Matriz de pruebas:** tres tareas en tres combinaciones, con dos motores distintos y un lector de pantalla. Una de las tareas es reservar una plaza. Incluye una incidencia con su decisión.
 6. **Buscadores:** resultado de Lighthouse en la categoría **SEO** y de la prueba de resultados enriquecidos, con una mejora que harías si la web se publicara.
 7. **Conclusión:** qué nivel se alcanza y qué falta.
+8. **Uso de IA:** para qué la has utilizado y qué has revisado o cambiado tú. Declararlo no resta nota. Si no la has usado, indícalo.
 
 **Capturas:** los resultados de las dos herramientas al principio y al final, y la web con el foco visible en dos navegadores.
 
@@ -143,23 +144,20 @@ Antes de entregar, comprueba que:
 
 ## 8. Evaluación
 
-Esta actividad evalúa cuatro criterios de la unidad. Los demás, CE05-a, CE05-b, CE05-c y CE05-d, se evalúan en el examen.
+Esta actividad evalúa tres criterios de la unidad. El CE05-a, el CE05-b, el CE05-c y el CE05-d se evalúan en el examen, y el CE05-g, en la empresa.
 
 | Apartado { .table-full-container .table-cl-secundario .table-bg-principal } | Criterio { .table-cl-secundario .table-bg-principal } |
 |---|---|
 | Nivel alcanzado en la ficha, el formulario y la declaración | CE05-e |
 | Verificación con herramientas externas | CE05-f |
-| Pruebas con navegadores y tecnologías | CE05-g |
+| Pruebas con navegadores y tecnologías | CE05-g (evidencia alternativa) |
 | Visibilidad en los buscadores | CE05-h |
 
-Cada apartado se valora con estos niveles:
+!!! info "Las pruebas con navegadores se entregan siempre"
 
-| Apartado { .table-full-container .table-cl-secundario .table-bg-principal } | Excelente (100 %) { .table-cl-secundario .table-bg-principal } | Adecuado (70 %) { .table-cl-secundario .table-bg-principal } | Mejorable (40 %) { .table-cl-secundario .table-bg-principal } | Insuficiente (0 %) { .table-cl-secundario .table-bg-principal } |
-|---|---|---|---|---|
-| **Nivel alcanzado** | Se cumple todo lo pedido en el apartado 4, las cuatro correcciones están bien redactadas y la declaración refleja la situación real. | Queda algún error menor. Todas las tareas se pueden hacer con teclado y los errores del formulario se entienden. | Quedan errores importantes, o falta la declaración, pero la reserva se puede completar con teclado. | Hay una barrera crítica: no se puede usar el menú o reservar sin ratón, o falta el formulario. |
-| **Herramientas externas** | Dos herramientas, en el análisis inicial y en las tres páginas finales, con evidencias. Se interpreta cada aviso y se explica lo que no detectan. | Los resultados están completos, pero algún aviso no se interpreta o no se compara con la revisión manual. | Falta el análisis inicial o una página, se usa una sola herramienta, o los resultados se copian sin explicarlos. | No hay resultados o no corresponden a la web entregada. |
-| **Navegadores y tecnologías** | Tres tareas en tres combinaciones, con dos motores y un lector de pantalla, y una incidencia con decisión razonada. | La matriz está completa, pero alguna tarea es genérica o la incidencia no se justifica. | Falta el lector de pantalla, o los navegadores usan el mismo motor. | No hay pruebas o no corresponden a la web entregada. |
-| **Buscadores** | Título, descripción, enlace compartido, datos estructurados y `sitemap.xml` correctos, comprobados y con una mejora razonada. | Está todo, con algún error que no impide que funcione, o falta la comprobación. | Faltan los datos estructurados, o no coinciden con la página. | Solo se ha cambiado el título, o no se ha hecho. |
+    El CE05-g se califica con lo que hagas en la formación en empresa. Si la empresa no puede ofrecerte esa tarea, se calificará con las pruebas de esta actividad.
+
+El profesorado te facilitará la rúbrica antes de empezar la actividad.
 
 ## 9. Errores que deben evitarse
 

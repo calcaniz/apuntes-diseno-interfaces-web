@@ -59,7 +59,7 @@ Para comenzar esta unidad deberás recordar:
 
 ## Organización de la unidad
 
-La unidad tiene una duración de **20 horas** y se trabaja en **cuatro sesiones**. Cada sesión empieza con sus objetivos y termina con un resumen y una autoevaluación. Tres de ellas acaban con una actividad práctica.
+La unidad tiene una duración de **19 horas** y se trabaja en **cuatro sesiones**. Cada sesión empieza con sus objetivos y termina con un resumen y una autoevaluación. Tres de ellas acaban con una actividad práctica.
 
 | Sesión { .table-full-container .table-cl-secundario .table-bg-principal } | Apartados { .table-cl-secundario .table-bg-principal } | Actividad { .table-cl-secundario .table-bg-principal } | Criterios { .table-cl-secundario .table-bg-principal } |
 |---|---|---|---|

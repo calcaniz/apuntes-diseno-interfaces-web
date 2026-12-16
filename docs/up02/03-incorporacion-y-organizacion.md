@@ -164,7 +164,7 @@ body {
 
 !!! info "Hojas alternativas en otros navegadores"
 
-    Chrome, Edge y Safari no muestran ningún selector de estilos, así que las webs que ofrecen un modo de alto contraste o un modo oscuro suelen añadir un botón que cambia de hoja con JavaScript. También pueden aplicarlo automáticamente según las preferencias del sistema de la persona, algo que veremos al estudiar las *media queries* en la UP03.
+    Chrome, Edge y Safari no muestran ningún selector de estilos, así que las webs que ofrecen un modo de alto contraste o un modo oscuro suelen añadir un botón que cambia de hoja con JavaScript. También pueden aplicarlo automáticamente según las preferencias del sistema de la persona.
 
 ## 2.5. Organizar la hoja de estilos
 

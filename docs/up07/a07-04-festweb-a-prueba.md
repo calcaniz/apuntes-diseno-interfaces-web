@@ -6,9 +6,9 @@ title: A07.04. FestWeb a prueba
 
 **Duración:** 90 minutos  
 **Modalidad:** Actividad **calificable**  
-**Realización:** En casa, individual, con posible validación oral  
+**Realización:** En casa, individual, con una validación de 3 minutos en clase  
 **Entrega:** ZIP del proyecto e informe en PDF, en Aules, en la fecha indicada en la tarea  
-**Criterios evaluados:** CE06-c, CE06-d y CE06-f
+**Criterio evaluado:** CE06-c. Las pruebas son la evidencia alternativa del CE06-d y el CE06-f
 
 ## 1. Objetivo
 
@@ -21,11 +21,11 @@ Al finalizar deberás haber:
 - Comprobado los cambios con una tercera persona.
 - Verificado la navegación con distintos periféricos, navegadores y tecnologías.
 
-!!! warning "Puede haber una validación oral"
+!!! warning "Hay una validación individual"
 
-    Después de la entrega, el profesorado puede pedirte una validación de unos **3 minutos**: explicarás un cambio, a qué observación responde, y harás en directo una modificación pequeña, por ejemplo cambiar un mensaje o añadir un dato al resumen de la reserva.
+    En las sesiones posteriores a la entrega harás una validación de unos **3 minutos**: explicarás un cambio, a qué observación responde, y harás en directo una modificación pequeña, por ejemplo cambiar un mensaje o añadir un dato al resumen de la reserva.
 
-    No tiene nota propia. Sirve para comprobar que el trabajo es tuyo: los apartados que no sepas explicar se valorarán según lo que demuestres. Entrega solo código que entiendas.
+    No tiene nota propia: sirve para comprobar que el trabajo es tuyo. Solo se califica lo que demuestres. Si no la superas, los criterios afectados quedan **pendientes** hasta que revises el trabajo y hagas una nueva comprobación. Entrega solo código que entiendas.
 
 ## 2. Punto de partida
 
@@ -133,6 +133,7 @@ Prepara un PDF de **tres páginas como máximo**, sin contar las capturas:
 5. **Después:** qué ha mejorado con P3, qué no, y qué no puedes afirmar con tan pocas personas.
 6. **Periféricos y navegadores:** la tabla de las cuatro combinaciones, la incidencia y su decisión.
 7. **Siguiente paso:** qué cambiarías si tuvieras otra semana.
+8. **Uso de IA:** para qué la has utilizado y qué has revisado o cambiado tú. Declararlo no resta nota. Si no la has usado, indícalo.
 
 **Capturas:** el antes y el después de dos cambios, el resumen de la reserva y la web en dos de las combinaciones.
 
@@ -163,21 +164,19 @@ Antes de entregar, comprueba que:
 
 ## 9. Evaluación
 
-Esta actividad evalúa tres criterios de la unidad. Los demás, CE06-a, CE06-b y CE06-e, se evalúan en el examen.
+Esta actividad evalúa el CE06-c. El CE06-a, el CE06-b y el CE06-e se evalúan en el examen, y el CE06-d y el CE06-f, en la empresa.
 
 | Apartado { .table-full-container .table-cl-secundario .table-bg-principal } | Criterio { .table-cl-secundario .table-bg-principal } |
 |---|---|
 | Interfaz adaptada a su objetivo y a su público | CE06-c |
-| Facilidad de navegación con distintos periféricos | CE06-d |
-| Usabilidad en distintos navegadores y tecnologías, con pruebas | CE06-f |
+| Facilidad de navegación con distintos periféricos | CE06-d (evidencia alternativa) |
+| Usabilidad en distintos navegadores y tecnologías, con pruebas | CE06-f (evidencia alternativa) |
 
-Cada apartado se valora con estos niveles:
+!!! info "Las pruebas se entregan siempre"
 
-| Apartado { .table-full-container .table-cl-secundario .table-bg-principal } | Excelente (100 %) { .table-cl-secundario .table-bg-principal } | Adecuado (70 %) { .table-cl-secundario .table-bg-principal } | Mejorable (40 %) { .table-cl-secundario .table-bg-principal } | Insuficiente (0 %) { .table-cl-secundario .table-bg-principal } |
-|---|---|---|---|---|
-| **Objetivo y público** | Cuatro cambios que funcionan, tres de ellos ligados a una observación concreta y justificados para su público. La reserva cumple los cuatro puntos. | Los cambios funcionan, pero alguna justificación es genérica. La reserva permite revisar y cambiar, y responde. | Hay menos de tres cambios, o no se relacionan con las pruebas, o la reserva no tiene resumen. | No hay cambios, o la reserva ya no se puede completar. |
-| **Periféricos** | La tarea se ha hecho con tres periféricos, con tiempos y pasos. Se comparan y la incidencia tiene una decisión razonada. La reserva es cómoda con teclado y con el dedo. | Están los tres, pero la comparación es breve o queda alguna incomodidad menor. | Faltan un periférico, los pasos o los tiempos. | No hay pruebas, o la reserva no se puede hacer con teclado. |
-| **Navegadores, tecnologías y pruebas** | Tres personas con tareas bien escritas, dos motores y una conexión lenta. Los resultados se interpretan sin exagerar. | Está todo, pero alguna tarea da pistas o las conclusiones van más allá de los datos. | Falta la tercera persona, la conexión lenta o el segundo motor. | No hay pruebas o no corresponden a la web entregada. |
+    Sin ellas no puedes justificar los cambios del primer apartado. El CE06-d y el CE06-f se califican con lo que hagas en la formación en empresa. Si la empresa no puede ofrecerte esas tareas, se calificarán con las pruebas de esta actividad.
+
+El profesorado te facilitará la rúbrica antes de empezar la actividad.
 
 ## 10. Errores que deben evitarse
 

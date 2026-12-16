@@ -6,9 +6,9 @@ title: A05.04. Plano interactivo del recinto
 
 **Duración:** 90 minutos  
 **Modalidad:** Actividad **calificable**  
-**Realización:** En casa, individual, con posible validación oral  
+**Realización:** En casa, individual, con una validación de 3 minutos en clase  
 **Entrega:** ZIP del proyecto y ficha en PDF, en Aules, en la fecha indicada en la tarea  
-**Criterios evaluados:** CE04-c, CE04-e, CE04-f y CE04-g
+**Criterios evaluados:** CE04-c, CE04-e y CE04-f. La verificación es la evidencia alternativa del CE04-g
 
 ## 1. Objetivo
 
@@ -19,13 +19,13 @@ Al finalizar deberás haber:
 - Dibujado en Inkscape un plano con zonas identificadas.
 - Integrado el plano y un audio o un vídeo en una página de FestWeb.
 - Programado la selección de zonas, con ratón y con teclado.
-- Verificado el resultado en dos navegadores de motores distintos.
+- Verificado el resultado en dos navegadores de motores distintos y en un móvil o una tableta.
 
-!!! warning "Puede haber una validación oral"
+!!! warning "Hay una validación individual"
 
-    Después de la entrega, el profesorado puede pedirte una validación de unos **3 minutos**: explicarás una parte de tu código y harás en directo un cambio pequeño, por ejemplo añadir una zona o cambiar cómo se resalta.
+    En las sesiones posteriores a la entrega harás una validación de unos **3 minutos**: explicarás una parte de tu código y harás en directo un cambio pequeño, por ejemplo añadir una zona o cambiar cómo se resalta.
 
-    No tiene nota propia. Sirve para comprobar que el trabajo es tuyo: los apartados que no sepas explicar se valorarán según lo que demuestres. Entrega solo código que entiendas.
+    No tiene nota propia: sirve para comprobar que el trabajo es tuyo. Solo se califica lo que demuestres. Si no la superas, los criterios afectados quedan **pendientes** hasta que revises el trabajo y hagas una nueva comprobación. Entrega solo código que entiendas.
 
 ## 2. Punto de partida
 
@@ -111,10 +111,11 @@ Si añades alguna animación, debe respetar el movimiento reducido.
 Prepara una ficha con este contenido:
 
 1. **Plano:** una captura de Inkscape en la que se vea una zona seleccionada y su ID.
-2. **Navegadores:** nombre, versión, motor y dispositivo de los dos. Deben ser de **motores distintos**.
+2. **Navegadores:** nombre, versión, motor y dispositivo de los dos. Deben ser de **motores distintos**. Repite además dos pruebas en un **móvil o una tableta** (UP03, apartado 5.8). Si no tienes ninguno, usa la simulación de dispositivos del navegador e indícalo.
 3. **Pruebas:** al menos **cinco**, con lo que se hace, lo que debe pasar y el resultado en cada navegador (apartado 9.5). Incluye una del audio o el vídeo, una con ratón o dedo, una con teclado, una a `360 px` de anchura y una con JavaScript desactivado.
 4. **Evidencias:** una captura de `plano.html` en cada navegador, con una zona elegida y el nombre del navegador visible.
 5. **Incidencia:** un problema que hayas encontrado, en qué navegador, su causa y si lo has corregido o lo aceptas, con la razón. Si todo ha funcionado igual en los dos, explica un fallo que hayas resuelto mientras programabas.
+6. **Uso de IA:** para qué la has utilizado y qué has revisado o cambiado tú. Declararlo no resta nota. Si no la has usado, indícalo.
 
 Guárdala como `A05.04_Ficha_Nombre_Apellido.pdf`.
 
@@ -131,27 +132,24 @@ Antes de entregar, comprueba que:
 - [ ] No hay errores en la consola.
 - [ ] Los cuatro ID son los mismos en Inkscape y en la página.
 - [ ] Has recorrido toda la página con el tabulador.
-- [ ] La ficha corresponde a la versión que entregas.
+- [ ] La ficha corresponde a la versión que entregas e incluye el uso de IA.
 
 ## 9. Evaluación
 
-Esta actividad evalúa cuatro criterios de la unidad. Los demás, CE04-a, CE04-b y CE04-d, se evalúan en el examen.
+Esta actividad evalúa tres criterios de la unidad. El CE04-a, el CE04-b y el CE04-d se evalúan en el examen, y el CE04-g, en la empresa.
 
 | Apartado { .table-full-container .table-cl-secundario .table-bg-principal } | Criterio { .table-cl-secundario .table-bg-principal } |
 |---|---|
 | Plano creado con Inkscape | CE04-c |
 | Integración del plano y del audio o el vídeo | CE04-e |
 | Interactividad | CE04-f |
-| Verificación | CE04-g |
+| Verificación | CE04-g (evidencia alternativa) |
 
-Cada apartado se valora con estos niveles:
+!!! info "La verificación se entrega siempre"
 
-| Apartado { .table-full-container .table-cl-secundario .table-bg-principal } | Excelente (100 %) { .table-cl-secundario .table-bg-principal } | Adecuado (70 %) { .table-cl-secundario .table-bg-principal } | Mejorable (40 %) { .table-cl-secundario .table-bg-principal } | Insuficiente (0 %) { .table-cl-secundario .table-bg-principal } |
-|---|---|---|---|---|
-| **Plano** | Cuatro zonas o más, con su ID, claras y con los colores de FestWeb. Se entrega el proyecto y el SVG de la página está limpio. | Están las cuatro zonas con su ID, pero falta limpiar el SVG o alguna zona cuesta de distinguir. | Faltan zonas o ID, o el plano no se entiende sin explicación. | No hay plano o no se entrega el proyecto de Inkscape. |
-| **Integración** | El plano y el audio o vídeo se adaptan a la pantalla y tienen sus alternativas. La información coincide con el programa. | Todo se ve y se reproduce, pero falta una alternativa o algún dato no coincide. | El plano o el audio o vídeo no se adapta o no se reproduce bien. | Falta el plano o falta el audio o el vídeo. |
-| **Interactividad** | Se cumplen los siete puntos del apartado 6. | Se cumplen cinco o seis, incluido el uso con teclado. | Se cumplen tres o cuatro, o no se puede usar con teclado. | Se cumplen menos de tres. |
-| **Verificación** | Cinco pruebas concretas en dos motores, con evidencias, y una incidencia con causa y decisión razonada. | Las pruebas y las evidencias están completas, pero alguna es genérica o la incidencia no explica la causa. | Faltan pruebas o evidencias, o los dos navegadores usan el mismo motor. | No hay ficha o los resultados no corresponden a la página entregada. |
+    El CE04-g se califica con lo que hagas en la formación en empresa. Si la empresa no puede ofrecerte esa tarea, se calificará con la verificación de esta actividad.
+
+El profesorado te facilitará la rúbrica antes de empezar la actividad.
 
 ## 10. Errores que deben evitarse
 

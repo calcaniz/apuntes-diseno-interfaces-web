@@ -55,7 +55,7 @@ Esta es la primera unidad del módulo, así que no necesitas conocimientos previ
 
 ## Organización de la unidad
 
-La unidad tiene una duración de **28 horas** y se trabaja en **cuatro sesiones** a través del aula virtual. Cada sesión empieza con sus objetivos y termina con un resumen y una autoevaluación.
+La unidad tiene una duración de **22 horas** y se trabaja en **cuatro sesiones** a través del aula virtual. Cada sesión empieza con sus objetivos y termina con un resumen y una autoevaluación.
 
 | Sesión { .table-full-container .table-cl-secundario .table-bg-principal } | Apartados { .table-cl-secundario .table-bg-principal } | Actividad { .table-cl-secundario .table-bg-principal } | Criterios { .table-cl-secundario .table-bg-principal } |
 |---|---|---|---|
