@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 350" width="700" height="350" role="img" aria-label="Ciclo de mejora de la usabilidad">
+<title>Ciclo de mejora de la usabilidad</title>
+<defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#0B1120"/></marker></defs>
+<rect width="700" height="350" rx="12" fill="#FDF0E3"/>
+<rect x="40" y="40" width="260" height="110" rx="8" fill="#50C9E9" stroke="#0B1120" stroke-width="2"/>
+<text x="170" y="76" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="19" font-weight="800" fill="#0B1120" text-anchor="middle">1. Analizar</text>
+<text x="170" y="106" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="500" fill="#0B1120" text-anchor="middle">Principios de Nielsen,</text>
+<text x="170" y="128" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="500" fill="#0B1120" text-anchor="middle">estándares</text>
+<rect x="400" y="40" width="260" height="110" rx="8" fill="#FF9944" stroke="#0B1120" stroke-width="2"/>
+<text x="530" y="76" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="19" font-weight="800" fill="#0B1120" text-anchor="middle">2. Mejorar</text>
+<text x="530" y="106" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="500" fill="#0B1120" text-anchor="middle">Navegación, textos,</text>
+<text x="530" y="128" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="500" fill="#0B1120" text-anchor="middle">respuesta, errores</text>
+<rect x="400" y="200" width="260" height="110" rx="8" fill="#213FC2" stroke="#0B1120" stroke-width="2"/>
+<text x="530" y="236" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="19" font-weight="800" fill="#ffffff" text-anchor="middle">3. Probar</text>
+<text x="530" y="266" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="500" fill="#ffffff" text-anchor="middle">Personas, periféricos,</text>
+<text x="530" y="288" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="500" fill="#ffffff" text-anchor="middle">navegadores</text>
+<rect x="40" y="200" width="260" height="110" rx="8" fill="#E8B718" stroke="#0B1120" stroke-width="2"/>
+<text x="170" y="236" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="19" font-weight="800" fill="#0B1120" text-anchor="middle">4. Decidir</text>
+<text x="170" y="266" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="500" fill="#0B1120" text-anchor="middle">Qué se corrige</text>
+<text x="170" y="288" font-family="Montserrat, Arial, Helvetica, sans-serif" font-size="15" font-weight="500" fill="#0B1120" text-anchor="middle">primero y por qué</text>
+<path d="M306 95H392" stroke="#0B1120" stroke-width="3" fill="none" marker-end="url(#f)"/>
+<path d="M530 156V192" stroke="#0B1120" stroke-width="3" fill="none" marker-end="url(#f)"/>
+<path d="M394 255H308" stroke="#0B1120" stroke-width="3" fill="none" marker-end="url(#f)"/>
+<path d="M170 194V158" stroke="#0B1120" stroke-width="3" fill="none" marker-end="url(#f)"/>
+</svg>

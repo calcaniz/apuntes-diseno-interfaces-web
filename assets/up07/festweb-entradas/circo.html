@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Circo Bajo la Luna · FestWeb</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="compra.js" defer></script>
+</head>
+<body>
+  <header class="cabecera">
+    <a class="logo" href="index.html"><img src="img/logo-festweb.svg" alt="FestWeb, ir al inicio" width="150" height="50"></a>
+    <nav aria-label="Principal">
+      <ul class="menu">
+        <li><a href="index.html">Explora</a></li>
+        <li><a href="no-disponible.html">Mi zona</a></li>
+        <li><a href="no-disponible.html">Universo FestWeb</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <p class="aviso-prueba">Web de práctica, con problemas de usabilidad a propósito. Nada es real ni se vende nada.</p>
+
+    <h1>Circo Bajo la Luna</h1>
+    <p class="datos">Sábado 9 y domingo 10 de octubre · 19:00 · Explanada del puerto</p>
+
+    <p class="texto">Con motivo de la celebración de nuestra ya tradicional temporada de otoño, nos complace presentar un espectáculo que combina acrobacia, música en directo y humor, en un recorrido poético por la historia de una compañía que viaja de pueblo en pueblo. La duración es de 75 minutos, la carpa dispone de calefacción y el precio de la entrada es de 12 € para personas adultas y de 8 € para menores de 12 años, con acceso desde media hora antes del comienzo.</p>
+
+    <form id="compra" novalidate>
+      <h2>Entradas</h2>
+
+      <div class="campo">
+        <label for="fecha">Fecha</label>
+        <input id="fecha" name="fecha" type="text" required>
+      </div>
+
+      <div class="campo">
+        <label for="adultos">Personas adultas</label>
+        <input id="adultos" name="adultos" type="number" min="0" max="6" value="1">
+      </div>
+
+      <div class="campo">
+        <label for="menores">Menores de 12 años</label>
+        <input id="menores" name="menores" type="number" min="0" max="6" value="0">
+      </div>
+
+      <div class="campo campo-codigo">
+        <label for="codigo">Código de descuento (lo viste en la portada)</label>
+        <input id="codigo" name="codigo" type="text">
+      </div>
+
+      <div class="campo">
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" name="correo" type="email" autocomplete="email" required>
+      </div>
+
+      <p class="extra">
+        <label><input id="seguro" name="seguro" type="checkbox" checked> Seguro de cancelación (3,50 €)</label>
+      </p>
+
+      <p id="total"></p>
+
+      <div class="acciones">
+        <button id="vaciar" class="boton boton--principal" type="button">Vaciar</button>
+        <button id="comprar" class="boton boton--secundario" type="submit">Enviar</button>
+      </div>
+      <p id="estado" role="status"></p>
+    </form>
+  </main>
+
+  <footer class="pie">
+    <p>¿Dudas? Llámanos al <a href="tel:+34000000000">000 000 000</a>, de 9 a 14 h · <a href="creditos.txt">Créditos</a></p>
+  </footer>
+</body>
+</html>

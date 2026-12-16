@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de mejora de la usabilidad · A07.02</title>
+<style>
+:root{
+  --principal:#ff9944; --secundario:#81501c; --claro:#fdf4e9; --borde:#d9c9b6;
+  --ok:#2e7d32; --okbg:#e8f5e9; --ko:#b3261e; --kobg:#fdecea; --texto:#2b2118; --gris:#6b6258;
+  --azul:#1565c0; --mono:Consolas,"Cascadia Code",Menlo,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:#fff;font-size:15px;line-height:1.45}
+header.lab{background:var(--secundario);color:#fff;padding:8px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header.lab h1{font-size:16px;margin:0;font-weight:600}
+.prog{font-size:14px;display:flex;gap:10px;align-items:center}
+.barra{width:140px;height:8px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--principal);width:0;transition:width .3s}
+.aviso{background:#fff3cd;border-bottom:1px solid #e0b100;color:#5a4300;padding:5px 14px;font-size:13px}
+main.lab{max-width:1100px;margin:0 auto;padding:12px}
+.btn{font:inherit;border:1px solid #b9ad9f;background:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;color:var(--texto)}
+.btn:hover{background:#f8f1e8}
+.btn.pri{background:var(--principal);border-color:var(--secundario);font-weight:700;color:#2b1a05}
+.btn.mini{font-size:12px;padding:2px 8px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.tabs button{font:inherit;font-size:13.5px;border:1px solid var(--borde);background:#f6eee2;color:var(--secundario);padding:6px 10px;border-radius:6px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--secundario);color:#fff;border-color:var(--secundario);font-weight:600}
+.tabs button .c{font-size:12px;opacity:.85}
+.intro{background:var(--claro);border-left:4px solid var(--principal);padding:8px 12px;border-radius:4px;margin:0 0 10px;font-size:14px}
+code{font-family:var(--mono);background:#f1e9dd;padding:0 4px;border-radius:3px}
+.reto{border:1px solid var(--borde);border-radius:8px;padding:10px;margin-bottom:10px}
+.reto.ok{border-color:var(--ok);background:#fafdf9}
+.reto h3{margin:0 0 6px;font-size:14.5px;display:flex;justify-content:space-between;gap:8px}
+.reto h3 small{font-weight:400;color:var(--gris);font-size:12.5px;white-space:nowrap}
+.etq{display:inline-block;font-size:11.5px;font-weight:700;background:#e3f2fd;color:#0d47a1;border-radius:99px;padding:0 8px;margin-left:6px;vertical-align:middle}
+.req{background:#eef6ee;border:1px solid #9ccc9f;border-left:4px solid var(--ok);border-radius:6px;padding:6px 10px;margin:0 0 8px;font-size:13.5px}
+.req ul{margin:4px 0 2px;padding-left:20px}.req li{margin:2px 0}
+.req code{background:#dcebdc}
+.acc{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.fb{margin-top:8px;font-size:13.5px;border-radius:6px;padding:7px 10px}
+.fb.ok{background:var(--okbg);color:#1b5e20;border:1px solid var(--ok)}
+.fb.ko{background:var(--kobg);color:#7a1a14;border:1px solid var(--ko)}
+.fb.neutro{background:#f4f4f4;border:1px solid #ccc}
+table.casos{border-collapse:collapse;width:100%;margin-top:6px;font-size:13px;background:#fff;color:var(--texto)}
+table.casos td{border-top:1px solid #e8e2da;padding:4px 6px;vertical-align:top}
+table.casos td:first-child{width:1.6em;font-weight:700}
+table.casos .bien{color:var(--ok)} table.casos .mal{color:var(--ko)}
+table.casos .obt{display:block;font-family:var(--mono);font-size:12.5px;color:#5c4f43;margin-top:2px}
+.pista{margin-top:8px;font-size:13.5px;background:#fff8e1;border:1px solid #e0b100;border-radius:6px;padding:7px 10px}
+.opc{display:flex;gap:6px;flex-wrap:wrap}
+.opc button{font:inherit;font-size:13.5px;text-align:left;border:1px solid #b9ad9f;background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer}
+.opc button.bien{border-color:var(--ok);background:var(--okbg);font-weight:600}
+.opc button.mal{border-color:var(--ko);background:var(--kobg)}
+.caso{border:1px solid #e8e2da;border-radius:8px;padding:8px 10px;margin:8px 0;display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:start}
+@media (max-width:640px){.caso{grid-template-columns:1fr}}
+.mini-img{width:110px;height:70px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:30px}
+.lic{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:700;border:1px solid #333;border-radius:4px;padding:0 6px;background:#fff}
+.caso p{margin:2px 0;font-size:13.5px}
+.caso .explica{font-size:13px;color:#1b5e20;margin-top:4px}
+.caso .explica.mal{color:#7a1a14}
+.ficha{border:1px dashed #b9ad9f;border-radius:8px;padding:8px 12px;background:#fffdf9;font-size:13.5px;margin:6px 0 8px}
+.ficha dt{font-weight:700;float:left;clear:left;width:150px}
+.ficha dd{margin:0 0 3px 150px}
+textarea.txt{display:block;width:100%;min-height:90px;font-family:var(--mono);font-size:13px;line-height:1.5;border:1px solid #b9ad9f;border-radius:6px;padding:6px 8px;resize:vertical}
+textarea.txt:focus,input:focus,select:focus{outline:2px solid var(--principal)}
+.campos{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0;font-size:13.5px;align-items:center}
+.campos label{font-weight:600}
+.campos select,.campos input{font:inherit;font-size:13.5px;padding:3px 6px;border:1px solid #b9ad9f;border-radius:6px}
+.campos input[type=number]{width:90px}
+.subir{border:2px dashed #c9b9a6;border-radius:8px;padding:10px;background:#fcf9f5;font-size:13.5px}
+.subir input[type=file]{font:inherit;font-size:13px}
+.fichas-arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:8px}
+.arch{border:1px solid #e2d6c8;border-radius:8px;overflow:hidden;background:#fff;font-size:12.5px}
+.arch .vista{height:120px;background:repeating-conic-gradient(#e6e6e6 0 25%,#fff 0 50%) 0 0/16px 16px;display:flex;align-items:center;justify-content:center}
+.arch .vista img{max-width:100%;max-height:120px}
+.arch .datos{padding:6px 8px}
+.arch .datos b{font-family:var(--mono);font-size:12px;word-break:break-all}
+.barras{margin:8px 0}
+.barras .fila{display:grid;grid-template-columns:70px 1fr 90px;gap:8px;align-items:center;font-size:13px;margin:3px 0}
+.barras .fila i{display:block;height:14px;background:var(--principal);border-radius:3px}
+.juego{border:2px solid var(--principal);border-radius:10px;padding:10px 12px;background:#fffaf3}
+.juego .pregunta{font-size:16px;font-weight:600;margin:4px 0 8px}
+.juego .marcador{font-size:22px;font-weight:800;color:var(--secundario)}
+.rondas{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.rondas span{border:1px solid #ccc;border-radius:99px;padding:2px 10px;font-size:13px;background:#fff}
+.rondas span.hecha{border-color:var(--ok);background:var(--okbg)}
+.rondas span.act{border-color:var(--secundario);font-weight:700}
+.exif{background:#fff;border:1px solid #e2d6c8;border-radius:8px;padding:8px 10px;font-size:13.5px;margin:8px 0}
+.exif .alerta{color:var(--ko);font-weight:700}
+.lupa{max-height:340px;overflow:auto;border:1px solid #ccc;border-radius:6px;margin-top:8px;background:#eee}
+.lupa img{display:block;max-width:none}
+.informe label{display:block;font-weight:600;margin:8px 0 4px}
+.informe input[type=text]{font:inherit;padding:6px 8px;border:1px solid #b9ad9f;border-radius:6px;width:100%;max-width:420px}
+table.res{border-collapse:collapse;width:100%;font-size:13.5px;margin:8px 0}
+table.res th,table.res td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+.nombre-pdf{font-family:var(--mono);background:#f4f4f4;border:1px solid #ccc;border-radius:6px;padding:6px 10px;margin:6px 0;font-size:13.5px}
+.nota{font-size:13px;color:#6b6258;margin:0 0 10px}
+</style>
+<style>
+.editor textarea{display:block;width:100%;min-height:420px;font-family:var(--mono);font-size:13px;line-height:1.5;background:#1f1b16;color:#f3eadf;border:0;border-radius:6px;padding:8px 10px;resize:vertical;tab-size:2;white-space:pre}
+.editor textarea:focus{outline:2px solid var(--principal)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+@media (max-width:900px){.dos{grid-template-columns:1fr}}
+.vista-prev{border:1px solid var(--borde);border-radius:8px;overflow:hidden;background:#fff}
+.vista-prev h4{margin:0;padding:5px 10px;font-size:13px;background:var(--claro);color:var(--secundario);border-bottom:1px solid var(--borde)}
+.vista-prev iframe{display:block;width:100%;height:560px;border:0}
+.arbol{font-family:var(--mono);font-size:12.5px;background:#faf7f3;border:1px solid #e2d6c8;border-radius:6px;padding:6px 10px;max-height:260px;overflow:auto;white-space:pre;margin-top:8px}
+.item-guia{border-top:1px solid #eee;padding:8px 0}
+.item-guia b{display:block;margin-bottom:4px;font-size:14px}
+.caso.uno{display:block}
+.opc button.sel{background:var(--secundario);color:#fff;border-color:var(--secundario)}
+.vista-prev h4{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.marco{font-size:13px;color:var(--gris)}
+</style>
+<style>
+.inspector{border:1px solid var(--borde);border-radius:8px;padding:10px;background:var(--claro)}
+.inspector h4{margin:0 0 6px;font-size:14px}
+.codigo{font-family:var(--mono);font-size:12.5px;line-height:1.5;background:#1f1b16;color:#f3eadf;border-radius:6px;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:230px;overflow:auto;margin:6px 0}
+.datos-el{font-size:13px;margin:6px 0;padding-left:18px}
+.vista-prev iframe.alta{height:720px}
+.campos.col{display:grid;grid-template-columns:auto 1fr;gap:6px 10px}
+.campos.col select{width:100%;min-width:0}
+.pri-critico{color:#7a1a14;font-weight:700}.pri-importante{color:#7a4a00;font-weight:700}.pri-menor{color:#3d5a3d;font-weight:700}
+.tabla-ancha{overflow-x:auto}
+.serp{border:1px solid var(--borde);border-radius:8px;padding:12px 14px;max-width:600px;font-family:Arial,sans-serif}
+.serp small{color:#4d5156}.serp b{display:block;color:#1a0dab;font-size:19px;font-weight:400;margin:2px 0}.serp p{margin:0;color:#4d5156;font-size:14px}
+.tarjeta-red{border:1px solid var(--borde);border-radius:8px;max-width:420px;overflow:hidden;font-size:13.5px}
+.tarjeta-red .img{height:120px;background:#c6d8ff;display:flex;align-items:center;justify-content:center;color:#213fc2;padding:8px;text-align:center;font-size:12px;overflow-wrap:anywhere}
+.tarjeta-red div:last-child{padding:8px 12px}
+.dos>*{min-width:0}
+.ficha dd,.ficha code,.serp,.serp b{overflow-wrap:anywhere}
+.campos select,.campos input{max-width:100%}
+.campos.col>*{min-width:0}
+@media (max-width:640px){.ficha dt{float:none;width:auto}.ficha dd{margin-left:0}.campos.col{grid-template-columns:1fr}}
+
+.vista-prev.ancha iframe{height:640px}
+.crono{font-family:var(--mono);font-size:20px;font-weight:700}
+.tarea{border-left:4px solid var(--principal);background:var(--claro);padding:8px 12px;margin:8px 0;font-size:15px}
+.sus td:first-child{width:60%}.sus label{display:inline-flex;gap:3px;align-items:center;margin-right:10px}
+.grav{font-weight:700}
+
+[data-tab] .c{opacity:1!important}
+</style>
+</head>
+<body>
+<header class="lab">
+  <h1>🧪 Laboratorio de mejora de la usabilidad · A07.02 · FestWeb</h1>
+  <div class="prog"><span id="progTxt">0 retos</span><div class="barra"><i id="progBar"></i></div></div>
+</header>
+<div class="aviso" id="avisoSto" hidden>El navegador no permite guardar el progreso. No cierres esta página hasta descargar el informe.</div>
+<main class="lab">
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div id="contenido"></div>
+</main>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const num=(x,d)=>Number(x).toLocaleString("es-ES",{maximumFractionDigits:d==null?1:d});
+const KB=b=>num(b/1024,b<10240?1:0)+" KB";
+const TAM=b=>b>=1048576?num(b/1048576)+" MB":KB(b);
+const sinTildes=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+
+const LAB={cod:"A07.02",titulo:"Mejorar la usabilidad de una web",informe:"El informe recoge el código mejorado, la justificación de tus cambios y el resultado de cada reto."};
+const ARCHIVOS={"index.html": "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"robots\" content=\"noindex\">\n  <title>Programa de octubre · FestWeb</title>\n  <link rel=\"stylesheet\" href=\"estilos.css\">\n  <script src=\"programa.js\" defer><\/script>\n</head>\n<body>\n  <header class=\"cabecera\">\n    <a class=\"logo\" href=\"index.html\"><img src=\"img/logo-festweb.svg\" alt=\"FestWeb, ir al inicio\" width=\"150\" height=\"50\"></a>\n    <nav aria-label=\"Principal\">\n      <ul class=\"menu\">\n        <li><a href=\"index.html\">Explora</a></li>\n        <li><a href=\"no-disponible.html\">Mi zona</a></li>\n        <li><a href=\"no-disponible.html\">Universo FestWeb</a></li>\n      </ul>\n    </nav>\n  </header>\n\n  <main class=\"contenedor\">\n    <p class=\"aviso-prueba\">Web de práctica, con problemas de usabilidad a propósito. Nada es real ni se vende nada.</p>\n\n    <div class=\"promo\">\n      <p class=\"promo__lema\">Vive. Siente. Descubre.</p>\n      <p>Donde la emoción encuentra su escenario. Código LUNA27: 10 % de descuento en el circo.</p>\n    </div>\n\n    <h1>Programa de octubre</h1>\n\n    <div class=\"filtros\">\n      <button class=\"filtro\" type=\"button\" data-categoria=\"musica\">Música</button>\n      <button class=\"filtro\" type=\"button\" data-categoria=\"teatro\">Teatro</button>\n      <button class=\"filtro\" type=\"button\" data-categoria=\"circo\">Circo</button>\n      <button class=\"filtro\" type=\"button\" data-categoria=\"danza\">Danza</button>\n    </div>\n\n    <div class=\"listado\">\n      <article class=\"tarjeta\" data-categoria=\"circo\">\n        <div class=\"tarjeta__imagen\" aria-hidden=\"true\">🎪</div>\n        <h2 class=\"tarjeta__titulo\">Circo Bajo la Luna</h2>\n        <p class=\"fecha\">09/10/2027</p>\n        <p class=\"precio\">Desde 8 €</p>\n        <a class=\"mas\" href=\"circo.html\" aria-label=\"Ver Circo Bajo la Luna\">+</a>\n      </article>\n      <article class=\"tarjeta\" data-categoria=\"musica\">\n        <div class=\"tarjeta__imagen\" aria-hidden=\"true\">🎻</div>\n        <h2 class=\"tarjeta__titulo\">Cuarteto Levante</h2>\n        <p class=\"fecha\">Sábado 9 oct.</p>\n        <p class=\"precio\">15 €</p>\n        <a class=\"mas\" href=\"no-disponible.html\" aria-label=\"Ver Cuarteto Levante\">+</a>\n      </article>\n      <article class=\"tarjeta\" data-categoria=\"teatro\">\n        <div class=\"tarjeta__imagen\" aria-hidden=\"true\">🎭</div>\n        <h2 class=\"tarjeta__titulo\">La isla dormida</h2>\n        <p class=\"fecha\">2027-10-10</p>\n        <p class=\"precio\">14 €</p>\n        <a class=\"mas\" href=\"no-disponible.html\" aria-label=\"Ver La isla dormida\">+</a>\n      </article>\n      <article class=\"tarjeta\" data-categoria=\"musica\">\n        <div class=\"tarjeta__imagen\" aria-hidden=\"true\">🎤</div>\n        <h2 class=\"tarjeta__titulo\">Micro abierto</h2>\n        <p class=\"fecha\">Viernes 15 oct.</p>\n        <p class=\"precio\">Gratis</p>\n        <a class=\"mas\" href=\"no-disponible.html\" aria-label=\"Ver Micro abierto\">+</a>\n      </article>\n      <article class=\"tarjeta\" data-categoria=\"circo\">\n        <div class=\"tarjeta__imagen\" aria-hidden=\"true\">🤹</div>\n        <h2 class=\"tarjeta__titulo\">Acrobacias de papel</h2>\n        <p class=\"fecha\">16/10/2027</p>\n        <p class=\"precio\">10 €</p>\n        <a class=\"mas\" href=\"no-disponible.html\" aria-label=\"Ver Acrobacias de papel\">+</a>\n      </article>\n      <article class=\"tarjeta\" data-categoria=\"teatro\">\n        <div class=\"tarjeta__imagen\" aria-hidden=\"true\">🧸</div>\n        <h2 class=\"tarjeta__titulo\">Títeres del puerto</h2>\n        <p class=\"fecha\">2027-10-17</p>\n        <p class=\"precio\">6 €</p>\n        <a class=\"mas\" href=\"no-disponible.html\" aria-label=\"Ver Títeres del puerto\">+</a>\n      </article>\n    </div>\n  </main>\n\n  <footer class=\"pie\">\n    <p>¿Dudas? Llámanos al <a href=\"tel:+34000000000\">000 000 000</a>, de 9 a 14 h · <a href=\"creditos.txt\">Créditos</a></p>\n  </footer>\n</body>\n</html>\n", "circo.html": "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"robots\" content=\"noindex\">\n  <title>Circo Bajo la Luna · FestWeb</title>\n  <link rel=\"stylesheet\" href=\"estilos.css\">\n  <script src=\"compra.js\" defer><\/script>\n</head>\n<body>\n  <header class=\"cabecera\">\n    <a class=\"logo\" href=\"index.html\"><img src=\"img/logo-festweb.svg\" alt=\"FestWeb, ir al inicio\" width=\"150\" height=\"50\"></a>\n    <nav aria-label=\"Principal\">\n      <ul class=\"menu\">\n        <li><a href=\"index.html\">Explora</a></li>\n        <li><a href=\"no-disponible.html\">Mi zona</a></li>\n        <li><a href=\"no-disponible.html\">Universo FestWeb</a></li>\n      </ul>\n    </nav>\n  </header>\n\n  <main class=\"contenedor\">\n    <p class=\"aviso-prueba\">Web de práctica, con problemas de usabilidad a propósito. Nada es real ni se vende nada.</p>\n\n    <h1>Circo Bajo la Luna</h1>\n    <p class=\"datos\">Sábado 9 y domingo 10 de octubre · 19:00 · Explanada del puerto</p>\n\n    <p class=\"texto\">Con motivo de la celebración de nuestra ya tradicional temporada de otoño, nos complace presentar un espectáculo que combina acrobacia, música en directo y humor, en un recorrido poético por la historia de una compañía que viaja de pueblo en pueblo. La duración es de 75 minutos, la carpa dispone de calefacción y el precio de la entrada es de 12 € para personas adultas y de 8 € para menores de 12 años, con acceso desde media hora antes del comienzo.</p>\n\n    <form id=\"compra\" novalidate>\n      <h2>Entradas</h2>\n\n      <div class=\"campo\">\n        <label for=\"fecha\">Fecha</label>\n        <input id=\"fecha\" name=\"fecha\" type=\"text\" required>\n      </div>\n\n      <div class=\"campo\">\n        <label for=\"adultos\">Personas adultas</label>\n        <input id=\"adultos\" name=\"adultos\" type=\"number\" min=\"0\" max=\"6\" value=\"1\">\n      </div>\n\n      <div class=\"campo\">\n        <label for=\"menores\">Menores de 12 años</label>\n        <input id=\"menores\" name=\"menores\" type=\"number\" min=\"0\" max=\"6\" value=\"0\">\n      </div>\n\n      <div class=\"campo campo-codigo\">\n        <label for=\"codigo\">Código de descuento (lo viste en la portada)</label>\n        <input id=\"codigo\" name=\"codigo\" type=\"text\">\n      </div>\n\n      <div class=\"campo\">\n        <label for=\"correo\">Correo electrónico</label>\n        <input id=\"correo\" name=\"correo\" type=\"email\" autocomplete=\"email\" required>\n      </div>\n\n      <p class=\"extra\">\n        <label><input id=\"seguro\" name=\"seguro\" type=\"checkbox\" checked> Seguro de cancelación (3,50 €)</label>\n      </p>\n\n      <p id=\"total\"></p>\n\n      <div class=\"acciones\">\n        <button id=\"vaciar\" class=\"boton boton--principal\" type=\"button\">Vaciar</button>\n        <button id=\"comprar\" class=\"boton boton--secundario\" type=\"submit\">Enviar</button>\n      </div>\n      <p id=\"estado\" role=\"status\"></p>\n    </form>\n  </main>\n\n  <footer class=\"pie\">\n    <p>¿Dudas? Llámanos al <a href=\"tel:+34000000000\">000 000 000</a>, de 9 a 14 h · <a href=\"creditos.txt\">Créditos</a></p>\n  </footer>\n</body>\n</html>\n", "estilos.css": "/* FestWeb Entradas · Web de práctica de la UP07 */\n\n:root {\n  --color-principal: #50c9e9;\n  --color-secundario: #3b82e6;\n  --color-fondo: #c6d8ff;\n  --color-texto: #213fc2;\n  --color-advertencia: #e8b718;\n  --color-superficie: #ffffff;\n}\n\n*, *::before, *::after { box-sizing: border-box; }\n\n[hidden] { display: none !important; }\n\nbody {\n  margin: 0;\n  color: var(--color-texto);\n  font-family: \"Poppins\", Arial, sans-serif;\n  line-height: 1.5;\n}\n\na { color: var(--color-texto); }\n\n:focus-visible { outline: 3px solid var(--color-texto); outline-offset: 3px; }\n\n/* Estructura */\n\n.cabecera {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 0.5rem 1.5rem;\n  padding: 0.75rem 1rem;\n  border-bottom: 4px solid var(--color-principal);\n}\n\n.logo img { display: block; height: auto; }\n\n.menu { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0; padding: 0; list-style: none; }\n\n.menu a { display: inline-block; padding: 0.25rem 0; text-decoration: none; }\n\n.contenedor { max-width: 60rem; margin: 0 auto; padding: 1rem; }\n\n.aviso-prueba {\n  margin-top: 0;\n  padding: 0.5rem 1rem;\n  border-left: 4px solid var(--color-advertencia);\n  background-color: #fff6d6;\n}\n\n.pie { padding: 0.5rem 1rem; background-color: var(--color-texto); color: var(--color-superficie); }\n\n.pie a { color: var(--color-superficie); }\n\n.pie a:focus-visible { outline-color: var(--color-superficie); }\n\n/* Portada */\n\n.promo {\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  min-height: 26rem;\n  padding: 2rem;\n  background-color: var(--color-texto);\n  color: var(--color-superficie);\n  text-align: center;\n}\n\n.promo__lema { margin: 0; font-size: 2.5rem; font-weight: 700; line-height: 1.2; }\n\n.filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }\n\n.filtro {\n  min-height: 2.5rem;\n  padding: 0.25rem 1rem;\n  border: 2px solid var(--color-texto);\n  border-radius: 99px;\n  background-color: var(--color-superficie);\n  color: var(--color-texto);\n  font: inherit;\n  cursor: pointer;\n}\n\n.listado { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1rem; }\n\n.tarjeta {\n  position: relative;\n  padding-bottom: 3rem;\n  border: 1px solid var(--color-secundario);\n  border-radius: 0.75rem;\n  overflow: hidden;\n  cursor: pointer;\n}\n\n.tarjeta__imagen { padding: 1rem; background-color: var(--color-fondo); font-size: 3rem; text-align: center; }\n\n.tarjeta__titulo { margin: 0.75rem 1rem 0.25rem; font-size: 1.15rem; line-height: 1.25; }\n\n.fecha, .precio { margin: 0 1rem; }\n\n.precio { font-weight: 700; }\n\n.mas {\n  position: absolute;\n  right: 0.75rem;\n  bottom: 0.75rem;\n  width: 1.75rem;\n  height: 1.75rem;\n  border: 2px solid var(--color-texto);\n  border-radius: 50%;\n  line-height: 1.5rem;\n  text-align: center;\n  text-decoration: none;\n}\n\n/* Ficha y compra */\n\n.datos { font-weight: 600; }\n\n.campo { max-width: 24rem; margin-bottom: 1rem; }\n\n.campo label { display: block; font-weight: 600; }\n\n.campo input, .campo select {\n  width: 100%;\n  padding: 0.5rem;\n  border: 2px solid var(--color-secundario);\n  background-color: var(--color-superficie);\n  color: inherit;\n  font: inherit;\n}\n\n.acciones { display: flex; flex-wrap: wrap; gap: 1rem; }\n\n.boton {\n  padding: 0.5rem 1.25rem;\n  border: 2px solid var(--color-texto);\n  border-radius: 0.375rem;\n  font: inherit;\n  font-weight: 600;\n  cursor: pointer;\n}\n\n.boton--principal { background-color: var(--color-texto); color: var(--color-superficie); }\n\n.boton--secundario { background-color: var(--color-superficie); color: var(--color-texto); }\n\n.boton:disabled { opacity: 0.7; cursor: wait; }\n", "programa.js": "// Filtra el programa por categoría\nconst filtros = document.querySelectorAll(\".filtro\");\nconst tarjetas = document.querySelectorAll(\".tarjeta\");\n\nfunction filtrar(categoria) {\n  tarjetas.forEach((tarjeta) => {\n    tarjeta.hidden = tarjeta.dataset.categoria !== categoria;\n  });\n}\n\nfiltros.forEach((filtro) => {\n  filtro.addEventListener(\"click\", () => filtrar(filtro.dataset.categoria));\n});\n", "compra.js": "const formulario = document.querySelector(\"#compra\");\nconst campoFecha = document.querySelector(\"#fecha\");\nconst campoAdultos = document.querySelector(\"#adultos\");\nconst campoMenores = document.querySelector(\"#menores\");\nconst campoCodigo = document.querySelector(\"#codigo\");\nconst campoCorreo = document.querySelector(\"#correo\");\nconst campoSeguro = document.querySelector(\"#seguro\");\nconst botonVaciar = document.querySelector(\"#vaciar\");\nconst botonComprar = document.querySelector(\"#comprar\");\nconst estado = document.querySelector(\"#estado\");\n\n// Simula la compra en el servidor: tarda dos segundos y medio. No la cambies.\nlet compras = 0;\n\nfunction enviarCompra() {\n  compras = compras + 1;\n  return new Promise((resolver) => setTimeout(resolver, 2500));\n}\n\n// Total, con 2,50 € de gastos de gestión\nfunction calcularTotal() {\n  let entradas = campoAdultos.value * 12 + campoMenores.value * 8;\n  if (campoCodigo.value === \"LUNA27\") entradas = entradas * 0.9;\n\n  let total = entradas + 2.5;\n  if (campoSeguro.checked) total = total + 3.5;\n  return total.toLocaleString(\"es-ES\", { minimumFractionDigits: 2 }) + \" €\";\n}\n\n// Compra\nformulario.addEventListener(\"submit\", (evento) => {\n  evento.preventDefault();\n  const fechaCorrecta = [\"09/10/2027\", \"10/10/2027\"].includes(campoFecha.value);\n\n  if (!fechaCorrecta || !campoCorreo.validity.valid) {\n    formulario.reset();\n    estado.textContent = \"Se ha producido un error.\";\n    return;\n  }\n\n  enviarCompra().then(() => {\n    estado.textContent = `Compras realizadas: ${compras}. Total: ${calcularTotal()}, gastos de gestión incluidos.`;\n  });\n});\n\n// Vaciar\nbotonVaciar.addEventListener(\"click\", () => {\n  formulario.reset();\n  campoAdultos.value = 0;\n});\n", "no-disponible.html": "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"robots\" content=\"noindex\">\n  <title>Página no incluida · FestWeb</title>\n  <link rel=\"stylesheet\" href=\"estilos.css\">\n</head>\n<body>\n  <header class=\"cabecera\">\n    <a class=\"logo\" href=\"index.html\"><img src=\"img/logo-festweb.svg\" alt=\"FestWeb, ir al inicio\" width=\"150\" height=\"50\"></a>\n    <nav aria-label=\"Principal\">\n      <ul class=\"menu\">\n        <li><a href=\"index.html\">Explora</a></li>\n        <li><a href=\"no-disponible.html\">Mi zona</a></li>\n        <li><a href=\"no-disponible.html\">Universo FestWeb</a></li>\n      </ul>\n    </nav>\n  </header>\n\n  <main class=\"contenedor\">\n    <p class=\"aviso-prueba\">Web de práctica, con problemas de usabilidad a propósito. Nada es real ni se vende nada.</p>\n\n    <h1>Esta página no forma parte de la práctica</h1>\n    <p>En una prueba, llegar aquí cuenta como un paso equivocado.</p>\n    <p><a href=\"index.html\">Volver al programa</a></p>\n\n  </main>\n\n  <footer class=\"pie\">\n    <p>¿Dudas? Llámanos al <a href=\"tel:+34000000000\">000 000 000</a>, de 9 a 14 h · <a href=\"creditos.txt\">Créditos</a></p>\n  </footer>\n</body>\n</html>\n"};
+/* ================= Contenido ================= */
+const BLOQUES=[
+  {id:"nav",titulo:"1. Orientar",intro:"Que cualquier persona sepa dónde está, adónde puede ir y cómo volver (apartado 4)."},
+  {id:"ficha",titulo:"2. Ayudar a decidir",intro:"Que los datos que deciden la compra estén a la vista, sin sorpresas (apartados 5 y 6.3)."},
+  {id:"resp",titulo:"3. Responder",intro:"Que cada acción tenga respuesta y que un error no obligue a empezar de nuevo (apartado 6). El laboratorio <b>hace compras de prueba</b> en tu página y mira qué ocurre."}
+];
+const RETOS=[
+  {id:"menu",b:"nav",t:"1.1. Menú y migas de pan",tipo:"codigo",
+   req:["Los tres enlaces del menú tienen nombres que el público entendería, iguales en <code>index.html</code> y en <code>circo.html</code>.","En <code>index.html</code>, su enlace del menú lleva <code>aria-current=\"page\"</code> y se distingue por algo más que el color.","<code>circo.html</code> tiene unas migas de pan que permiten volver al programa."],
+   pista:"Piensa qué hay detrás de cada enlace: el programa, las entradas compradas y la información sobre FestWeb. Las migas están en el apartado 4.3: un <code>&lt;nav&gt;</code> con su nombre y una lista."},
+  {id:"tarjetas",b:"nav",t:"1.2. Tarjetas que se pulsan enteras",tipo:"codigo",
+   req:["Al pulsar el <b>dibujo</b>, el <b>título</b> o el <b>precio</b> de una tarjeta se abre su ficha.","Todas las fechas tienen el mismo formato, con el día de la semana y el mes en letras.","El programa se ve antes: el bloque «Vive. Siente. Descubre.» mide como mucho <b>200 px</b> de alto."],
+   pista:"Pon el enlace en el título y extiéndelo con <code>::after</code> (apartado 4.5). El «+» ya no hace falta. El 10 y el 17 de octubre de 2027 son domingo."},
+  {id:"filtros",b:"nav",t:"1.3. Filtros que informan",tipo:"codigo",
+   req:["Hay un filtro para ver <b>todos</b> los eventos (<code>data-categoria=\"todas\"</code>), activo al entrar.","El filtro activo lleva <code>aria-pressed=\"true\"</code> y tiene otro aspecto.","Un elemento con <code>role=\"status\"</code> dice cuántos eventos se ven.","Si no hay ninguno, un mensaje lo explica y un botón permite verlos todos."],
+   pista:"Amplía la función <code>filtrar()</code>: oculta las tarjetas, cuenta las que quedan, actualiza <code>aria-pressed</code> y muestra u oculta el bloque vacío (apartado 4.4). Llámala también al cargar la página."},
+  {id:"recordar",b:"nav",t:"1.4. Recordar el filtro",tipo:"codigo",ampliacion:true,
+   req:["Al volver a <code>index.html</code>, el filtro sigue como se dejó."],
+   pista:"Son las dos líneas de <code>sessionStorage</code> del apartado 4.4: una al filtrar y otra al cargar."},
+  {id:"precio",b:"ficha",t:"2.1. Lo importante, a la vista",tipo:"codigo",
+   req:["Los dos precios, <b>12 €</b> y <b>8 €</b>, se leen antes del formulario en un texto corto, de menos de 120 caracteres.","La descripción se queda en <b>250</b> caracteres como máximo.","El botón dice lo que hace: comprar."],
+   pista:"Puedes añadir el precio a la línea de los datos o poner otra debajo. De la descripción, quédate con lo que ayude a decidir: de qué trata y cuánto dura."},
+  {id:"sorpresas",b:"ficha",t:"2.2. Una compra sin sorpresas",tipo:"codigo",
+   req:["La fecha se <b>elige</b> entre los dos días, sin escribirla.","El seguro empieza <b>sin marcar</b>.","El total, con los gastos de gestión, se ve <b>antes</b> de comprar y cambia al modificar las entradas o el seguro.","El código se puede ver donde se usa, sin volver a la portada."],
+   pista:"Un <code>&lt;select id=\"fecha\"&gt;</code> con los valores <code>09/10/2027</code> y <code>10/10/2027</code> no obliga a cambiar el JavaScript. Para el total, escribe en <code>#total</code> el resultado de <code>calcularTotal()</code> al cargar y en cada evento <code>input</code> del formulario. Explica ahí los 2,50 € de gastos."},
+  {id:"estados",b:"resp",t:"3.1. Los cuatro estados de la compra",tipo:"codigo",
+   req:["Nada más pulsar, el botón se desactiva y un texto indica que se está comprando.","Pulsar dos veces seguidas hace <b>una</b> sola compra.","Al terminar, se confirma y el botón se recupera.","Si la compra falla, se explica y se puede volver a intentar."],
+   pista:"Es el código del apartado 6.2, con la función <code>enviarCompra()</code> que ya tienes. Convierte en <code>async</code> la función del evento y usa <code>try</code>, <code>catch</code> y <code>finally</code>."},
+  {id:"errores",b:"resp",t:"3.2. No perder lo escrito",tipo:"codigo",
+   req:["Con el correo mal escrito no se borra nada y un mensaje visible, unido al campo, explica cómo arreglarlo.","«Vaciar» tiene menos peso visual que «Comprar».","Después de vaciar aparece un botón <b>«Deshacer»</b> que recupera las cantidades."],
+   pista:"Quita <code>formulario.reset()</code> del error y usa <code>aria-describedby</code>, como en la UP06. Para deshacer, guarda las cantidades en variables <b>antes</b> de vaciar (apartado 6.4). El botón puede empezar con <code>hidden</code>."},
+  {id:"porque",b:"resp",t:"3.3. ¿Para quién son estos cambios?",tipo:"porque",
+   req:["Dos cambios justificados con la frase del apartado 5.2, cada uno para una <b>persona distinta</b>."],
+   pista:"«Como Vicente compra para su grupo de amigos y le cuesta leer textos largos, pongo el precio en una línea para que lo encuentre sin buscar»."}
+];
+const porId={}; RETOS.forEach(r=>porId[r.id]=r);
+const QUIZ={};
+function vacioPropio(){return {arch:Object.assign({},ARCHIVOS)};}
+
+/* ================= Estado ================= */
+const KEY="diw-"+LAB.cod.toLowerCase().replace(".","")+"-lab";
+let stoOk=true, mem=null;
+function vacio(){const q={}; Object.keys(QUIZ).forEach(k=>q[k]={}); return Object.assign({alumno:"",retos:{},quiz:q,quizFallos:{},campos:{}},vacioPropio());}
+function cargar(){
+  let o=null; try{const s=localStorage.getItem(KEY); if(s)o=JSON.parse(s);}catch(e){stoOk=false;}
+  if(!o)o=mem||vacio(); const v=vacio(); for(const k in v)if(o[k]===undefined)o[k]=v[k]; return o;
+}
+function guardar(o){mem=o; try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){stoOk=false; $("avisoSto").hidden=false;}}
+function upd(fn){const o=cargar(); fn(o); guardar(o); return o;}
+function estado(o,id){return o.retos[id]||{n:0,ok:false,pista:false};}
+function tocar(id,fn){return upd(o=>{const e=o.retos[id]||(o.retos[id]={n:0,ok:false,pista:false}); fn(e);});}
+function ahora(){const d=new Date(),z=n=>(n<10?"0":"")+n; return z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+" "+z(d.getHours())+":"+z(d.getMinutes());}
+function parsear(html){return new DOMParser().parseFromString(html,"text/html");}
+function lista(){const L=[]; return {L,add:(ok,desc,obt)=>L.push({ok:!!ok,desc,obt:obt||""})};}
+const texto=e=>(e.textContent||"").replace(/\s+/g," ").trim();
+const largo=(o,k)=>(o.campos[k]||"").trim().length;
+const espera=t=>new Promise(r=>setTimeout(r,t));
+
+/* ================= Color ================= */
+function rgba(s){const m=String(s).match(/[\d.]+/g); return m?[+m[0],+m[1],+m[2],m[3]==null?1:+m[3]]:[0,0,0,0];}
+function luz(c){const f=x=>{x/=255; return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4);}; return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2]);}
+function razon(a,b){const x=luz(a),y=luz(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
+function fondo(w,e){for(let n=e;n&&n.nodeType===1;n=n.parentElement){const c=rgba(w.getComputedStyle(n).backgroundColor); if(c[3]>.99)return c;} return [255,255,255,1];}
+
+/* ================= Páginas ================= */
+const RUTA_IMG="festweb-entradas/";
+/* Une los archivos de una página en un solo documento. Las imágenes se toman de la carpeta publicada junto al laboratorio. */
+function montar(F,pag,modo){
+  const d=parsear(F[pag]);
+  d.querySelectorAll("link[rel~=stylesheet]").forEach(l=>{const t=F[(l.getAttribute("href")||"").replace(/^\.\//,"")]; if(t!=null){const s=d.createElement("style"); s.textContent=modo==="foco"?t.replace(/:focus(-visible)?(?![\w-])/g,".lab-foco"):t; l.replaceWith(s);} else l.remove();});
+  const fin=[]; d.querySelectorAll("script").forEach(s=>{const h=s.getAttribute("src"); if(!h)return; const t=F[h.replace(/^\.\//,"")]; if(t==null){s.remove(); return;} const n=d.createElement("script"); n.textContent=t.replace(/<\/script/gi,"<\\/script"); if(s.defer||s.type==="module"){s.remove(); fin.push(n);} else s.replaceWith(n);});
+  fin.forEach(n=>d.body.appendChild(n));
+  d.querySelectorAll("img[src]").forEach(i=>{const r=i.getAttribute("src"); if(!/^(https?:|data:|\/)/.test(r)){i.setAttribute("data-src",r); i.setAttribute("src",RUTA_IMG+r);}});
+  const s=d.createElement("script");
+  s.textContent='window.__err=[];addEventListener("error",e=>{if(e.message)__err.push(e.message)});'+(modo==="inspeccion"?"":'addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a)return;const h=a.getAttribute("href");e.preventDefault();const p=h.split("#");if((p[0]===""||p[0]==='+JSON.stringify(pag)+')&&p[1]){const x=document.getElementById(p[1]);if(x){x.scrollIntoView();x.focus({preventScroll:true});}}else if(/^[\\w-]+\\.html$/.test(p[0]))parent.postMessage({pagina:p[0]},"*");});');
+  d.head.prepend(s); return "<!DOCTYPE html>"+d.documentElement.outerHTML;
+}
+function abrir(html,ancho){return new Promise(res=>{const f=document.createElement("iframe"); f.style.cssText="position:fixed;left:-3000px;top:0;border:0;width:"+(ancho||1000)+"px;height:800px"; f.tabIndex=-1; f.title="Comprobación"; let h=false; const fin=()=>{if(h)return; h=true; setTimeout(()=>res(f),150);}; f.addEventListener("load",fin); setTimeout(fin,5000); f.srcdoc=html; document.body.appendChild(f);});}
+async function enPagina(F,pag,ancho,fn,modo){const f=await abrir(montar(F,pag,modo),ancho); try{return await fn(f.contentDocument,f.contentWindow);} finally{f.remove();}}
+const seVe=(w,e)=>{const r=e.getBoundingClientRect(); return e.getClientRects().length>0&&w.getComputedStyle(e).visibility!=="hidden"&&r.width>0;};
+/* Nombre accesible, en los casos que usamos en la unidad */
+function nombre(e){
+  const d=e.ownerDocument, dentro=n=>[...n.childNodes].map(c=>c.nodeType===3?c.data:c.nodeType!==1||c.getAttribute("aria-hidden")==="true"||c.hidden?"":c.tagName==="IMG"?c.alt:c.getAttribute("aria-label")||(c.tagName.toLowerCase()==="svg"?(c.querySelector("title")||{textContent:""}).textContent:dentro(c))).join(" ");
+  const l=e.getAttribute("aria-labelledby"); let t=l?l.split(/\s+/).map(i=>d.getElementById(i)).filter(Boolean).map(texto).join(" "):"";
+  t=t||e.getAttribute("aria-label")||(e.labels&&e.labels.length?[...e.labels].map(dentro).join(" "):"")||(/^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName)?"":dentro(e))||e.getAttribute("title")||""; return t.replace(/\s+/g," ").trim();
+}
+const focos=E=>[...E.querySelectorAll('a[href],button,input,select,textarea,summary,[tabindex]')].filter(e=>!e.disabled&&e.tabIndex>=0);
+
+/* ================= Interfaz ================= */
+let pestana=BLOQUES[0].id;
+function progreso(){
+  const o=cargar(), B=RETOS.filter(r=>!r.ampliacion), hechos=B.filter(r=>estado(o,r.id).ok).length;
+  $("progTxt").textContent=hechos+" de "+B.length+" retos"; $("progBar").style.width=(hechos/B.length*100)+"%"; return o;
+}
+function pintarTabs(o){
+  $("tabs").innerHTML=BLOQUES.map(b=>{const rs=RETOS.filter(r=>r.b===b.id&&!r.ampliacion), ok=rs.filter(r=>estado(o,r.id).ok).length;
+    return '<button role="tab" data-tab="'+b.id+'" aria-selected="'+(pestana===b.id)+'">'+b.titulo+' <span class="c">'+ok+'/'+rs.length+'</span></button>';}).join("")+
+    '<button role="tab" data-tab="informe" aria-selected="'+(pestana==="informe")+'">Informe</button>';
+}
+function cajaReq(r){return '<div class="req"><b>✅ Para superar este reto</b><ul>'+r.req.map(x=>'<li>'+x+'</li>').join("")+'</ul></div>';}
+function cabeza(r,e){return '<h3><span>'+(e.ok?"✔ ":"")+esc(r.t)+(r.ampliacion?'<span class="etq">Ampliación</span>':'')+'</span><small>'+(e.n?e.n+(r.tipo==="quiz"?" respuesta":" intento")+(e.n===1?"":"s"):"sin intentar")+'</small></h3>';}
+function botones(r,e){
+  let h='<div class="acc"><button class="btn pri" data-probar="'+r.id+'">Comprobar</button>';
+  if(!e.ok&&e.n>=2&&!e.pista&&r.pista)h+='<button class="btn" data-pista="'+r.id+'">Ver una pista</button>';
+  h+='</div><div id="fb-'+r.id+'" role="status"></div>'; if(e.pista&&!e.ok)h+='<div class="pista">💡 '+r.pista+'</div>'; return h;
+}
+function tablaCasos(L){return '<table class="casos">'+L.map(x=>'<tr><td class="'+(x.ok?"bien":"mal")+'">'+(x.ok?"✔":"✖")+'</td><td>'+esc(x.desc)+(x.ok||!x.obt?"":'<span class="obt">'+esc(x.obt)+'</span>')+'</td></tr>').join("")+'</table>';}
+function htmlQuiz(id,o){const Q=QUIZ[id], R=o.quiz[id];
+  return '<p class="nota">'+esc(Q.nota)+' Correctas: <b>'+Q.casos.filter((c,i)=>R[i]===c.ok).length+' de '+Q.casos.length+'</b>.</p>'+Q.casos.map((c,i)=>{const v=R[i], bien=v===c.ok;
+    return '<div class="caso uno" id="q-'+id+'-'+i+'"><div><p><b>'+(i+1)+'.</b> '+esc(c.t)+'</p><div class="opc" role="group" aria-label="Caso '+(i+1)+'">'+c.o.map((t,k)=>'<button data-quiz="'+id+'" data-i="'+i+'" data-v="'+k+'" aria-pressed="'+(v===k)+'" class="'+(v===k?(bien?"bien":"mal"):"")+'">'+(v===k?(bien?"✔ ":"✖ "):"")+esc(t)+'</button>').join("")+'</div>'+
+      (v==null?"":bien?'<p class="explica">'+esc(c.e)+'</p>':'<p class="explica mal">No es la mejor opción. Repasa el apartado '+c.a+' y prueba otra vez.</p>')+'</div></div>';}).join("");}
+const selO=(o,k,et,O)=>'<select data-campo="'+k+'" aria-label="'+esc(et)+'"><option value="">—</option>'+O.map(q=>'<option'+(o.campos[k]===q?" selected":"")+'>'+esc(q)+'</option>').join("")+'</select>';
+const area=(o,k,et,alto)=>'<textarea class="txt" style="min-height:'+(alto||52)+'px;font-family:inherit" data-campo="'+k+'" aria-label="'+esc(et)+'">'+esc(o.campos[k]||"")+'</textarea>';
+const entrada=(o,k,et,n)=>'<input data-campo="'+k+'" aria-label="'+esc(et)+'" size="'+(n||20)+'" value="'+esc(o.campos[k]||"")+'">';
+function htmlReto(r,o){
+  const e=estado(o,r.id); return '<div class="reto'+(e.ok?" ok":"")+'" id="reto-'+r.id+'">'+cabeza(r,e)+cajaReq(r)+(r.tipo==="quiz"?htmlQuiz(r.id,o):(htmlPropio(r,o)||"")+botones(r,e))+'</div>';
+}
+function pintar(){
+  const o=progreso(); pintarTabs(o);
+  if(pestana==="informe"){pintarInforme(); return;}
+  const b=BLOQUES.find(x=>x.id===pestana);
+  $("contenido").innerHTML='<p class="intro">'+b.intro+'</p>'+(htmlBloque(b,o)||"")+RETOS.filter(r=>r.b===b.id).map(r=>htmlReto(r,o)).join(""); trasPintar(b);
+}
+
+/* ================= Acciones ================= */
+function repintar(id){const o=progreso(); pintarTabs(o); const y=$("reto-"+id); if(y)y.outerHTML=htmlReto(porId[id],o); return !!y;}
+async function probar(id){
+  let L; try{L=await COMP[id](cargar());}catch(x){L=[{ok:false,desc:"Probar la página",obt:"no se ha podido: "+x.message}];}
+  const n=L.filter(x=>x.ok).length, ok=L.length>0&&n===L.length;
+  tocar(id,e=>{e.n++; e.res={ok:n,total:L.length}; e.ok=ok; if(ok)e.t=ahora(); e.ultimo=L.filter(x=>!x.ok).map(x=>x.desc).join("; ");});
+  if(!repintar(id))return L;
+  $("fb-"+id).innerHTML='<div class="fb '+(ok?"ok":"ko")+'">'+(ok?"✔ ¡Reto superado!":"✖ "+n+" de "+L.length+" comprobaciones superadas. Revisa lo marcado en rojo.")+tablaCasos(L)+'</div>';
+  const bt=document.querySelector('[data-probar="'+id+'"]'); if(bt)bt.focus({preventScroll:true}); return L;
+}
+
+/* ================= Informe ================= */
+function norm(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]/g,"");}
+function nombrePDF(a){const p=String(a||"").trim().split(/\s+/).filter(Boolean); return p.length<2?null:LAB.cod+"_Laboratorio_"+norm(p[0])+"_"+norm(p.slice(1).join(""))+".pdf";}
+function pintarInforme(){
+  const o=cargar(), f=nombrePDF(o.alumno);
+  $("contenido").innerHTML='<div class="informe"><p class="intro">'+LAB.informe+'</p>'+
+    '<table class="res"><tr><th>Reto</th><th>Estado</th></tr>'+RETOS.map(r=>{const e=estado(o,r.id); return '<tr><td>'+esc(r.t)+(r.ampliacion?" (ampliación)":"")+'</td><td>'+(e.ok?"✔ Superado":e.n?"En curso":"Sin intentar")+'</td></tr>';}).join("")+'</table>'+
+    '<label for="inAlumno">Nombre y apellidos</label><input type="text" id="inAlumno" value="'+esc(o.alumno)+'" placeholder="Nombre Apellido1 Apellido2">'+
+    '<div class="nombre-pdf" id="nomPdf">'+esc(f||LAB.cod+"_Laboratorio_Nombre_Apellido.pdf")+'</div><div class="acc"><button class="btn pri" id="btnPdf"'+(f?"":" disabled")+'>Descargar informe (PDF)</button> <button class="btn" id="btnBorrar">Borrar mi progreso</button></div><div id="fbInf" role="status"></div></div>';
+}
+function cp1252(s){const map={"—":"\x97","–":"\x96","“":"\x93","”":"\x94","‘":"\x91","’":"\x92","•":"\x95","…":"\x85","€":"\x80","→":"->","✔":"[x]","✖":"[ ]","«":"\xab","»":"\xbb","×":"\xd7","−":"-","🎯":""};
+  s=String(s).normalize("NFC"); let out=""; for(const ch of s){const c=ch.codePointAt(0); if(Object.prototype.hasOwnProperty.call(map,ch))out+=map[ch]; else if(c<32)out+=" "; else if(c<127||(c>=160&&c<256))out+=ch; else out+="?";} return out;}
+function pdfEsc(s){return s.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");}
+function envolver(texto,size,sangria,mono){const max=Math.floor(495/((mono?0.6:0.53)*size))-(sangria||0);
+  if(mono){const t=cp1252(texto),l=[];for(let i=0;i<Math.max(1,t.length);i+=max)l.push(t.slice(i,i+max));return l;}
+  const pal=cp1252(texto).split(" "),l=[];let act="";pal.forEach(w=>{while(w.length>max){if(act){l.push(act);act="";}l.push(w.slice(0,max));w=w.slice(max);}if((act+" "+w).trim().length>max){l.push(act);act=w;}else act=(act?act+" ":"")+w;});l.push(act);return l;}
+function construyePDF(lineas){
+  const pags=[[]];let y=792;const M=50;
+  lineas.forEach(L=>{const size=L.s||10,lh=size*1.45,sang=L.i||0,fuente=L.m?"F3":(L.b?"F2":"F1");const partes=L.t===""?[""]:envolver(L.t,size,sang,L.m);
+    partes.forEach(txt=>{if(y-lh<M){pags.push([]);y=792;}y-=lh;pags[pags.length-1].push("BT /"+fuente+" "+size+" Tf "+(M+sang*size*0.53).toFixed(1)+" "+y.toFixed(1)+" Td ("+pdfEsc(txt)+") Tj ET");});});
+  const n=pags.length,total=5+n*2;
+  const lista=[null,"<< /Type /Catalog /Pages 2 0 R >>",null,"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>","<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>"];
+  const kids=[];pags.forEach((p,i)=>{const idc=6+i*2,idp=7+i*2,cont=p.join("\n");lista[idc]="<< /Length "+cont.length+" >>\nstream\n"+cont+"\nendstream";lista[idp]="<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents "+idc+" 0 R >>";kids.push(idp+" 0 R");});
+  lista[2]="<< /Type /Pages /Kids ["+kids.join(" ")+"] /Count "+n+" >>";
+  let pdf="%PDF-1.4\n";const offs=[];for(let k=1;k<=total;k++){offs[k]=pdf.length;pdf+=k+" 0 obj\n"+lista[k]+"\nendobj\n";}
+  const xref=pdf.length;pdf+="xref\n0 "+(total+1)+"\n0000000000 65535 f \n";for(let k=1;k<=total;k++)pdf+=("0000000000"+offs[k]).slice(-10)+" 00000 n \n";
+  pdf+="trailer\n<< /Size "+(total+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+  const bytes=new Uint8Array(pdf.length);for(let b=0;b<pdf.length;b++)bytes[b]=pdf.charCodeAt(b)&255;return bytes;
+}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return ("00000000"+(h>>>0).toString(16)).slice(-8).toUpperCase();}
+function informe(o){
+  const L=[],canon=[];const t=(x,s,b,i,m)=>{L.push({t:x,s,b,i,m});canon.push(x);};
+  t(LAB.cod+" · "+LAB.titulo,14,true);t("Diseño de Interfaces Web · UP07",10);t("");
+  t("Alumno/a: "+o.alumno.trim(),11,true);t("Fecha del informe: "+ahora(),10);t("");t("Resumen",11,true);
+  RETOS.forEach(r=>{const e=estado(o,r.id); t(r.t+(r.ampliacion?" (ampliación)":"")+" — "+(e.ok?"superado":e.n?"en curso":"sin intentar")+(r.tipo!=="quiz"&&e.res?" · "+e.res.ok+" de "+e.res.total+" · "+e.n+" intento"+(e.n===1?"":"s"):"")+(e.pista?" · con pista":""),10,false,1);}); t("");
+  RETOS.forEach(r=>{const e=estado(o,r.id); if(r.tipo!=="quiz"&&!e.ok&&e.ultimo)t(r.t+" · pendiente: "+e.ultimo,9);}); t("");
+  informePropio(t,o);
+  Object.keys(QUIZ).forEach(id=>{const Q=QUIZ[id]; t(porId[id].t,11,true); t("Correctas: "+Q.casos.filter((c,i)=>o.quiz[id][i]===c.ok).length+" de "+Q.casos.length+" · respuestas incorrectas: "+(o.quizFallos[id]||0),9,false,1); Q.casos.forEach((c,i)=>{const v=o.quiz[id][i]; t((i+1)+". "+c.t+" -> "+(v==null?"sin responder":c.o[v]+(v===c.ok?"":" (incorrecta)")),9,false,2);}); t("");});
+  informeCodigo(t,o);
+  t("Código de comprobación: "+hash(canon.join("|")),9,true);return L;
+}
+function bajar(blob,nombre){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=nombre;document.body.appendChild(a);a.click();setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url);},500);}
+function descargar(){const o=cargar(),f=nombrePDF(o.alumno);if(!f)return; bajar(new Blob([construyePDF(informe(o))],{type:"application/pdf"}),f); $("fbInf").innerHTML='<div class="fb ok">Informe descargado como <code>'+esc(f)+'</code>. Súbelo a la tarea de Aules.</div>';}
+
+/* ================= Eventos ================= */
+document.addEventListener("click",async ev=>{
+  const b=ev.target.closest("button"); if(!b)return;
+  if(b.dataset.tab){pestana=b.dataset.tab; pintar(); return;}
+  if(b.dataset.probar){b.disabled=true; await probar(b.dataset.probar); return;}
+  if(b.dataset.pista){const id=b.dataset.pista; tocar(id,e=>{e.pista=true;}); b.closest(".acc").insertAdjacentHTML("afterend",'<div class="pista">💡 '+porId[id].pista+'</div>'); b.remove(); return;}
+  if(b.dataset.quiz){const id=b.dataset.quiz,i=+b.dataset.i,v=+b.dataset.v,C=QUIZ[id].casos;
+    if(cargar().quiz[id][i]===C[i].ok)return;
+    upd(o=>{o.quiz[id][i]=v; if(v!==C[i].ok)o.quizFallos[id]=(o.quizFallos[id]||0)+1;});
+    const o=cargar(), todo=C.every((c,k)=>o.quiz[id][k]===c.ok); tocar(id,e=>{e.n++; if(todo&&!e.ok){e.ok=true; e.t=ahora();}});
+    const n=progreso(); pintarTabs(n); $("reto-"+id).outerHTML=htmlReto(porId[id],n); const g=document.querySelector("#q-"+id+"-"+i+' [data-v="'+v+'"]'); if(g)g.focus(); return;}
+  if(b.id==="btnPdf"){descargar(); return;}
+  if(b.id==="btnBorrar"){if(b.dataset.seguro){guardar(Object.assign(vacio(),{alumno:cargar().alumno})); pintar();} else {b.dataset.seguro="1"; b.textContent="Pulsa otra vez para confirmar";} return;}
+  clicPropio(b);
+});
+document.addEventListener("change",ev=>{const t=ev.target; if(t.tagName==="SELECT"&&t.dataset.campo){const v=t.value; upd(o=>{o.campos[t.dataset.campo]=v;}); return;} cambioPropio(t);});
+document.addEventListener("input",ev=>{const t=ev.target;
+  if(t.id==="ed"){escribir(t.value); return;}
+  if(t.dataset.campo&&t.tagName!=="SELECT"){const v=t.value; upd(o=>{o.campos[t.dataset.campo]=v;}); return;}
+  if(t.id==="inAlumno"){const v=t.value; upd(o=>{o.alumno=v;}); const f=nombrePDF(v); $("nomPdf").textContent=f||LAB.cod+"_Laboratorio_Nombre_Apellido.pdf"; $("btnPdf").disabled=!f;}
+});
+/* Tabulador: sangra el código. Escape y después Tabulador: salir del editor con el teclado */
+let libre=false;
+document.addEventListener("keydown",ev=>{const t=ev.target; if(t.id!=="ed")return;
+  if(ev.key==="Escape"){libre=true; return;}
+  if(ev.key==="Tab"&&!ev.shiftKey&&!libre){ev.preventDefault(); const s=t.selectionStart; t.value=t.value.slice(0,s)+"  "+t.value.slice(t.selectionEnd); t.selectionStart=t.selectionEnd=s+2; escribir(t.value);} else if(ev.key!=="Shift")libre=false;});
+window.__lab=null;
+window.addEventListener("message",ev=>{if(ev.data&&ev.data.pagina&&typeof irPagina==="function")irPagina(ev.data.pagina);});
+
+
+
+/* ================= Comprobaciones ================= */
+const PAGS=["index.html","circo.html"];
+const traduce=m=>/of null|is null/.test(m)?m+" → algún selector no encuentra su elemento":m;
+const SS=()=>{try{sessionStorage.clear();}catch(e){}};
+async function probarEn(o,p,an,fn){SS(); const r=await enPagina(o.arch,p,an,async(E,w)=>{const s=E.createElement("style"); s.textContent="*,*::before,*::after{transition:none!important;animation:none!important}"; E.head.appendChild(s); const x=await fn(E,w); x.js=w.__err.slice(); return x;}); SS(); return r;}
+const sinErr=(R,add)=>{if(R.js.length)add(false,"Sin errores en la consola",traduce(R.js[0]));};
+const aspecto=(w,e)=>{const c=w.getComputedStyle(e); return [c.backgroundColor,c.color,c.fontWeight,c.textDecorationLine,c.borderBottomWidth,c.borderBottomColor,c.borderTopWidth].join("|");};
+const forma=(w,e)=>{const c=w.getComputedStyle(e); return [c.fontWeight,c.textDecorationLine,c.borderBottomWidth,c.borderBottomStyle,c.backgroundColor].join("|");};
+async function compMenu(o){
+  const {L,add}=lista(), M=PAGS.map(p=>[...parsear(o.arch[p]).querySelectorAll(".menu a")].map(texto)), malos=M[0].filter(t=>/explora|universo|mi zona|experiencia|descubre/i.test(t)||t.length<3||t.split(" ").length>4);
+  add(M[0].length>=3&&!malos.length,"Nombres claros en el menú",malos.length?"revisa «"+malos.join("», «")+"»":"faltan enlaces"); add(M[0].join("|")===M[1].join("|"),"El mismo menú en las dos páginas","en index: "+M[0].join(", ")+" · en circo: "+M[1].join(", "));
+  const a=parsear(o.arch["index.html"]).querySelectorAll('.menu [aria-current="page"]'); add(a.length===1&&/index\.html/.test(a[0].getAttribute("href")||""),"index.html: su enlace lleva aria-current=\"page\"",a.length?"lo lleva otro enlace, o más de uno":"no lo lleva ninguno"); if(a.length===1){const R=await probarEn(o,"index.html",1000,(E,w)=>({d:forma(w,E.querySelector('.menu [aria-current="page"]'))!==forma(w,E.querySelector(".menu a:not([aria-current])"))})); add(R.d,"Se distingue por algo más que el color","falta en el CSS: grosor, subrayado, borde o fondo");}
+  const d=parsear(o.arch["circo.html"]), n=[...d.querySelectorAll("nav")].find(x=>!x.contains(d.querySelector(".menu"))), l=n&&n.querySelector('a[href^="index.html"]'), f=n&&[...n.querySelectorAll("li")].pop(); add(n&&(n.getAttribute("aria-label")||"").trim(),"circo.html: migas en un <nav> con nombre",n?"falta aria-label":"no hay ninguno, aparte del menú"); if(n){add(l&&texto(l).length>=4,"Las migas llevan al programa","falta un enlace a index.html"); add(f&&/circo/i.test(texto(f))&&!f.querySelector("a"),"Terminan en la página actual, sin enlace",f?"el último elemento es «"+texto(f)+"»"+(f.querySelector("a")?" y es un enlace":""):"usa una lista"); add(!!(n.compareDocumentPosition(d.querySelector("h1"))&4),"Están antes del título","ponlas encima del h1");} return L;
+}
+async function compTarjetas(o){
+  const {L,add}=lista(); const R=await probarEn(o,"index.html",1000,(E,w)=>{const T=[...E.querySelectorAll(".tarjeta")], mal=[], dest=new Set(); T.forEach(t=>{if(t.hidden||!t.getClientRects().length)return; t.scrollIntoView({block:"center"}); const h=[[".tarjeta__imagen","el dibujo"],[".tarjeta__titulo","el título"],[".precio","el precio"]].map(([s,n])=>{const e=t.querySelector(s); if(!e)return [n,null]; const r=e.getBoundingClientRect(), x=E.elementFromPoint(r.left+r.width/2,r.top+r.height/2), a=x&&x.closest("a[href]"); return [n,a&&t.contains(a)?a.getAttribute("href"):null];}); h.filter(x=>!x[1]).forEach(x=>mal.push(x[0]+" de «"+texto(t.querySelector(".tarjeta__titulo")||t)+"»")); if(/circo bajo/i.test(texto(t)))dest.add(h[0][1]);}); const p=E.querySelector(".promo"); return {n:T.filter(t=>t.getClientRects().length).length,mal,circo:[...dest][0],promo:p&&p.getClientRects().length?Math.round(p.getBoundingClientRect().height):0,enl:T.map(t=>t.querySelectorAll("a[href]").length)};});
+  sinErr(R,add); add(R.n>=6,"Al entrar se ven los seis eventos","se ven "+R.n); add(!R.mal.length,"La tarjeta entera lleva a la ficha",R.mal.length?"no responde "+R.mal.slice(0,2).join(" ni ")+(R.mal.length>2?" (y "+(R.mal.length-2)+" casos más)":""):""); add(R.circo==="circo.html","La del circo lleva a circo.html",R.circo?"lleva a "+R.circo:"no lleva a ningún sitio"); add(R.enl.every(n=>n===1),"Un solo enlace por tarjeta","hay tarjetas con "+Math.max(...R.enl)+": con teclado se pasaría dos veces por lo mismo");
+  const F=[...parsear(o.arch["index.html"]).querySelectorAll(".fecha")].map(texto), g=t=>t.toLowerCase().replace(/(lunes|martes|miércoles|jueves|viernes|sábado|domingo)/,"D").replace(/octubre/,"M").replace(/\d+/g,"N"), fs=new Set(F.map(g)), dia={9:"sábado",10:"domingo",15:"viernes",16:"sábado",17:"domingo"}; add(F.length>=6&&fs.size===1&&/D/.test([...fs][0])&&/M/.test([...fs][0]),"Un solo formato de fecha, con día y mes en letras",fs.size>1?"hay "+fs.size+" formatos: «"+F[0]+"», «"+(F.find(f=>g(f)!==g(F[0]))||"")+"»":"escribe, por ejemplo, «Sábado 9 de octubre»");
+  const mal=F.find(f=>{const n=(f.match(/\d{1,2}/)||[])[0], d=(f.toLowerCase().match(/lunes|martes|miércoles|jueves|viernes|sábado|domingo/)||[])[0]; return d&&dia[+n]&&dia[+n]!==d;}); if(fs.size===1)add(!mal,"El día de la semana es el correcto","revisa «"+mal+"»"); add(R.promo<=200,"El bloque promocional mide 200 px o menos","mide "+R.promo+" px"); return L;
+}
+async function compFiltros(o){
+  const {L,add}=lista(); const R=await probarEn(o,"index.html",1000,async(E,w)=>{const B=c=>E.querySelector('.filtro[data-categoria="'+c+'"]'), V=()=>[...E.querySelectorAll(".tarjeta")].filter(t=>t.getClientRects().length), A=()=>[...E.querySelectorAll('.filtro[aria-pressed="true"]')].map(b=>b.dataset.categoria).join(), S=()=>[...E.querySelectorAll('[role="status"]')].filter(x=>seVe(w,x)).map(texto).join(" "), foto=()=>({n:V().length,a:A(),s:S()}); if(!B("todas"))return {no:1}; const ini=foto(), asp=[aspecto(w,B("todas")),aspecto(w,B("teatro"))]; const P={}; for(const c of ["teatro","circo","danza"]){B(c).click(); await espera(30); P[c]=foto(); if(c==="danza"){const sal=[...E.querySelectorAll("main button, main a[href]")].find(b=>!b.classList.contains("filtro")&&!b.closest(".tarjeta")&&!b.closest("nav")&&seVe(w,b)&&/tod[oa]s|quitar|programa/i.test(nombre(b))); const main=E.querySelector("main"); P.txt=/no hay|ningún|ninguna|sin (eventos|resultados)/i.test(main.innerText); if(sal){sal.click(); await espera(30); P.sal=foto();}}}
+    B("teatro").click(); await espera(20); B("todas").click(); await espera(20); P.fin=foto(); return {ini,asp,P};});
+  sinErr(R,add); add(!R.no,"Filtro para ver todos","falta un botón .filtro con data-categoria=\"todas\""); if(R.no)return L; add(R.ini.n>=6&&R.ini.a==="todas","Al entrar está activo «todas»",R.ini.n<6?"se ven "+R.ini.n+" eventos":"con aria-pressed=\"true\" está: "+(R.ini.a||"ninguno")); add(R.P.teatro.n===2&&R.P.teatro.a==="teatro"&&R.P.circo.a==="circo","Solo el filtro pulsado lleva aria-pressed=\"true\"","al pulsar Teatro: "+(R.P.teatro.a||"ninguno")); add(R.asp[0]!==R.asp[1],"El filtro activo tiene otro aspecto","escribe el estilo de .filtro[aria-pressed=\"true\"]");
+  add(/(^|\D)2(\D|$)/.test(R.P.teatro.s)&&/(^|\D)6(\D|$)/.test(R.P.fin.s),"role=\"status\" dice cuántos eventos hay",R.P.teatro.s?"con Teatro dice «"+R.P.teatro.s+"»":"no hay ningún texto"); add(R.P.danza.n===0&&R.P.txt,"Danza: un mensaje explica que no hay eventos","la página se queda vacía"); add(R.P.sal,"Danza: un botón permite verlos todos","no lo encuentro a la vista"); if(R.P.sal)add(R.P.sal.n>=6&&R.P.sal.a==="todas","Ese botón recupera el programa","se ven "+R.P.sal.n+" eventos y está activo: "+(R.P.sal.a||"ninguno")); add(R.P.fin.n>=6,"«Todas» recupera el programa","se ven "+R.P.fin.n); return L;
+}
+async function compRecordar(o){const {L,add}=lista(); SS(); await enPagina(o.arch,"index.html",1000,async E=>{const b=E.querySelector('.filtro[data-categoria="teatro"]'); if(b)b.click(); await espera(30);}); const R=await enPagina(o.arch,"index.html",1000,E=>({n:[...E.querySelectorAll(".tarjeta")].filter(t=>t.getClientRects().length).length,a:(E.querySelector('.filtro[aria-pressed="true"]')||{dataset:{}}).dataset.categoria})); SS(); const I=await enPagina(o.arch,"index.html",1000,E=>[...E.querySelectorAll(".tarjeta")].filter(t=>t.getClientRects().length).length); SS(); add(R.n===2&&R.a==="teatro","Al volver, sigue filtrado por Teatro","se ven "+R.n+" eventos y está activo: "+(R.a||"ninguno")); add(I>=6,"En la primera visita se ven todos","se ven "+I); return L;}
+async function compPrecio(o){
+  const {L,add}=lista(), d=parsear(o.arch["circo.html"]), f=d.querySelector("#compra"), E=[...d.querySelectorAll("main *")].filter(e=>f&&(e.compareDocumentPosition(f)&4)&&!e.contains(f)&&/12\s*€/.test(texto(e))&&/(^|\D)8\s*€/.test(texto(e))), c=E.find(e=>texto(e).length<=120); add(c,"Los dos precios, antes del formulario y en un texto corto",E.length?"están en un texto de "+Math.min(...E.map(e=>texto(e).length))+" caracteres":"no aparecen antes del formulario"); if(c)add(/adult|general/i.test(texto(c))&&/menor|niñ|infantil/i.test(texto(c)),"Se sabe a quién corresponde cada precio","dice «"+texto(c)+"»");
+  const t=d.querySelector(".texto"); add(t&&texto(t).length<=250&&texto(t).length>=40,"Descripción de 250 caracteres como máximo",t?"tiene "+texto(t).length:"no encuentro .texto"); const b=d.querySelector("#comprar"); add(b&&/compra/i.test(nombre(b)),"El botón dice que se compra",b?"dice «"+nombre(b)+"»":"no encuentro #comprar"); return L;
+}
+const poner=(w,e,v)=>{if(e.type==="checkbox")e.checked=v; else e.value=v; e.dispatchEvent(new w.Event("input",{bubbles:true})); e.dispatchEvent(new w.Event("change",{bubbles:true}));};
+function fechaOk(E,w){const f=E.querySelector("#fecha"), R=[...E.querySelectorAll('input[type=radio][name=fecha]')]; if(f&&f.tagName==="SELECT"){const O=[...f.options].filter(x=>/0?9|10/.test(x.value)&&!x.disabled&&x.value); if(O.length){poner(w,f,O[0].value); return O.length;}} if(R.length){R[0].checked=true; R[0].dispatchEvent(new w.Event("change",{bubbles:true})); return R.length;} if(f)poner(w,f,"09/10/2027"); return 0;}
+async function compSorpresas(o){
+  const {L,add}=lista(); const R=await probarEn(o,"circo.html",1000,async(E,w)=>{const q=s=>E.querySelector(s), t=()=>{const e=q("#total"); return e&&seVe(w,e)?texto(e):"";}; const ini=t(), seg=q("#seguro")&&q("#seguro").checked, n=fechaOk(E,w); poner(w,q("#adultos"),"2"); poner(w,q("#menores"),"1"); await espera(30); const a=t(); if(q("#seguro"))poner(w,q("#seguro"),true); await espera(30); const b=t(); const x=q(".campo-codigo")||q("#codigo"); return {ini,seg,n,a,b,cod:E.querySelector("main").innerText,lab:x?texto(x):""};});
+  sinErr(R,add); add(R.n===2,"La fecha se elige entre los dos días",R.n?"hay "+R.n+" opciones":"hay que escribirla: usa <select id=\"fecha\"> o botones de opción"); add(!R.seg,"El seguro empieza sin marcar","quita checked"); add(/\d/.test(R.ini),"El total se ve al entrar","#total está vacío"); const nums=s=>s.replace(/\s/g,""); add(/34,50?€?/.test(nums(R.a)),"Con 2 adultos y 1 menor, el total es 34,50 €",R.a?"dice «"+R.a+"»":"no aparece"); add(/38,00|38€/.test(nums(R.b)),"Al marcar el seguro sube a 38,00 €",R.b?"dice «"+R.b+"»":"no aparece"); add(/2,50?\s*€/.test(R.cod)&&/gest/i.test(R.cod),"Se explican los 2,50 € de gastos de gestión","no se mencionan en la página antes de comprar"); add(!/portada/i.test(R.lab)&&(!R.lab||/LUNA27/.test(R.lab+R.cod)),"El código se ve donde se usa",/portada/i.test(R.lab)?"sigue mandando a la portada":"escribe LUNA27 junto al campo, o quita el campo"); return L;
+}
+async function compEstados(o){
+  const {L,add}=lista(); const prueba=falla=>probarEn(o,"circo.html",1000,async(E,w)=>{const q=s=>E.querySelector(s), b=q("#comprar"); if(!b)return {no:1}; let n=0, orig=w.enviarCompra; if(typeof orig!=="function")return {sin:1}; w.enviarCompra=()=>{n++; return new w.Promise((r,x)=>w.setTimeout(falla?()=>x(new w.Error("fallo")):r,500));}; fechaOk(E,w); poner(w,q("#adultos"),"2"); poner(w,q("#correo"),"ana@correo.es"); const t0=nombre(b), st=()=>[...E.querySelectorAll('[role="status"]')].filter(x=>seVe(w,x)&&x.id!=="total").map(texto).join(" "); const s0=st(); b.click(); await espera(60); const A={d:b.disabled,t:nombre(b),s:st()}; b.click(); await espera(900); return {s0,t0,A,n,Z:{d:b.disabled,t:nombre(b),s:st()}};});
+  const R=await prueba(false); if(R.no||R.sin){if(R.js.length)sinErr(R,add); else add(false,R.no?"Botón #comprar":"Función enviarCompra()","no encuentro ese nombre: no lo cambies"); return L;} sinErr(R,add); add(R.n>=1,"Con los datos correctos se hace la compra","no se ha llamado a enviarCompra()"); if(!R.n)return L; add(R.A.d,"Mientras compra, el botón está desactivado","usa botonComprar.disabled = true"); add(/compra|proces|reserv|espera/i.test(R.A.s+" "+(R.A.t!==R.t0?R.A.t:""))&&(R.A.s!==R.s0||R.A.t!==R.t0),"Un texto indica que se está comprando","no cambia nada al pulsar"); add(R.n===1,"Dos pulsaciones, una sola compra","se han hecho "+R.n); add(R.Z.s.length>=12&&R.Z.s!==R.A.s&&!/error|no hemos/i.test(R.Z.s),"Al terminar, se confirma",R.Z.s?"dice «"+R.Z.s+"»":"no hay ningún mensaje"); add(!R.Z.d&&R.Z.t===R.t0,"El botón se recupera",R.Z.d?"sigue desactivado":"su texto es «"+R.Z.t+"»");
+  const F=await prueba(true); add(/no (hemos|se ha)|error|falla|inténtalo|vuelve a/i.test(F.Z.s)&&F.Z.s.length>=20,"Si falla, se explica",F.Z.s?"dice «"+F.Z.s+"»":"no hay ningún mensaje"); add(!F.Z.d,"Si falla, se puede volver a intentar","el botón se queda desactivado: usa finally"); return L;
+}
+async function compErrores(o){
+  const {L,add}=lista(); const R=await probarEn(o,"circo.html",1000,async(E,w)=>{const q=s=>E.querySelector(s), c=q("#correo"), v=q("#vaciar"), b=q("#comprar"); if(!c||!b)return {no:1}; let n=0; w.enviarCompra=()=>{n++; return w.Promise.resolve();}; fechaOk(E,w); const f=q("#fecha")&&q("#fecha").value; poner(w,q("#adultos"),"3"); poner(w,q("#menores"),"2"); poner(w,c,"ana"); b.click(); await espera(80); const D=(c.getAttribute("aria-describedby")||"").split(/\s+/).map(i=>E.getElementById(i)).filter(x=>x&&seVe(w,x)).map(texto).join(" "); const X={n,a:q("#adultos").value,m:q("#menores").value,c:c.value,f:!q("#fecha")||q("#fecha").value===f,d:D}; if(!v)return {X,nv:1};
+    const lum=e=>{const y=w.getComputedStyle(e).backgroundColor, r=rgba(y); return r[3]<.1?1:luz(r);}, peso=[lum(b),lum(v)], fill=w.getComputedStyle(b).backgroundColor!==w.getComputedStyle(v).backgroundColor; const busca=()=>[...E.querySelectorAll("button")].find(x=>/deshacer|recuperar/i.test(nombre(x))&&seVe(w,x)); const antes=!!busca(); v.click(); await espera(40); const vac=q("#adultos").value+"/"+q("#menores").value, u=busca(); let rec=""; if(u){u.click(); await espera(40); rec=q("#adultos").value+"/"+q("#menores").value;} return {X,peso,fill,antes,vac,u:!!u,rec};});
+  sinErr(R,add); if(R.no){add(false,"Campos del formulario","no encuentro #correo o #comprar"); return L;} add(!R.X.n,"Con el correo mal escrito no se compra","se ha comprado"); add(R.X.a==="3"&&R.X.m==="2"&&R.X.c==="ana"&&R.X.f,"No se borra nada de lo escrito","ahora hay "+(R.X.a||0)+" adultos, "+(R.X.m||0)+" menores y el correo «"+R.X.c+"»"); add(R.X.d.length>=15&&/@|arroba|correo|ejemplo/i.test(R.X.d),"Un mensaje unido al campo explica cómo arreglarlo",R.X.d?"dice «"+R.X.d+"»":"falta, o no está unido con aria-describedby"); if(R.nv){add(false,"Botón «Vaciar»","no encuentro #vaciar"); return L;}
+  add(R.fill&&R.peso[0]<R.peso[1],"«Vaciar» pesa menos que «Comprar»",R.fill?"destaca más «Vaciar»":"los dos se ven igual"); add(!R.antes,"«Deshacer» no aparece antes de vaciar","se ve desde el principio"); add(/^0?\/0?$/.test(R.vac),"«Vaciar» deja las cantidades a 0","quedan "+R.vac); add(R.u,"Después de vaciar aparece «Deshacer»","no lo encuentro"); if(R.u)add(R.rec==="3/2","«Deshacer» recupera las cantidades","quedan "+R.rec+" y deberían ser 3/2"); return L;
+}
+function compPorque(o){const {L,add}=lista(), c=o.campos; [1,2].forEach(i=>{const t=(c["j"+i]||"").trim(); add(c["jp"+i],"Cambio "+i+": persona","sin elegir"); add(t.length>=70&&/\bcomo\b/i.test(t)&&/para que|para qué|así/i.test(t),"Cambio "+i+": la frase completa",t.length<70?"lleva "+t.length+" caracteres, y hacen falta 70":"debe seguir el modelo «Como… necesita…, cambio… para que…»");}); add(c.jp1&&c.jp2&&c.jp1!==c.jp2,"Dos personas distintas",c.jp1&&c.jp2?"has elegido la misma":""); return L;}
+const COMP={menu:compMenu,tarjetas:compTarjetas,filtros:compFiltros,recordar:compRecordar,precio:compPrecio,sorpresas:compSorpresas,estados:compEstados,errores:compErrores,porque:compPorque};
+
+/* ================= Editor ================= */
+let editor="index.html", pagina="index.html", tmr=null;
+const DE={nav:["index.html","index.html"],ficha:["circo.html","circo.html"],resp:["compra.js","circo.html"]}; let visto=null;
+function htmlBloque(b,o){
+  if(visto!==b.id){visto=b.id; [editor,pagina]=DE[b.id];}
+  return '<div class="reto" id="tuPagina"><h3><span>Tu web</span><small>Se comprueba el código de este editor</small></h3><div class="dos"><div class="editor"><div class="opc" style="margin-bottom:6px">'+Object.keys(ARCHIVOS).map(k=>'<button data-ed="'+k+'" aria-pressed="'+(k===editor)+'" class="'+(k===editor?"sel":"")+'">'+k+'</button>').join("")+'</div><textarea id="ed" spellcheck="false" autocomplete="off" aria-label="Código de '+editor+'">'+esc(o.arch[editor])+'</textarea><div class="acc"><button class="btn mini" id="btnZip">Descargar mi web (ZIP)</button><button class="btn mini" id="btnOrig">Volver al original de este archivo</button></div><div id="fbEd" role="status"></div></div>'+
+    '<div class="vista-prev"><h4>Vista previa '+PAGS.map(p=>'<button class="btn mini" data-ver="'+p+'" aria-pressed="'+(p===pagina)+'">'+(p===pagina?"● ":"")+p+'</button>').join(" ")+' <button class="btn mini" id="btnRec">↻ Recargar</button></h4><iframe id="prev" title="Vista previa de '+pagina+'"></iframe></div></div></div>';
+}
+function htmlPropio(r,o){return r.tipo!=="porque"?"":[1,2].map(i=>'<div class="campos"><b>Cambio '+i+'</b> <span>Persona</span> '+selO(o,"jp"+i,"Persona del cambio "+i,["Lucía, 22 años, móvil en el autobús","Vicente, 71 años, compra para un grupo","Otra persona"])+'</div>'+area(o,"j"+i,"Justificación del cambio "+i,56)).join("");}
+function trasPintar(){vistaPrevia();}
+function vistaPrevia(){const f=$("prev"); if(f)f.srcdoc=montar(cargar().arch,pagina);}
+function escribir(v){upd(o=>{o.arch[editor]=v;}); clearTimeout(tmr); tmr=setTimeout(vistaPrevia,700);}
+function verPagina(p){pagina=p; document.querySelectorAll("[data-ver]").forEach(x=>{const s=x.dataset.ver===p; x.setAttribute("aria-pressed",s); x.textContent=(s?"● ":"")+x.dataset.ver;}); $("prev").title="Vista previa de "+p; vistaPrevia();}
+function irPagina(p){if(!$("prev"))return; if(PAGS.includes(p))verPagina(p); else $("prev").srcdoc=montar(cargar().arch,p);}
+function verArchivo(k){editor=k; const e=$("ed"); e.value=cargar().arch[k]; e.scrollTop=0; e.setAttribute("aria-label","Código de "+k); document.querySelectorAll("[data-ed]").forEach(x=>{const s=x.dataset.ed===k; x.className=s?"sel":""; x.setAttribute("aria-pressed",s);});}
+/* ZIP sin compresión */
+const CRC=(()=>{const T=[]; for(let n=0;n<256;n++){let c=n; for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1; T[n]=c>>>0;} return u=>{let c=0xFFFFFFFF; for(let i=0;i<u.length;i++)c=T[(c^u[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0;};})();
+function hazZip(A){const en=new TextEncoder(), P=[], C=[]; let pos=0; const d=new Date(), h=d.getHours()<<11|d.getMinutes()<<5|d.getSeconds()>>1, f=(d.getFullYear()-1980)<<9|(d.getMonth()+1)<<5|d.getDate(); const N=(...x)=>{const u=[]; x.forEach(([v,n])=>{for(let i=0;i<n;i++)u.push(v>>>(8*i)&255);}); return new Uint8Array(u);};
+  A.forEach(([n,u])=>{const b=en.encode(n), c=CRC(u), com=[[0x0800,2],[0,2],[h,2],[f,2],[c,4],[u.length,4],[u.length,4],[b.length,2],[0,2]]; P.push(N([0x04034b50,4],[20,2],...com),b,u); C.push(N([0x02014b50,4],[20,2],[20,2],...com,[0,2],[0,2],[0,2],[0,4],[pos,4]),b); pos+=30+b.length+u.length;});
+  const t=C.reduce((s,x)=>s+x.length,0); return new Blob([...P,...C,N([0x06054b50,4],[0,2],[0,2],[A.length,2],[A.length,2],[t,4],[pos,4],[0,2])],{type:"application/zip"});}
+async function descargarZip(){const F=cargar().arch, en=new TextEncoder(), A=Object.keys(F).map(k=>["festweb-entradas/"+k,en.encode(F[k])]); let falta=false; for(const n of ["img/logo-festweb.svg","creditos.txt"]){try{const r=await fetch(RUTA_IMG+n); if(!r.ok)throw 0; A.push(["festweb-entradas/"+n,new Uint8Array(await r.arrayBuffer())]);}catch(e){falta=true;}}
+  bajar(hazZip(A),"festweb-entradas.zip"); $("fbEd").innerHTML='<div class="fb '+(falta?"neutro":"ok")+'">'+(falta?"Descargada sin las imágenes: cópialas del ZIP original.":"Web descargada. Guárdala: la usarás en la A07.03.")+'</div>';}
+async function clicPropio(b){
+  if(b.dataset.ed){verArchivo(b.dataset.ed); return;} if(b.dataset.ver){verPagina(b.dataset.ver); return;} if(b.id==="btnRec"){vistaPrevia(); return;} if(b.id==="btnZip"){await descargarZip(); return;}
+  if(b.id==="btnOrig"){if(b.dataset.seguro){upd(o=>{o.arch[editor]=ARCHIVOS[editor];}); verArchivo(editor); vistaPrevia(); delete b.dataset.seguro; b.textContent="Volver al original de este archivo";} else {b.dataset.seguro="1"; b.textContent="Se perderán tus cambios: pulsa otra vez";}}
+}
+function cambioPropio(){}
+function informePropio(t,o){const c=o.campos; t("Cambios justificados",11,true); [1,2].forEach(i=>{t("Para "+(c["jp"+i]||"-")+":",9,true,1); t(c["j"+i]||"-",9,false,2);}); t("");}
+function informeCodigo(t,o){Object.keys(ARCHIVOS).forEach(k=>{t(k+(o.arch[k]===ARCHIVOS[k]?" (sin cambios)":""),11,true); if(o.arch[k]!==ARCHIVOS[k])String(o.arch[k]).split("\n").forEach(l=>t(l||" ",7,false,1,true)); t("");});}
+
+/* ================= Arranque ================= */
+Object.assign(window,typeof EL==="undefined"?{}:{EL});window.__lab={cargar,upd,probar,COMP,QUIZ,RETOS,informe,construyePDF,pintar,estado};
+if(!stoOk)$("avisoSto").hidden=false;
+pintar();
+</script>
+</body>
+</html>
