@@ -35,7 +35,7 @@ Descarga el material original. Son recursos del profesorado de DIW, con uso auto
 
 La entrevista es ficticia y las voces son sintéticas, generadas con Gemini: no pertenecen a personas reales. Indícalo en tu archivo `creditos.txt` (apartado 2.6).
 
-Herramientas: [Audacity](https://www.audacityteam.org/) y [HandBrake](https://handbrake.fr/) instalados, y [Squoosh](https://squoosh.app/) en el navegador. Para escribir los subtítulos basta con cualquier editor de texto, como VS Code.
+Herramientas: [Audacity](https://www.audacityteam.org/) y [HandBrake](https://handbrake.fr/) instalados, [VLC](https://www.videolan.org/vlc/) para consultar los datos del audio y [Squoosh](https://squoosh.app/) en el navegador. Para escribir los subtítulos basta con cualquier editor de texto, como VS Code.
 
 !!! warning "Guarda los originales aparte"
 
@@ -79,7 +79,8 @@ Como en la A04.01, el laboratorio no edita los archivos: los preparas con las he
 
 Busca cada dato con las herramientas, no en el laboratorio:
 
-- **Audio:** abre el WAV en Audacity. La frecuencia aparece en la parte inferior izquierda (**Frecuencia del proyecto**) y en el panel de la pista; el panel también indica si es estéreo o mono y su formato (por ejemplo, *16 bits PCM*). La duración se ve en la regla de tiempo o seleccionando toda la pista.
+- **Audio:** abre el WAV en Audacity. La frecuencia aparece en la parte inferior izquierda (**Frecuencia del proyecto**) y en el panel de la pista; el panel también indica si es estéreo o mono. La duración se ve en la regla de tiempo o seleccionando toda la pista.
+- **Profundidad de bits del audio:** no utilices la que muestra Audacity. Al importar un audio, lo convierte a su formato de trabajo, normalmente *32 bits flotante*, y eso es lo que aparece en el panel de la pista. Para conocer la del archivo original, ábrelo en VLC y consulta **Herramientas › Información del códec**, o calcúlala con la velocidad de bits que aparece en las propiedades del archivo: `velocidad de bits (en bits por segundo) ÷ frecuencia (Hz) ÷ canales = bits`.
 - **Vídeo:** abre el MP4 en HandBrake. Al cargarlo, la línea **Fuente** muestra su resolución, sus FPS y su duración.
 - **Tasa de bits media del vídeo:** calcúlala a partir del peso y la duración: `MB × 8 ÷ segundos = Mbps`.
 

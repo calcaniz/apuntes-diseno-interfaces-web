@@ -138,7 +138,7 @@ function ahora(){const d=new Date(),z=n=>(n<10?"0":"")+n; return z(d.getDate())+
 
 /* ================= Contenido ================= */
 const BLOQUES=[
-  {id:"ficha",titulo:"1. Ficha técnica",intro:"Antes de preparar un recurso hay que conocer sus características. Selecciona los dos originales del material: el laboratorio los analiza para comprobar tu ficha técnica, pero no te muestra los valores. Búscalos tú con Audacity, HandBrake o las propiedades del archivo (apartados 4.1 y 5.1)."},
+  {id:"ficha",titulo:"1. Ficha técnica",intro:"Antes de preparar un recurso hay que conocer sus características. Selecciona los dos originales del material: el laboratorio los analiza para comprobar tu ficha técnica, pero no te muestra los valores. Búscalos tú con Audacity, VLC, HandBrake o las propiedades del archivo (apartados 4.1 y 5.1)."},
   {id:"entrevista",titulo:"2. Entrevista",intro:"Prepara la entrevista con Audacity siguiendo la práctica guiada del apartado 4.4 y exporta las dos versiones para la web. Después escribe su transcripción."},
   {id:"trailer",titulo:"3. Tráiler",intro:"Comprime el tráiler con HandBrake siguiendo la práctica guiada del apartado 5.6. Después escribe sus subtítulos y prepara su póster."},
   {id:"juego",titulo:"4. Calculadora 🎯",intro:"Cinco problemas de peso y tasa de bits como los de los apartados 4.1 y 5.1. Cada problema tiene sus propios datos. Cuanto más exacto, más puntos."}
@@ -146,7 +146,7 @@ const BLOQUES=[
 const RETOS=[
   {id:"ficha",b:"ficha",t:"1.1. Ficha técnica de los originales",tipo:"ficha",
    req:["Selecciona <code>entrevista-original.wav</code> y <code>trailer-original.mp4</code>.","Completa todos los datos. Se admite un pequeño margen de error en la duración y la tasa de bits."],
-   pista:"En Audacity, la frecuencia aparece en la parte inferior izquierda y los canales en el panel de la pista. En HandBrake, al abrir el vídeo se muestran su resolución, sus FPS y su duración. La tasa de bits media es el peso en bits dividido entre la duración: MB × 8 ÷ segundos = Mbps."},
+   pista:"En Audacity, la frecuencia aparece en la parte inferior izquierda y los canales en el panel de la pista. Los 32 bits flotante que muestra Audacity son su formato de trabajo, no el del archivo: para conocer la profundidad de bits original, consulta la información del códec en VLC o divide la velocidad de bits del archivo (en bits por segundo) entre la frecuencia y los canales. En HandBrake, al abrir el vídeo se muestran su resolución, sus FPS y su duración. La tasa de bits media es el peso en bits dividido entre la duración: MB × 8 ÷ segundos = Mbps."},
   {id:"audio",b:"entrevista",t:"2.1. Entrevista para la web",tipo:"audio",
    req:["Dos archivos: uno en <b>Opus</b> (<code>.opus</code> u <code>.ogg</code>) y otro en <b>MP3</b>.","Los dos en <b>mono</b>.","Tasa de bits media: Opus entre 48 y 80 kbps; MP3 entre 80 y 112 kbps.","Sin silencios de más de medio segundo al principio ni al final.","Volumen <b>normalizado</b>: el pico entre −2 dB y 0 dB.","Más corta que el original, pero sin perder contenido: al menos el 70 % de su duración.","Nombres correctos, por ejemplo <code>entrevista-organizacion.opus</code>."],
    pista:"Si el pico es demasiado bajo, aplica Efecto › Volumen y compresión › Normalizar a −1 dB. Si sigue en estéreo, usa Pistas › Mezclar › Mezclar estéreo a mono antes de exportar. Para los silencios, selecciónalos con el ratón y pulsa Supr."},
@@ -427,7 +427,7 @@ function lineaMeta(m){
 function htmlFicha(r,o){
   const f=o.ficha, campo=(k,et,ph)=>'<label>'+et+' <input type="text" inputmode="decimal" data-ficha="'+k+'" value="'+esc(f[k]||"")+'" placeholder="'+(ph||"")+'" style="width:90px"></label>';
   let h=selector("origAudio","Audio original:",".wav,audio/wav")+(o.orig.audio?'<p class="nota" style="margin:4px 0 8px">✔ '+esc(o.orig.audio.nombre)+' analizado · '+TAM(o.orig.audio.bytes)+'</p>':'');
-  h+='<div class="campos">'+campo("aFrec","Frecuencia (Hz)","44100")+campo("aCan","Canales")+campo("aBits","Bits")+campo("aDur","Duración (s)")+'</div>';
+  h+='<div class="campos">'+campo("aFrec","Frecuencia (Hz)","44100")+campo("aCan","Canales")+campo("aBits","Bits del original")+campo("aDur","Duración (s)")+'</div>';
   h+=selector("origVideo","Vídeo original:",".mp4,.mov,video/*")+(o.orig.video?'<p class="nota" style="margin:4px 0 8px">✔ '+esc(o.orig.video.nombre)+' analizado · '+TAM(o.orig.video.bytes)+'</p>':'');
   h+='<div class="campos">'+campo("vW","Anchura (px)")+campo("vH","Altura (px)")+campo("vFps","FPS")+campo("vDur","Duración (s)")+campo("vMbps","Tasa de bits (Mbps)")+'</div>';
   return h;
