@@ -55,7 +55,13 @@ Para comenzar esta unidad deberás recordar los contenidos trabajados anteriorme
 - Los textos alternativos, la transcripción y los subtítulos (UP04).
 - Los botones, `aria-pressed`, `role="status"` y la verificación en varios navegadores (UP05, apartados 8 y 9).
 
-Trabajaremos sobre **tu carpeta `festweb`** de la UP05. Si no la tienes, puedes usar el [proyecto base de la UP05](../assets/up05/festweb-base-up05.zip){ download="" }: contiene la ficha del festival sin las mejoras de esa unidad, y sirve para todas las prácticas guiadas.
+Trabajaremos sobre **tu repositorio `festweb-diw`**, con la versión `v0.5.0` de la UP05. Si no lo tienes, puedes usar el [proyecto base de la UP05](../assets/up05/festweb-base-up05.zip){ download="" }: contiene la ficha del festival sin las mejoras de esa unidad, y sirve para todas las prácticas guiadas.
+
+Las actividades A06.01, A06.02 y A06.03 usan una web de práctica, `festweb-barreras`, que **no** forma parte de tu repositorio. Solo la A06.04 se hace en `festweb-diw`.
+
+!!! tip "Las prácticas guiadas, en su propia rama"
+
+    Algunas prácticas guiadas cambian tu `evento.html`, como el menú del apartado 6.5. Antes de la primera, pulsa en SourceTree **Git Flow → Iniciar nueva funcionalidad** con el nombre `up06-practicas`. Al terminar la unidad, finalízala si quieres conservar los cambios; si no, vuelve a `develop` y la A06.04 partirá de la ficha sin tocar.
 
 !!! salto-pagina-pdf ""
 

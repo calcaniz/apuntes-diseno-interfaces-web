@@ -56,6 +56,7 @@ Para comenzar esta unidad deberás recordar:
 - La guía de estilo de FestWeb: paleta, tipografía, espaciados y componentes (UP01, apartados 7 y 9).
 - La estructura de un documento HTML y sus etiquetas semánticas.
 - Cómo abrir las herramientas de desarrollo del navegador (`F12`).
+- Cómo trabajar con SourceTree y Git Flow, como en Desarrollo Web en Entorno Cliente. En la A02.01 crearás el repositorio `festweb-diw`, que ampliarás hasta el final del curso.
 
 ## Organización de la unidad
 

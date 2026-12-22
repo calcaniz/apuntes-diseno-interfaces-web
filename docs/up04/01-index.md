@@ -54,6 +54,7 @@ Para comenzar esta unidad deberás recordar los contenidos trabajados anteriorme
 - Las tarjetas de eventos y sus proporciones (UP02 y UP03).
 - Las imágenes adaptables: `max-width`, `aspect-ratio` y `object-fit` (UP03).
 - Las herramientas de desarrollo del navegador.
+- Tu repositorio `festweb-diw`, con la versión `v0.3.0`: FestWeb con Bootstrap y estilos propios en Sass (A03.03).
 
 ## Organización de la unidad
 

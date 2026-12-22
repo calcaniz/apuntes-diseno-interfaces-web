@@ -24,22 +24,24 @@ Al finalizar deberemos haber:
 
 ## 2. Punto de partida
 
-Necesitas tu carpeta `festweb` de la A04.03, con `evento.html` y la carpeta `assets`. Si no la tienes, descarga el [proyecto base de la UP05](../assets/up05/festweb-base-up05.zip){ download="" }.
+Trabaja en tu repositorio `festweb-diw`, con la versión `v0.4.0` de la UP04. Si no lo tienes, descarga el [proyecto base de la UP05](../assets/up05/festweb-base-up05.zip){ download="" }. Antes de empezar, pulsa en SourceTree **Git Flow → Iniciar nueva funcionalidad** con el nombre `a05-01-integrar-multimedia`, y deja Sass compilando con `npx sass scss/estilos.scss assets/css/estilos.css --watch`.
 
-!!! info "Si trabajas con tu propia carpeta"
+!!! info "Si trabajas con tu propio repositorio"
 
     Para el reto 3.3 necesitas una imagen que represente el vídeo. Copia `resumen-edicion-anterior.webp` del proyecto base en `assets/img/eventos`, o utiliza una de tus tarjetas.
 
 Herramientas: Visual Studio Code con **Live Server**, y Chrome, Edge o Firefox.
 
-Al terminar, tu carpeta tendrá un archivo nuevo:
+Al terminar, tu repositorio tendrá un archivo nuevo:
 
 ```text
-festweb/
+festweb-diw/
 ├── evento.html                  ← lo amplías en esta actividad
+├── scss/
+│   ├── estilos.scss             ← con @use "multimedia";
+│   └── _multimedia.scss         ← nuevo
 └── assets/
-    ├── css/
-    │   └── multimedia.css       ← nuevo
+    ├── css/estilos.css          ← la vuelve a generar Sass
     ├── img/
     ├── audio/
     ├── video/
@@ -50,7 +52,7 @@ festweb/
 
 | Tiempo { .table-full-container .table-cl-secundario .table-bg-principal } | Tarea { .table-cl-secundario .table-bg-principal } |
 |---|---|
-| 4 min | Presentación y preparación de la carpeta. |
+| 4 min | Presentación y preparación del repositorio. |
 | 5 min | Bloque 1. ¿Qué tecnología? |
 | 9 min | Bloque 2. Interroga al navegador. |
 | 24 min | Bloque 3. Integra en la ficha. |
@@ -81,7 +83,9 @@ Funcionamiento:
 1. Cada reto indica en el recuadro **«Para superar este reto»** qué se va a comprobar.
 2. En el bloque 3 puedes trabajar de dos formas:
     - **En Visual Studio Code** (recomendada): guarda los cambios y vuelve a seleccionar la carpeta en el laboratorio.
-    - **En el editor del laboratorio:** al terminar, descarga `evento.html` y `multimedia.css` y guárdalos en tu carpeta.
+    - **En el editor del laboratorio:** al terminar, descarga `evento.html` y `_multimedia.scss` y guárdalos en tu repositorio.
+
+    En los dos casos, el laboratorio lee tu `scss/estilos.scss` y lo compila con tu parcial para montar la página. No hace falta que hayas compilado antes, pero sí que `estilos.scss` cargue el parcial.
 3. Tras dos intentos fallidos podrás pedir una pista.
 4. El progreso y el código se guardan en el navegador, pero los archivos no: si recargas la página, vuelve a seleccionar la carpeta.
 
@@ -116,7 +120,7 @@ Por ahora, la fachada abre el vídeo en YouTube. En la sesión 3 haremos que se 
 
 ### Adaptación a la pantalla
 
-Crea `assets/css/multimedia.css`, enlázalo en el `<head>` después de tus otros estilos y escribe las reglas de los apartados 3.2 y 3.5. La fachada la diseñas tú: piensa en cómo se entiende que es un vídeo y en que se vea el foco.
+Crea el parcial `scss/_multimedia.scss`, cárgalo en `scss/estilos.scss` con `@use "multimedia";`, debajo de los otros `@use`, y escribe en él las reglas de los apartados 3.2 y 3.5. La página no necesita ningún `<link>` nuevo: Sass las incluye en `assets/css/estilos.css`. La fachada la diseñas tú: piensa en cómo se entiende que es un vídeo y en que se vea el foco.
 
 El laboratorio abre tu página a `360 px` y a `1280 px` y **mide** el tráiler y el mapa.
 
@@ -138,7 +142,7 @@ Con la página abierta en **Live Server**:
 
 Antes de descargar el informe, revisa que:
 
-- `evento.html` y `multimedia.css` están guardados en tu carpeta, con la misma versión que has comprobado en el laboratorio.
+- `evento.html` y `_multimedia.scss` están guardados en tu repositorio, con la misma versión que has comprobado en el laboratorio, y Sass ha vuelto a generar `assets/css/estilos.css`.
 - El tráiler se reproduce con Live Server y muestra los subtítulos.
 - El mapa tiene la dirección escrita debajo.
 - El enlace de la fachada abre el vídeo correcto.
@@ -150,9 +154,12 @@ Cuando termines, abre la pestaña **Informe**, escribe tu nombre y apellidos y d
 
 Súbelo a la tarea correspondiente de Aules.
 
-!!! info "Guarda la carpeta `festweb`"
+### Guardar el trabajo
 
-    En las próximas actividades añadiremos animaciones e interactividad a esta misma página.
+1. En SourceTree, confirma los cambios con un mensaje que explique lo que has hecho, por ejemplo «Integrar el tráiler, el mapa y la fachada».
+2. Pulsa **Git Flow → Finalizar funcionalidad**.
+
+En las próximas actividades añadiremos animaciones e interactividad a esta misma página.
 
 ## 9. Errores que deben evitarse
 

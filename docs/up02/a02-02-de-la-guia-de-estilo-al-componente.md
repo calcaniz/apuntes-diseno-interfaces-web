@@ -29,20 +29,20 @@ El objetivo será transformar las decisiones de la guía de estilo en un pequeñ
 
 ## 2. Material necesario
 
-Utiliza como punto de partida los archivos obtenidos en la A02.01.
+Continúa en tu repositorio `festweb-diw`, con lo que integraste en `develop` en la A02.01. Antes de empezar, pulsa en SourceTree **Git Flow → Iniciar nueva funcionalidad** con el nombre `a02-02-componentes`.
 
-La estructura inicial será similar a la siguiente:
+La estructura inicial será la siguiente:
 
 ```text
-festweb/
+festweb-diw/
 ├── index.html
-├── css/
-│   ├── estilos.css
-│   └── conflictos.css
-└── imagenes/
-    ├── evento-musica.svg
-    ├── evento-deporte.svg
-    └── evento-cultura.svg
+└── assets/
+    ├── css/
+    │   ├── maquetacion.css
+    │   ├── estilos.css
+    │   └── conflictos.css
+    └── img/
+        └── eventos/
 ```
 
 Crea un nuevo documento en la raíz del proyecto:
@@ -56,21 +56,23 @@ Este documento funcionará como un catálogo en el que podremos comprobar la apa
 La estructura del proyecto quedará así:
 
 ```text
-festweb/
+festweb-diw/
 ├── index.html
 ├── componentes.html
-├── css/
-│   ├── estilos.css
-│   └── conflictos.css
-└── imagenes/
+└── assets/
+    ├── css/
+    │   ├── maquetacion.css
+    │   ├── estilos.css
+    │   └── conflictos.css
+    └── img/
 ```
 
 !!! warning "Antes de continuar"
 
-    Comprueba que `componentes.html` está correctamente vinculado con `css/estilos.css`.
+    Comprueba que `componentes.html` está correctamente vinculado con `assets/css/estilos.css`.
 
 ```html
-<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="assets/css/estilos.css">
 ```
 
 ## 3. Preparación del catálogo
@@ -88,7 +90,7 @@ Añade a `componentes.html` una estructura HTML básica:
     content="Catálogo de componentes de la interfaz de FestWeb"
   >
   <title>Componentes de FestWeb</title>
-  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="assets/css/estilos.css">
 </head>
 
 <body>
@@ -477,7 +479,7 @@ Añade:
   <article class="tarjeta-evento">
     <img
       class="tarjeta-evento__imagen"
-      src="imagenes/evento-musica.svg"
+      src="assets/img/eventos/evento-musica.svg"
       alt="Escenario de un festival de música"
     >
 
@@ -620,4 +622,10 @@ Puedes comenzar con:
 🧩 **Reto adicional**
 
 Crea una nueva propiedad personalizada para la sombra de los componentes y aplícala a la tarjeta destacada.
+
+## 11. Guardar el trabajo
+
+1. Abre también `index.html`: sus botones, etiquetas y tarjetas usan las mismas clases, así que ya tienen el aspecto de los componentes.
+2. En SourceTree, confirma `componentes.html` y `estilos.css` con un mensaje que explique el cambio, por ejemplo «Crear el catálogo de componentes».
+3. Pulsa **Git Flow → Finalizar funcionalidad**.
 

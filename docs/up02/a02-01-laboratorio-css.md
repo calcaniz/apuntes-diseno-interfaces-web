@@ -8,6 +8,7 @@ title: A02.01. Laboratorio CSS (Simplificada)
 **Modalidad:** Trabajo individual guiado  
 **Apartados relacionados:** 1, 2, 3 y 4  
 **Carácter:** Actividad formativa  
+**Herramientas:** Visual Studio Code, navegador y SourceTree  
 
 ## 1. Punto de partida
 
@@ -28,24 +29,49 @@ En esta actividad transformaremos progresivamente una página básica de FestWeb
 
 ## 2. Material necesario
 
-Utiliza la carpeta inicial proporcionada en la actividad
+### 2.1. El proyecto inicial
 
-La estructura será similar a la siguiente:
+Descarga el proyecto inicial de FestWeb y descomprímelo en la carpeta donde guardes los proyectos del curso:
+
+[Descargar el proyecto inicial de FestWeb](../assets/up02/festweb-diw-inicial.zip){ .md-button .md-button--primary download }
 
 ```text
-festweb/
+festweb-diw/
+├── .gitignore
+├── README.md
 ├── index.html
-├── css/
-│   └── conflictos.css
-└── imagenes/
-    ├── evento-musica.svg
-    ├── evento-deporte.svg
-    └── evento-cultura.svg
+└── assets/
+    ├── creditos.txt
+    ├── css/
+    │   ├── maquetacion.css
+    │   └── conflictos.css
+    └── img/
+        └── eventos/
+            ├── evento-musica.svg
+            ├── evento-deporte.svg
+            └── evento-cultura.svg
 ```
+
+`maquetacion.css` es la maquetación de la primera versión de FestWeb, pensada solo para escritorio. No la modifiques: la adaptaremos en la UP03.
+
+`.gitignore` es un archivo oculto. Indica a Git qué no debe guardar, como la carpeta `node_modules` o el material original que prepararás en la UP04.
+
+### 2.2. El repositorio de FestWeb
+
+Este proyecto te acompañará hasta el final del curso, en un repositorio de Git. Trabajaremos como en Desarrollo Web en Entorno Cliente: con **SourceTree** y **Git Flow**, con una rama `feature/` para cada actividad y una versión al terminar cada unidad.
+
+1. En SourceTree, **Crea** un repositorio local sobre la carpeta `festweb-diw`.
+2. Comprueba que aparecen todos los archivos, también `.gitignore`. Confírmalos con el mensaje «Proyecto inicial de FestWeb».
+3. Pulsa **Git Flow → Inicializar repositorio** y acepta los nombres propuestos: rama de producción `main`, de desarrollo `develop` y prefijos `feature/`, `release/` y `hotfix/`.
+4. Pulsa **Git Flow → Iniciar nueva funcionalidad** con el nombre `a02-01-laboratorio-css`.
+
+!!! info "Un repositorio para cada módulo"
+
+    FestWeb es el mismo proyecto que trabajas en DWEC, pero `festweb-diw` es un repositorio distinto. No lo crees dentro de la carpeta del repositorio de DWEC.
 
 Antes de comenzar:
 
-1. Abre la carpeta completa en Visual Studio Code.
+1. Abre la carpeta `festweb-diw` en Visual Studio Code.
 2. Abre `index.html` en el navegador.
 3. Identifica visualmente:
     - La cabecera.
@@ -128,7 +154,7 @@ Una hoja externa permite compartir las mismas reglas entre diferentes páginas. 
 
 ### 5.1. Crear el archivo CSS
 
-Dentro de la carpeta `css`, crea el archivo:
+Dentro de la carpeta `assets/css`, crea el archivo:
 
 ```text
 estilos.css
@@ -153,10 +179,10 @@ body {
 
 Elimina el elemento `<style>` de `index.html`.
 
-Dentro de `<head>`, añade:
+Dentro de `<head>`, después del enlace a `maquetacion.css`, añade:
 
 ```html
-<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="assets/css/estilos.css">
 ```
 
 Guarda los dos archivos y actualiza la página.
@@ -179,7 +205,7 @@ Guarda los dos archivos y actualiza la página.
 
 ## 6. Aplicación de selectores
 
-A partir de este momento trabajaremos únicamente sobre `css/estilos.css`.
+A partir de este momento trabajaremos únicamente sobre `assets/css/estilos.css`.
 
 Añade un comentario antes de cada grupo de reglas para indicar qué tipo de selector estás utilizando.
 
@@ -292,14 +318,14 @@ Añade las siguientes reglas:
 Abre el archivo proporcionado:
 
 ```text
-css/conflictos.css
+assets/css/conflictos.css
 ```
 
 Vincúlalo después de la hoja principal:
 
 ```html
-<link rel="stylesheet" href="css/estilos.css">
-<link rel="stylesheet" href="css/conflictos.css">
+<link rel="stylesheet" href="assets/css/estilos.css">
+<link rel="stylesheet" href="assets/css/conflictos.css">
 ```
 
 El orden es importante: las reglas de `conflictos.css` se procesarán después de las reglas de `estilos.css`.
@@ -363,3 +389,13 @@ Realiza estas modificaciones:
 4. Añade un comentario que explique qué elementos selecciona cada regla.
 
 El pseudoelemento no deberá contener información necesaria para comprender la página.
+
+## 10. Guardar el trabajo
+
+1. En SourceTree, revisa los archivos modificados: `index.html`, `estilos.css` y `conflictos.css`. En el panel de diferencias, comprueba que no quedan los atributos `style` ni el elemento `<style>` de las primeras pruebas.
+2. Confírmalos con un mensaje que explique el cambio, por ejemplo «Crear la hoja externa con selectores y estados».
+3. Pulsa **Git Flow → Finalizar funcionalidad**. En el gráfico, comprueba que la rama se ha integrado en `develop` y ha desaparecido.
+
+!!! tip "Confirma a menudo"
+
+    No hace falta esperar al final: puedes confirmar los cambios al terminar cada apartado. Si una prueba sale mal, SourceTree te deja descartar los cambios de un archivo y volver a la última versión confirmada.

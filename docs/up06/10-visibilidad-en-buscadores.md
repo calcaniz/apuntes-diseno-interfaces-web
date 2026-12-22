@@ -121,7 +121,7 @@ Como los datos cambian con el tiempo, el SEO se trabaja como la accesibilidad: s
 
 !!! example "Práctica guiada · La ficha que encuentra Google"
 
-    1. Añade a `evento.html` el `<title>`, la descripción y las etiquetas Open Graph.
+    1. Revisa el `<title>` y la descripción de `evento.html` y añade las etiquetas Open Graph.
     2. Añade los datos estructurados y pega el código en la prueba de resultados enriquecidos. ¿Reconoce el evento? ¿Qué campos recomienda añadir?
     3. Ejecuta **Lighthouse** con las categorías **Accesibilidad** y **SEO**. Anota las dos notas.
     4. Cambia el texto de un enlace por «aquí» y elimina la descripción. Vuelve a medir: ¿cuál de los dos cambios afecta a las personas y cuál, al buscador?

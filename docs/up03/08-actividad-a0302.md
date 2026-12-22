@@ -28,22 +28,9 @@ Al finalizar, FestWeb deberá:
 
 ## 2. Material de partida
 
-Utiliza el resultado obtenido en la **A03.01**.
+Continúa en tu repositorio `festweb-diw`, con lo que integraste en `develop` en la **A03.01**. Antes de empezar, pulsa en SourceTree **Git Flow → Iniciar nueva funcionalidad** con el nombre `a03-02-mobile-first`.
 
-La estructura del proyecto será:
-
-```text
-A03.02/
-├── index.html
-├── css/
-│   └── estilos.css
-└── imagenes/
-    ├── evento-musica.webp
-    ├── evento-deporte.webp
-    └── evento-cultura.webp
-```
-
-No debes crear una página nueva. El objetivo es adaptar mediante CSS la interfaz existente.
+No debes crear una página nueva. El objetivo es adaptar mediante CSS la interfaz existente. Como en la A03.01, **todos los cambios se hacen en `assets/css/maquetacion.css`**.
 
 ## 3. Organización de la sesión
 
@@ -427,5 +414,10 @@ Al finalizar la sesión, responde oralmente:
 4. ¿Qué ocurre con las tarjetas en cada breakpoint?
 5. ¿Qué problemas pueden resolverse sin utilizar media queries?
 6. ¿Por qué las media queries se ordenan de menor a mayor?
+
+## 14. Guardar el trabajo
+
+1. En SourceTree, confirma los cambios de `maquetacion.css` con un mensaje que explique el cambio, por ejemplo «Adaptar FestWeb con estrategia mobile first».
+2. Pulsa **Git Flow → Finalizar funcionalidad**.
 
 ---

@@ -20,7 +20,7 @@ Al finalizar la sesión serás capaz de:
 
 ## 2. Punto de partida
 
-Continuaremos trabajando sobre el proyecto de la actividad A02.02.
+Continuaremos trabajando en el repositorio `festweb-diw`, con lo que integraste en `develop` en la A02.02. Antes de empezar, pulsa en SourceTree **Git Flow → Iniciar nueva funcionalidad** con el nombre `a02-03-control-calidad`.
 
 Necesitarás:
 
@@ -32,6 +32,10 @@ Necesitarás:
 Antes de comenzar, abre `componentes.html` en el navegador y comprueba que los botones, etiquetas y tarjetas se muestran correctamente.
 
 > Durante la sesión introduciremos algunos errores de manera intencionada. Todos deberán quedar corregidos antes de finalizar.
+
+!!! tip "Git como red de seguridad"
+
+    Antes de introducir errores, confirma el estado de partida. Si después no encuentras lo que has roto, el panel de diferencias de SourceTree te muestra exactamente qué líneas han cambiado, y **Descartar** devuelve el archivo a la última versión confirmada.
 
 ## 3. Preparación del registro
 
@@ -199,7 +203,15 @@ Antes de terminar, comprueba que:
 - La hoja de estilos no contiene errores de sintaxis.
 - `control-calidad.md` contiene todas las comprobaciones realizadas.
 
-## 7. Errores frecuentes
+## 7. Guardar el trabajo y cerrar la versión de la unidad
+
+1. En SourceTree, revisa el panel de diferencias: no deben quedar reglas de prueba. Confirma `control-calidad.md` y las correcciones, por ejemplo con el mensaje «Registrar el control de calidad CSS».
+2. Pulsa **Git Flow → Finalizar funcionalidad**.
+3. Cierra la unidad: pulsa **Git Flow → Iniciar nueva versión** con el nombre `up02`, comprueba que `index.html` y `componentes.html` se ven bien y pulsa **Git Flow → Finalizar versión** con la etiqueta `v0.2.0`.
+
+En el gráfico de SourceTree verás la etiqueta `v0.2.0` en `main`: es la versión de FestWeb al terminar la UP02.
+
+## 8. Errores frecuentes
 
 - Modificar el HTML cuando el problema se encuentra en CSS.
 - Confundir una clase con un identificador.

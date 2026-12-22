@@ -56,7 +56,9 @@ Para comenzar esta unidad deberás recordar los contenidos trabajados anteriorme
 - La verificación en distintos navegadores (UP05, apartado 9).
 - Los formularios, el foco y el menú accesibles (UP06, apartados 5 y 6).
 
-Trabajaremos sobre **tu carpeta `festweb`** de la UP06. Si no la tienes, puedes usar el [proyecto base de la UP05](../assets/up05/festweb-base-up05.zip){ download="" }, que sirve para todas las prácticas guiadas.
+Trabajaremos sobre **tu repositorio `festweb-diw`**, con la versión `v0.6.0` de la UP06. Si no lo tienes, puedes usar el [proyecto base de la UP05](../assets/up05/festweb-base-up05.zip){ download="" }, que sirve para todas las prácticas guiadas.
+
+Las actividades A07.01, A07.02 y A07.03 usan una web de práctica, `festweb-entradas`, que **no** forma parte de tu repositorio. Solo la A07.04 se hace en `festweb-diw`, y termina con la versión `v1.0.0`: la del final del módulo.
 
 !!! salto-pagina-pdf ""
 

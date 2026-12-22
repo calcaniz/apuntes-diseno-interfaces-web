@@ -55,6 +55,8 @@ Para comenzar esta unidad deberás recordar de la UP02:
 - El modelo de caja y `box-sizing: border-box` (apartado 6).
 - El inspector del navegador (apartado 8).
 
+Trabajarás en tu repositorio `festweb-diw`, con la versión `v0.2.0` de la UP02, y la cerrarás con la versión `v0.3.0`.
+
 ## Organización de la unidad
 
 La unidad se trabaja en **cuatro sesiones**. Cada sesión empieza con sus objetivos y termina con un resumen y una autoevaluación. Las sesiones 2, 3 y 4 acaban con una actividad práctica, y cada actividad parte del resultado de la anterior: al final de la unidad tendremos la portada de FestWeb completamente responsive.

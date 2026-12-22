@@ -82,14 +82,14 @@ Para utilizar Bootstrap mediante CDN, añade su hoja de estilos dentro de `<head
 Nuestra hoja de estilos se carga después:
 
 ```html
-<link rel="stylesheet" href="./css/estilos.css">
+<link rel="stylesheet" href="assets/css/estilos.css">
 ```
 
 El orden será:
 
 ```html
 <link href="bootstrap.min.css" rel="stylesheet">
-<link href="./css/estilos.css" rel="stylesheet">
+<link href="assets/css/estilos.css" rel="stylesheet">
 ```
 
 Los componentes interactivos necesitan también JavaScript. En Bootstrap 6 el archivo es un **módulo de JavaScript**, así que la etiqueta lleva `type="module"`. Se añade antes de cerrar `</body>`:
@@ -121,7 +121,7 @@ Bootstrap 6 declara todos sus estilos dentro de **capas CSS** (`@layer`): `reboo
 }
 ```
 
-Los estilos que **no** están en ninguna capa, como los de nuestro `css/estilos.css`, tienen prioridad sobre cualquier capa. Por eso nuestras personalizaciones se imponen a Bootstrap sin necesidad de aumentar la especificidad ni de usar `!important`.
+Los estilos que **no** están en ninguna capa, como los de nuestro `assets/css/estilos.css`, tienen prioridad sobre cualquier capa. Por eso nuestras personalizaciones se imponen a Bootstrap sin necesidad de aumentar la especificidad ni de usar `!important`.
 
 Aun así, seguimos cargando nuestra hoja después de Bootstrap: es la convención habitual y deja claro qué hoja personaliza a cuál.
 

@@ -71,10 +71,10 @@ Es recomendable:
 - Indicar el contenido del archivo.
 - Mantener una estructura de carpetas organizada.
 
-En FestWeb, los recursos publicados se organizan por tipo dentro de `assets`, y los originales se guardan aparte porque **no se suben** a la web:
+En FestWeb, los recursos publicados se organizan por tipo dentro de `assets`, en el repositorio `festweb-diw`. Los originales se guardan **fuera del repositorio**, porque no se publican:
 
 ```text
-festweb/
+festweb-diw/
 ├── assets/
 │   ├── img/
 │   │   ├── eventos/        ← fotografías de las tarjetas
@@ -83,7 +83,9 @@ festweb/
 │   ├── audio/              ← entrevistas y transcripciones
 │   ├── video/              ← vídeos, pósteres y subtítulos
 │   └── creditos.txt        ← procedencia y licencia de cada recurso
-└── originales/             ← proyectos y archivos sin comprimir (no se publican)
+└── …                       ← páginas, scss y package.json
+
+a0401/originales/           ← proyectos y archivos sin comprimir, fuera del repositorio
 ```
 
 ## 7.4. Comprobación final

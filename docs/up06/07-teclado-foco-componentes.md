@@ -156,7 +156,7 @@ Para otros componentes, como pestañas o menús con submenús, la [guía de patr
 
 !!! example "Práctica guiada · El menú de FestWeb"
 
-    1. Añade a la cabecera de `evento.html` el menú del apartado 6.5, con tres enlaces.
+    1. Sustituye la navegación de la cabecera de `evento.html` por el menú del apartado 6.5, con tres enlaces. Escribe el CSS en un parcial nuevo, `scss/_menu.scss`, cargado con `@use "menu";`, y el JavaScript en `assets/js/menu.js`, enlazado con `defer`.
     2. Reduce la ventana a `360 px`. Ábrelo y ciérralo con **Intro**, **Espacio** y **Escape**.
     3. Comprueba que, cerrado, el tabulador no pasa por sus enlaces.
     4. Haz que la cabecera sea fija (`position: sticky`) y recorre la página hacia atrás con **Mayús + Tabulador**. ¿Queda algún elemento tapado? Corrígelo.

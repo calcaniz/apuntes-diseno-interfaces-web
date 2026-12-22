@@ -39,7 +39,7 @@ Herramientas: [Audacity](https://www.audacityteam.org/) y [HandBrake](https://ha
 
 !!! warning "Guarda los originales aparte"
 
-    Crea una carpeta `a0402` con dos subcarpetas: `originales`, para el material descargado, y `web`, para los archivos que vas a preparar. Guarda también el proyecto de Audacity en `originales`.
+    Crea una carpeta `a0402` **fuera de tu repositorio** `festweb-diw`, con dos subcarpetas: `originales`, para el material descargado, y `web`, para los archivos que vas a preparar. Guarda también el proyecto de Audacity en `originales`.
 
 ## 3. Organización de la sesión
 
@@ -146,9 +146,16 @@ Cuando termines, abre la pestaña **Informe**, escribe tu nombre y apellidos y d
 
 Súbelo a la tarea correspondiente de Aules.
 
-!!! info "Guarda la carpeta `web`"
+### Guardar los archivos en FestWeb
 
-    Estos archivos se incorporan a la ficha del evento en la A04.03.
+Estos archivos se incorporan a la ficha del evento en la A04.03, así que se guardan en tu repositorio:
+
+1. En SourceTree, pulsa **Git Flow → Iniciar nueva funcionalidad** con el nombre `a04-02-entrevista-trailer`.
+2. Copia la entrevista y su transcripción en `assets/audio`, y el tráiler, sus subtítulos y su póster en `assets/video`.
+3. Añade a `assets/creditos.txt` una línea por cada archivo nuevo.
+4. Confírmalos con un mensaje que explique el cambio, por ejemplo «Añadir la entrevista y el tráiler», y pulsa **Git Flow → Finalizar funcionalidad**.
+
+Los originales y el proyecto de Audacity se quedan en `a0402/originales`, fuera del repositorio.
 
 ## 9. Errores que deben evitarse
 

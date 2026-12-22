@@ -24,18 +24,19 @@ Al finalizar deberemos haber:
 
 ## 2. Punto de partida
 
-Necesitas tu carpeta `festweb` de la A05.02. Si no la tienes, puedes empezar con el [proyecto base de la UP05](../assets/up05/festweb-base-up05.zip){ download="" }. Solo el reto de ampliación necesita algo anterior: la fachada de la A05.01.
+Trabaja en tu repositorio `festweb-diw`, con lo que integraste en `develop` en la A05.02. Si no lo tienes, puedes empezar con el [proyecto base de la UP05](../assets/up05/festweb-base-up05.zip){ download="" }. Antes de empezar, pulsa en SourceTree **Git Flow → Iniciar nueva funcionalidad** con el nombre `a05-03-interactuar-y-verificar`, y deja Sass compilando. Solo el reto de ampliación necesita algo anterior: la fachada de la A05.01.
 
 Herramientas: Visual Studio Code con **Live Server** y **dos navegadores de motores distintos** (apartado 9.1), por ejemplo Chrome y Firefox. Si no tienes Firefox, instálalo antes de la sesión.
 
 Al terminar, tendrás dos archivos nuevos:
 
 ```text
-festweb/
+festweb-diw/
 ├── evento.html
+├── scss/
+│   ├── estilos.scss             ← con @use "interaccion";
+│   └── _interaccion.scss        ← aspecto de los estados
 └── assets/
-    ├── css/
-    │   └── interaccion.css      ← aspecto de los estados
     └── js/
         └── evento.js            ← comportamiento
 ```
@@ -46,7 +47,7 @@ festweb/
 
 | Tiempo { .table-full-container .table-cl-secundario .table-bg-principal } | Tarea { .table-cl-secundario .table-bg-principal } |
 |---|---|
-| 4 min | Presentación y preparación de la carpeta. |
+| 4 min | Presentación y preparación del repositorio. |
 | 7 min | Bloque 1. Sin JavaScript. |
 | 26 min | Bloque 2. Con JavaScript: banner, filtro y fotografías. |
 | 13 min | Bloque 3. Verifica: escribir las pruebas y hacerlas en los dos navegadores. |
@@ -87,7 +88,7 @@ Funcionamiento:
 
 ## 5. Preguntas frecuentes
 
-1. Crea `assets/css/interaccion.css` y enlázalo en el `<head>`.
+1. Crea el parcial `scss/_interaccion.scss` y cárgalo en `scss/estilos.scss` con `@use "interaccion";`, debajo de los otros `@use`.
 2. Añade al final de `<main>` la sección del apartado 7.1, con **tres** preguntas que de verdad se haría alguien que va al festival.
 3. Da un aspecto distinto a la pregunta abierta.
 4. Recórrelas con **Tabulador**, **Intro** y **Espacio**.
@@ -133,7 +134,7 @@ En el reto 3.2, busca en [Can I use](https://caniuse.com/) la característica m�
 
 Antes de descargar el informe, revisa que:
 
-- `evento.html`, `evento.js` e `interaccion.css` están guardados en tu carpeta, con la misma versión que has comprobado.
+- `evento.html`, `evento.js` e `_interaccion.scss` están guardados en tu repositorio, con la misma versión que has comprobado, y Sass ha vuelto a generar `assets/css/estilos.css`.
 - Toda la página se puede usar solo con el teclado y siempre se ve dónde está el foco.
 - No hay errores en la consola de ninguno de los dos navegadores.
 - Si desactivas JavaScript, el programa, las fotografías y las preguntas siguen ahí.
@@ -144,9 +145,12 @@ Cuando termines, abre la pestaña **Informe**, escribe tu nombre y apellidos y d
 
 Súbelo a la tarea correspondiente de Aules.
 
-!!! info "Guarda la carpeta `festweb`"
+### Guardar el trabajo
 
-    La actividad calificable de la unidad parte de esta página.
+1. En SourceTree, confirma los cambios con un mensaje que explique lo que has hecho, por ejemplo «Añadir preguntas frecuentes, pausa, filtro y visor».
+2. Pulsa **Git Flow → Finalizar funcionalidad**.
+
+La actividad calificable de la unidad parte de esta página.
 
 ## 9. Errores que deben evitarse
 

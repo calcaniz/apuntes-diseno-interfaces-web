@@ -7,7 +7,7 @@ title: A07.04. FestWeb a prueba
 **Duración:** 90 minutos  
 **Modalidad:** Actividad **calificable**  
 **Realización:** En casa, individual, con una validación de 3 minutos en clase  
-**Entrega:** ZIP del proyecto e informe en PDF, en Aules, en la fecha indicada en la tarea  
+**Entrega:** ZIP del repositorio, captura de su historial e informe en PDF, en Aules, en la fecha indicada en la tarea  
 **Criterio evaluado:** CE06-c. Las pruebas son la evidencia alternativa del CE06-d y el CE06-f
 
 ## 1. Objetivo
@@ -29,11 +29,20 @@ Al finalizar deberás haber:
 
 ## 2. Punto de partida
 
-Trabaja sobre tu carpeta `festweb` de la A06.04, con la ficha del Festival Mediterráneo y la reserva del taller de guitarra.
+Trabaja en tu repositorio `festweb-diw`, con la versión `v0.6.0` de la A06.04: la ficha del Festival Mediterráneo y la reserva del taller de guitarra.
 
-Haz dos copias **antes de empezar**: `festweb-antes`, que no tocarás, y `festweb`, en la que harás los cambios.
+**No hace falta copiar la carpeta.** La versión que prueban P1 y P2 es la `v0.6.0`, y queda guardada en el historial. Al comparar `v0.6.0` con la versión final, SourceTree muestra exactamente qué has cambiado.
 
-Si no tienes la reserva, parte del [proyecto base de la UP05](../assets/up05/festweb-base-up05.zip){ download="" } y añade `reserva.html`, con un formulario sencillo: nombre, correo, número de plazas, de 1 a 4, y nivel. Partir de él no resta nota.
+1. Antes de las pruebas, comprueba en SourceTree que estás en `develop` y que no hay cambios sin confirmar.
+2. P1 y P2 prueban la web **tal como está**. Mientras tanto, haz capturas de las pantallas por las que pasan: te servirán para el «antes» del informe.
+3. Antes de cambiar nada, pulsa **Git Flow → Iniciar nueva funcionalidad** con el nombre `a07-04-mejoras` y deja Sass compilando.
+4. Confirma **cada cambio por separado**, con un mensaje que diga qué has cambiado y por qué, por ejemplo «Resumen antes de confirmar la reserva: P1 dudó de cuántas plazas había pedido».
+
+Si no tienes la reserva, parte del [proyecto base de la UP05](../assets/up05/festweb-base-up05.zip){ download="" } y añade `reserva.html`, con un formulario sencillo: nombre, correo, número de plazas, de 1 a 4, y nivel. Confírmala y crea la versión `up06` con la etiqueta `v0.6.0` antes de las pruebas. Partir de él no resta nota.
+
+!!! info "Si quieres tener a mano la versión anterior"
+
+    Antes del paso 3, copia la carpeta `festweb-diw` a otra fuera del repositorio, por ejemplo `festweb-antes`. Sirve para repetir una captura, pero **no se entrega**.
 
 No se puede entregar la web de FestWeb Entradas.
 
@@ -41,7 +50,7 @@ No se puede entregar la web de FestWeb Entradas.
 
 | Tiempo orientativo { .table-full-container .table-cl-secundario .table-bg-principal } | Tarea { .table-cl-secundario .table-bg-principal } |
 |---|---|
-| 5 min | Copiar la carpeta y escribir tres tareas. |
+| 5 min | Escribir tres tareas y comprobar el repositorio. |
 | 25 min | Probar la web **sin cambios** con dos personas. |
 | 30 min | Elegir y programar las mejoras. |
 | 10 min | Comprobar las mejoras con una tercera persona. |
@@ -66,8 +75,8 @@ Prepara **tres tareas** propias:
 
 Cuentan una situación, no usan las palabras de tu interfaz y tienen escrita su **condición de éxito**.
 
-1. P1 y P2 hacen las tres tareas con `festweb-antes`. Anota el resultado, el tiempo, los pasos, las dudas y las frases.
-2. P3 hace las mismas tareas con la versión mejorada, sin haber visto la anterior.
+1. P1 y P2 hacen las tres tareas con la versión `v0.6.0`, antes de que empieces la rama de mejoras. Anota el resultado, el tiempo, los pasos, las dudas y las frases.
+2. P3 hace las mismas tareas con la versión mejorada, sin haber visto la anterior. Para esta prueba, finaliza antes la funcionalidad: P3 prueba lo que hay en `develop`.
 
 ## 5. Las mejoras
 
@@ -141,24 +150,25 @@ Guárdalo como `A07.04_Informe_Nombre_Apellido.pdf`.
 
 ## 8. Entrega
 
+Antes de entregar, cierra el módulo en tu repositorio:
+
+1. Si has corregido algo después de la prueba con P3, hazlo en otra funcionalidad, por ejemplo `a07-04-ajustes`, y finalízala.
+2. Pulsa **Git Flow → Iniciar nueva versión** con el nombre `up07`, comprueba todas las páginas con Live Server y pulsa **Git Flow → Finalizar versión** con la etiqueta `v1.0.0`.
+3. Haz una captura del gráfico de SourceTree en la que se vean las etiquetas `v0.6.0` y `v1.0.0` y los commits de cada cambio entre ellas.
+
 Sube a la tarea de Aules:
 
-1. `A07.04_Nombre_Apellido.zip`, con las dos carpetas.
+1. `A07.04_Nombre_Apellido.zip`, con la carpeta `festweb-diw`. **Borra antes `node_modules`**: se recupera con `npm install`. No incluyas `festweb-antes`.
 2. `A07.04_Informe_Nombre_Apellido.pdf`.
-
-```text
-A07.04_Nombre_Apellido/
-├── festweb-antes/    ← la versión que probaron P1 y P2
-└── festweb/          ← la versión mejorada
-```
-
-Si el ZIP supera el límite de Aules, quita los vídeos de `festweb-antes`.
+3. La captura del historial.
 
 Antes de entregar, comprueba que:
 
 - [ ] Has descomprimido el ZIP en otra carpeta y las páginas funcionan con Live Server.
 - [ ] No hay errores en la consola.
 - [ ] `simularFallo` está en `false`.
+- [ ] `assets/css/estilos.css` está compilado con tu versión final de los parciales.
+- [ ] Cada uno de los cuatro cambios tiene su propio commit.
 - [ ] Has reservado una plaza **sin ratón**.
 - [ ] En el informe no hay nombres, fotografías ni correos de quienes han participado.
 

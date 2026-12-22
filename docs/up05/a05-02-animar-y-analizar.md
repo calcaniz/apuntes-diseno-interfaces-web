@@ -24,7 +24,7 @@ Al finalizar deberemos haber:
 
 ## 2. Punto de partida
 
-Necesitas tu carpeta `festweb` de la A05.01. Si no la tienes, puedes empezar con el [proyecto base de la UP05](../assets/up05/festweb-base-up05.zip){ download="" }: esta actividad no depende del mapa ni de la fachada.
+Trabaja en tu repositorio `festweb-diw`, con lo que integraste en `develop` en la A05.01. Si no lo tienes, puedes empezar con el [proyecto base de la UP05](../assets/up05/festweb-base-up05.zip){ download="" }: esta actividad no depende del mapa ni de la fachada. Antes de empezar, pulsa en SourceTree **Git Flow → Iniciar nueva funcionalidad** con el nombre `a05-02-animar-y-analizar`, y deja Sass compilando.
 
 Comprueba que tu `evento.html` tiene estos dos elementos, porque el laboratorio los busca por su clase:
 
@@ -36,13 +36,14 @@ Herramientas: Visual Studio Code con **Live Server**, [Inkscape](https://inkscap
 Al terminar, tendrás estos archivos nuevos:
 
 ```text
-originales/
-└── faro.svg                     ← proyecto de Inkscape: no se publica
-festweb/
+a0502/originales/
+└── faro.svg                     ← proyecto de Inkscape: fuera del repositorio
+festweb-diw/
 ├── evento.html                  ← con el faro dentro
+├── scss/
+│   ├── estilos.scss             ← con @use "animaciones";
+│   └── _animaciones.scss        ← todo el movimiento de la página
 └── assets/
-    ├── css/
-    │   └── animaciones.css      ← todo el movimiento de la página
     └── img/iconos/
         └── faro.svg             ← el dibujo limpio
 ```
@@ -53,7 +54,7 @@ festweb/
 
 | Tiempo { .table-full-container .table-cl-secundario .table-bg-principal } | Tarea { .table-cl-secundario .table-bg-principal } |
 |---|---|
-| 4 min | Presentación y preparación de la carpeta. |
+| 4 min | Presentación y preparación del repositorio. |
 | 9 min | Bloque 1. Da vida a la tarjeta. |
 | 14 min | Bloque 2. Animista. |
 | 15 min | Bloque 3. El faro. |
@@ -93,7 +94,7 @@ Funcionamiento:
 
 ## 5. Da vida a la tarjeta
 
-1. Crea `assets/css/animaciones.css` y enlázalo en el `<head>`, después de tus otros estilos.
+1. Crea el parcial `scss/_animaciones.scss` y cárgalo en `scss/estilos.scss` con `@use "animaciones";`, debajo de los otros `@use`.
 2. Define en `:root` las tres variables del apartado 4.4: `--duracion-rapida`, `--duracion-media` y `--ritmo`.
 3. Escribe la transición y los estados de la tarjeta (apartado 4.1). La transición debe aplicarse solo a quien no ha pedido menos movimiento (apartado 4.6).
 4. Añade a una tarjeta un enlace, por ejemplo «Comprar entrada», y compruébalo con la tecla **Tabulador**.
@@ -104,17 +105,17 @@ Sigue la práctica guiada del apartado 5.3 para generar la entrada del aviso. El
 
 1. **Genera:** pega el código **sin tocarlo** en el reto 2.1.
 2. **Analiza:** responde a las preguntas del reto 2.2. El laboratorio compara tus respuestas con el código que has pegado, así que serán distintas de las de otras personas.
-3. **Adapta:** pásalo a `animaciones.css` como en el apartado 6.2. Cambia el nombre, usa tus variables, quita los prefijos, respeta el movimiento reducido y conserva el reconocimiento de la licencia.
+3. **Adapta:** pásalo a `_animaciones.scss` como en el apartado 6.2. Cambia el nombre, usa tus variables, quita los prefijos, respeta el movimiento reducido y conserva el reconocimiento de la licencia. Escríbelo como comentario `/* … */`: Sass elimina los comentarios `//` al compilar, y la licencia debe llegar al CSS publicado.
 
 ## 7. El faro
 
 Sigue la práctica guiada del apartado 5.4. No hace falta que sea complicado: con seis figuras básicas es suficiente.
 
 1. **Dibuja** el faro y pon los identificadores `faro-torre` y `faro-luz`.
-2. **Guarda** el proyecto en `originales`, como **SVG de Inkscape**.
+2. **Guarda** el proyecto en `a0502/originales`, fuera del repositorio, como **SVG de Inkscape**.
 3. **Limpia** ese archivo con SVGOMG. Antes de descargar, desactiva **Clean up IDs** y comprueba que el `viewBox` sigue ahí.
 4. **Incluye** el código del archivo limpio en `evento.html`, junto al título del festival, con la clase, el `role` y el `<title>` del apartado 6.3.
-5. **Anima** la luz desde `animaciones.css`. Elige tú el efecto, siempre que sea lento y termine antes de 5 segundos.
+5. **Anima** la luz desde `_animaciones.scss`. Elige tú el efecto, siempre que sea lento y termine antes de 5 segundos.
 
 !!! tip "Si el color no cambia"
 
@@ -132,9 +133,10 @@ Los retos 4.1 y 4.2 se hacen en clase. El **4.3 se hace en casa** y prepara el t
 
 Antes de descargar el informe, revisa que:
 
-- `evento.html` y `animaciones.css` están guardados en tu carpeta, con la misma versión que has comprobado.
+- `evento.html` y `_animaciones.scss` están guardados en tu repositorio, con la misma versión que has comprobado, y Sass ha vuelto a generar `assets/css/estilos.css`.
 - Con el movimiento reducido simulado (apartado 2), la página está quieta y no falta nada.
-- El proyecto de Inkscape está fuera de `festweb`.
+- El proyecto de Inkscape está fuera del repositorio.
+- Has confirmado los cambios en SourceTree con un mensaje que explique lo que has hecho y has pulsado **Git Flow → Finalizar funcionalidad**.
 - `creditos.txt` tiene una línea para `faro.svg` y otra para la animación de Animista, con su licencia.
 
 Cuando termines, abre la pestaña **Informe**, escribe tu nombre y apellidos y descarga el PDF:

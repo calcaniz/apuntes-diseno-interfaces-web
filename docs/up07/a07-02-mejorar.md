@@ -39,7 +39,7 @@ festweb-entradas/
 └── compra.js             ← total, compra y vaciado
 ```
 
-Si prefieres trabajar en Visual Studio Code, [descarga la web (ZIP)](../assets/up07/festweb-entradas.zip){ download="" } y pega cada archivo en el laboratorio para comprobarlo.
+Si prefieres trabajar en Visual Studio Code, [descarga la web (ZIP)](../assets/up07/festweb-entradas.zip){ download="" } y pega cada archivo en el laboratorio para comprobarlo. Descomprímela **fuera** de tu repositorio `festweb-diw`: es una web de práctica, no forma parte de FestWeb.
 
 Ten a mano tu informe de la A07.01 y los apartados 4, 5 y 6.
 

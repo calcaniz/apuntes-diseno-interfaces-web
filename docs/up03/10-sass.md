@@ -61,31 +61,34 @@ npm install --save-dev sass
 Organiza el proyecto de esta forma:
 
 ```text
-festweb/
+festweb-diw/
 ├── index.html
-├── css/
-│   └── estilos.css
+├── package.json
+├── node_modules/         ← Sass instalado con npm (no se guarda en Git)
 ├── scss/
-│   └── estilos.scss
-└── imagenes/
+│   └── estilos.scss      ← lo que editamos
+└── assets/
+    ├── css/
+    │   └── estilos.css   ← lo que genera Sass y carga el navegador
+    └── img/
 ```
 
 Para compilar el archivo:
 
 ```bash
-npx sass scss/estilos.scss css/estilos.css
+npx sass scss/estilos.scss assets/css/estilos.css
 ```
 
 Para recompilar automáticamente cada vez que guardemos un cambio:
 
 ```bash
-npx sass scss/estilos.scss css/estilos.css --watch
+npx sass scss/estilos.scss assets/css/estilos.css --watch
 ```
 
 El HTML debe continuar enlazando el archivo CSS generado:
 
 ```html
-<link rel="stylesheet" href="./css/estilos.css">
+<link rel="stylesheet" href="assets/css/estilos.css">
 ```
 
 No debemos enlazar directamente el archivo `.scss`, ya que el navegador no lo interpreta.
@@ -459,13 +462,13 @@ La diferencia principal es:
 Durante el desarrollo utilizaremos:
 
 ```bash
-npx sass scss/estilos.scss css/estilos.css --watch
+npx sass scss/estilos.scss assets/css/estilos.css --watch
 ```
 
 Para generar una versión comprimida:
 
 ```bash
-npx sass scss/estilos.scss css/estilos.min.css \
+npx sass scss/estilos.scss assets/css/estilos.min.css \
     --style=compressed \
     --no-source-map
 ```
@@ -492,7 +495,7 @@ El orden será:
     href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
 >
 
-<link rel="stylesheet" href="./css/estilos.css">
+<link rel="stylesheet" href="assets/css/estilos.css">
 ```
 
 Nuestro archivo `estilos.css` será generado a partir de:
@@ -585,8 +588,8 @@ Responde cada pregunta antes de abrir su solución.
 
     Un mixin genera un **conjunto de declaraciones** y se aplica con `@include`. Una función devuelve **un valor** que se usa dentro de una declaración (apartados 7.6 y 7.8).
 
-??? question "9. ¿Qué archivo se enlaza desde el HTML: `scss/estilos.scss` o `css/estilos.css`? ¿Por qué no se edita el otro?"
+??? question "9. ¿Qué archivo se enlaza desde el HTML: `scss/estilos.scss` o `assets/css/estilos.css`? ¿Por qué no se edita el otro?"
 
-    Se enlaza `css/estilos.css`, porque el navegador no entiende SCSS. Ese archivo no se edita a mano, porque Sass lo vuelve a generar en cada compilación y los cambios se perderían: se edita el `.scss` (apartados 7.2 y 7.9).
+    Se enlaza `assets/css/estilos.css`, porque el navegador no entiende SCSS. Ese archivo no se edita a mano, porque Sass lo vuelve a generar en cada compilación y los cambios se perderían: se edita el `.scss` (apartados 7.2 y 7.9).
 
 !!! salto-pagina-pdf ""

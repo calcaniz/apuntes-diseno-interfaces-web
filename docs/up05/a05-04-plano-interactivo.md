@@ -7,7 +7,7 @@ title: A05.04. Plano interactivo del recinto
 **Duración:** 90 minutos  
 **Modalidad:** Actividad **calificable**  
 **Realización:** En casa, individual, con una validación de 3 minutos en clase  
-**Entrega:** ZIP del proyecto y ficha en PDF, en Aules, en la fecha indicada en la tarea  
+**Entrega:** ZIP del repositorio, captura de su historial y ficha en PDF, en Aules, en la fecha indicada en la tarea  
 **Criterios evaluados:** CE04-c, CE04-e y CE04-f. La verificación es la evidencia alternativa del CE04-g
 
 ## 1. Objetivo
@@ -29,19 +29,22 @@ Al finalizar deberás haber:
 
 ## 2. Punto de partida
 
-Trabaja sobre la carpeta `festweb` de la A05.03. Si no la tienes, usa el [proyecto base de la UP05](../assets/up05/festweb-base-up05.zip){ download="" }: partir de él no resta nota.
+Trabaja en tu repositorio `festweb-diw`, con lo que integraste en `develop` en la A05.03. Si no lo tienes, usa el [proyecto base de la UP05](../assets/up05/festweb-base-up05.zip){ download="" }: partir de él no resta nota. Antes de empezar, pulsa en SourceTree **Git Flow → Iniciar nueva funcionalidad** con el nombre `a05-04-plano-interactivo`.
 
 Al terminar, tu carpeta de entrega tendrá estos archivos nuevos:
 
 ```text
 A05.04_Nombre_Apellido/
 ├── originales/
-│   └── plano-recinto.svg        ← proyecto de Inkscape
-└── festweb/
+│   └── plano-recinto.svg        ← proyecto de Inkscape, fuera del repositorio
+└── festweb-diw/
     ├── evento.html              ← con un enlace a plano.html
     ├── plano.html
+    ├── scss/
+    │   ├── estilos.scss         ← con @use "plano";
+    │   └── _plano.scss
     └── assets/
-        ├── css/plano.css
+        ├── css/estilos.css      ← generada por Sass
         ├── js/plano.js
         └── …                    ← los recursos que ya tenías
 ```
@@ -70,16 +73,16 @@ Debe tener **al menos cuatro zonas**:
 
 1. Dibuja el plano en Inkscape. Si una zona tiene varias figuras, **agrúpalas** (`Ctrl + G`).
 2. Pon a cada zona su ID en **Objeto › Propiedades del objeto** (apartado 5.4).
-3. Guarda el proyecto en `originales/plano-recinto.svg`.
+3. Guarda el proyecto en `originales/plano-recinto.svg`, fuera del repositorio.
 4. Guarda una copia como **SVG plano** y límpiala con SVGOMG, conservando los `id` y el `viewBox` (apartado 6.3).
 
 !!! warning "Los colores de Inkscape ganan a tu CSS"
 
-    Inkscape escribe los colores dentro del atributo `style` de cada figura, y los estilos en línea tienen prioridad sobre tu hoja (UP02, apartado 4.3). Si una zona no cambia de aspecto, quita de su `style` la propiedad que quieres modificar y escríbela en `plano.css`.
+    Inkscape escribe los colores dentro del atributo `style` de cada figura, y los estilos en línea tienen prioridad sobre tu hoja (UP02, apartado 4.3). Si una zona no cambia de aspecto, quita de su `style` la propiedad que quieres modificar y escríbela en `_plano.scss`.
 
 ## 5. La página
 
-Crea `plano.html` con la cabecera, el pie y los estilos de FestWeb. Debe incluir:
+Crea `plano.html` con la cabecera, el pie y los estilos de FestWeb: Bootstrap y `assets/css/estilos.css`, como `evento.html`. Sus estilos propios van en el parcial `scss/_plano.scss`, cargado en `scss/estilos.scss` con `@use "plano";`. Debe incluir:
 
 - **El plano**, con el código SVG escrito dentro del HTML, un nombre accesible y adaptado a la anchura de la pantalla.
 - **Un botón por zona**, con el nombre de la zona.
@@ -121,14 +124,22 @@ Guárdala como `A05.04_Ficha_Nombre_Apellido.pdf`.
 
 ## 8. Entrega
 
+Antes de entregar, cierra la unidad en tu repositorio:
+
+1. Confirma los últimos cambios y pulsa **Git Flow → Finalizar funcionalidad**.
+2. Pulsa **Git Flow → Iniciar nueva versión** con el nombre `up05`, comprueba `evento.html` y `plano.html` con Live Server y pulsa **Git Flow → Finalizar versión** con la etiqueta `v0.5.0`.
+3. Haz una captura del gráfico de SourceTree en la que se vean las ramas de la UP05 y la etiqueta `v0.5.0`.
+
 Sube a la tarea de Aules:
 
-1. `A05.04_Nombre_Apellido.zip`, con las carpetas `originales` y `festweb`.
+1. `A05.04_Nombre_Apellido.zip`, con las carpetas `originales` y `festweb-diw`. **Borra antes `node_modules`**: se recupera con `npm install`.
 2. `A05.04_Ficha_Nombre_Apellido.pdf`.
+3. La captura del historial.
 
 Antes de entregar, comprueba que:
 
 - [ ] Has descomprimido el ZIP en otra carpeta y `plano.html` funciona con Live Server.
+- [ ] `assets/css/estilos.css` está compilado con tu versión final de `_plano.scss`.
 - [ ] No hay errores en la consola.
 - [ ] Los cuatro ID son los mismos en Inkscape y en la página.
 - [ ] Has recorrido toda la página con el tabulador.

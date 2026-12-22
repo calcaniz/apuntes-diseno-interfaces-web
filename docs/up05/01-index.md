@@ -57,30 +57,39 @@ Para comenzar esta unidad deberás recordar los contenidos trabajados anteriorme
 
 ### Si no tienes la ficha de la UP04
 
-Trabaja siempre que puedas con **tu propia** carpeta `festweb`. Si no la tienes o está incompleta, descarga el proyecto base: es la ficha del festival tal como debería quedar al terminar la UP04, con todos sus recursos.
+Trabaja siempre que puedas con **tu propio** repositorio `festweb-diw`, con la versión `v0.4.0`. Si no lo tienes o está incompleto, descarga el proyecto base: es el repositorio tal como debería quedar al terminar la UP04, con la portada, el catálogo, la ficha del festival y todos sus recursos.
 
 [Descargar el proyecto base de la UP05 (ZIP, 5 MB)](../assets/up05/festweb-base-up05.zip){ .md-button download="" }
 
-1. Descomprime el ZIP. Dentro están la carpeta `festweb` y un archivo `LEEME.txt`.
-2. En Visual Studio Code, abre la carpeta `festweb`.
-3. Abre `evento.html` con **Live Server**, no con doble clic.
+1. Descomprime el ZIP. Dentro están la carpeta `festweb-diw` y un archivo `LEEME.txt`.
+2. En SourceTree, crea un repositorio local sobre `festweb-diw`, confirma todos los archivos e inicializa Git Flow (UP02, A02.01).
+3. Abre una terminal en `festweb-diw`, ejecuta `npm install` y deja Sass compilando: `npx sass scss/estilos.scss assets/css/estilos.css --watch`.
+4. Abre `evento.html` con **Live Server**, no con doble clic.
 
 ```text
-festweb/
+festweb-diw/
+├── index.html, componentes.html
 ├── evento.html
+├── scss/                   ← estilos propios en Sass: aquí añadirás los parciales de la unidad
 └── assets/
-    ├── css/estilos.css     ← estilos y variables de FestWeb
+    ├── css/estilos.css     ← generada por Sass: no se edita a mano
     ├── img/                ← tarjetas, portada, banner y logotipo
     ├── audio/              ← entrevista y transcripción
     ├── video/              ← tráiler, subtítulos, póster y vídeo de fondo
     └── creditos.txt
 ```
 
-Incluye también dos recursos nuevos que aparecen en los ejemplos de esta unidad: el vídeo de fondo `portada-ambiente.mp4` (apartado 3.4) y la imagen `resumen-edicion-anterior.webp` (apartado 3.6). Si trabajas con tu propia carpeta, puedes copiarlos de aquí.
+Incluye también dos recursos nuevos que aparecen en los ejemplos de esta unidad: el vídeo de fondo `portada-ambiente.mp4` (apartado 3.4) y la imagen `resumen-edicion-anterior.webp` (apartado 3.6). Si trabajas con tu propio repositorio, puedes copiarlos de aquí.
 
 !!! warning "No sirve como entrega de la UP04"
 
     El proyecto base es un punto de partida para esta unidad. Las actividades de la UP04 se entregan con los archivos que has preparado tú.
+
+### Cómo se trabaja en esta unidad
+
+Como desde la A03.03, FestWeb usa **Bootstrap como base y estilos propios en Sass**. Los estilos nuevos de cada actividad van en su propio **parcial** de `scss/` (`_multimedia.scss`, `_animaciones.scss`, `_interaccion.scss` y `_plano.scss`), que se carga en `scss/estilos.scss` con `@use`. Los ejemplos de los apuntes están escritos en CSS: sirven tal cual dentro de un parcial.
+
+Cada actividad empieza con una rama `feature/` en SourceTree y termina integrándose en `develop`. La unidad se cierra con la versión `v0.5.0` en la A05.04.
 
 ### Sobre el JavaScript
 

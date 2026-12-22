@@ -55,7 +55,7 @@ Un icono se dibuja con figuras sencillas. Si una de sus partes va a moverse, lo 
     1. En Inkscape, crea un documento de `240 × 240 px` en **Archivo › Propiedades del documento**.
     2. Dibuja un faro con figuras básicas: un rectángulo para la torre, dos franjas, un rectángulo para la linterna, un triángulo para el tejado y un círculo para la luz. Usa los colores de FestWeb.
     3. Selecciona la torre, abre **Objeto › Propiedades del objeto**, escribe el **ID** `faro-torre` y pulsa **Establecer**. Haz lo mismo con la luz: `faro-luz`.
-    4. Guarda el proyecto en `originales/faro.svg`, fuera de `festweb`, como **SVG de Inkscape**.
+    4. Guarda el proyecto en `originales/faro.svg`, fuera de tu repositorio `festweb-diw`, como **SVG de Inkscape**.
     5. Guarda una copia como **SVG plano** en `assets/img/iconos/faro.svg`. «Plano» significa aquí «sin los datos del programa».
     6. Abre los dos archivos con Visual Studio Code. ¿Cuál es más largo? ¿Encuentras en ellos tus identificadores?
 

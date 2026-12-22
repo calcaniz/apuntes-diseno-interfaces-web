@@ -7,7 +7,7 @@ title: A06.04. FestWeb para todas las personas
 **Duración:** 90 minutos  
 **Modalidad:** Actividad **calificable**  
 **Realización:** En casa, individual, con una validación de 3 minutos en clase  
-**Entrega:** ZIP del proyecto e informe en PDF, en Aules, en la fecha indicada en la tarea  
+**Entrega:** ZIP del repositorio, captura de su historial e informe en PDF, en Aules, en la fecha indicada en la tarea  
 **Criterios evaluados:** CE05-e, CE05-f y CE05-h. Las pruebas con navegadores son la evidencia alternativa del CE05-g
 
 ## 1. Objetivo
@@ -30,23 +30,39 @@ Al finalizar deberás haber:
 
 ## 2. Punto de partida
 
-Trabaja sobre una **copia** de tu carpeta `festweb` de la UP05. Si no la tienes, usa el [proyecto base de la UP05](../assets/up05/festweb-base-up05.zip){ download="" }: partir de él no resta nota.
+Trabaja en tu repositorio `festweb-diw`, con la versión `v0.5.0` de la UP05. Si no lo tienes, usa el [proyecto base de la UP05](../assets/up05/festweb-base-up05.zip){ download="" }: partir de él no resta nota. No hace falta copiar la carpeta: la versión `v0.5.0` queda guardada en el historial.
 
 No se puede entregar la web de la Noche de Jazz.
 
-Al terminar, tu carpeta tendrá:
+1. En SourceTree, comprueba que estás en `develop` y pulsa **Git Flow → Iniciar nueva funcionalidad** con el nombre `a06-04-festweb-para-todos`.
+2. Deja Sass compilando: `npx sass scss/estilos.scss assets/css/estilos.css --watch`.
+3. Haz el análisis inicial (apartado 6, punto 2) **antes** de cambiar nada.
+4. Confirma los cambios al terminar cada bloque del apartado 4 y del 5, con un mensaje que diga qué has corregido.
+
+Al terminar, tu repositorio tendrá:
 
 ```text
-A06.04_Nombre_Apellido/
-└── festweb/
-    ├── evento.html              ← corregida, con menú
-    ├── reserva.html             ← nueva
-    ├── accesibilidad.html       ← nueva
-    └── assets/
-        └── …                    ← tus recursos, CSS y JavaScript
+festweb-diw/
+├── index.html, componentes.html
+├── evento.html                  ← corregida, con menú
+├── reserva.html                 ← nueva
+├── accesibilidad.html           ← nueva
+├── sitemap.xml                  ← nuevo
+├── scss/
+│   ├── estilos.scss             ← con los @use de los parciales nuevos
+│   ├── _variables.scss          ← aquí se corrigen los colores
+│   └── _reserva.scss …          ← un parcial por cada parte nueva
+└── assets/
+    ├── css/estilos.css          ← generada por Sass
+    ├── js/reserva.js            ← nuevo
+    └── …                        ← tus recursos
 ```
 
-Si tienes `plano.html`, mantenla en la carpeta y enlázala en el menú. No hace falta que la revises: si no lo haces, indícalo en la declaración.
+Si tienes `plano.html`, mantenla y enlázala en el menú. Lo mismo vale para `index.html`. No hace falta que revises esas páginas: si no lo haces, indícalo en la declaración.
+
+!!! tip "Los colores se corrigen en un solo sitio"
+
+    Si un color no tiene contraste suficiente, cámbialo en `scss/_variables.scss`, no en cada regla. Sass lo aplica en todas las páginas al compilar. Comprueba también los componentes de Bootstrap que uses en el formulario: su aspecto por defecto no garantiza el nivel AA.
 
 ## 3. Organización
 
@@ -104,7 +120,7 @@ En `evento.html`:
 
 Como la web no está publicada, usa las direcciones de ejemplo de `www.festweb.example`.
 
-Añade `sitemap.xml` a la carpeta `festweb`, con las direcciones de las tres páginas.
+Añade `sitemap.xml` a la raíz de `festweb-diw`, con las direcciones de las tres páginas.
 
 ## 6. El informe
 
@@ -129,14 +145,22 @@ Guárdalo como `A06.04_Informe_Nombre_Apellido.pdf`.
 
 ## 7. Entrega
 
+Antes de entregar, cierra la unidad en tu repositorio:
+
+1. Confirma los últimos cambios y pulsa **Git Flow → Finalizar funcionalidad**.
+2. Pulsa **Git Flow → Iniciar nueva versión** con el nombre `up06`, comprueba las tres páginas con Live Server y pulsa **Git Flow → Finalizar versión** con la etiqueta `v0.6.0`.
+3. Haz una captura del gráfico de SourceTree en la que se vean las ramas de la UP06 y la etiqueta `v0.6.0`.
+
 Sube a la tarea de Aules:
 
-1. `A06.04_Nombre_Apellido.zip`, con la carpeta `festweb`.
+1. `A06.04_Nombre_Apellido.zip`, con la carpeta `festweb-diw`. **Borra antes `node_modules`**: se recupera con `npm install`.
 2. `A06.04_Informe_Nombre_Apellido.pdf`.
+3. La captura del historial.
 
 Antes de entregar, comprueba que:
 
 - [ ] Has descomprimido el ZIP en otra carpeta y las tres páginas funcionan con Live Server.
+- [ ] `assets/css/estilos.css` está compilado con tu versión final de los parciales.
 - [ ] No hay errores en la consola.
 - [ ] Has reservado una plaza **sin ratón**.
 - [ ] El informe y la declaración dicen lo mismo.

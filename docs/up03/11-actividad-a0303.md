@@ -8,7 +8,7 @@ title: A03.03. FestWeb con Bootstrap y Sass
 **Modalidad:** Trabajo individual guiado, en sesión síncrona  
 **Apartados relacionados:** 6 y 7  
 **Criterios trabajados:** CE02-i y CE02-j  
-**Entrega:** Informe PDF del laboratorio, en Aules
+**Entrega:** Informe PDF del laboratorio y captura del historial del repositorio, en Aules
 
 ## 1. Objetivo
 
@@ -28,37 +28,42 @@ Al finalizar deberemos haber utilizado:
 
 ## 2. Punto de partida
 
-Realiza una copia del proyecto anterior y renómbrala:
+Continúa en tu repositorio `festweb-diw`, con lo que integraste en `develop` en la A03.02. Pulsa en SourceTree **Git Flow → Iniciar nueva funcionalidad** con el nombre `a03-03-bootstrap-sass`.
 
-```text
-A03.03/
-```
+No hace falta copiar el proyecto para conservar la versión anterior: está guardada en `develop`, y SourceTree te la muestra cuando quieras.
 
-Conserva una copia del CSS de la actividad anterior con el nombre:
+A partir de esta actividad, FestWeb se construye **sobre Bootstrap** y sus estilos propios se escriben **en Sass**. Así seguirá hasta el final del curso:
 
-```text
-css/estilos-a0302.css
-```
+- `scss/` contiene los estilos propios de FestWeb, en parciales. Es lo que editas.
+- `assets/css/estilos.css` lo genera Sass. No se modifica a mano, pero **se guarda en el repositorio**: es la hoja que carga el navegador.
+- `node_modules/` contiene Sass, instalado con npm. **No se guarda**: ya está en `.gitignore`, y se recupera con `npm install`.
 
-El nuevo archivo `css/estilos.css` será generado por Sass. No deberá modificarse manualmente.
+Antes de tocar `index.html`, haz estos cambios en la carpeta `assets/css`:
+
+1. Renombra `estilos.css`, la hoja de la UP02, a `componentes.css`, y cambia el enlace de `componentes.html` para que la cargue. El catálogo de componentes conserva así su aspecto.
+2. Borra `maquetacion.css` y `conflictos.css`: a partir de ahora la distribución la resuelve Bootstrap. Git conserva su historia en las versiones anteriores.
 
 La estructura final será:
 
 ```text
-A03.03/
+festweb-diw/
+├── .gitignore
 ├── index.html
-├── css/
-│   ├── estilos-a0302.css
-│   └── estilos.css
+├── componentes.html
+├── package.json
+├── package-lock.json
+├── node_modules/          ← no se guarda en Git
 ├── scss/
 │   ├── _variables.scss
 │   ├── _mixins.scss
 │   ├── _componentes.scss
 │   └── estilos.scss
-└── imagenes/
-    ├── evento-musica.webp
-    ├── evento-deporte.webp
-    └── evento-cultura.webp
+└── assets/
+    ├── css/
+    │   ├── componentes.css  ← la hoja de la UP02, para componentes.html
+    │   └── estilos.css      ← generada por Sass
+    └── img/
+        └── eventos/
 ```
 
 ## 3. Organización de la sesión
@@ -107,7 +112,7 @@ Súbelo a la tarea correspondiente de Aules.
 
 Utilizaremos **Bootstrap 6** (`6.0.0-alpha.2`). Si consultas ejemplos en Internet, comprueba que no sean de Bootstrap 5: las clases responsive y la escala de espaciado han cambiado (apartado 6.10 de la teoría).
 
-Añade la hoja de estilos de Bootstrap dentro de `<head>`:
+En el `<head>` de `index.html`, borra los enlaces a `maquetacion.css`, `estilos.css` y `conflictos.css`, y añade la hoja de estilos de Bootstrap:
 
 ```html
 <link
@@ -117,10 +122,10 @@ Añade la hoja de estilos de Bootstrap dentro de `<head>`:
     crossorigin="anonymous"
 >
 
-<link rel="stylesheet" href="./css/estilos.css">
+<link rel="stylesheet" href="assets/css/estilos.css">
 ```
 
-Nuestra hoja se carga después de Bootstrap.
+Nuestra hoja se carga después de Bootstrap. Todavía no existe: la generará Sass en el apartado 15.
 
 Añade también el archivo JavaScript antes de cerrar `</body>`. En Bootstrap 6 es un módulo, por eso lleva `type="module"`:
 
@@ -277,6 +282,8 @@ Transforma el listado en una fila responsive de Bootstrap:
 >
 ```
 
+Sustituye también la clase `contenedor` por `container` en la sección de eventos, en la del boletín y en el pie, y añade `py-7` a las secciones de eventos y del boletín para separarlas.
+
 La cuadrícula mostrará:
 
 - Una tarjeta por fila en móvil.
@@ -316,10 +323,10 @@ La imagen utilizará:
 ```html
 <img
     class="tarjeta-evento__imagen card-img-top"
-    src="imagenes/evento-musica.webp"
+    src="assets/img/eventos/evento-musica.svg"
     alt="Escenario del Festival Mediterráneo"
     width="800"
-    height="450"
+    height="440"
 >
 ```
 
@@ -395,7 +402,7 @@ Repite la misma estructura en las tres tarjetas.
 
 ## 10. Instalación de Sass
 
-Abre una terminal dentro de `A03.03` e instala Sass:
+Abre una terminal en la carpeta `festweb-diw` e instala Sass:
 
 ```bash
 npm install --save-dev sass
@@ -406,6 +413,8 @@ Si el proyecto todavía no dispone de `package.json`, ejecuta primero:
 ```bash
 npm init -y
 ```
+
+En SourceTree aparecerán `package.json` y `package-lock.json`, que sí se guardan, pero no la carpeta `node_modules`, porque `.gitignore` la excluye.
 
 ## 11. Variables de FestWeb
 
@@ -537,7 +546,7 @@ Personaliza las tarjetas:
 
 !!! note "¿Por qué `height: auto`?"
 
-    La imagen tiene el atributo `height="450"` en el HTML y `.card-img-top` solo ajusta la anchura. Si no indicamos `height: auto`, la imagen conserva 450 px de alto y `aspect-ratio` no tiene efecto.
+    La imagen tiene el atributo `height="440"` en el HTML y `.card-img-top` solo ajusta la anchura. Si no indicamos `height: auto`, la imagen conserva 440 px de alto y `aspect-ratio` no tiene efecto.
 
 ## 14. Archivo principal Sass
 
@@ -580,7 +589,7 @@ body {
 Ejecuta Sass en modo observación:
 
 ```bash
-npx sass scss/estilos.scss css/estilos.css --watch
+npx sass scss/estilos.scss assets/css/estilos.css --watch
 ```
 
 Mantén la terminal abierta mientras trabajas.
@@ -588,7 +597,7 @@ Mantén la terminal abierta mientras trabajas.
 Cada vez que guardes un archivo SCSS, Sass actualizará:
 
 ```text
-css/estilos.css
+assets/css/estilos.css
 ```
 
 No modifiques directamente el archivo generado.
@@ -614,6 +623,8 @@ Comprueba también que:
 - Sass recompila al guardar.
 - No aparecen errores en la terminal.
 - No existe desplazamiento horizontal.
+- `componentes.html` sigue mostrando el catálogo de la UP02.
+- SourceTree no muestra ningún archivo de `node_modules`.
 
 ## 17. Puesta en común
 
@@ -654,4 +665,9 @@ Aplícalo a las tarjetas:
 }
 ```
 
----
+## 19. Guardar el trabajo y cerrar la versión de la unidad
+
+1. En SourceTree, confirma todos los cambios: el renombrado, los archivos borrados, `index.html`, `componentes.html`, `package.json`, `package-lock.json`, la carpeta `scss` y el `estilos.css` generado. Usa un mensaje que explique el cambio, por ejemplo «Reconstruir FestWeb con Bootstrap y Sass».
+2. Pulsa **Git Flow → Finalizar funcionalidad**.
+3. Cierra la unidad: pulsa **Git Flow → Iniciar nueva versión** con el nombre `up03`, comprueba de nuevo `index.html` en las tres anchuras y pulsa **Git Flow → Finalizar versión** con la etiqueta `v0.3.0`.
+4. Haz una captura del gráfico de SourceTree en la que se vean las ramas de la UP03 integradas y las etiquetas `v0.2.0` y `v0.3.0`. Súbela a Aules junto con el informe del laboratorio.

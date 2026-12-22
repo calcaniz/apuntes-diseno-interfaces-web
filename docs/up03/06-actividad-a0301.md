@@ -24,22 +24,25 @@ Todavía no utilizaremos media queries. La composición deberá adaptarse median
 
 ## 2. Punto de partida
 
-Descarga y descomprime el proyecto inicial proporcionado.
-
-La carpeta contendrá:
+Trabaja en tu repositorio `festweb-diw`, con la versión `v0.2.0` de la UP02. Antes de empezar, pulsa en SourceTree **Git Flow → Iniciar nueva funcionalidad** con el nombre `a03-01-composicion-flexible`.
 
 ```text
-A03.01/
+festweb-diw/
 ├── index.html
-├── css/
-│   └── estilos.css
-└── imagenes/
-    ├── evento-musica.webp
-    ├── evento-deporte.webp
-    └── evento-cultura.webp
+├── componentes.html
+└── assets/
+    ├── css/
+    │   ├── maquetacion.css    ← la adaptas en esta unidad
+    │   ├── estilos.css        ← colores y componentes de la UP02
+    │   └── conflictos.css
+    └── img/
+        └── eventos/
+            ├── evento-musica.svg
+            ├── evento-deporte.svg
+            └── evento-cultura.svg
 ```
 
-La página contiene:
+La página `index.html` contiene:
 
 - Una cabecera.
 - Un logotipo.
@@ -49,6 +52,8 @@ La página contiene:
 - Un grupo de acciones dentro de cada tarjeta.
 
 No modifiques la estructura HTML durante la primera parte de la actividad.
+
+La distribución de la página está en `maquetacion.css`, la hoja heredada de la primera versión de FestWeb, pensada solo para una pantalla de 1200 px. **Todos los cambios de esta actividad se hacen en `maquetacion.css`**, salvo que se indique otra cosa.
 
 ## 3. Diagnóstico inicial
 
@@ -60,7 +65,7 @@ Abre `index.html` en el navegador y utiliza el modo dispositivo de DevTools para
 | Tableta | `768px` | Anchura de las tarjetas y espacios disponibles |
 | Escritorio | `1280px` | Distribución general y anchura del contenedor |
 
-Localiza en `estilos.css` las declaraciones responsables de los principales problemas.
+Localiza en `maquetacion.css` las declaraciones responsables de los principales problemas.
 
 !!! question "Puesta en común"
 
@@ -73,7 +78,7 @@ Localiza en `estilos.css` las declaraciones responsables de los principales prob
 
 ## 4. Preparar el modelo de caja
 
-Añade al comienzo de `estilos.css`:
+Comprueba que `estilos.css` ya incluye esta regla, que añadiste en la A02.02:
 
 ```css
 *,
@@ -83,7 +88,7 @@ Añade al comienzo de `estilos.css`:
 }
 ```
 
-Comprueba que el relleno y los bordes quedan incluidos dentro de las dimensiones declaradas (UP02, apartado 6.4).
+Si no la tiene, añádela al comienzo de `estilos.css`. Con el inspector, comprueba que el relleno y los bordes quedan incluidos dentro de las dimensiones declaradas (UP02, apartado 6.4).
 
 ## 5. Crear un contenedor fluido
 
@@ -109,6 +114,8 @@ Comprueba nuevamente la página con una anchura de `390px`.
 
 El contenido deberá mantener un margen mínimo a ambos lados sin superar los `75rem`.
 
+El título y la descripción de la presentación también tienen anchuras fijas. Cambia `width` por `max-width` en `.presentacion__titulo` y `.presentacion__descripcion`: así no superan su anchura de lectura, pero pueden estrecharse.
+
 ## 6. Adaptar las imágenes
 
 Añade una regla general para evitar que las imágenes superen sus contenedores:
@@ -127,10 +134,13 @@ Después, aplica una proporción común a las imágenes de los eventos:
 ```css
 .tarjeta-evento__imagen {
     width: 100%;
+    height: auto;
     aspect-ratio: 16 / 9;
     object-fit: cover;
 }
 ```
+
+`height: auto` sustituye la altura fija heredada: sin él, `aspect-ratio` no tendría efecto.
 
 Comprueba que todas las tarjetas mantienen una apariencia coherente aunque sus imágenes originales tengan tamaños diferentes.
 
@@ -148,7 +158,7 @@ Convierte el contenido de la cabecera en un contenedor flexible:
 }
 ```
 
-Organiza también los enlaces de navegación:
+Elimina la anchura fija de `.navegacion` y organiza también sus enlaces:
 
 ```css
 .navegacion {
@@ -166,7 +176,7 @@ Comprueba que:
 
 ## 8. Crear el listado con CSS Grid
 
-Localiza la regla del listado de eventos y elimina las anchuras fijas.
+Localiza las reglas `.listado-eventos` y `.tarjeta-evento` y elimina sus anchuras fijas y el `flex: none`.
 
 Aplica la siguiente composición:
 
@@ -255,5 +265,11 @@ Comprueba también que:
 - Los botones permanecen visibles y utilizables.
 - No se ha utilizado `overflow-x: hidden` para ocultar errores.
 - No se han añadido media queries.
+
+## 12. Guardar el trabajo
+
+1. En SourceTree, revisa en el panel de diferencias los cambios de `maquetacion.css`: cada línea roja es una medida fija que has sustituido.
+2. Confírmalos con un mensaje que explique el cambio, por ejemplo «Composición flexible con Flexbox y Grid».
+3. Pulsa **Git Flow → Finalizar funcionalidad**.
 
 

@@ -35,7 +35,7 @@ festweb-barreras/
 └── reserva.js       ← cantidad de entradas y envío
 ```
 
-Si prefieres trabajar en Visual Studio Code, [descarga la web (ZIP)](../assets/up06/festweb-barreras.zip){ download="" } y pega cada archivo en el laboratorio para comprobarlo.
+Si prefieres trabajar en Visual Studio Code, [descarga la web (ZIP)](../assets/up06/festweb-barreras.zip){ download="" } y pega cada archivo en el laboratorio para comprobarlo. Descomprímela **fuera** de tu repositorio `festweb-diw`: es una web de práctica, no forma parte de FestWeb.
 
 Ten a mano tu informe de la A06.01 y los apartados 4, 5 y 6.
 

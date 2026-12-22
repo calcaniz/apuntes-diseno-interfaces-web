@@ -39,7 +39,7 @@ Herramientas: [GIMP](https://www.gimp.org/) instalado, y [Squoosh](https://squoo
 
 !!! warning "Guarda los originales aparte"
 
-    Crea una carpeta `a0401` con dos subcarpetas: `originales`, para el material descargado, y `web`, para los archivos que vas a preparar. Nunca sobrescribas un original.
+    Crea una carpeta `a0401` **fuera de tu repositorio** `festweb-diw`, con dos subcarpetas: `originales`, para el material descargado, y `web`, para los archivos que vas a preparar. Nunca sobrescribas un original.
 
 ## 3. Organización de la sesión
 
@@ -126,9 +126,23 @@ Cuando termines, abre la pestaña **Informe**, escribe tu nombre y apellidos y d
 
 Súbelo a la tarea correspondiente de Aules.
 
-!!! info "Guarda la carpeta `web`"
+### Guardar los archivos en FestWeb
 
-    Los archivos que has preparado se reutilizan en la A04.03, donde se incorporan a la ficha del evento.
+Los archivos de la carpeta `web` forman parte de FestWeb, así que se guardan en tu repositorio. En la A04.03 los incorporarás a la ficha del evento.
+
+1. En SourceTree, pulsa **Git Flow → Iniciar nueva funcionalidad** con el nombre `a04-01-kit-imagenes`.
+2. Copia los archivos de `web` en estas carpetas de `festweb-diw` (créalas si no existen):
+
+    | Archivos { .table-full-container .table-cl-secundario .table-bg-principal } | Carpeta del repositorio { .table-cl-secundario .table-bg-principal } |
+    |---|---|
+    | Las tres imágenes de tarjeta | `assets/img/eventos` |
+    | La portada, en todos sus formatos | `assets/img/portadas` |
+    | `logo-festweb.svg` | `assets/img/iconos` |
+    | Las líneas de tu `creditos.txt` | Al final de `assets/creditos.txt`, que ya tiene las de las ilustraciones de la portada |
+
+3. Confírmalos con un mensaje que explique el cambio, por ejemplo «Añadir el kit de imágenes del Festival Mediterráneo», y pulsa **Git Flow → Finalizar funcionalidad**.
+
+Los originales no se copian: se quedan en `a0401/originales`, fuera del repositorio, porque no se publican.
 
 ## 9. Errores que deben evitarse
 
