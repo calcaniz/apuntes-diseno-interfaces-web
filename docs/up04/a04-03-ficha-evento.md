@@ -58,10 +58,10 @@ No necesitas cambiar los estilos, pero sí usar sus clases en los recursos que a
 
     FestWeb es el mismo proyecto que trabajas en Desarrollo Web en Entorno Cliente, aunque cada asignatura tiene **su propia carpeta**:
 
-    - En **DWEC** es un proyecto de Vite, en un repositorio de Git, donde programas su comportamiento con JavaScript.
+    - En **DWEC** es la aplicación de Vue `festweb-vue`, con TypeScript y su propio repositorio de Git, donde programas su comportamiento.
     - En **DIW** es esta carpeta `festweb`, con HTML y CSS, donde diseñas la ficha y preparas sus recursos.
 
-    No mezcles las dos carpetas: cada laboratorio espera su propia estructura. Lo que comparten es el festival, la guía de estilo y los recursos. Si quieres usar en DWEC las imágenes, el audio o el vídeo que prepares aquí, **cópialos** a tu proyecto de Vite, por ejemplo en su carpeta `public`.
+    No mezcles las dos carpetas: cada laboratorio espera su propia estructura. Lo que comparten es el festival, la guía de estilo y los recursos. Si quieres usar en DWEC las imágenes, el audio o el vídeo que prepares aquí, **cópialos** a la carpeta `public` de `festweb-vue`, por ejemplo en `public/imagenes`.
 
 Copia tus archivos en la carpeta de la plantilla, con esta estructura (apartado 7.3):
 
