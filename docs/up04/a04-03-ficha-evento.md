@@ -56,7 +56,12 @@ No necesitas cambiar los estilos, pero sí usar sus clases en los recursos que a
 
 !!! tip "Relación intermodular con DWEC"
 
-    FestWeb es **el mismo proyecto** que desarrollas en Desarrollo Web en Entorno Cliente. Allí programas su comportamiento con JavaScript; aquí diseñas su interfaz y preparas sus recursos. Las imágenes, el audio y el vídeo de esta unidad, y los colores y componentes de la guía de estilo, sirven para las dos asignaturas.
+    FestWeb es el mismo proyecto que trabajas en Desarrollo Web en Entorno Cliente, aunque cada asignatura tiene **su propia carpeta**:
+
+    - En **DWEC** es un proyecto de Vite, en un repositorio de Git, donde programas su comportamiento con JavaScript.
+    - En **DIW** es esta carpeta `festweb`, con HTML y CSS, donde diseñas la ficha y preparas sus recursos.
+
+    No mezcles las dos carpetas: cada laboratorio espera su propia estructura. Lo que comparten es el festival, la guía de estilo y los recursos. Si quieres usar en DWEC las imágenes, el audio o el vídeo que prepares aquí, **cópialos** a tu proyecto de Vite, por ejemplo en su carpeta `public`.
 
 Copia tus archivos en la carpeta de la plantilla, con esta estructura (apartado 7.3):
 
