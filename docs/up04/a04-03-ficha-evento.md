@@ -33,12 +33,39 @@ Necesitas las carpetas `web` de las actividades anteriores:
 
 Si te falta algún archivo, prepáralo antes de empezar: el laboratorio de la actividad correspondiente sigue disponible.
 
-Crea la carpeta de entrega con esta estructura y copia en ella tus archivos (apartado 7.3):
+### La plantilla de FestWeb
+
+Descarga la plantilla y descomprímela. Contiene la carpeta `festweb` con la estructura de la entrega, la página `evento.html` con los textos y los huecos para tus recursos, y la hoja `estilos.css`.
+
+[Descargar la plantilla de FestWeb](../assets/up04/festweb-plantilla-a0403.zip){ .md-button .md-button--primary download }
+
+La hoja de estilos reúne lo que has visto en el curso:
+
+| Parte de `estilos.css` { .table-full-container .table-cl-secundario .table-bg-principal } | De dónde viene { .table-cl-secundario .table-bg-principal } |
+|---|---|
+| Propiedades personalizadas: colores, espaciado y esquinas | Los tokens de la guía de estilo (UP01) llevados a CSS (UP02). |
+| Botones, etiquetas, avisos y tarjetas | Los componentes reutilizables con nombres BEM (UP02). |
+| Listado de tarjetas con `grid` y recursos con `max-width: 100%` | La composición y los recursos adaptables (UP03). |
+| Estilos del móvil y `@media (min-width: 48rem)` | La estrategia *mobile first* (UP03). |
+
+No necesitas cambiar los estilos, pero sí usar sus clases en los recursos que añadas: `portada`, `banner__imagen` y `tarjeta-evento__imagen`.
+
+!!! info "La plantilla de todo el curso"
+
+    Esta carpeta `festweb` no se volverá a crear: en la UP05 le añadirás multimedia e interactividad, en la UP06 la harás accesible y en la UP07 la probarás con personas. Guárdala bien.
+
+!!! tip "Relación intermodular con DWEC"
+
+    FestWeb es **el mismo proyecto** que desarrollas en Desarrollo Web en Entorno Cliente. Allí programas su comportamiento con JavaScript; aquí diseñas su interfaz y preparas sus recursos. Las imágenes, el audio y el vídeo de esta unidad, y los colores y componentes de la guía de estilo, sirven para las dos asignaturas.
+
+Copia tus archivos en la carpeta de la plantilla, con esta estructura (apartado 7.3):
 
 ```text
 festweb/
-├── evento.html                         ← la escribes en esta actividad
+├── evento.html                         ← la completas en esta actividad
 └── assets/
+    ├── css/
+    │   └── estilos.css                 ← viene en la plantilla
     ├── img/
     │   ├── eventos/                    ← las tres tarjetas
     │   ├── portadas/                   ← la portada (WebP y AVIF o JPEG) y el banner
@@ -58,7 +85,7 @@ festweb/
 
 | Tiempo { .table-full-container .table-cl-secundario .table-bg-principal } | Tarea { .table-cl-secundario .table-bg-principal } |
 |---|---|
-| 5 min | Presentación y preparación de la carpeta `festweb`. |
+| 5 min | Presentación, descarga de la plantilla y preparación de la carpeta `festweb`. |
 | 12 min | Bloque 1. Banner animado. |
 | 25 min | Bloque 2. Página `evento.html` (reto 2.1). |
 | 8 min | Bloque 3. Entrega organizada. |
@@ -94,7 +121,7 @@ Funcionamiento:
 1. Cada reto indica en el recuadro **«Para superar este reto»** qué se comprueba. Al comprobar, verás cuántas comprobaciones superas: **cuentan para la nota**, así que corrige y vuelve a comprobar.
 2. Tras dos intentos podrás pedir una pista. Las pistas quedan registradas en el informe, pero no restan nota.
 3. El progreso y el código de la página se guardan en el navegador; los archivos no. Si recargas, vuelve a seleccionar la carpeta.
-4. Si ya tienes un `evento.html` en tu carpeta, el editor lo carga al seleccionarla. Al terminar, descarga el código con **Descargar evento.html** y guárdalo en `festweb`.
+4. Si ya tienes un `evento.html` en tu carpeta, como el de la plantilla, el editor lo carga al seleccionarla. Al terminar, descarga el código con **Descargar evento.html** y guárdalo en `festweb`.
 
 ## 5. Banner animado
 
@@ -108,16 +135,16 @@ Sigue la práctica guiada del apartado 6.3:
 
 ## 6. Página de evento
 
-Parte de la plantilla del editor. Cada comentario indica qué falta y los ejemplos del apartado 7.5 muestran cómo hacerlo. Ten en cuenta:
+Parte del `evento.html` de la plantilla, en Visual Studio Code o en el editor del laboratorio. Los comentarios numerados del 1 al 6 indican qué falta y los ejemplos del apartado 7.5 muestran cómo hacerlo. Ten en cuenta:
 
-- **Portada:** `<picture>` con la versión AVIF o WebP y un `<img>` de reserva. Es lo primero que se ve, así que no lleva `loading="lazy"`.
+- **Portada:** `<picture>` con la versión AVIF o WebP y un `<img class="portada">` de reserva. Es lo primero que se ve, así que no lleva `loading="lazy"`.
 - **Banner:** como se mueve solo y se repite, necesita una alternativa para quien ha pedido a su sistema menos movimiento (apartado 6.5):
 
     ```html
     <picture>
       <source srcset="assets/img/eventos/festival-escenario-tarjeta.webp"
               media="(prefers-reduced-motion: reduce)">
-      <img src="assets/img/portadas/festival-mediterraneo-banner.webp"
+      <img class="banner__imagen" src="assets/img/portadas/festival-mediterraneo-banner.webp"
            alt="Escenario, público y detalles del Festival Mediterráneo"
            width="1200" height="750" loading="lazy">
     </picture>
@@ -125,7 +152,7 @@ Parte de la plantilla del editor. Cada comentario indica qué falta y los ejempl
 
     Con esta preferencia activada, el navegador muestra la foto fija en lugar de la animación. Un botón de pausa necesitaría JavaScript: lo veremos en la UP05.
 
-- **Imágenes:** todas con `alt` descriptivo y con `width` y `height` reales. Las que van después de la portada, con `loading="lazy"`.
+- **Imágenes:** las de las tarjetas, con la clase `tarjeta-evento__imagen`, al principio de cada `<article>`. Todas con `alt` descriptivo y con `width` y `height` reales. Las que van después de la portada, con `loading="lazy"`.
 - **Entrevista:** `<audio controls>` con la versión Opus y la MP3, y un enlace a la transcripción.
 - **Tráiler:** `<video controls>` con `poster`, el MP4 y los subtítulos en `<track>`.
 - **Pie:** un enlace a `assets/creditos.txt`.

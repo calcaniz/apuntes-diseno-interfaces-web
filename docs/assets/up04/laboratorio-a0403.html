@@ -141,38 +141,85 @@ const HTML_INI=`<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Festival Mediterráneo · FestWeb</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 0 auto; padding: 1rem; color: #213FC2; }
-    img, video { max-width: 100%; height: auto; }
-    .tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
-  </style>
+  <meta name="description" content="Conciertos, teatro de calle y talleres junto al mar. 14 de julio, Valencia.">
+  <link rel="stylesheet" href="assets/css/estilos.css">
 </head>
 <body>
-  <header>
-    <img src="assets/img/iconos/logo-festweb.svg" alt="FestWeb" width="240" height="80">
+  <!-- FestWeb · Plantilla de la ficha de evento (DIW, A04.03) -->
+  <header class="cabecera">
+    <div class="contenedor">
+      <img src="assets/img/iconos/logo-festweb.svg" alt="FestWeb" width="240" height="80">
+    </div>
   </header>
 
-  <main>
-    <!-- 1. Portada: <picture> con AVIF o WebP. Es la primera imagen del contenido: sin loading="lazy" -->
+  <main class="contenedor">
+    <!-- 1. Portada: <picture> con un <source> AVIF o WebP y un <img class="portada"> de reserva.
+         Es la primera imagen del contenido: sin loading="lazy" -->
 
     <h1>Festival Mediterráneo</h1>
+    <p class="datos-evento">14 de julio · Valencia</p>
+    <p class="aviso">Últimas entradas</p>
+    <p>Una jornada de conciertos, teatro de calle y talleres junto al mar.</p>
+    <a class="boton boton--principal" href="#programa">Ver el programa</a>
 
-    <!-- 2. Banner animado, con su alternativa para quien prefiere menos movimiento -->
-
-    <section class="tarjetas">
-      <!-- 3. Las tres imágenes de las tarjetas -->
+    <section>
+      <h2>Así es el festival</h2>
+      <!-- 2. Banner animado (<img class="banner__imagen">), con su alternativa
+           para quien prefiere menos movimiento -->
     </section>
 
-    <h2>Entrevista a la organización</h2>
-    <!-- 4. Reproductor de audio con Opus y MP3, y enlace a la transcripción -->
+    <section id="programa">
+      <h2>Programa</h2>
+      <div class="listado-eventos">
+        <article class="tarjeta-evento">
+          <!-- 3. Imagen de la tarjeta: <img class="tarjeta-evento__imagen"> -->
+          <div class="tarjeta-evento__contenido">
+            <span class="etiqueta">Música</span>
+            <h3 class="tarjeta-evento__titulo">Concierto inaugural</h3>
+            <p class="tarjeta-evento__datos">19:00 · Escenario Mar</p>
+            <p class="tarjeta-evento__descripcion">Música en directo mientras se pone el sol.</p>
+          </div>
+        </article>
 
-    <h2>Tráiler</h2>
-    <!-- 5. Vídeo con póster y subtítulos -->
+        <article class="tarjeta-evento">
+          <!-- 3. Imagen de la tarjeta -->
+          <div class="tarjeta-evento__contenido">
+            <span class="etiqueta">Teatro</span>
+            <h3 class="tarjeta-evento__titulo">Teatro de calle</h3>
+            <p class="tarjeta-evento__datos">21:00 · Escenario Faro</p>
+            <p class="tarjeta-evento__descripcion">Un espectáculo en el que participa todo el público.</p>
+          </div>
+        </article>
+
+        <article class="tarjeta-evento">
+          <!-- 3. Imagen de la tarjeta -->
+          <div class="tarjeta-evento__contenido">
+            <span class="etiqueta">Música</span>
+            <h3 class="tarjeta-evento__titulo">Taller de guitarra</h3>
+            <p class="tarjeta-evento__datos">17:00 · Zona de carpas</p>
+            <p class="tarjeta-evento__descripcion">Primeros acordes para todas las edades.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Entrevista a la organización</h2>
+      <!-- 4. Reproductor de audio con Opus y MP3, y enlace a la transcripción -->
+    </section>
+
+    <section>
+      <h2>Tráiler</h2>
+      <!-- 5. Vídeo con póster y subtítulos -->
+    </section>
   </main>
 
-  <footer>
-    <!-- 6. Enlace a los créditos -->
+  <footer class="pie">
+    <div class="contenedor">
+      <!-- 6. Enlace a los créditos (assets/creditos.txt) -->
+    </div>
   </footer>
 </body>
 </html>
@@ -267,7 +314,7 @@ async function analizar(file,ruta){
   return m;
 }
 const EXT={WebP:["webp"],AVIF:["avif"],JPEG:["jpg","jpeg"],PNG:["png"],SVG:["svg"],GIF:["gif"],MP4:["mp4"],WebM:["webm"],Opus:["opus","ogg"],MP3:["mp3"],VTT:["vtt"]};
-const LIBRES=["evento.html","creditos.txt","index.html"];
+const LIBRES=["evento.html","creditos.txt","index.html","estilos.css"];
 function problemasNombre(nombre,fmt){
   if(LIBRES.includes(nombre))return [];
   const p=[]; const i=nombre.lastIndexOf("."), base=i>0?nombre.slice(0,i):nombre, ext=i>0?nombre.slice(i+1):"";
@@ -463,6 +510,7 @@ function vistaPrevia(){
   const url=r=>{const file=mapa[r]; if(!file)return null; const ext=r.split(".").pop().toLowerCase(); const u=URL.createObjectURL(file.type?file:new Blob([file],{type:TIPOS[ext]||""})); urlsPrev.push(u); return u;};
   d.querySelectorAll("[src],[poster],a[href]").forEach(e=>["src","poster","href"].forEach(a=>{const v=e.getAttribute(a); if(v&&!/^(https?:|data:|blob:|mailto:|#)/i.test(v)){const u=url(normRuta(v)); if(u)e.setAttribute(a,u);}}));
   d.querySelectorAll("[srcset]").forEach(e=>e.setAttribute("srcset",e.getAttribute("srcset").split(",").map(c=>{const p=c.trim().split(/\s+/); const u=url(normRuta(p[0])); if(u)p[0]=u; return p.join(" ");}).join(", ")));
+  d.querySelectorAll('link[rel="stylesheet"][href]').forEach(e=>{const v=e.getAttribute("href"); if(!/^(https?:|data:|blob:)/i.test(v)){const file=mapa[normRuta(v)]; if(file){const u=URL.createObjectURL(new Blob([file],{type:"text/css"})); urlsPrev.push(u); e.setAttribute("href",u);}}});
   d.querySelectorAll("a[href]").forEach(a=>a.setAttribute("target","_blank"));
   f.srcdoc="<!DOCTYPE html>"+d.documentElement.outerHTML;
 }
