@@ -1496,6 +1496,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="2. Material necesario">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-el-proyecto-inicial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. El proyecto inicial
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-el-repositorio-de-festweb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. El repositorio de FestWeb
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1675,6 +1703,17 @@
     <span class="md-ellipsis">
       
         9. Pequeño reto individual
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-guardar-el-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Guardar el trabajo
       
     </span>
   </a>
@@ -5120,6 +5159,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="2. Material necesario">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-el-proyecto-inicial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. El proyecto inicial
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-el-repositorio-de-festweb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. El repositorio de FestWeb
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -5305,6 +5372,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#10-guardar-el-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Guardar el trabajo
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -5326,7 +5404,8 @@
 <p><strong>Duración:</strong> 55 minutos<br />
 <strong>Modalidad:</strong> Trabajo individual guiado<br />
 <strong>Apartados relacionados:</strong> 1, 2, 3 y 4<br />
-<strong>Carácter:</strong> Actividad formativa  </p>
+<strong>Carácter:</strong> Actividad formativa<br />
+<strong>Herramientas:</strong> Visual Studio Code, navegador y SourceTree  </p>
 <h2 id="1-punto-de-partida">1. Punto de partida</h2>
 <p>En los primeros apartados de la unidad hemos aprendido que HTML describe la estructura y el contenido de una página, mientras que CSS controla su presentación.</p>
 <p>En esta actividad transformaremos progresivamente una página básica de FestWeb:</p>
@@ -5343,20 +5422,41 @@
 <p>Al finalizar la sesión deberás ser capaz de explicar por qué una hoja de estilos externa facilita la reutilización y el mantenimiento del diseño de una página web.</p>
 </div>
 <h2 id="2-material-necesario">2. Material necesario</h2>
-<p>Utiliza la carpeta inicial proporcionada en la actividad</p>
-<p>La estructura será similar a la siguiente:</p>
-<div class="highlight"><pre><span></span><code>festweb/
+<h3 id="21-el-proyecto-inicial">2.1. El proyecto inicial</h3>
+<p>Descarga el proyecto inicial de FestWeb y descomprímelo en la carpeta donde guardes los proyectos del curso:</p>
+<p><a class="md-button md-button--primary" download="download" href="../../assets/up02/festweb-diw-inicial.zip">Descargar el proyecto inicial de FestWeb</a></p>
+<div class="highlight"><pre><span></span><code>festweb-diw/
+├── .gitignore
+├── README.md
 ├── index.html
-├── css/
-│   └── conflictos.css
-└── imagenes/
-    ├── evento-musica.svg
-    ├── evento-deporte.svg
-    └── evento-cultura.svg
+└── assets/
+    ├── creditos.txt
+    ├── css/
+    │   ├── maquetacion.css
+    │   └── conflictos.css
+    └── img/
+        └── eventos/
+            ├── evento-musica.svg
+            ├── evento-deporte.svg
+            └── evento-cultura.svg
 </code></pre></div>
+<p><code>maquetacion.css</code> es la maquetación de la primera versión de FestWeb, pensada solo para escritorio. No la modifiques: la adaptaremos en la UP03.</p>
+<p><code>.gitignore</code> es un archivo oculto. Indica a Git qué no debe guardar, como la carpeta <code>node_modules</code> o el material original que prepararás en la UP04.</p>
+<h3 id="22-el-repositorio-de-festweb">2.2. El repositorio de FestWeb</h3>
+<p>Este proyecto te acompañará hasta el final del curso, en un repositorio de Git. Trabajaremos como en Desarrollo Web en Entorno Cliente: con <strong>SourceTree</strong> y <strong>Git Flow</strong>, con una rama <code>feature/</code> para cada actividad y una versión al terminar cada unidad.</p>
+<ol>
+<li>En SourceTree, <strong>Crea</strong> un repositorio local sobre la carpeta <code>festweb-diw</code>.</li>
+<li>Comprueba que aparecen todos los archivos, también <code>.gitignore</code>. Confírmalos con el mensaje «Proyecto inicial de FestWeb».</li>
+<li>Pulsa <strong>Git Flow → Inicializar repositorio</strong> y acepta los nombres propuestos: rama de producción <code>main</code>, de desarrollo <code>develop</code> y prefijos <code>feature/</code>, <code>release/</code> y <code>hotfix/</code>.</li>
+<li>Pulsa <strong>Git Flow → Iniciar nueva funcionalidad</strong> con el nombre <code>a02-01-laboratorio-css</code>.</li>
+</ol>
+<div class="admonition info">
+<p class="admonition-title">Un repositorio para cada módulo</p>
+<p>FestWeb es el mismo proyecto que trabajas en DWEC, pero <code>festweb-diw</code> es un repositorio distinto. No lo crees dentro de la carpeta del repositorio de DWEC.</p>
+</div>
 <p>Antes de comenzar:</p>
 <ol>
-<li>Abre la carpeta completa en Visual Studio Code.</li>
+<li>Abre la carpeta <code>festweb-diw</code> en Visual Studio Code.</li>
 <li>Abre <code>index.html</code> en el navegador.</li>
 <li>Identifica visualmente:<ul>
 <li>La cabecera.</li>
@@ -5422,7 +5522,7 @@
 <h2 id="5-tercera-prueba-hoja-de-estilos-externa">5. Tercera prueba: hoja de estilos externa</h2>
 <p>Una hoja externa permite compartir las mismas reglas entre diferentes páginas. Esta será la opción principal utilizada en FestWeb.</p>
 <h3 id="51-crear-el-archivo-css">5.1. Crear el archivo CSS</h3>
-<p>Dentro de la carpeta <code>css</code>, crea el archivo:</p>
+<p>Dentro de la carpeta <code>assets/css</code>, crea el archivo:</p>
 <div class="highlight"><pre><span></span><code>estilos.css
 </code></pre></div>
 <p>Copia en él las reglas que se encontraban dentro del elemento <code>&lt;style&gt;</code>:</p>
@@ -5439,8 +5539,8 @@
 </code></pre></div>
 <h3 id="52-vincular-la-hoja-externa">5.2. Vincular la hoja externa</h3>
 <p>Elimina el elemento <code>&lt;style&gt;</code> de <code>index.html</code>.</p>
-<p>Dentro de <code>&lt;head&gt;</code>, añade:</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"css/estilos.css"</span><span class="p">&gt;</span>
+<p>Dentro de <code>&lt;head&gt;</code>, después del enlace a <code>maquetacion.css</code>, añade:</p>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"assets/css/estilos.css"</span><span class="p">&gt;</span>
 </code></pre></div>
 <p>Guarda los dos archivos y actualiza la página.</p>
 <p>👀 <strong>Comprueba</strong></p>
@@ -5461,7 +5561,7 @@
 </ol>
 </div>
 <h2 id="6-aplicacion-de-selectores">6. Aplicación de selectores</h2>
-<p>A partir de este momento trabajaremos únicamente sobre <code>css/estilos.css</code>.</p>
+<p>A partir de este momento trabajaremos únicamente sobre <code>assets/css/estilos.css</code>.</p>
 <p>Añade un comentario antes de cada grupo de reglas para indicar qué tipo de selector estás utilizando.</p>
 <h3 id="61-selector-de-etiqueta">6.1. Selector de etiqueta</h3>
 <p>Modifica todos los títulos de segundo y tercer nivel:</p>
@@ -5546,11 +5646,11 @@
 </div>
 <h2 id="8-cascada-herencia-y-especificidad">8. Cascada, herencia y especificidad</h2>
 <p>Abre el archivo proporcionado:</p>
-<div class="highlight"><pre><span></span><code>css/conflictos.css
+<div class="highlight"><pre><span></span><code>assets/css/conflictos.css
 </code></pre></div>
 <p>Vincúlalo después de la hoja principal:</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"css/estilos.css"</span><span class="p">&gt;</span>
-<span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"css/conflictos.css"</span><span class="p">&gt;</span>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"assets/css/estilos.css"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"assets/css/conflictos.css"</span><span class="p">&gt;</span>
 </code></pre></div>
 <p>El orden es importante: las reglas de <code>conflictos.css</code> se procesarán después de las reglas de <code>estilos.css</code>.</p>
 <h3 id="81-conflicto-de-especificidad">8.1. Conflicto de especificidad</h3>
@@ -5601,6 +5701,16 @@
 <li>Añade un comentario que explique qué elementos selecciona cada regla.</li>
 </ol>
 <p>El pseudoelemento no deberá contener información necesaria para comprender la página.</p>
+<h2 id="10-guardar-el-trabajo">10. Guardar el trabajo</h2>
+<ol>
+<li>En SourceTree, revisa los archivos modificados: <code>index.html</code>, <code>estilos.css</code> y <code>conflictos.css</code>. En el panel de diferencias, comprueba que no quedan los atributos <code>style</code> ni el elemento <code>&lt;style&gt;</code> de las primeras pruebas.</li>
+<li>Confírmalos con un mensaje que explique el cambio, por ejemplo «Crear la hoja externa con selectores y estados».</li>
+<li>Pulsa <strong>Git Flow → Finalizar funcionalidad</strong>. En el gráfico, comprueba que la rama se ha integrado en <code>develop</code> y ha desaparecido.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Confirma a menudo</p>
+<p>No hace falta esperar al final: puedes confirmar los cambios al terminar cada apartado. Si una prueba sale mal, SourceTree te deja descartar los cambios de un archivo y volver a la última versión confirmada.</p>
+</div>
 
 
 

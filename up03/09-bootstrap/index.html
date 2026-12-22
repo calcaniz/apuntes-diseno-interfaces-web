@@ -5429,11 +5429,11 @@
 <span class="p">&gt;</span>
 </code></pre></div>
 <p>Nuestra hoja de estilos se carga después:</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"./css/estilos.css"</span><span class="p">&gt;</span>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"assets/css/estilos.css"</span><span class="p">&gt;</span>
 </code></pre></div>
 <p>El orden será:</p>
 <div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">link</span> <span class="na">href</span><span class="o">=</span><span class="s">"bootstrap.min.css"</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span><span class="p">&gt;</span>
-<span class="p">&lt;</span><span class="nt">link</span> <span class="na">href</span><span class="o">=</span><span class="s">"./css/estilos.css"</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">link</span> <span class="na">href</span><span class="o">=</span><span class="s">"assets/css/estilos.css"</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span><span class="p">&gt;</span>
 </code></pre></div>
 <p>Los componentes interactivos necesitan también JavaScript. En Bootstrap 6 el archivo es un <strong>módulo de JavaScript</strong>, así que la etiqueta lleva <code>type="module"</code>. Se añade antes de cerrar <code>&lt;/body&gt;</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">script</span>
@@ -5457,7 +5457,7 @@
 <span class="w">    </span><span class="p">.</span><span class="nc">card</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c">/* … */</span><span class="w"> </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>Los estilos que <strong>no</strong> están en ninguna capa, como los de nuestro <code>css/estilos.css</code>, tienen prioridad sobre cualquier capa. Por eso nuestras personalizaciones se imponen a Bootstrap sin necesidad de aumentar la especificidad ni de usar <code>!important</code>.</p>
+<p>Los estilos que <strong>no</strong> están en ninguna capa, como los de nuestro <code>assets/css/estilos.css</code>, tienen prioridad sobre cualquier capa. Por eso nuestras personalizaciones se imponen a Bootstrap sin necesidad de aumentar la especificidad ni de usar <code>!important</code>.</p>
 <p>Aun así, seguimos cargando nuestra hoja después de Bootstrap: es la convención habitual y deja claro qué hoja personaliza a cuál.</p>
 <div class="admonition salto-pagina-pdf"></div>
 <h2 id="63-contenedores">6.3. Contenedores</h2>

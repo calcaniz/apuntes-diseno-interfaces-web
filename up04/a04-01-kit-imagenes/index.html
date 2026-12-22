@@ -2713,6 +2713,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="8. Comprobaciones finales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#guardar-los-archivos-en-festweb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guardar los archivos en FestWeb
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -5088,6 +5105,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="8. Comprobaciones finales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#guardar-los-archivos-en-festweb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guardar los archivos en FestWeb
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -5181,7 +5215,7 @@
 <p>Herramientas: <a href="https://www.gimp.org/">GIMP</a> instalado, y <a href="https://squoosh.app/">Squoosh</a> y <a href="https://jakearchibald.github.io/svgomg/">SVGOMG</a> en el navegador.</p>
 <div class="admonition warning">
 <p class="admonition-title">Guarda los originales aparte</p>
-<p>Crea una carpeta <code>a0401</code> con dos subcarpetas: <code>originales</code>, para el material descargado, y <code>web</code>, para los archivos que vas a preparar. Nunca sobrescribas un original.</p>
+<p>Crea una carpeta <code>a0401</code> <strong>fuera de tu repositorio</strong> <code>festweb-diw</code>, con dos subcarpetas: <code>originales</code>, para el material descargado, y <code>web</code>, para los archivos que vas a preparar. Nunca sobrescribas un original.</p>
 </div>
 <h2 id="3-organizacion-de-la-sesion">3. Organización de la sesión</h2>
 <table>
@@ -5303,10 +5337,44 @@
 <p>Cuando termines, abre la pestaña <strong>Informe</strong>, escribe tu nombre y apellidos y descarga el PDF:</p>
 <p><code>A04.01_Laboratorio_Nombre_Apellido.pdf</code></p>
 <p>Súbelo a la tarea correspondiente de Aules.</p>
-<div class="admonition info">
-<p class="admonition-title">Guarda la carpeta <code>web</code></p>
-<p>Los archivos que has preparado se reutilizan en la A04.03, donde se incorporan a la ficha del evento.</p>
-</div>
+<h3 id="guardar-los-archivos-en-festweb">Guardar los archivos en FestWeb</h3>
+<p>Los archivos de la carpeta <code>web</code> forman parte de FestWeb, así que se guardan en tu repositorio. En la A04.03 los incorporarás a la ficha del evento.</p>
+<ol>
+<li>En SourceTree, pulsa <strong>Git Flow → Iniciar nueva funcionalidad</strong> con el nombre <code>a04-01-kit-imagenes</code>.</li>
+<li>
+<p>Copia los archivos de <code>web</code> en estas carpetas de <code>festweb-diw</code> (créalas si no existen):</p>
+<table>
+<thead>
+<tr>
+<th class="table-full-container table-cl-secundario table-bg-principal">Archivos</th>
+<th class="table-cl-secundario table-bg-principal">Carpeta del repositorio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Las tres imágenes de tarjeta</td>
+<td><code>assets/img/eventos</code></td>
+</tr>
+<tr>
+<td>La portada, en todos sus formatos</td>
+<td><code>assets/img/portadas</code></td>
+</tr>
+<tr>
+<td><code>logo-festweb.svg</code></td>
+<td><code>assets/img/iconos</code></td>
+</tr>
+<tr>
+<td>Las líneas de tu <code>creditos.txt</code></td>
+<td>Al final de <code>assets/creditos.txt</code>, que ya tiene las de las ilustraciones de la portada</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Confírmalos con un mensaje que explique el cambio, por ejemplo «Añadir el kit de imágenes del Festival Mediterráneo», y pulsa <strong>Git Flow → Finalizar funcionalidad</strong>.</p>
+</li>
+</ol>
+<p>Los originales no se copian: se quedan en <code>a0401/originales</code>, fuera del repositorio, porque no se publican.</p>
 <h2 id="9-errores-que-deben-evitarse">9. Errores que deben evitarse</h2>
 <ul>
 <li>Redimensionar sin recortar antes: la imagen se deforma o no alcanza la proporción exacta.</li>

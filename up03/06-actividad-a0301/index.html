@@ -2260,6 +2260,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#12-guardar-el-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Guardar el trabajo
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -5193,6 +5204,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#12-guardar-el-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Guardar el trabajo
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -5227,18 +5249,22 @@
 </ul>
 <p>Todavía no utilizaremos media queries. La composición deberá adaptarse mediante las características propias de Flexbox y Grid.</p>
 <h2 id="2-punto-de-partida">2. Punto de partida</h2>
-<p>Descarga y descomprime el proyecto inicial proporcionado.</p>
-<p>La carpeta contendrá:</p>
-<div class="highlight"><pre><span></span><code>A03.01/
+<p>Trabaja en tu repositorio <code>festweb-diw</code>, con la versión <code>v0.2.0</code> de la UP02. Antes de empezar, pulsa en SourceTree <strong>Git Flow → Iniciar nueva funcionalidad</strong> con el nombre <code>a03-01-composicion-flexible</code>.</p>
+<div class="highlight"><pre><span></span><code>festweb-diw/
 ├── index.html
-├── css/
-│   └── estilos.css
-└── imagenes/
-    ├── evento-musica.webp
-    ├── evento-deporte.webp
-    └── evento-cultura.webp
+├── componentes.html
+└── assets/
+    ├── css/
+    │   ├── maquetacion.css    ← la adaptas en esta unidad
+    │   ├── estilos.css        ← colores y componentes de la UP02
+    │   └── conflictos.css
+    └── img/
+        └── eventos/
+            ├── evento-musica.svg
+            ├── evento-deporte.svg
+            └── evento-cultura.svg
 </code></pre></div>
-<p>La página contiene:</p>
+<p>La página <code>index.html</code> contiene:</p>
 <ul>
 <li>Una cabecera.</li>
 <li>Un logotipo.</li>
@@ -5248,6 +5274,7 @@
 <li>Un grupo de acciones dentro de cada tarjeta.</li>
 </ul>
 <p>No modifiques la estructura HTML durante la primera parte de la actividad.</p>
+<p>La distribución de la página está en <code>maquetacion.css</code>, la hoja heredada de la primera versión de FestWeb, pensada solo para una pantalla de 1200 px. <strong>Todos los cambios de esta actividad se hacen en <code>maquetacion.css</code></strong>, salvo que se indique otra cosa.</p>
 <h2 id="3-diagnostico-inicial">3. Diagnóstico inicial</h2>
 <p>Abre <code>index.html</code> en el navegador y utiliza el modo dispositivo de DevTools para comprobar la página con estas anchuras:</p>
 <table>
@@ -5276,7 +5303,7 @@
 </tr>
 </tbody>
 </table>
-<p>Localiza en <code>estilos.css</code> las declaraciones responsables de los principales problemas.</p>
+<p>Localiza en <code>maquetacion.css</code> las declaraciones responsables de los principales problemas.</p>
 <div class="admonition question">
 <p class="admonition-title">Puesta en común</p>
 <p>Antes de modificar el código, identifica:</p>
@@ -5288,14 +5315,14 @@
 </ol>
 </div>
 <h2 id="4-preparar-el-modelo-de-caja">4. Preparar el modelo de caja</h2>
-<p>Añade al comienzo de <code>estilos.css</code>:</p>
+<p>Comprueba que <code>estilos.css</code> ya incluye esta regla, que añadiste en la A02.02:</p>
 <div class="highlight"><pre><span></span><code><span class="o">*,</span>
 <span class="o">*</span><span class="p">::</span><span class="nd">before</span><span class="o">,</span>
 <span class="o">*</span><span class="p">::</span><span class="nd">after</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">box-sizing</span><span class="p">:</span><span class="w"> </span><span class="kc">border-box</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>Comprueba que el relleno y los bordes quedan incluidos dentro de las dimensiones declaradas (UP02, apartado 6.4).</p>
+<p>Si no la tiene, añádela al comienzo de <code>estilos.css</code>. Con el inspector, comprueba que el relleno y los bordes quedan incluidos dentro de las dimensiones declaradas (UP02, apartado 6.4).</p>
 <h2 id="5-crear-un-contenedor-fluido">5. Crear un contenedor fluido</h2>
 <p>Localiza la regla <code>.contenedor</code> y sustituye su anchura fija:</p>
 <div class="highlight"><pre><span></span><code><span class="p">.</span><span class="nc">contenedor</span><span class="w"> </span><span class="p">{</span>
@@ -5311,6 +5338,7 @@
 </code></pre></div>
 <p>Comprueba nuevamente la página con una anchura de <code>390px</code>.</p>
 <p>El contenido deberá mantener un margen mínimo a ambos lados sin superar los <code>75rem</code>.</p>
+<p>El título y la descripción de la presentación también tienen anchuras fijas. Cambia <code>width</code> por <code>max-width</code> en <code>.presentacion__titulo</code> y <code>.presentacion__descripcion</code>: así no superan su anchura de lectura, pero pueden estrecharse.</p>
 <h2 id="6-adaptar-las-imagenes">6. Adaptar las imágenes</h2>
 <p>Añade una regla general para evitar que las imágenes superen sus contenedores:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">img</span><span class="o">,</span>
@@ -5323,10 +5351,12 @@
 <p>Después, aplica una proporción común a las imágenes de los eventos:</p>
 <div class="highlight"><pre><span></span><code><span class="p">.</span><span class="nc">tarjeta-evento__imagen</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="kt">%</span><span class="p">;</span>
+<span class="w">    </span><span class="k">height</span><span class="p">:</span><span class="w"> </span><span class="kc">auto</span><span class="p">;</span>
 <span class="w">    </span><span class="k">aspect-ratio</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">9</span><span class="p">;</span>
 <span class="w">    </span><span class="k">object-fit</span><span class="p">:</span><span class="w"> </span><span class="kc">cover</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
+<p><code>height: auto</code> sustituye la altura fija heredada: sin él, <code>aspect-ratio</code> no tendría efecto.</p>
 <p>Comprueba que todas las tarjetas mantienen una apariencia coherente aunque sus imágenes originales tengan tamaños diferentes.</p>
 <h2 id="7-organizar-la-cabecera-con-flexbox">7. Organizar la cabecera con Flexbox</h2>
 <p>Convierte el contenido de la cabecera en un contenedor flexible:</p>
@@ -5338,7 +5368,7 @@
 <span class="w">    </span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">rem</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>Organiza también los enlaces de navegación:</p>
+<p>Elimina la anchura fija de <code>.navegacion</code> y organiza también sus enlaces:</p>
 <div class="highlight"><pre><span></span><code><span class="p">.</span><span class="nc">navegacion</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
 <span class="w">    </span><span class="k">flex-wrap</span><span class="p">:</span><span class="w"> </span><span class="kc">wrap</span><span class="p">;</span>
@@ -5352,7 +5382,7 @@
 <li>No aparece desplazamiento horizontal.</li>
 </ul>
 <h2 id="8-crear-el-listado-con-css-grid">8. Crear el listado con CSS Grid</h2>
-<p>Localiza la regla del listado de eventos y elimina las anchuras fijas.</p>
+<p>Localiza las reglas <code>.listado-eventos</code> y <code>.tarjeta-evento</code> y elimina sus anchuras fijas y el <code>flex: none</code>.</p>
 <p>Aplica la siguiente composición:</p>
 <div class="highlight"><pre><span></span><code><span class="p">.</span><span class="nc">listado-eventos</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="k">grid</span><span class="p">;</span>
@@ -5434,6 +5464,12 @@
 <li>No se ha utilizado <code>overflow-x: hidden</code> para ocultar errores.</li>
 <li>No se han añadido media queries.</li>
 </ul>
+<h2 id="12-guardar-el-trabajo">12. Guardar el trabajo</h2>
+<ol>
+<li>En SourceTree, revisa en el panel de diferencias los cambios de <code>maquetacion.css</code>: cada línea roja es una medida fija que has sustituido.</li>
+<li>Confírmalos con un mensaje que explique el cambio, por ejemplo «Composición flexible con Flexbox y Grid».</li>
+<li>Pulsa <strong>Git Flow → Finalizar funcionalidad</strong>.</li>
+</ol>
 
 
 

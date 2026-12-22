@@ -3079,6 +3079,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#como-se-trabaja-en-esta-unidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cómo se trabaja en esta unidad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#sobre-el-javascript" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5008,6 +5019,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#como-se-trabaja-en-esta-unidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cómo se trabaja en esta unidad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#sobre-el-javascript" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5125,27 +5147,33 @@
 <li>La ficha <code>evento.html</code> que montaste en la A04.03: será la base de los ejemplos y las prácticas guiadas.</li>
 </ul>
 <h3 id="si-no-tienes-la-ficha-de-la-up04">Si no tienes la ficha de la UP04</h3>
-<p>Trabaja siempre que puedas con <strong>tu propia</strong> carpeta <code>festweb</code>. Si no la tienes o está incompleta, descarga el proyecto base: es la ficha del festival tal como debería quedar al terminar la UP04, con todos sus recursos.</p>
+<p>Trabaja siempre que puedas con <strong>tu propio</strong> repositorio <code>festweb-diw</code>, con la versión <code>v0.4.0</code>. Si no lo tienes o está incompleto, descarga el proyecto base: es el repositorio tal como debería quedar al terminar la UP04, con la portada, el catálogo, la ficha del festival y todos sus recursos.</p>
 <p><a class="md-button" download="" href="../../assets/up05/festweb-base-up05.zip">Descargar el proyecto base de la UP05 (ZIP, 5 MB)</a></p>
 <ol>
-<li>Descomprime el ZIP. Dentro están la carpeta <code>festweb</code> y un archivo <code>LEEME.txt</code>.</li>
-<li>En Visual Studio Code, abre la carpeta <code>festweb</code>.</li>
+<li>Descomprime el ZIP. Dentro están la carpeta <code>festweb-diw</code> y un archivo <code>LEEME.txt</code>.</li>
+<li>En SourceTree, crea un repositorio local sobre <code>festweb-diw</code>, confirma todos los archivos e inicializa Git Flow (UP02, A02.01).</li>
+<li>Abre una terminal en <code>festweb-diw</code>, ejecuta <code>npm install</code> y deja Sass compilando: <code>npx sass scss/estilos.scss assets/css/estilos.css --watch</code>.</li>
 <li>Abre <code>evento.html</code> con <strong>Live Server</strong>, no con doble clic.</li>
 </ol>
-<div class="highlight"><pre><span></span><code>festweb/
+<div class="highlight"><pre><span></span><code>festweb-diw/
+├── index.html, componentes.html
 ├── evento.html
+├── scss/                   ← estilos propios en Sass: aquí añadirás los parciales de la unidad
 └── assets/
-    ├── css/estilos.css     ← estilos y variables de FestWeb
+    ├── css/estilos.css     ← generada por Sass: no se edita a mano
     ├── img/                ← tarjetas, portada, banner y logotipo
     ├── audio/              ← entrevista y transcripción
     ├── video/              ← tráiler, subtítulos, póster y vídeo de fondo
     └── creditos.txt
 </code></pre></div>
-<p>Incluye también dos recursos nuevos que aparecen en los ejemplos de esta unidad: el vídeo de fondo <code>portada-ambiente.mp4</code> (apartado 3.4) y la imagen <code>resumen-edicion-anterior.webp</code> (apartado 3.6). Si trabajas con tu propia carpeta, puedes copiarlos de aquí.</p>
+<p>Incluye también dos recursos nuevos que aparecen en los ejemplos de esta unidad: el vídeo de fondo <code>portada-ambiente.mp4</code> (apartado 3.4) y la imagen <code>resumen-edicion-anterior.webp</code> (apartado 3.6). Si trabajas con tu propio repositorio, puedes copiarlos de aquí.</p>
 <div class="admonition warning">
 <p class="admonition-title">No sirve como entrega de la UP04</p>
 <p>El proyecto base es un punto de partida para esta unidad. Las actividades de la UP04 se entregan con los archivos que has preparado tú.</p>
 </div>
+<h3 id="como-se-trabaja-en-esta-unidad">Cómo se trabaja en esta unidad</h3>
+<p>Como desde la A03.03, FestWeb usa <strong>Bootstrap como base y estilos propios en Sass</strong>. Los estilos nuevos de cada actividad van en su propio <strong>parcial</strong> de <code>scss/</code> (<code>_multimedia.scss</code>, <code>_animaciones.scss</code>, <code>_interaccion.scss</code> y <code>_plano.scss</code>), que se carga en <code>scss/estilos.scss</code> con <code>@use</code>. Los ejemplos de los apuntes están escritos en CSS: sirven tal cual dentro de un parcial.</p>
+<p>Cada actividad empieza con una rama <code>feature/</code> en SourceTree y termina integrándose en <code>develop</code>. La unidad se cierra con la versión <code>v0.5.0</code> en la A05.04.</p>
 <h3 id="sobre-el-javascript">Sobre el JavaScript</h3>
 <p>El JavaScript que usaremos es breve y se explica paso a paso. El lenguaje se estudia a fondo en Desarrollo Web en Entorno Cliente; aquí nos interesa <strong>para qué</strong> se usa en una interfaz.</p>
 <h2 id="organizacion-de-la-unidad">Organización de la unidad</h2>

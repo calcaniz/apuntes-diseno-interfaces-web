@@ -116,6 +116,8 @@ table.res th,table.res td{border-bottom:1px solid #eee;padding:4px 6px;text-alig
 .vista-prev h4{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .marco{font-size:13px;color:var(--gris)}
 </style>
+<script type="importmap">{"imports":{"immutable":"https://cdn.jsdelivr.net/npm/immutable@4.3.7/dist/immutable.es.js","sass":"https://cdn.jsdelivr.net/npm/sass@1.83.4/sass.default.js"}}</script>
+<script type="module">import("sass").then(m=>{window.__sass=m; window.dispatchEvent(new Event("sass-listo"));}).catch(()=>window.dispatchEvent(new Event("sass-error")));</script>
 </head>
 <body>
 <header class="lab">
@@ -140,8 +142,8 @@ const sinTildes=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLower
 /* ================= Estado ================= */
 const KEY="diw-a0502-lab";
 let stoOk=true, mem=null;
-const CSS_INI="/* assets/css/animaciones.css · Movimiento de la ficha */\n\n/* 1. Duraciones y ritmo comunes (apartado 4.4) */\n\n\n/* 2. Tarjetas: transición al pasar el ratón o recibir el foco */\n\n\n/* 3. Aviso: animación adaptada de Animista */\n\n\n/* 4. Faro: colores y destello de la luz */\n\n";
-function vacio(){return {alumno:"",retos:{},quiz:{lineas:{},decide:{}},quizFallos:{},campos:{},html:"",css:CSS_INI,tocado:false,carpeta:null,svg:{},pieza:{}};}
+const CSS_INI="/* scss/_animaciones.scss · Movimiento de la ficha.\n   Se carga desde scss/estilos.scss con @use \"animaciones\"; */\n\n/* 1. Duraciones y ritmo comunes (apartado 4.4) */\n\n\n/* 2. Tarjetas: transición al pasar el ratón o recibir el foco */\n\n\n/* 3. Aviso: animación adaptada de Animista */\n\n\n/* 4. Faro: colores y destello de la luz */\n\n";
+function vacio(){return {alumno:"",retos:{},quiz:{lineas:{},decide:{}},quizFallos:{},campos:{},html:"",css:CSS_INI,scss:{},tocado:false,carpeta:null,svg:{},pieza:{}};}
 function cargar(){
   let o=null; try{const s=localStorage.getItem(KEY); if(s)o=JSON.parse(s);}catch(e){stoOk=false;}
   if(!o)o=mem||vacio(); const v=vacio(); for(const k in v)if(o[k]===undefined)o[k]=v[k]; return o;
@@ -154,14 +156,14 @@ function ahora(){const d=new Date(),z=n=>(n<10?"0":"")+n; return z(d.getDate())+
 
 /* ================= Contenido ================= */
 const BLOQUES=[
-  {id:"tarjeta",ed:true,titulo:"1. Da vida a la tarjeta",intro:"Escribe una transición para las tarjetas y prepara las duraciones comunes (apartado 4). Todo el movimiento de esta actividad va en <code>assets/css/animaciones.css</code>."},
+  {id:"tarjeta",ed:true,titulo:"1. Da vida a la tarjeta",intro:"Escribe una transición para las tarjetas y prepara las duraciones comunes (apartado 4). Todo el movimiento de esta actividad va en el parcial <code>scss/_animaciones.scss</code>."},
   {id:"animista",ed:true,titulo:"2. Animista",intro:"Genera con Animista la entrada del aviso «Últimas entradas», analiza <b>tu</b> código y adáptalo a FestWeb (apartados 5.3 y 6.2)."},
   {id:"faro",ed:true,titulo:"3. El faro",intro:"Dibuja un faro en Inkscape, límpialo con SVGOMG y haz que su luz se mueva dentro de la página (apartados 5.4 y 6.3)."},
   {id:"pieza",titulo:"4. Código ajeno",intro:"Te llega código hecho con una herramienta que no conoces. Encuentra sus problemas y decide qué harías con él (apartados 6.1, 6.4 y 6.5)."}
 ];
 const RETOS=[
   {id:"transicion",b:"tarjeta",t:"1.1. La tarjeta que se eleva",tipo:"codigo",
-   req:["<code>evento.html</code> enlaza <code>assets/css/animaciones.css</code>.","En <code>:root</code>, las variables <code>--duracion-rapida</code>, <code>--duracion-media</code> y <code>--ritmo</code>.","<code>.tarjeta-evento</code> tiene en su <b>estado normal</b> una transición de <code>transform</code>, sin usar <code>all</code>, de entre 0,1 y 0,3 s. La duración sale de una variable.","La tarjeta se mueve con <code>:hover</code> y también con <code>:focus-within</code>.","Al menos una tarjeta contiene un enlace o un botón que pueda recibir el foco.","Con movimiento reducido, no hay transición."],
+   req:["Tus reglas en el parcial <code>scss/_animaciones.scss</code>, cargado en <code>scss/estilos.scss</code> con <code>@use \"animaciones\"</code>. La página enlaza <code>assets/css/estilos.css</code>.","En <code>:root</code>, las variables <code>--duracion-rapida</code>, <code>--duracion-media</code> y <code>--ritmo</code>.","<code>.tarjeta-evento</code> tiene en su <b>estado normal</b> una transición de <code>transform</code>, sin usar <code>all</code>, de entre 0,1 y 0,3 s. La duración sale de una variable.","La tarjeta se mueve con <code>:hover</code> y también con <code>:focus-within</code>.","Al menos una tarjeta contiene un enlace o un botón que pueda recibir el foco.","Con movimiento reducido, no hay transición."],
    pista:"Son los ejemplos de los apartados 4.1 y 4.4. Pon la línea <code>transition</code> de <code>.tarjeta-evento</code> dentro de <code>@media (prefers-reduced-motion: no-preference)</code>. Si falta el enlace, añade a una tarjeta, por ejemplo, <code>&lt;a class=\"boton boton--secundario\" href=\"#\"&gt;Comprar entrada&lt;/a&gt;</code>."},
   {id:"generado",b:"animista",t:"2.1. El código tal como sale",tipo:"generado",
    req:["El código de una animación de entrada de Animista, <b>sin modificar</b>: la clase y sus <code>@keyframes</code>."],
@@ -224,7 +226,40 @@ const CLAVES=["Parpadea cuatro veces por segundo: supera el límite de tres dest
 /* ================= Carpeta ================= */
 let mapa={}, textos={}; /* ruta relativa -> File y texto de los CSS (solo en esta visita) */
 function rutaRelativa(f){const p=(f.webkitRelativePath||f.name).split("/"); return (p[0]==="assets"?p:p.slice(1)).join("/");}
-const RUTA_CSS="assets/css/animaciones.css";
+const PARCIAL="scss/_animaciones.scss", USO="animaciones";
+/* ================= Sass ================= */
+/* Desde la A03.03, los estilos propios de FestWeb se escriben en Sass: scss/estilos.scss carga los
+   parciales y se compila en assets/css/estilos.css, que es la hoja que enlaza la página.
+   El laboratorio compila en el navegador tu estilos.scss con el parcial de su editor. */
+const RUTA_SALIDA="assets/css/estilos.css";
+let sass=null;
+const sassListo=new Promise(res=>{
+  const ok=()=>{const m=window.__sass; sass=m&&(m.compileString?m:m.default)||null; res(sass);};
+  if(window.__sass)ok(); else {window.addEventListener("sass-listo",ok,{once:true}); window.addEventListener("sass-error",()=>res(null),{once:true}); setTimeout(()=>res(sass),20000);}
+});
+function archivosScss(o){const F=Object.assign({},o.scss||{}); F[PARCIAL.slice(5)]=o.css; return F;}
+function importador(F){
+  const buscar=n=>F["_"+n+".scss"]!==undefined?F["_"+n+".scss"]:F[n+".scss"];
+  return {canonicalize(u){const n=String(u).replace(/^mem:/,"").replace(/^\.\//,"").replace(/^_/,"").replace(/\.scss$/,""); return buscar(n)!==undefined?new URL("mem:"+n):null;},
+          load(u){return {contents:buscar(u.pathname),syntax:"scss"};}};
+}
+function compilar(codigo,F){
+  if(!sass)return {ok:false,error:"no se ha podido cargar el compilador de Sass: comprueba la conexión y recarga la página"};
+  try{return {ok:true,css:sass.compileString(String(codigo||""),{importers:[importador(F)],style:"expanded"}).css};}
+  catch(e){return {ok:false,error:String(e&&(e.sassMessage||e.message)||e).split("\n")[0]};}
+}
+const sinComentScss=t=>String(t||"").replace(/\/\*[\s\S]*?\*\//g,"").replace(/(^|[^:])\/\/.*$/gm,"$1");
+function cssPagina(o){const F=archivosScss(o); return F["estilos.scss"]===undefined?{ok:false,error:"no se encuentra scss/estilos.scss en tu carpeta"}:compilar(F["estilos.scss"],F);}
+function cssParcial(o){return compilar(o.css,archivosScss(o));}
+const cargaParcial=o=>new RegExp('@use\\s+["\'](\\./)?_?'+USO+'(\\.scss)?["\']').test(sinComentScss((o.scss||{})["estilos.scss"]));
+function comprobarSass(o,d,add){
+  add([...d.querySelectorAll("link[rel~=stylesheet]")].some(l=>normRuta(l.getAttribute("href"))===RUTA_SALIDA),"evento.html enlaza "+RUTA_SALIDA,"falta <link rel=\"stylesheet\" href=\""+RUTA_SALIDA+"\"> en el <head>");
+  add(cargaParcial(o),"scss/estilos.scss carga el parcial con @use \""+USO+"\"",(o.scss||{})["estilos.scss"]===undefined?"no se encuentra scss/estilos.scss en tu carpeta":"añade @use \""+USO+"\"; en scss/estilos.scss, guarda y vuelve a seleccionar la carpeta");
+  const c=cssPagina(o); add(c.ok,"Sass compila sin errores",c.error);
+  return c.ok;
+}
+async function leerScss(){const S={}; for(const r in mapa)if(/^scss\/[^\/]+\.scss$/i.test(r))S[r.slice(5)]=await mapa[r].text(); return S;}
+
 async function cargarCarpeta(files){
   files=Array.from(files).filter(f=>!/(^|\/)(\.|node_modules\/|Thumbs\.db$|desktop\.ini$)/i.test(f.webkitRelativePath||f.name));
   mapa={}; textos={};
@@ -233,8 +268,8 @@ async function cargarCarpeta(files){
   if(!cargar().tocado)await leerCodigo();
 }
 async function leerCodigo(){
-  const html=mapa["evento.html"]?await mapa["evento.html"].text():null, css=textos[RUTA_CSS];
-  upd(o=>{if(html)o.html=html; if(css)o.css=css; o.tocado=false;});
+  const html=mapa["evento.html"]?await mapa["evento.html"].text():null, css=mapa[PARCIAL]?await mapa[PARCIAL].text():null, scss=await leerScss();
+  upd(o=>{if(html)o.html=html; if(css)o.css=css; o.scss=scss; o.tocado=false;});
 }
 const normRuta=s=>{s=String(s||"").trim().replace(/^\.\//,""); try{s=decodeURI(s);}catch(e){} return s.split(/[?#]/)[0];};
 const externa=v=>/^(https?:|\/\/|data:|blob:|mailto:|#|about:)/i.test(String(v||"").trim());
@@ -245,7 +280,7 @@ const numerico=(e,a)=>/^\d+$/.test(e.getAttribute(a)||"");
 const texto=e=>(e.textContent||"").replace(/\s+/g," ").trim();
 const decimal=s=>{s=String(s||"").trim().replace(",","."); return /^\d+(\.\d+)?$/.test(s)?parseFloat(s):NaN;};
 const sinComent=c=>String(c||"").replace(/\/\*[\s\S]*?\*\//g,"");
-function previa(o){return !o.carpeta?[{ok:false,desc:"Carpeta seleccionada",obt:"selecciona tu carpeta festweb en la parte superior"}]:!o.html.trim()?[{ok:false,desc:"Archivo evento.html",obt:"tu carpeta no contiene evento.html: ¿has seleccionado la carpeta festweb?"}]:!Object.keys(mapa).length?[{ok:false,desc:"Carpeta disponible para medir",obt:"vuelve a seleccionar tu carpeta: el navegador no la guarda entre visitas"}]:null;}
+function previa(o){return !o.carpeta?[{ok:false,desc:"Carpeta seleccionada",obt:"selecciona tu carpeta festweb-diw en la parte superior"}]:!o.html.trim()?[{ok:false,desc:"Archivo evento.html",obt:"tu carpeta no contiene evento.html: ¿has seleccionado la carpeta festweb-diw?"}]:!Object.keys(mapa).length?[{ok:false,desc:"Carpeta disponible para medir",obt:"vuelve a seleccionar tu carpeta: el navegador no la guarda entre visitas"}]:null;}
 
 /* ================= Página de prueba ================= */
 let urls={prev:[],med:[]};
@@ -261,7 +296,7 @@ function montar(o,uso,modo){
   urls[uso].forEach(u=>URL.revokeObjectURL(u)); urls[uso]=[];
   const d=parsear(o.html);
   const url=r=>{const f=mapa[r]; if(!f)return null; const u=URL.createObjectURL(new Blob([f],{type:TIPOS[r.split(".").pop().toLowerCase()]||f.type||""})); urls[uso].push(u); return u;};
-  d.querySelectorAll("link[rel~=stylesheet]").forEach(l=>{const h=l.getAttribute("href"), r=normRuta(h), t=r===RUTA_CSS?o.css:textos[r]; if(!externa(h)&&t!=null){const s=d.createElement("style"); s.textContent=modo?simular(t,modo):t; l.replaceWith(s);} else if(modo)l.remove();});
+  d.querySelectorAll("link[rel~=stylesheet]").forEach(l=>{const h=l.getAttribute("href"), r=normRuta(h), t=r===RUTA_SALIDA&&cssPagina(o).ok?cssPagina(o).css:textos[r]; if(!externa(h)&&t!=null){const s=d.createElement("style"); s.textContent=modo?simular(t,modo):t; l.replaceWith(s);} else if(modo)l.remove();});
   if(modo)d.querySelectorAll("style").forEach(s=>{if(!/sim-hover|sim-foco/.test(s.textContent))s.textContent=simular(s.textContent,modo);});
   d.querySelectorAll("[src],[poster],a[href]").forEach(e=>["src","poster","href"].forEach(a=>{const v=e.getAttribute(a); if(v&&!externa(v)){const u=url(normRuta(v)); if(u)e.setAttribute(a,u);}}));
   d.querySelectorAll("[srcset]").forEach(e=>e.setAttribute("srcset",e.getAttribute("srcset").split(",").map(c=>{const p=c.trim().split(/\s+/); const u=url(normRuta(p[0])); if(u)p[0]=u; return p.join(" ");}).join(", ")));
@@ -286,11 +321,11 @@ const listaP=A=>[...A.props].join(", ")||"nada";
 const seg=x=>num(x,2)+" s";
 
 /* ================= Comprobaciones ================= */
-const enlaza=d=>[...d.querySelectorAll("link[rel~=stylesheet]")].some(l=>normRuta(l.getAttribute("href"))===RUTA_CSS);
-const FALTA_LINK="falta <link rel=\"stylesheet\" href=\""+RUTA_CSS+"\"> en el <head>";
+const enlaza=d=>[...d.querySelectorAll("link[rel~=stylesheet]")].some(l=>normRuta(l.getAttribute("href"))===RUTA_SALIDA);
+const cssDelParcial=o=>{const c=cssParcial(o); return sinComent(c.ok?c.css:"");};
 async function compTransicion(o){
-  const p=previa(o); if(p)return p; const {L,add}=lista(), d=parsear(o.html), css=sinComent(o.css);
-  add(enlaza(d),"evento.html enlaza "+RUTA_CSS,FALTA_LINK);
+  const p=previa(o); if(p)return p; const {L,add}=lista(), d=parsear(o.html);
+  await sassListo; comprobarSass(o,d,add); const css=cssDelParcial(o);
   const T=d.querySelectorAll(".tarjeta-evento"); add(T.length,"Hay tarjetas con la clase tarjeta-evento","no hay ninguna: añade esa clase a tus tarjetas"); if(!T.length||!enlaza(d))return L;
   const R=await medirPagina(o,(D,w)=>{const e=D.querySelector(".tarjeta-evento"), c=w.getComputedStyle(e), r=w.getComputedStyle(D.documentElement);
     const x={vars:["--duracion-rapida","--duracion-media","--ritmo"].filter(v=>!r.getPropertyValue(v).trim()),prop:c.transitionProperty.split(",").map(s=>s.trim()),dur:segs(c.transitionDuration)};
@@ -322,8 +357,8 @@ function compAnalisis(o){
   add(a.dur!=null&&Math.abs(decimal(c.aD)-a.dur)<.001,"Duración",c.aD?R:"sin responder"); add(c.aP===a.props,"Propiedades que anima",c.aP?R:"sin responder"); add(c.aR===(a.reducido?"si":"no"),"Movimiento reducido",c.aR?R:"sin responder"); return L;
 }
 async function compAviso(o){
-  const p=previa(o); if(p)return p; const {L,add}=lista(), d=parsear(o.html), css=sinComent(o.css);
-  add(enlaza(d),"evento.html enlaza "+RUTA_CSS,FALTA_LINK); add(d.querySelector(".aviso"),"Hay un elemento con la clase aviso","no hay ninguno en la página"); if(!enlaza(d)||!d.querySelector(".aviso"))return L;
+  const p=previa(o); if(p)return p; const {L,add}=lista(), d=parsear(o.html);
+  await sassListo; comprobarSass(o,d,add); const css=cssDelParcial(o); add(d.querySelector(".aviso"),"Hay un elemento con la clase aviso","no hay ninguno en la página"); if(!enlaza(d)||!d.querySelector(".aviso"))return L;
   const R=await medirPagina(o,(D,w)=>datosAnim(D,w,D.querySelector(".aviso"))), A=R.normal;
   add(A&&A.hay,"El aviso tiene una animación",A?"no existe @keyframes "+A.nombre:"no hay ninguna aplicada a .aviso");
   if(A){add(/^aviso/.test(A.nombre),"El nombre empieza por aviso","se llama "+A.nombre); add(A.dur<=.5,"Dura 0,5 s o menos","dura "+seg(A.dur)); add(A.rep===1,"Se ejecuta una vez","se repite "+(A.rep===Infinity?"sin parar":A.rep+" veces"));
@@ -349,7 +384,7 @@ function compSvg(o){
 }
 async function compLuz(o){
   const p=previa(o); if(p)return p; const {L,add}=lista(), d=parsear(o.html), s=d.querySelector("svg.faro");
-  add(enlaza(d),"evento.html enlaza "+RUTA_CSS,FALTA_LINK); add(s,"Hay un <svg class=\"faro\"> dentro de la página",d.querySelector('img[src*="faro"]')?"está como <img>: el CSS de la página no llega a sus partes":"no se encuentra"); if(!s||!enlaza(d))return L;
+  await sassListo; comprobarSass(o,d,add); add(s,"Hay un <svg class=\"faro\"> dentro de la página",d.querySelector('img[src*="faro"]')?"está como <img>: el CSS de la página no llega a sus partes":"no se encuentra"); if(!s||!enlaza(d))return L;
   add(s.getAttribute("viewBox"),"viewBox","falta"); const ref=(s.getAttribute("aria-labelledby")||"").split(/\s+/).map(i=>i&&d.getElementById(i)).filter(Boolean).map(texto).join(" "), ti=s.querySelector("title"), nom=(s.getAttribute("aria-label")||ref||(ti?texto(ti):"")).trim();
   add(s.getAttribute("role")==="img"&&nom.length>=4,"role=\"img\" y nombre accesible",s.getAttribute("role")!=="img"?"falta role=\"img\"":"falta <title> o aria-label"); add(!/(inkscape|sodipodi):/.test(s.outerHTML),"Sin datos del programa","has pegado el proyecto: copia el archivo limpio");
   const luz=s.querySelector("#faro-luz,.faro__luz"); add(luz,"Contiene la luz (faro-luz)","no hay ningún elemento con ese id"); if(!luz)return L;
@@ -384,12 +419,12 @@ function htmlQuiz(id,o){const Q=QUIZ[id], R=o.quiz[id];
       (v==null?"":bien?'<p class="explica">'+esc(c.e)+'</p>':'<p class="explica mal">No es la mejor opción. Repasa el apartado '+c.a+' y prueba otra vez.</p>')+'</div></div>';}).join("");}
 function selCarpeta(o){
   const c=o.carpeta, viva=Object.keys(mapa).length>0;
-  return '<div class="subir"><label for="inCarpeta"><b>Carpeta festweb:</b></label> <input type="file" id="inCarpeta" webkitdirectory multiple>'+
+  return '<div class="subir"><label for="inCarpeta"><b>Carpeta festweb-diw:</b></label> <input type="file" id="inCarpeta" webkitdirectory multiple>'+
     '<div class="nota" style="margin:4px 0 0">'+(c?c.n+' archivos leídos el '+esc(c.fecha)+'.'+(viva?'':' <b>Vuelve a seleccionarla</b> para ver la vista previa y medir la página: el navegador no guarda los archivos entre visitas.'):'Selecciona la carpeta que contiene <code>evento.html</code> y <code>assets</code>. El navegador pedirá confirmación: los archivos no salen de tu ordenador.')+'</div>'+
     (o.tocado&&viva?'<div class="acc"><span class="nota" style="margin:0">Has escrito en el editor de esta página. </span><button class="btn mini" data-act="leer">Usar el código de la carpeta en su lugar</button></div>':'')+'</div>';
 }
 function htmlEditor(o){const h=editor==="html";
-  return '<div class="reto" id="tuPagina"><h3><span>Tu página</span><small>Se comprueba el código de este editor</small></h3>'+selCarpeta(o)+'<div class="dos" style="margin-top:8px"><div class="editor"><div class="opc" style="margin-bottom:6px"><button data-ed="css" aria-pressed="'+!h+'" class="'+(h?"":"sel")+'">assets/css/animaciones.css</button><button data-ed="html" aria-pressed="'+h+'" class="'+(h?"sel":"")+'">evento.html</button></div><textarea id="ed" spellcheck="false" autocomplete="off" aria-label="Código de '+(h?"evento.html":"animaciones.css")+'" placeholder="Selecciona tu carpeta para cargar evento.html">'+esc(h?o.html:o.css)+'</textarea><div class="acc"><button class="btn mini" data-act="bajar-html">Descargar evento.html</button><button class="btn mini" data-act="bajar-css">Descargar animaciones.css</button></div></div>'+
+  return '<div class="reto" id="tuPagina"><h3><span>Tu página</span><small>Se comprueba el código de este editor</small></h3>'+selCarpeta(o)+'<div class="dos" style="margin-top:8px"><div class="editor"><div class="opc" style="margin-bottom:6px"><button data-ed="css" aria-pressed="'+!h+'" class="'+(h?"":"sel")+'">scss/_animaciones.scss</button><button data-ed="html" aria-pressed="'+h+'" class="'+(h?"sel":"")+'">evento.html</button></div><textarea id="ed" spellcheck="false" autocomplete="off" aria-label="Código de '+(h?"evento.html":"_animaciones.scss")+'" placeholder="Selecciona tu carpeta para cargar evento.html">'+esc(h?o.html:o.css)+'</textarea><div class="acc"><button class="btn mini" data-act="bajar-html">Descargar evento.html</button><button class="btn mini" data-act="bajar-css">Descargar _animaciones.scss</button></div></div>'+
     '<div class="vista-prev"><h4>Vista previa <button class="btn mini" data-act="repetir">↻ Repetir animaciones</button></h4><iframe id="prev" title="Vista previa de evento.html"></iframe></div></div></div>';}
 const campo=(o,k,et,at)=>'<label for="f_'+k+'">'+et+'</label><input id="f_'+k+'" data-campo="'+k+'" size="5" value="'+esc(o.campos[k]||"")+'" '+(at||"")+'>';
 const elige=(o,k,et,O)=>'<label for="f_'+k+'">'+et+'</label><select id="f_'+k+'" data-campo="'+k+'"><option value="">—</option>'+O.map(q=>'<option value="'+q[0]+'"'+(o.campos[k]===q[0]?" selected":"")+'>'+esc(q[1])+'</option>').join("")+'</select>';
@@ -415,7 +450,7 @@ function pintar(){
   $("contenido").innerHTML='<p class="intro">'+b.intro+'</p>'+(b.ed?htmlEditor(o):"")+RETOS.filter(r=>r.b===b.id).map(r=>htmlReto(r,o)).join("");
   if(b.ed)vistaPrevia();
 }
-function vistaPrevia(){const f=$("prev"); if(!f)return; const o=cargar(); f.srcdoc=o.html.trim()?montar(o,"prev"):'<p style="font-family:system-ui;padding:1rem;color:#6b6258">Selecciona tu carpeta festweb para ver la página.</p>';}
+async function vistaPrevia(){const f=$("prev"); if(!f)return; await sassListo; const o=cargar(); f.srcdoc=o.html.trim()?montar(o,"prev"):'<p style="font-family:system-ui;padding:1rem;color:#6b6258">Selecciona tu carpeta festweb-diw para ver la página.</p>';}
 
 /* ================= Acciones ================= */
 const COMP={transicion:compTransicion,generado:compGenerado,analisis:compAnalisis,aviso:compAviso,svg:compSvg,luz:compLuz,informe:compInforme};
@@ -435,7 +470,7 @@ function norm(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").re
 function nombrePDF(a){const p=String(a||"").trim().split(/\s+/).filter(Boolean); return p.length<2?null:"A05.02_Laboratorio_"+norm(p[0])+"_"+norm(p.slice(1).join(""))+".pdf";}
 function pintarInforme(){
   const o=cargar(), f=nombrePDF(o.alumno);
-  $("contenido").innerHTML='<div class="informe"><p class="intro">El informe recoge tus respuestas, el código de Animista, tu <code>animaciones.css</code>, el faro y tu análisis.</p>'+
+  $("contenido").innerHTML='<div class="informe"><p class="intro">El informe recoge tus respuestas, el código de Animista, tu <code>scss/_animaciones.scss</code>, el faro y tu análisis.</p>'+
     '<table class="res"><tr><th>Reto</th><th>Estado</th></tr>'+RETOS.map(r=>{const e=estado(o,r.id); return '<tr><td>'+esc(r.t)+(r.ampliacion?" (ampliación)":"")+'</td><td>'+(e.ok?"✔ Superado":e.n?"En curso":"Sin intentar")+'</td></tr>';}).join("")+'</table>'+
     '<label for="inAlumno">Nombre y apellidos</label><input type="text" id="inAlumno" value="'+esc(o.alumno)+'" placeholder="Nombre Apellido1 Apellido2">'+
     '<div class="nombre-pdf" id="nomPdf">'+esc(f||"A05.02_Laboratorio_Nombre_Apellido.pdf")+'</div><div class="acc"><button class="btn pri" id="btnPdf"'+(f?"":" disabled")+'>Descargar informe (PDF)</button> <button class="btn" id="btnBorrar">Borrar mi progreso</button></div><div id="fbInf" role="status"></div></div>';
@@ -467,7 +502,7 @@ function informe(o){
   t("Alumno/a: "+o.alumno.trim(),11,true);t("Fecha del informe: "+ahora(),10);t("");t("Resumen",11,true);
   RETOS.forEach(r=>{const e=estado(o,r.id); t(r.t+" — "+(e.ok?"superado":e.n?"en curso":"sin intentar")+(r.tipo!=="quiz"&&e.res?" · "+e.res.ok+" de "+e.res.total+" · "+e.n+" intento"+(e.n===1?"":"s"):"")+(e.pista?" · con pista":""),10,false,1);}); t("");
   RETOS.forEach(r=>{const e=estado(o,r.id); if(r.tipo!=="quiz"&&!e.ok&&e.ultimo)t(r.t+" · pendiente: "+e.ultimo,9);});
-  cod("Código de Animista sin modificar",o.campos.generado); cod("assets/css/animaciones.css",o.css);
+  cod("Código de Animista sin modificar",o.campos.generado); cod("scss/_animaciones.scss",o.css);
   t("Faro",11,true); [["Proyecto",o.svg.proyecto],["Publicado",o.svg.web]].forEach(([n,x])=>t(n+": "+(x?x.nombre+" · "+num(x.bytes/1024,2)+" KB":"sin seleccionar"),9,false,1)); const s=parsear(o.html).querySelector("svg.faro"); if(s)s.outerHTML.split("\n").forEach(l=>t(l||" ",7,false,1,true)); t("");
   Object.keys(QUIZ).forEach(id=>{const Q=QUIZ[id]; t(porId[id].t,11,true); t("Correctas: "+Q.casos.filter((c,i)=>o.quiz[id][i]===c.ok).length+" de "+Q.casos.length+" · respuestas incorrectas: "+(o.quizFallos[id]||0),9,false,1); Q.casos.forEach((c,i)=>{const v=o.quiz[id][i]; t((i+1)+". "+c.t+" -> "+(v==null?"sin responder":c.o[v]+(v===c.ok?"":" (incorrecta)")),9,false,2);}); t("");});
   t(porId.informe.t,11,true); PARTES.forEach(([k,q])=>{t(q,9,true,1); t(o.pieza[k]||"(sin respuesta)",9,false,2);}); if(o.pieza.vista){t("Problemas que había mencionado: "+(o.pieza.claves||[]).length+" de "+CLAVES.length,9,true,1); CLAVES.forEach((x,i)=>t(((o.pieza.claves||[]).includes(i)?"[x] ":"[ ] ")+x,9,false,2));} t("");
@@ -487,12 +522,12 @@ document.addEventListener("click",async ev=>{
     upd(o=>{o.quiz[id][i]=v; if(v!==C[i].ok)o.quizFallos[id]=(o.quizFallos[id]||0)+1;});
     const o=cargar(), todo=C.every((c,k)=>o.quiz[id][k]===c.ok); tocar(id,e=>{e.n++; if(todo&&!e.ok){e.ok=true; e.t=ahora();}});
     const n=progreso(); pintarTabs(n); $("reto-"+id).outerHTML=htmlReto(porId[id],n); const g=document.querySelector("#q-"+id+"-"+i+' [data-v="'+v+'"]'); if(g)g.focus(); return;}
-  if(b.dataset.ed){editor=b.dataset.ed; const o=cargar(), e=$("ed"); e.value=editor==="html"?o.html:o.css; e.setAttribute("aria-label","Código de "+(editor==="html"?"evento.html":"animaciones.css")); document.querySelectorAll("[data-ed]").forEach(x=>{const s=x.dataset.ed===editor; x.className=s?"sel":""; x.setAttribute("aria-pressed",s);}); return;}
+  if(b.dataset.ed){editor=b.dataset.ed; const o=cargar(), e=$("ed"); e.value=editor==="html"?o.html:o.css; e.setAttribute("aria-label","Código de "+(editor==="html"?"evento.html":"_animaciones.scss")); document.querySelectorAll("[data-ed]").forEach(x=>{const s=x.dataset.ed===editor; x.className=s?"sel":""; x.setAttribute("aria-pressed",s);}); return;}
   if(a==="repetir"){vistaPrevia(); return;}
   if(a==="autocorregir"){upd(o=>{o.pieza.auto=true; o.pieza.claves=o.pieza.claves||[];}); await probar("informe"); return;}
   if(a==="leer"){await leerCodigo(); pintar(); return;}
   if(a==="bajar-html"){bajar(new Blob([cargar().html],{type:"text/html;charset=utf-8"}),"evento.html"); return;}
-  if(a==="bajar-css"){bajar(new Blob([cargar().css],{type:"text/css;charset=utf-8"}),"animaciones.css"); return;}
+  if(a==="bajar-css"){bajar(new Blob([cargar().css],{type:"text/plain;charset=utf-8"}),"_animaciones.scss"); return;}
   if(b.id==="btnPdf"){descargar(); return;}
   if(b.id==="btnBorrar"){if(b.dataset.seguro){guardar(Object.assign(vacio(),{alumno:cargar().alumno})); mapa={}; textos={}; pintar();} else {b.dataset.seguro="1"; b.textContent="Pulsa otra vez para confirmar";}}
 });

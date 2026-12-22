@@ -2888,6 +2888,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="8. Comprobaciones finales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#guardar-los-archivos-en-festweb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guardar los archivos en FestWeb
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -5144,6 +5161,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="8. Comprobaciones finales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#guardar-los-archivos-en-festweb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guardar los archivos en FestWeb
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -5227,7 +5261,7 @@
 <p>Herramientas: <a href="https://www.audacityteam.org/">Audacity</a> y <a href="https://handbrake.fr/">HandBrake</a> instalados, <a href="https://www.videolan.org/vlc/">VLC</a> para consultar los datos del audio y <a href="https://squoosh.app/">Squoosh</a> en el navegador. Para escribir los subtítulos basta con cualquier editor de texto, como VS Code.</p>
 <div class="admonition warning">
 <p class="admonition-title">Guarda los originales aparte</p>
-<p>Crea una carpeta <code>a0402</code> con dos subcarpetas: <code>originales</code>, para el material descargado, y <code>web</code>, para los archivos que vas a preparar. Guarda también el proyecto de Audacity en <code>originales</code>.</p>
+<p>Crea una carpeta <code>a0402</code> <strong>fuera de tu repositorio</strong> <code>festweb-diw</code>, con dos subcarpetas: <code>originales</code>, para el material descargado, y <code>web</code>, para los archivos que vas a preparar. Guarda también el proyecto de Audacity en <code>originales</code>.</p>
 </div>
 <h2 id="3-organizacion-de-la-sesion">3. Organización de la sesión</h2>
 <table>
@@ -5354,10 +5388,15 @@ festival-mediterraneo-trailer-poster.webp
 <p>Cuando termines, abre la pestaña <strong>Informe</strong>, escribe tu nombre y apellidos y descarga el PDF:</p>
 <p><code>A04.02_Laboratorio_Nombre_Apellido.pdf</code></p>
 <p>Súbelo a la tarea correspondiente de Aules.</p>
-<div class="admonition info">
-<p class="admonition-title">Guarda la carpeta <code>web</code></p>
-<p>Estos archivos se incorporan a la ficha del evento en la A04.03.</p>
-</div>
+<h3 id="guardar-los-archivos-en-festweb">Guardar los archivos en FestWeb</h3>
+<p>Estos archivos se incorporan a la ficha del evento en la A04.03, así que se guardan en tu repositorio:</p>
+<ol>
+<li>En SourceTree, pulsa <strong>Git Flow → Iniciar nueva funcionalidad</strong> con el nombre <code>a04-02-entrevista-trailer</code>.</li>
+<li>Copia la entrevista y su transcripción en <code>assets/audio</code>, y el tráiler, sus subtítulos y su póster en <code>assets/video</code>.</li>
+<li>Añade a <code>assets/creditos.txt</code> una línea por cada archivo nuevo.</li>
+<li>Confírmalos con un mensaje que explique el cambio, por ejemplo «Añadir la entrevista y el tráiler», y pulsa <strong>Git Flow → Finalizar funcionalidad</strong>.</li>
+</ol>
+<p>Los originales y el proyecto de Audacity se quedan en <code>a0402/originales</code>, fuera del repositorio.</p>
 <h2 id="9-errores-que-deben-evitarse">9. Errores que deben evitarse</h2>
 <ul>
 <li>Exportar sin mezclar a mono: el archivo ocupa el doble sin ganar nada.</li>

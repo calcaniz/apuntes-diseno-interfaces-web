@@ -1867,6 +1867,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#11-guardar-el-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Guardar el trabajo
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -5327,6 +5338,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#11-guardar-el-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Guardar el trabajo
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -5365,36 +5387,38 @@
 <p>Al finalizar la sesión dispondrás de un catálogo básico con la tipografía, los botones y una tarjeta de evento de FestWeb.</p>
 </div>
 <h2 id="2-material-necesario">2. Material necesario</h2>
-<p>Utiliza como punto de partida los archivos obtenidos en la A02.01.</p>
-<p>La estructura inicial será similar a la siguiente:</p>
-<div class="highlight"><pre><span></span><code>festweb/
+<p>Continúa en tu repositorio <code>festweb-diw</code>, con lo que integraste en <code>develop</code> en la A02.01. Antes de empezar, pulsa en SourceTree <strong>Git Flow → Iniciar nueva funcionalidad</strong> con el nombre <code>a02-02-componentes</code>.</p>
+<p>La estructura inicial será la siguiente:</p>
+<div class="highlight"><pre><span></span><code>festweb-diw/
 ├── index.html
-├── css/
-│   ├── estilos.css
-│   └── conflictos.css
-└── imagenes/
-    ├── evento-musica.svg
-    ├── evento-deporte.svg
-    └── evento-cultura.svg
+└── assets/
+    ├── css/
+    │   ├── maquetacion.css
+    │   ├── estilos.css
+    │   └── conflictos.css
+    └── img/
+        └── eventos/
 </code></pre></div>
 <p>Crea un nuevo documento en la raíz del proyecto:</p>
 <div class="highlight"><pre><span></span><code>componentes.html
 </code></pre></div>
 <p>Este documento funcionará como un catálogo en el que podremos comprobar la apariencia de los componentes sin depender de una página concreta.</p>
 <p>La estructura del proyecto quedará así:</p>
-<div class="highlight"><pre><span></span><code>festweb/
+<div class="highlight"><pre><span></span><code>festweb-diw/
 ├── index.html
 ├── componentes.html
-├── css/
-│   ├── estilos.css
-│   └── conflictos.css
-└── imagenes/
+└── assets/
+    ├── css/
+    │   ├── maquetacion.css
+    │   ├── estilos.css
+    │   └── conflictos.css
+    └── img/
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Antes de continuar</p>
-<p>Comprueba que <code>componentes.html</code> está correctamente vinculado con <code>css/estilos.css</code>.</p>
+<p>Comprueba que <code>componentes.html</code> está correctamente vinculado con <code>assets/css/estilos.css</code>.</p>
 </div>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"css/estilos.css"</span><span class="p">&gt;</span>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"assets/css/estilos.css"</span><span class="p">&gt;</span>
 </code></pre></div>
 <h2 id="3-preparacion-del-catalogo">3. Preparación del catálogo</h2>
 <p>Añade a <code>componentes.html</code> una estructura HTML básica:</p>
@@ -5408,7 +5432,7 @@
     <span class="na">content</span><span class="o">=</span><span class="s">"Catálogo de componentes de la interfaz de FestWeb"</span>
   <span class="p">&gt;</span>
   <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Componentes de FestWeb<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"css/estilos.css"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"assets/css/estilos.css"</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
 
 <span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
@@ -5732,7 +5756,7 @@
   <span class="p">&lt;</span><span class="nt">article</span> <span class="na">class</span><span class="o">=</span><span class="s">"tarjeta-evento"</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">img</span>
       <span class="na">class</span><span class="o">=</span><span class="s">"tarjeta-evento__imagen"</span>
-      <span class="na">src</span><span class="o">=</span><span class="s">"imagenes/evento-musica.svg"</span>
+      <span class="na">src</span><span class="o">=</span><span class="s">"assets/img/eventos/evento-musica.svg"</span>
       <span class="na">alt</span><span class="o">=</span><span class="s">"Escenario de un festival de música"</span>
     <span class="p">&gt;</span>
 
@@ -5852,6 +5876,12 @@
 </code></pre></div>
 <p>🧩 <strong>Reto adicional</strong></p>
 <p>Crea una nueva propiedad personalizada para la sombra de los componentes y aplícala a la tarjeta destacada.</p>
+<h2 id="11-guardar-el-trabajo">11. Guardar el trabajo</h2>
+<ol>
+<li>Abre también <code>index.html</code>: sus botones, etiquetas y tarjetas usan las mismas clases, así que ya tienen el aspecto de los componentes.</li>
+<li>En SourceTree, confirma <code>componentes.html</code> y <code>estilos.css</code> con un mensaje que explique el cambio, por ejemplo «Crear el catálogo de componentes».</li>
+<li>Pulsa <strong>Git Flow → Finalizar funcionalidad</strong>.</li>
+</ol>
 
 
 

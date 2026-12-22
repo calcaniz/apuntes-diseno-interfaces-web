@@ -5189,7 +5189,7 @@
 <p><strong>Duración:</strong> 90 minutos<br />
 <strong>Modalidad:</strong> Actividad <strong>calificable</strong><br />
 <strong>Realización:</strong> En casa, individual, con una validación de 3 minutos en clase<br />
-<strong>Entrega:</strong> ZIP del proyecto e informe en PDF, en Aules, en la fecha indicada en la tarea<br />
+<strong>Entrega:</strong> ZIP del repositorio, captura de su historial e informe en PDF, en Aules, en la fecha indicada en la tarea<br />
 <strong>Criterios evaluados:</strong> CE05-e, CE05-f y CE05-h. Las pruebas con navegadores son la evidencia alternativa del CE05-g</p>
 <h2 id="1-objetivo">1. Objetivo</h2>
 <p>Hasta ahora has trabajado con una web preparada para practicar. En esta actividad lo harás con <strong>la tuya</strong>: la ficha del Festival Mediterráneo debe alcanzar el nivel <strong>AA</strong> de las WCAG 2.2, y tendrás que demostrarlo.</p>
@@ -5207,18 +5207,35 @@
 <p>No tiene nota propia: sirve para comprobar que el trabajo es tuyo. Solo se califica lo que demuestres. Si no la superas, los criterios afectados quedan <strong>pendientes</strong> hasta que revises el trabajo y hagas una nueva comprobación. Entrega solo código que entiendas.</p>
 </div>
 <h2 id="2-punto-de-partida">2. Punto de partida</h2>
-<p>Trabaja sobre una <strong>copia</strong> de tu carpeta <code>festweb</code> de la UP05. Si no la tienes, usa el <a download="" href="../../assets/up05/festweb-base-up05.zip">proyecto base de la UP05</a>: partir de él no resta nota.</p>
+<p>Trabaja en tu repositorio <code>festweb-diw</code>, con la versión <code>v0.5.0</code> de la UP05. Si no lo tienes, usa el <a download="" href="../../assets/up05/festweb-base-up05.zip">proyecto base de la UP05</a>: partir de él no resta nota. No hace falta copiar la carpeta: la versión <code>v0.5.0</code> queda guardada en el historial.</p>
 <p>No se puede entregar la web de la Noche de Jazz.</p>
-<p>Al terminar, tu carpeta tendrá:</p>
-<div class="highlight"><pre><span></span><code>A06.04_Nombre_Apellido/
-└── festweb/
-    ├── evento.html              ← corregida, con menú
-    ├── reserva.html             ← nueva
-    ├── accesibilidad.html       ← nueva
-    └── assets/
-        └── …                    ← tus recursos, CSS y JavaScript
+<ol>
+<li>En SourceTree, comprueba que estás en <code>develop</code> y pulsa <strong>Git Flow → Iniciar nueva funcionalidad</strong> con el nombre <code>a06-04-festweb-para-todos</code>.</li>
+<li>Deja Sass compilando: <code>npx sass scss/estilos.scss assets/css/estilos.css --watch</code>.</li>
+<li>Haz el análisis inicial (apartado 6, punto 2) <strong>antes</strong> de cambiar nada.</li>
+<li>Confirma los cambios al terminar cada bloque del apartado 4 y del 5, con un mensaje que diga qué has corregido.</li>
+</ol>
+<p>Al terminar, tu repositorio tendrá:</p>
+<div class="highlight"><pre><span></span><code>festweb-diw/
+├── index.html, componentes.html
+├── evento.html                  ← corregida, con menú
+├── reserva.html                 ← nueva
+├── accesibilidad.html           ← nueva
+├── sitemap.xml                  ← nuevo
+├── scss/
+│   ├── estilos.scss             ← con los @use de los parciales nuevos
+│   ├── _variables.scss          ← aquí se corrigen los colores
+│   └── _reserva.scss …          ← un parcial por cada parte nueva
+└── assets/
+    ├── css/estilos.css          ← generada por Sass
+    ├── js/reserva.js            ← nuevo
+    └── …                        ← tus recursos
 </code></pre></div>
-<p>Si tienes <code>plano.html</code>, mantenla en la carpeta y enlázala en el menú. No hace falta que la revises: si no lo haces, indícalo en la declaración.</p>
+<p>Si tienes <code>plano.html</code>, mantenla y enlázala en el menú. Lo mismo vale para <code>index.html</code>. No hace falta que revises esas páginas: si no lo haces, indícalo en la declaración.</p>
+<div class="admonition tip">
+<p class="admonition-title">Los colores se corrigen en un solo sitio</p>
+<p>Si un color no tiene contraste suficiente, cámbialo en <code>scss/_variables.scss</code>, no en cada regla. Sass lo aplica en todas las páginas al compilar. Comprueba también los componentes de Bootstrap que uses en el formulario: su aspecto por defecto no garantiza el nivel AA.</p>
+</div>
 <h2 id="3-organizacion">3. Organización</h2>
 <table>
 <thead>
@@ -5308,7 +5325,7 @@
 <li>Datos estructurados del festival, que coincidan con lo que se ve en la página.</li>
 </ul>
 <p>Como la web no está publicada, usa las direcciones de ejemplo de <code>www.festweb.example</code>.</p>
-<p>Añade <code>sitemap.xml</code> a la carpeta <code>festweb</code>, con las direcciones de las tres páginas.</p>
+<p>Añade <code>sitemap.xml</code> a la raíz de <code>festweb-diw</code>, con las direcciones de las tres páginas.</p>
 <h2 id="6-el-informe">6. El informe</h2>
 <p>Prepara un PDF de <strong>cuatro páginas como máximo</strong>, sin contar las capturas, con este contenido:</p>
 <ol>
@@ -5328,14 +5345,22 @@
 <p>Si tu ficha ya tenía buen HTML, los alt y el contraste, los programas encontrarán poco o nada. <strong>No significa que cumpla el nivel AA.</strong> Comprueba, por ejemplo, si se puede saltar al contenido, si el audio y el vídeo dicen qué son o si todo lo que se mueve se puede parar.</p>
 </div>
 <h2 id="7-entrega">7. Entrega</h2>
+<p>Antes de entregar, cierra la unidad en tu repositorio:</p>
+<ol>
+<li>Confirma los últimos cambios y pulsa <strong>Git Flow → Finalizar funcionalidad</strong>.</li>
+<li>Pulsa <strong>Git Flow → Iniciar nueva versión</strong> con el nombre <code>up06</code>, comprueba las tres páginas con Live Server y pulsa <strong>Git Flow → Finalizar versión</strong> con la etiqueta <code>v0.6.0</code>.</li>
+<li>Haz una captura del gráfico de SourceTree en la que se vean las ramas de la UP06 y la etiqueta <code>v0.6.0</code>.</li>
+</ol>
 <p>Sube a la tarea de Aules:</p>
 <ol>
-<li><code>A06.04_Nombre_Apellido.zip</code>, con la carpeta <code>festweb</code>.</li>
+<li><code>A06.04_Nombre_Apellido.zip</code>, con la carpeta <code>festweb-diw</code>. <strong>Borra antes <code>node_modules</code></strong>: se recupera con <code>npm install</code>.</li>
 <li><code>A06.04_Informe_Nombre_Apellido.pdf</code>.</li>
+<li>La captura del historial.</li>
 </ol>
 <p>Antes de entregar, comprueba que:</p>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Has descomprimido el ZIP en otra carpeta y las tres páginas funcionan con Live Server.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>assets/css/estilos.css</code> está compilado con tu versión final de los parciales.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> No hay errores en la consola.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Has reservado una plaza <strong>sin ratón</strong>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> El informe y la declaración dicen lo mismo.</li>

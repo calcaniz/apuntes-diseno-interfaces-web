@@ -5247,8 +5247,8 @@ entrevista-organizacion.opus
 <li>Indicar el contenido del archivo.</li>
 <li>Mantener una estructura de carpetas organizada.</li>
 </ul>
-<p>En FestWeb, los recursos publicados se organizan por tipo dentro de <code>assets</code>, y los originales se guardan aparte porque <strong>no se suben</strong> a la web:</p>
-<div class="highlight"><pre><span></span><code>festweb/
+<p>En FestWeb, los recursos publicados se organizan por tipo dentro de <code>assets</code>, en el repositorio <code>festweb-diw</code>. Los originales se guardan <strong>fuera del repositorio</strong>, porque no se publican:</p>
+<div class="highlight"><pre><span></span><code>festweb-diw/
 ├── assets/
 │   ├── img/
 │   │   ├── eventos/        ← fotografías de las tarjetas
@@ -5257,7 +5257,9 @@ entrevista-organizacion.opus
 │   ├── audio/              ← entrevistas y transcripciones
 │   ├── video/              ← vídeos, pósteres y subtítulos
 │   └── creditos.txt        ← procedencia y licencia de cada recurso
-└── originales/             ← proyectos y archivos sin comprimir (no se publican)
+└── …                       ← páginas, scss y package.json
+
+a0401/originales/           ← proyectos y archivos sin comprimir, fuera del repositorio
 </code></pre></div>
 <h2 id="74-comprobacion-final">7.4. Comprobación final</h2>
 <p>Un recurso no está preparado simplemente porque se haya exportado. Antes de darlo por terminado, revisa esta lista:</p>

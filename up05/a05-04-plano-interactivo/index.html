@@ -5133,7 +5133,7 @@
 <p><strong>Duración:</strong> 90 minutos<br />
 <strong>Modalidad:</strong> Actividad <strong>calificable</strong><br />
 <strong>Realización:</strong> En casa, individual, con una validación de 3 minutos en clase<br />
-<strong>Entrega:</strong> ZIP del proyecto y ficha en PDF, en Aules, en la fecha indicada en la tarea<br />
+<strong>Entrega:</strong> ZIP del repositorio, captura de su historial y ficha en PDF, en Aules, en la fecha indicada en la tarea<br />
 <strong>Criterios evaluados:</strong> CE04-c, CE04-e y CE04-f. La verificación es la evidencia alternativa del CE04-g</p>
 <h2 id="1-objetivo">1. Objetivo</h2>
 <p>Quien visita el Festival Mediterráneo quiere saber dónde está cada cosa. Crearás una página con un <strong>plano del recinto</strong>: al elegir una zona, se resalta en el dibujo y aparece su información.</p>
@@ -5150,16 +5150,19 @@
 <p>No tiene nota propia: sirve para comprobar que el trabajo es tuyo. Solo se califica lo que demuestres. Si no la superas, los criterios afectados quedan <strong>pendientes</strong> hasta que revises el trabajo y hagas una nueva comprobación. Entrega solo código que entiendas.</p>
 </div>
 <h2 id="2-punto-de-partida">2. Punto de partida</h2>
-<p>Trabaja sobre la carpeta <code>festweb</code> de la A05.03. Si no la tienes, usa el <a download="" href="../../assets/up05/festweb-base-up05.zip">proyecto base de la UP05</a>: partir de él no resta nota.</p>
+<p>Trabaja en tu repositorio <code>festweb-diw</code>, con lo que integraste en <code>develop</code> en la A05.03. Si no lo tienes, usa el <a download="" href="../../assets/up05/festweb-base-up05.zip">proyecto base de la UP05</a>: partir de él no resta nota. Antes de empezar, pulsa en SourceTree <strong>Git Flow → Iniciar nueva funcionalidad</strong> con el nombre <code>a05-04-plano-interactivo</code>.</p>
 <p>Al terminar, tu carpeta de entrega tendrá estos archivos nuevos:</p>
 <div class="highlight"><pre><span></span><code>A05.04_Nombre_Apellido/
 ├── originales/
-│   └── plano-recinto.svg        ← proyecto de Inkscape
-└── festweb/
+│   └── plano-recinto.svg        ← proyecto de Inkscape, fuera del repositorio
+└── festweb-diw/
     ├── evento.html              ← con un enlace a plano.html
     ├── plano.html
+    ├── scss/
+    │   ├── estilos.scss         ← con @use "plano";
+    │   └── _plano.scss
     └── assets/
-        ├── css/plano.css
+        ├── css/estilos.css      ← generada por Sass
         ├── js/plano.js
         └── …                    ← los recursos que ya tenías
 </code></pre></div>
@@ -5222,15 +5225,15 @@
 <ol>
 <li>Dibuja el plano en Inkscape. Si una zona tiene varias figuras, <strong>agrúpalas</strong> (<code>Ctrl + G</code>).</li>
 <li>Pon a cada zona su ID en <strong>Objeto › Propiedades del objeto</strong> (apartado 5.4).</li>
-<li>Guarda el proyecto en <code>originales/plano-recinto.svg</code>.</li>
+<li>Guarda el proyecto en <code>originales/plano-recinto.svg</code>, fuera del repositorio.</li>
 <li>Guarda una copia como <strong>SVG plano</strong> y límpiala con SVGOMG, conservando los <code>id</code> y el <code>viewBox</code> (apartado 6.3).</li>
 </ol>
 <div class="admonition warning">
 <p class="admonition-title">Los colores de Inkscape ganan a tu CSS</p>
-<p>Inkscape escribe los colores dentro del atributo <code>style</code> de cada figura, y los estilos en línea tienen prioridad sobre tu hoja (UP02, apartado 4.3). Si una zona no cambia de aspecto, quita de su <code>style</code> la propiedad que quieres modificar y escríbela en <code>plano.css</code>.</p>
+<p>Inkscape escribe los colores dentro del atributo <code>style</code> de cada figura, y los estilos en línea tienen prioridad sobre tu hoja (UP02, apartado 4.3). Si una zona no cambia de aspecto, quita de su <code>style</code> la propiedad que quieres modificar y escríbela en <code>_plano.scss</code>.</p>
 </div>
 <h2 id="5-la-pagina">5. La página</h2>
-<p>Crea <code>plano.html</code> con la cabecera, el pie y los estilos de FestWeb. Debe incluir:</p>
+<p>Crea <code>plano.html</code> con la cabecera, el pie y los estilos de FestWeb: Bootstrap y <code>assets/css/estilos.css</code>, como <code>evento.html</code>. Sus estilos propios van en el parcial <code>scss/_plano.scss</code>, cargado en <code>scss/estilos.scss</code> con <code>@use "plano";</code>. Debe incluir:</p>
 <ul>
 <li><strong>El plano</strong>, con el código SVG escrito dentro del HTML, un nombre accesible y adaptado a la anchura de la pantalla.</li>
 <li><strong>Un botón por zona</strong>, con el nombre de la zona.</li>
@@ -5266,14 +5269,22 @@
 </ol>
 <p>Guárdala como <code>A05.04_Ficha_Nombre_Apellido.pdf</code>.</p>
 <h2 id="8-entrega">8. Entrega</h2>
+<p>Antes de entregar, cierra la unidad en tu repositorio:</p>
+<ol>
+<li>Confirma los últimos cambios y pulsa <strong>Git Flow → Finalizar funcionalidad</strong>.</li>
+<li>Pulsa <strong>Git Flow → Iniciar nueva versión</strong> con el nombre <code>up05</code>, comprueba <code>evento.html</code> y <code>plano.html</code> con Live Server y pulsa <strong>Git Flow → Finalizar versión</strong> con la etiqueta <code>v0.5.0</code>.</li>
+<li>Haz una captura del gráfico de SourceTree en la que se vean las ramas de la UP05 y la etiqueta <code>v0.5.0</code>.</li>
+</ol>
 <p>Sube a la tarea de Aules:</p>
 <ol>
-<li><code>A05.04_Nombre_Apellido.zip</code>, con las carpetas <code>originales</code> y <code>festweb</code>.</li>
+<li><code>A05.04_Nombre_Apellido.zip</code>, con las carpetas <code>originales</code> y <code>festweb-diw</code>. <strong>Borra antes <code>node_modules</code></strong>: se recupera con <code>npm install</code>.</li>
 <li><code>A05.04_Ficha_Nombre_Apellido.pdf</code>.</li>
+<li>La captura del historial.</li>
 </ol>
 <p>Antes de entregar, comprueba que:</p>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Has descomprimido el ZIP en otra carpeta y <code>plano.html</code> funciona con Live Server.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>assets/css/estilos.css</code> está compilado con tu versión final de <code>_plano.scss</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> No hay errores en la consola.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Los cuatro ID son los mismos en Inkscape y en la página.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Has recorrido toda la página con el tabulador.</li>

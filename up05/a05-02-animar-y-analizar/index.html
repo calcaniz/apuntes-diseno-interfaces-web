@@ -5224,7 +5224,7 @@
 <li>Localizado los problemas de un código ajeno y decidido qué hacer con él.</li>
 </ul>
 <h2 id="2-punto-de-partida">2. Punto de partida</h2>
-<p>Necesitas tu carpeta <code>festweb</code> de la A05.01. Si no la tienes, puedes empezar con el <a download="" href="../../assets/up05/festweb-base-up05.zip">proyecto base de la UP05</a>: esta actividad no depende del mapa ni de la fachada.</p>
+<p>Trabaja en tu repositorio <code>festweb-diw</code>, con lo que integraste en <code>develop</code> en la A05.01. Si no lo tienes, puedes empezar con el <a download="" href="../../assets/up05/festweb-base-up05.zip">proyecto base de la UP05</a>: esta actividad no depende del mapa ni de la fachada. Antes de empezar, pulsa en SourceTree <strong>Git Flow → Iniciar nueva funcionalidad</strong> con el nombre <code>a05-02-animar-y-analizar</code>, y deja Sass compilando.</p>
 <p>Comprueba que tu <code>evento.html</code> tiene estos dos elementos, porque el laboratorio los busca por su clase:</p>
 <ul>
 <li>Las tarjetas, con la clase <code>tarjeta-evento</code>.</li>
@@ -5232,13 +5232,14 @@
 </ul>
 <p>Herramientas: Visual Studio Code con <strong>Live Server</strong>, <a href="https://inkscape.org/es/">Inkscape</a> instalado, y <a href="https://animista.net/">Animista</a> y <a href="https://jakearchibald.github.io/svgomg/">SVGOMG</a> en el navegador.</p>
 <p>Al terminar, tendrás estos archivos nuevos:</p>
-<div class="highlight"><pre><span></span><code>originales/
-└── faro.svg                     ← proyecto de Inkscape: no se publica
-festweb/
+<div class="highlight"><pre><span></span><code>a0502/originales/
+└── faro.svg                     ← proyecto de Inkscape: fuera del repositorio
+festweb-diw/
 ├── evento.html                  ← con el faro dentro
+├── scss/
+│   ├── estilos.scss             ← con @use "animaciones";
+│   └── _animaciones.scss        ← todo el movimiento de la página
 └── assets/
-    ├── css/
-    │   └── animaciones.css      ← todo el movimiento de la página
     └── img/iconos/
         └── faro.svg             ← el dibujo limpio
 </code></pre></div>
@@ -5254,7 +5255,7 @@ festweb/
 <tbody>
 <tr>
 <td>4 min</td>
-<td>Presentación y preparación de la carpeta.</td>
+<td>Presentación y preparación del repositorio.</td>
 </tr>
 <tr>
 <td>9 min</td>
@@ -5336,7 +5337,7 @@ festweb/
 </ol>
 <h2 id="5-da-vida-a-la-tarjeta">5. Da vida a la tarjeta</h2>
 <ol>
-<li>Crea <code>assets/css/animaciones.css</code> y enlázalo en el <code>&lt;head&gt;</code>, después de tus otros estilos.</li>
+<li>Crea el parcial <code>scss/_animaciones.scss</code> y cárgalo en <code>scss/estilos.scss</code> con <code>@use "animaciones";</code>, debajo de los otros <code>@use</code>.</li>
 <li>Define en <code>:root</code> las tres variables del apartado 4.4: <code>--duracion-rapida</code>, <code>--duracion-media</code> y <code>--ritmo</code>.</li>
 <li>Escribe la transición y los estados de la tarjeta (apartado 4.1). La transición debe aplicarse solo a quien no ha pedido menos movimiento (apartado 4.6).</li>
 <li>Añade a una tarjeta un enlace, por ejemplo «Comprar entrada», y compruébalo con la tecla <strong>Tabulador</strong>.</li>
@@ -5346,16 +5347,16 @@ festweb/
 <ol>
 <li><strong>Genera:</strong> pega el código <strong>sin tocarlo</strong> en el reto 2.1.</li>
 <li><strong>Analiza:</strong> responde a las preguntas del reto 2.2. El laboratorio compara tus respuestas con el código que has pegado, así que serán distintas de las de otras personas.</li>
-<li><strong>Adapta:</strong> pásalo a <code>animaciones.css</code> como en el apartado 6.2. Cambia el nombre, usa tus variables, quita los prefijos, respeta el movimiento reducido y conserva el reconocimiento de la licencia.</li>
+<li><strong>Adapta:</strong> pásalo a <code>_animaciones.scss</code> como en el apartado 6.2. Cambia el nombre, usa tus variables, quita los prefijos, respeta el movimiento reducido y conserva el reconocimiento de la licencia. Escríbelo como comentario <code>/* … */</code>: Sass elimina los comentarios <code>//</code> al compilar, y la licencia debe llegar al CSS publicado.</li>
 </ol>
 <h2 id="7-el-faro">7. El faro</h2>
 <p>Sigue la práctica guiada del apartado 5.4. No hace falta que sea complicado: con seis figuras básicas es suficiente.</p>
 <ol>
 <li><strong>Dibuja</strong> el faro y pon los identificadores <code>faro-torre</code> y <code>faro-luz</code>.</li>
-<li><strong>Guarda</strong> el proyecto en <code>originales</code>, como <strong>SVG de Inkscape</strong>.</li>
+<li><strong>Guarda</strong> el proyecto en <code>a0502/originales</code>, fuera del repositorio, como <strong>SVG de Inkscape</strong>.</li>
 <li><strong>Limpia</strong> ese archivo con SVGOMG. Antes de descargar, desactiva <strong>Clean up IDs</strong> y comprueba que el <code>viewBox</code> sigue ahí.</li>
 <li><strong>Incluye</strong> el código del archivo limpio en <code>evento.html</code>, junto al título del festival, con la clase, el <code>role</code> y el <code>&lt;title&gt;</code> del apartado 6.3.</li>
-<li><strong>Anima</strong> la luz desde <code>animaciones.css</code>. Elige tú el efecto, siempre que sea lento y termine antes de 5 segundos.</li>
+<li><strong>Anima</strong> la luz desde <code>_animaciones.scss</code>. Elige tú el efecto, siempre que sea lento y termine antes de 5 segundos.</li>
 </ol>
 <div class="admonition tip">
 <p class="admonition-title">Si el color no cambia</p>
@@ -5371,9 +5372,10 @@ festweb/
 <h2 id="9-comprobaciones-finales">9. Comprobaciones finales</h2>
 <p>Antes de descargar el informe, revisa que:</p>
 <ul>
-<li><code>evento.html</code> y <code>animaciones.css</code> están guardados en tu carpeta, con la misma versión que has comprobado.</li>
+<li><code>evento.html</code> y <code>_animaciones.scss</code> están guardados en tu repositorio, con la misma versión que has comprobado, y Sass ha vuelto a generar <code>assets/css/estilos.css</code>.</li>
 <li>Con el movimiento reducido simulado (apartado 2), la página está quieta y no falta nada.</li>
-<li>El proyecto de Inkscape está fuera de <code>festweb</code>.</li>
+<li>El proyecto de Inkscape está fuera del repositorio.</li>
+<li>Has confirmado los cambios en SourceTree con un mensaje que explique lo que has hecho y has pulsado <strong>Git Flow → Finalizar funcionalidad</strong>.</li>
 <li><code>creditos.txt</code> tiene una línea para <code>faro.svg</code> y otra para la animación de Animista, con su licencia.</li>
 </ul>
 <p>Cuando termines, abre la pestaña <strong>Informe</strong>, escribe tu nombre y apellidos y descarga el PDF:</p>

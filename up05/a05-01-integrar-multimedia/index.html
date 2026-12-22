@@ -3338,6 +3338,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="8. Comprobaciones finales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#guardar-el-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guardar el trabajo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -5188,6 +5205,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="8. Comprobaciones finales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#guardar-el-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guardar el trabajo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -5246,18 +5280,20 @@
 <li>Comprobado que la página se adapta al móvil y medido el coste del mapa.</li>
 </ul>
 <h2 id="2-punto-de-partida">2. Punto de partida</h2>
-<p>Necesitas tu carpeta <code>festweb</code> de la A04.03, con <code>evento.html</code> y la carpeta <code>assets</code>. Si no la tienes, descarga el <a download="" href="../../assets/up05/festweb-base-up05.zip">proyecto base de la UP05</a>.</p>
+<p>Trabaja en tu repositorio <code>festweb-diw</code>, con la versión <code>v0.4.0</code> de la UP04. Si no lo tienes, descarga el <a download="" href="../../assets/up05/festweb-base-up05.zip">proyecto base de la UP05</a>. Antes de empezar, pulsa en SourceTree <strong>Git Flow → Iniciar nueva funcionalidad</strong> con el nombre <code>a05-01-integrar-multimedia</code>, y deja Sass compilando con <code>npx sass scss/estilos.scss assets/css/estilos.css --watch</code>.</p>
 <div class="admonition info">
-<p class="admonition-title">Si trabajas con tu propia carpeta</p>
+<p class="admonition-title">Si trabajas con tu propio repositorio</p>
 <p>Para el reto 3.3 necesitas una imagen que represente el vídeo. Copia <code>resumen-edicion-anterior.webp</code> del proyecto base en <code>assets/img/eventos</code>, o utiliza una de tus tarjetas.</p>
 </div>
 <p>Herramientas: Visual Studio Code con <strong>Live Server</strong>, y Chrome, Edge o Firefox.</p>
-<p>Al terminar, tu carpeta tendrá un archivo nuevo:</p>
-<div class="highlight"><pre><span></span><code>festweb/
+<p>Al terminar, tu repositorio tendrá un archivo nuevo:</p>
+<div class="highlight"><pre><span></span><code>festweb-diw/
 ├── evento.html                  ← lo amplías en esta actividad
+├── scss/
+│   ├── estilos.scss             ← con @use "multimedia";
+│   └── _multimedia.scss         ← nuevo
 └── assets/
-    ├── css/
-    │   └── multimedia.css       ← nuevo
+    ├── css/estilos.css          ← la vuelve a generar Sass
     ├── img/
     ├── audio/
     ├── video/
@@ -5274,7 +5310,7 @@
 <tbody>
 <tr>
 <td>4 min</td>
-<td>Presentación y preparación de la carpeta.</td>
+<td>Presentación y preparación del repositorio.</td>
 </tr>
 <tr>
 <td>5 min</td>
@@ -5332,13 +5368,16 @@
 <p>Funcionamiento:</p>
 <ol>
 <li>Cada reto indica en el recuadro <strong>«Para superar este reto»</strong> qué se va a comprobar.</li>
-<li>En el bloque 3 puedes trabajar de dos formas:<ul>
+<li>
+<p>En el bloque 3 puedes trabajar de dos formas:</p>
+<ul>
 <li><strong>En Visual Studio Code</strong> (recomendada): guarda los cambios y vuelve a seleccionar la carpeta en el laboratorio.</li>
-<li><strong>En el editor del laboratorio:</strong> al terminar, descarga <code>evento.html</code> y <code>multimedia.css</code> y guárdalos en tu carpeta.</li>
+<li><strong>En el editor del laboratorio:</strong> al terminar, descarga <code>evento.html</code> y <code>_multimedia.scss</code> y guárdalos en tu repositorio.</li>
 </ul>
+<p>En los dos casos, el laboratorio lee tu <code>scss/estilos.scss</code> y lo compila con tu parcial para montar la página. No hace falta que hayas compilado antes, pero sí que <code>estilos.scss</code> cargue el parcial.
+3. Tras dos intentos fallidos podrás pedir una pista.
+4. El progreso y el código se guardan en el navegador, pero los archivos no: si recargas la página, vuelve a seleccionar la carpeta.</p>
 </li>
-<li>Tras dos intentos fallidos podrás pedir una pista.</li>
-<li>El progreso y el código se guardan en el navegador, pero los archivos no: si recargas la página, vuelve a seleccionar la carpeta.</li>
 </ol>
 <h2 id="5-interroga-al-navegador">5. Interroga al navegador</h2>
 <ol>
@@ -5365,7 +5404,7 @@
 </ol>
 <p>Por ahora, la fachada abre el vídeo en YouTube. En la sesión 3 haremos que se reproduzca dentro de la página.</p>
 <h3 id="adaptacion-a-la-pantalla">Adaptación a la pantalla</h3>
-<p>Crea <code>assets/css/multimedia.css</code>, enlázalo en el <code>&lt;head&gt;</code> después de tus otros estilos y escribe las reglas de los apartados 3.2 y 3.5. La fachada la diseñas tú: piensa en cómo se entiende que es un vídeo y en que se vea el foco.</p>
+<p>Crea el parcial <code>scss/_multimedia.scss</code>, cárgalo en <code>scss/estilos.scss</code> con <code>@use "multimedia";</code>, debajo de los otros <code>@use</code>, y escribe en él las reglas de los apartados 3.2 y 3.5. La página no necesita ningún <code>&lt;link&gt;</code> nuevo: Sass las incluye en <code>assets/css/estilos.css</code>. La fachada la diseñas tú: piensa en cómo se entiende que es un vídeo y en que se vea el foco.</p>
 <p>El laboratorio abre tu página a <code>360 px</code> y a <code>1280 px</code> y <strong>mide</strong> el tráiler y el mapa.</p>
 <h2 id="7-compensa-el-mapa">7. ¿Compensa el mapa?</h2>
 <p>Con la página abierta en <strong>Live Server</strong>:</p>
@@ -5383,7 +5422,7 @@
 <h2 id="8-comprobaciones-finales">8. Comprobaciones finales</h2>
 <p>Antes de descargar el informe, revisa que:</p>
 <ul>
-<li><code>evento.html</code> y <code>multimedia.css</code> están guardados en tu carpeta, con la misma versión que has comprobado en el laboratorio.</li>
+<li><code>evento.html</code> y <code>_multimedia.scss</code> están guardados en tu repositorio, con la misma versión que has comprobado en el laboratorio, y Sass ha vuelto a generar <code>assets/css/estilos.css</code>.</li>
 <li>El tráiler se reproduce con Live Server y muestra los subtítulos.</li>
 <li>El mapa tiene la dirección escrita debajo.</li>
 <li>El enlace de la fachada abre el vídeo correcto.</li>
@@ -5392,10 +5431,12 @@
 <p>Cuando termines, abre la pestaña <strong>Informe</strong>, escribe tu nombre y apellidos y descarga el PDF:</p>
 <p><code>A05.01_Laboratorio_Nombre_Apellido.pdf</code></p>
 <p>Súbelo a la tarea correspondiente de Aules.</p>
-<div class="admonition info">
-<p class="admonition-title">Guarda la carpeta <code>festweb</code></p>
+<h3 id="guardar-el-trabajo">Guardar el trabajo</h3>
+<ol>
+<li>En SourceTree, confirma los cambios con un mensaje que explique lo que has hecho, por ejemplo «Integrar el tráiler, el mapa y la fachada».</li>
+<li>Pulsa <strong>Git Flow → Finalizar funcionalidad</strong>.</li>
+</ol>
 <p>En las próximas actividades añadiremos animaciones e interactividad a esta misma página.</p>
-</div>
 <h2 id="9-errores-que-deben-evitarse">9. Errores que deben evitarse</h2>
 <ul>
 <li>Incrustar directamente el <code>&lt;iframe&gt;</code> de YouTube: se carga aunque nadie lo pida.</li>

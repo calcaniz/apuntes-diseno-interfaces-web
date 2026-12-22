@@ -3705,6 +3705,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="8. Comprobaciones finales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#guardar-el-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guardar el trabajo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -5222,6 +5239,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="8. Comprobaciones finales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#guardar-el-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guardar el trabajo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -5280,14 +5314,15 @@
 <li>Documentado una incidencia y justificado si se corrige o se acepta.</li>
 </ul>
 <h2 id="2-punto-de-partida">2. Punto de partida</h2>
-<p>Necesitas tu carpeta <code>festweb</code> de la A05.02. Si no la tienes, puedes empezar con el <a download="" href="../../assets/up05/festweb-base-up05.zip">proyecto base de la UP05</a>. Solo el reto de ampliación necesita algo anterior: la fachada de la A05.01.</p>
+<p>Trabaja en tu repositorio <code>festweb-diw</code>, con lo que integraste en <code>develop</code> en la A05.02. Si no lo tienes, puedes empezar con el <a download="" href="../../assets/up05/festweb-base-up05.zip">proyecto base de la UP05</a>. Antes de empezar, pulsa en SourceTree <strong>Git Flow → Iniciar nueva funcionalidad</strong> con el nombre <code>a05-03-interactuar-y-verificar</code>, y deja Sass compilando. Solo el reto de ampliación necesita algo anterior: la fachada de la A05.01.</p>
 <p>Herramientas: Visual Studio Code con <strong>Live Server</strong> y <strong>dos navegadores de motores distintos</strong> (apartado 9.1), por ejemplo Chrome y Firefox. Si no tienes Firefox, instálalo antes de la sesión.</p>
 <p>Al terminar, tendrás dos archivos nuevos:</p>
-<div class="highlight"><pre><span></span><code>festweb/
+<div class="highlight"><pre><span></span><code>festweb-diw/
 ├── evento.html
+├── scss/
+│   ├── estilos.scss             ← con @use "interaccion";
+│   └── _interaccion.scss        ← aspecto de los estados
 └── assets/
-    ├── css/
-    │   └── interaccion.css      ← aspecto de los estados
     └── js/
         └── evento.js            ← comportamiento
 </code></pre></div>
@@ -5303,7 +5338,7 @@
 <tbody>
 <tr>
 <td>4 min</td>
-<td>Presentación y preparación de la carpeta.</td>
+<td>Presentación y preparación del repositorio.</td>
 </tr>
 <tr>
 <td>7 min</td>
@@ -5379,7 +5414,7 @@
 </ol>
 <h2 id="5-preguntas-frecuentes">5. Preguntas frecuentes</h2>
 <ol>
-<li>Crea <code>assets/css/interaccion.css</code> y enlázalo en el <code>&lt;head&gt;</code>.</li>
+<li>Crea el parcial <code>scss/_interaccion.scss</code> y cárgalo en <code>scss/estilos.scss</code> con <code>@use "interaccion";</code>, debajo de los otros <code>@use</code>.</li>
 <li>Añade al final de <code>&lt;main&gt;</code> la sección del apartado 7.1, con <strong>tres</strong> preguntas que de verdad se haría alguien que va al festival.</li>
 <li>Da un aspecto distinto a la pregunta abierta.</li>
 <li>Recórrelas con <strong>Tabulador</strong>, <strong>Intro</strong> y <strong>Espacio</strong>.</li>
@@ -5417,7 +5452,7 @@
 <h2 id="8-comprobaciones-finales">8. Comprobaciones finales</h2>
 <p>Antes de descargar el informe, revisa que:</p>
 <ul>
-<li><code>evento.html</code>, <code>evento.js</code> e <code>interaccion.css</code> están guardados en tu carpeta, con la misma versión que has comprobado.</li>
+<li><code>evento.html</code>, <code>evento.js</code> e <code>_interaccion.scss</code> están guardados en tu repositorio, con la misma versión que has comprobado, y Sass ha vuelto a generar <code>assets/css/estilos.css</code>.</li>
 <li>Toda la página se puede usar solo con el teclado y siempre se ve dónde está el foco.</li>
 <li>No hay errores en la consola de ninguno de los dos navegadores.</li>
 <li>Si desactivas JavaScript, el programa, las fotografías y las preguntas siguen ahí.</li>
@@ -5425,10 +5460,12 @@
 <p>Cuando termines, abre la pestaña <strong>Informe</strong>, escribe tu nombre y apellidos y descarga el PDF:</p>
 <p><code>A05.03_Laboratorio_Nombre_Apellido.pdf</code></p>
 <p>Súbelo a la tarea correspondiente de Aules.</p>
-<div class="admonition info">
-<p class="admonition-title">Guarda la carpeta <code>festweb</code></p>
+<h3 id="guardar-el-trabajo">Guardar el trabajo</h3>
+<ol>
+<li>En SourceTree, confirma los cambios con un mensaje que explique lo que has hecho, por ejemplo «Añadir preguntas frecuentes, pausa, filtro y visor».</li>
+<li>Pulsa <strong>Git Flow → Finalizar funcionalidad</strong>.</li>
+</ol>
 <p>La actividad calificable de la unidad parte de esta página.</p>
-</div>
 <h2 id="9-errores-que-deben-evitarse">9. Errores que deben evitarse</h2>
 <ul>
 <li>Usar un <code>&lt;div&gt;</code> para algo que se pulsa.</li>

@@ -116,6 +116,8 @@ table.res th,table.res td{border-bottom:1px solid #eee;padding:4px 6px;text-alig
 .vista-prev h4{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .marco{font-size:13px;color:var(--gris)}
 </style>
+<script type="importmap">{"imports":{"immutable":"https://cdn.jsdelivr.net/npm/immutable@4.3.7/dist/immutable.es.js","sass":"https://cdn.jsdelivr.net/npm/sass@1.83.4/sass.default.js"}}</script>
+<script type="module">import("sass").then(m=>{window.__sass=m; window.dispatchEvent(new Event("sass-listo"));}).catch(()=>window.dispatchEvent(new Event("sass-error")));</script>
 </head>
 <body>
 <header class="lab">
@@ -140,8 +142,8 @@ const sinTildes=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLower
 /* ================= Estado ================= */
 const KEY="diw-a0501-lab";
 let stoOk=true, mem=null;
-const CSS_INI="/* assets/css/multimedia.css · Recursos multimedia de la ficha */\n\n/* 1. El tráiler: ocupa todo el ancho y mantiene su proporción */\n\n\n/* 2. El mapa: ocupa todo el ancho, proporción 16 / 9 y sin borde */\n\n\n/* 3. La fachada del vídeo externo */\n\n";
-function vacio(){return {alumno:"",retos:{},quiz:{tec:{},fallos:{},decide:{}},quizFallos:{},campos:{},html:"",css:CSS_INI,tocado:false,carpeta:null};}
+const CSS_INI="/* scss/_multimedia.scss · Recursos multimedia de la ficha.\n   Se carga desde scss/estilos.scss con @use \"multimedia\"; */\n\n/* 1. El tráiler: ocupa todo el ancho y mantiene su proporción */\n\n\n/* 2. El mapa: ocupa todo el ancho, proporción 16 / 9 y sin borde */\n\n\n/* 3. La fachada del vídeo externo */\n\n";
+function vacio(){return {alumno:"",retos:{},quiz:{tec:{},fallos:{},decide:{}},quizFallos:{},campos:{},html:"",css:CSS_INI,scss:{},tocado:false,carpeta:null};}
 function cargar(){
   let o=null; try{const s=localStorage.getItem(KEY); if(s)o=JSON.parse(s);}catch(e){stoOk=false;}
   if(!o)o=mem||vacio(); const v=vacio(); for(const k in v)if(o[k]===undefined)o[k]=v[k]; return o;
@@ -158,7 +160,7 @@ function ahora(){const d=new Date(),z=n=>(n<10?"0":"")+n; return z(d.getDate())+
 const BLOQUES=[
   {id:"tecno",titulo:"1. ¿Qué tecnología?",intro:"FestWeb quiere añadir contenidos a la ficha del festival. Para cada necesidad, elige la opción <b>más sencilla que la resuelve</b> (apartados 1.1 a 1.3)."},
   {id:"naveg",titulo:"2. Interroga al navegador",intro:"Un vídeo puede funcionar en tu ordenador y fallar en el de otra persona. Averigua qué admite tu navegador y diagnostica seis incidencias (apartado 2)."},
-  {id:"integra",titulo:"3. Integra en la ficha",intro:"Selecciona tu carpeta <code>festweb</code> y añade a <code>evento.html</code> el tráiler con su contexto, el mapa y un vídeo externo con fachada (apartado 3). Puedes escribir aquí o en Visual Studio Code y volver a seleccionar la carpeta."},
+  {id:"integra",titulo:"3. Integra en la ficha",intro:"Selecciona la carpeta de tu repositorio, <code>festweb-diw</code>, y añade a <code>evento.html</code> el tráiler con su contexto, el mapa y un vídeo externo con fachada (apartado 3). Puedes escribir aquí o en Visual Studio Code y volver a seleccionar la carpeta."},
   {id:"valora",titulo:"4. ¿Compensa?",intro:"Cada contenido externo tiene un coste. Decide cuándo merece la pena y mide el de tu página (apartados 1.4 y 3.6)."}
 ];
 const RETOS=[
@@ -177,8 +179,8 @@ const RETOS=[
    req:["Un enlace con la clase <code>fachada</code> a un vídeo de YouTube <b>publicado en un canal oficial</b> de un festival o una sala.","<code>data-video</code> con el mismo identificador que la dirección.","Dentro, una imagen de tu carpeta con <code>alt=\"\"</code>, <code>width</code>, <code>height</code> y <code>loading=\"lazy\"</code>.","Un texto que explica qué se verá y que se abre en YouTube.","Ningún <code>&lt;iframe&gt;</code> de YouTube en la página."],
    pista:"En <code>https://www.youtube.com/watch?v=abcdefghijk</code>, el identificador es lo que va detrás de <code>v=</code>: once caracteres. La imagen puede ser <code>assets/img/eventos/resumen-edicion-anterior.webp</code>, que está en el proyecto base de la unidad."},
   {id:"adapta",b:"integra",t:"3.4. Se adapta a la pantalla",tipo:"css",
-   req:["<code>evento.html</code> enlaza <code>assets/css/multimedia.css</code>.","A <b>360 px</b> y a <b>1280 px</b> de anchura, el tráiler y el mapa ocupan todo el ancho de su contenedor.","El tráiler conserva su proporción y el mapa es <code>16 / 9</code>, sin borde.","La página no tiene desplazamiento horizontal a 360 px."],
-   pista:"Son las reglas <code>.recurso</code>, <code>.recurso__video</code> e <code>.incrustado</code> de los apartados 3.2 y 3.5. El <code>&lt;link&gt;</code> va en el <code>&lt;head&gt;</code>, después de tus otros estilos. Comprueba que has puesto las clases en el HTML."},
+   req:["Tus reglas en el parcial <code>scss/_multimedia.scss</code>, cargado en <code>scss/estilos.scss</code> con <code>@use \"multimedia\"</code>. La página enlaza <code>assets/css/estilos.css</code>.","A <b>360 px</b> y a <b>1280 px</b> de anchura, el tráiler y el mapa ocupan todo el ancho de su contenedor.","El tráiler conserva su proporción y el mapa es <code>16 / 9</code>, sin borde.","La página no tiene desplazamiento horizontal a 360 px."],
+   pista:"Son las reglas <code>.recurso</code>, <code>.recurso__video</code> e <code>.incrustado</code> de los apartados 3.2 y 3.5. Van en <code>scss/_multimedia.scss</code>; en <code>scss/estilos.scss</code>, añade <code>@use \"multimedia\";</code> debajo de los otros <code>@use</code>. Comprueba que has puesto las clases en el HTML."},
   {id:"captions",b:"integra",t:"3.5. Subtítulos para personas sordas",tipo:"codigo",ampliacion:true,
    req:["Un archivo <code>festival-mediterraneo-trailer-captions.vtt</code> en <code>assets/video</code>, con los diálogos y al menos <b>dos sonidos</b> entre corchetes, como <code>[música alegre]</code>.","Una segunda <code>&lt;track&gt;</code> con <code>kind=\"captions\"</code>, <code>srclang</code> y un <code>label</code> distinto.","Solo una pista lleva <code>default</code>."],
    pista:"Copia el <code>.vtt</code> que ya tienes y añade bloques con los sonidos en los huecos sin diálogo. Los tiempos llevan punto, no coma: <code>00:00:04.000 --&gt; 00:00:07.500</code>."},
@@ -235,7 +237,40 @@ function codecMp4(u8){
 /* ================= Carpeta ================= */
 let mapa={}; /* ruta relativa -> File (solo en esta visita) */
 function rutaRelativa(f){const p=(f.webkitRelativePath||f.name).split("/"); return (p[0]==="assets"?p:p.slice(1)).join("/");}
-const RUTA_CSS="assets/css/multimedia.css";
+const PARCIAL="scss/_multimedia.scss", USO="multimedia";
+/* ================= Sass ================= */
+/* Desde la A03.03, los estilos propios de FestWeb se escriben en Sass: scss/estilos.scss carga los
+   parciales y se compila en assets/css/estilos.css, que es la hoja que enlaza la página.
+   El laboratorio compila en el navegador tu estilos.scss con el parcial de su editor. */
+const RUTA_SALIDA="assets/css/estilos.css";
+let sass=null;
+const sassListo=new Promise(res=>{
+  const ok=()=>{const m=window.__sass; sass=m&&(m.compileString?m:m.default)||null; res(sass);};
+  if(window.__sass)ok(); else {window.addEventListener("sass-listo",ok,{once:true}); window.addEventListener("sass-error",()=>res(null),{once:true}); setTimeout(()=>res(sass),20000);}
+});
+function archivosScss(o){const F=Object.assign({},o.scss||{}); F[PARCIAL.slice(5)]=o.css; return F;}
+function importador(F){
+  const buscar=n=>F["_"+n+".scss"]!==undefined?F["_"+n+".scss"]:F[n+".scss"];
+  return {canonicalize(u){const n=String(u).replace(/^mem:/,"").replace(/^\.\//,"").replace(/^_/,"").replace(/\.scss$/,""); return buscar(n)!==undefined?new URL("mem:"+n):null;},
+          load(u){return {contents:buscar(u.pathname),syntax:"scss"};}};
+}
+function compilar(codigo,F){
+  if(!sass)return {ok:false,error:"no se ha podido cargar el compilador de Sass: comprueba la conexión y recarga la página"};
+  try{return {ok:true,css:sass.compileString(String(codigo||""),{importers:[importador(F)],style:"expanded"}).css};}
+  catch(e){return {ok:false,error:String(e&&(e.sassMessage||e.message)||e).split("\n")[0]};}
+}
+const sinComentScss=t=>String(t||"").replace(/\/\*[\s\S]*?\*\//g,"").replace(/(^|[^:])\/\/.*$/gm,"$1");
+function cssPagina(o){const F=archivosScss(o); return F["estilos.scss"]===undefined?{ok:false,error:"no se encuentra scss/estilos.scss en tu carpeta"}:compilar(F["estilos.scss"],F);}
+function cssParcial(o){return compilar(o.css,archivosScss(o));}
+const cargaParcial=o=>new RegExp('@use\\s+["\'](\\./)?_?'+USO+'(\\.scss)?["\']').test(sinComentScss((o.scss||{})["estilos.scss"]));
+function comprobarSass(o,d,add){
+  add([...d.querySelectorAll("link[rel~=stylesheet]")].some(l=>normRuta(l.getAttribute("href"))===RUTA_SALIDA),"evento.html enlaza "+RUTA_SALIDA,"falta <link rel=\"stylesheet\" href=\""+RUTA_SALIDA+"\"> en el <head>");
+  add(cargaParcial(o),"scss/estilos.scss carga el parcial con @use \""+USO+"\"",(o.scss||{})["estilos.scss"]===undefined?"no se encuentra scss/estilos.scss en tu carpeta":"añade @use \""+USO+"\"; en scss/estilos.scss, guarda y vuelve a seleccionar la carpeta");
+  const c=cssPagina(o); add(c.ok,"Sass compila sin errores",c.error);
+  return c.ok;
+}
+async function leerScss(){const S={}; for(const r in mapa)if(/^scss\/[^\/]+\.scss$/i.test(r))S[r.slice(5)]=await mapa[r].text(); return S;}
+
 async function cargarCarpeta(files,forzar){
   files=Array.from(files).filter(f=>!/(^|\/)(\.|node_modules\/|Thumbs\.db$|desktop\.ini$)/i.test(f.webkitRelativePath||f.name));
   mapa={}; const metas=[];
@@ -247,8 +282,8 @@ async function cargarCarpeta(files,forzar){
   if(forzar||!cargar().tocado)await leerCodigo();
 }
 async function leerCodigo(){
-  const html=mapa["evento.html"]?await mapa["evento.html"].text():null, css=mapa[RUTA_CSS]?await mapa[RUTA_CSS].text():null;
-  upd(o=>{if(html)o.html=html; if(css)o.css=css; o.tocado=false;});
+  const html=mapa["evento.html"]?await mapa["evento.html"].text():null, css=mapa[PARCIAL]?await mapa[PARCIAL].text():null, scss=await leerScss();
+  upd(o=>{if(html)o.html=html; if(css)o.css=css; o.scss=scss; o.tocado=false;});
 }
 const normRuta=s=>{s=String(s||"").trim().replace(/^\.\//,""); try{s=decodeURI(s);}catch(e){} return s.split(/[?#]/)[0];};
 const externa=v=>/^(https?:|\/\/|data:|blob:|mailto:|#|about:)/i.test(String(v||"").trim());
@@ -260,7 +295,7 @@ const numerico=(e,a)=>/^\d+$/.test(e.getAttribute(a)||"");
 const texto=e=>(e.textContent||"").replace(/\s+/g," ").trim();
 const meta=(o,r)=>o.carpeta&&o.carpeta.metas.find(m=>m.ruta===normRuta(r));
 function elTrailer(d){return [...d.querySelectorAll("video")].find(v=>v.hasAttribute("controls"))||d.querySelector("video");}
-function previa(o){return !o.carpeta?[{ok:false,desc:"Carpeta seleccionada",obt:"selecciona antes tu carpeta festweb en el reto 3.1"}]:!o.html.trim()?[{ok:false,desc:"Archivo evento.html",obt:"tu carpeta no contiene evento.html: ¿has seleccionado la carpeta festweb?"}]:null;}
+function previa(o){return !o.carpeta?[{ok:false,desc:"Carpeta seleccionada",obt:"selecciona antes tu carpeta festweb-diw en el reto 3.1"}]:!o.html.trim()?[{ok:false,desc:"Archivo evento.html",obt:"tu carpeta no contiene evento.html: ¿has seleccionado la carpeta festweb-diw?"}]:null;}
 function compTrailer(o){
   const p=previa(o); if(p)return p; const {L,add}=lista(), d=parsear(o.html), v=elTrailer(d);
   add(v,"Hay un <video> en la página","no se encuentra ninguno"); if(!v)return L;
@@ -327,7 +362,7 @@ function montar(o,uso,medir){
   urls[uso].forEach(u=>URL.revokeObjectURL(u)); urls[uso]=[];
   const d=parsear(o.html);
   const url=r=>{const f=mapa[r]; if(!f)return null; const u=URL.createObjectURL(new Blob([f],{type:TIPOS[r.split(".").pop().toLowerCase()]||f.type||""})); urls[uso].push(u); return u;};
-  d.querySelectorAll("link[rel~=stylesheet]").forEach(l=>{const r=normRuta(l.getAttribute("href")); if(r===RUTA_CSS){const s=d.createElement("style"); s.textContent=o.css; l.replaceWith(s);} else if(!externa(l.getAttribute("href"))){const u=url(r); if(u)l.setAttribute("href",u);}});
+  d.querySelectorAll("link[rel~=stylesheet]").forEach(l=>{const r=normRuta(l.getAttribute("href")); if(r===RUTA_SALIDA&&cssPagina(o).ok){const s=d.createElement("style"); s.textContent=cssPagina(o).css; l.replaceWith(s);} else if(!externa(l.getAttribute("href"))){const u=url(r); if(u)l.setAttribute("href",u);}});
   d.querySelectorAll("[src],[poster],a[href]").forEach(e=>["src","poster","href"].forEach(a=>{const v=e.getAttribute(a); if(v&&!externa(v)){const u=url(normRuta(v)); if(u)e.setAttribute(a,u);}}));
   d.querySelectorAll("[srcset]").forEach(e=>e.setAttribute("srcset",e.getAttribute("srcset").split(",").map(c=>{const p=c.trim().split(/\s+/); const u=url(normRuta(p[0])); if(u)p[0]=u; return p.join(" ");}).join(", ")));
   d.querySelectorAll('a[href]:not([href^="#"])').forEach(a=>{a.setAttribute("target","_blank"); a.setAttribute("rel","noopener");});
@@ -337,7 +372,7 @@ function montar(o,uso,medir){
 function abrirA(html,ancho){return new Promise(res=>{const f=document.createElement("iframe"); f.style.cssText="position:absolute;left:-9999px;top:0;border:0;visibility:hidden;width:"+ancho+"px;height:900px"; f.setAttribute("aria-hidden","true"); let hecho=false; const fin=()=>{if(hecho)return; hecho=true; setTimeout(()=>res(f),150);}; f.addEventListener("load",fin); setTimeout(fin,5000); f.srcdoc=html; document.body.appendChild(f);});}
 async function compAdapta(o){
   const p=previa(o); if(p)return p; const {L,add}=lista(), d=parsear(o.html);
-  add([...d.querySelectorAll("link[rel~=stylesheet]")].some(l=>normRuta(l.getAttribute("href"))===RUTA_CSS),"evento.html enlaza "+RUTA_CSS,"falta <link rel=\"stylesheet\" href=\""+RUTA_CSS+"\">");
+  await sassListo; comprobarSass(o,d,add);
   if(!elTrailer(d)||!elMapa(d)){add(false,"Tráiler y mapa en la página","completa antes los retos 3.1 y 3.2"); return L;}
   if(!Object.keys(mapa).length){add(false,"Carpeta disponible para medir","vuelve a seleccionar tu carpeta: el navegador no la guarda entre visitas"); return L;}
   for(const a of [360,1280]){
@@ -409,12 +444,12 @@ function htmlQuiz(id,o){const Q=QUIZ[id], R=o.quiz[id];
       (v==null?"":bien?'<p class="explica">'+esc(c.e)+'</p>':'<p class="explica mal">No es la mejor opción. Repasa el apartado '+c.a+' y prueba otra vez.</p>')+'</div></div>';}).join("");}
 function selCarpeta(o){
   const c=o.carpeta, viva=Object.keys(mapa).length>0;
-  return '<div class="subir"><label for="inCarpeta"><b>Carpeta festweb:</b></label> <input type="file" id="inCarpeta" webkitdirectory multiple>'+
+  return '<div class="subir"><label for="inCarpeta"><b>Carpeta festweb-diw:</b></label> <input type="file" id="inCarpeta" webkitdirectory multiple>'+
     '<div class="nota" style="margin:4px 0 0">'+(c?c.metas.length+' archivos leídos el '+esc(c.fecha)+'.'+(viva?'':' <b>Vuelve a seleccionarla</b> para ver la vista previa y medir la página: el navegador no guarda los archivos entre visitas.'):'Selecciona la carpeta que contiene <code>evento.html</code> y <code>assets</code>. El navegador pedirá confirmación: los archivos no salen de tu ordenador.')+'</div>'+
     (o.tocado&&viva?'<div class="acc"><span class="nota" style="margin:0">Has escrito en el editor de esta página. </span><button class="btn mini" data-act="leer">Usar el código de la carpeta en su lugar</button></div>':'')+'</div>';
 }
 function htmlEditor(o){const h=editor==="html";
-  return '<div class="dos" style="margin-top:8px"><div class="editor"><div class="opc" style="margin-bottom:6px"><button data-ed="html" aria-pressed="'+h+'" class="'+(h?"sel":"")+'">evento.html</button><button data-ed="css" aria-pressed="'+!h+'" class="'+(h?"":"sel")+'">assets/css/multimedia.css</button></div><textarea id="ed" spellcheck="false" autocomplete="off" aria-label="Código de '+(h?"evento.html":"multimedia.css")+'" placeholder="Selecciona tu carpeta para cargar evento.html">'+esc(h?o.html:o.css)+'</textarea><div class="acc"><button class="btn mini" data-act="bajar-html">Descargar evento.html</button><button class="btn mini" data-act="bajar-css">Descargar multimedia.css</button></div></div>'+
+  return '<div class="dos" style="margin-top:8px"><div class="editor"><div class="opc" style="margin-bottom:6px"><button data-ed="html" aria-pressed="'+h+'" class="'+(h?"sel":"")+'">evento.html</button><button data-ed="css" aria-pressed="'+!h+'" class="'+(h?"":"sel")+'">scss/_multimedia.scss</button></div><textarea id="ed" spellcheck="false" autocomplete="off" aria-label="Código de '+(h?"evento.html":"_multimedia.scss")+'" placeholder="Selecciona tu carpeta para cargar evento.html">'+esc(h?o.html:o.css)+'</textarea><div class="acc"><button class="btn mini" data-act="bajar-html">Descargar evento.html</button><button class="btn mini" data-act="bajar-css">Descargar _multimedia.scss</button></div></div>'+
     '<div class="vista-prev"><h4>Vista previa <button class="btn mini" data-ancho="360px">Móvil (360 px)</button> <button class="btn mini" data-ancho="100%">Ancho completo</button></h4><iframe id="prev" title="Vista previa de evento.html" style="width:'+ancho+'"></iframe></div></div>';}
 function htmlReto(r,o){
   const e=estado(o,r.id), c=o.campos; let h='<div class="reto'+(e.ok?" ok":"")+'" id="reto-'+r.id+'">'+cabeza(r,e)+cajaReq(r);
@@ -422,7 +457,7 @@ function htmlReto(r,o){
   else if(r.tipo==="codecs"){
     h+='<p class="nota">1. Abre las herramientas de desarrollo en esta misma pestaña (<code>F12</code>) y entra en la <b>Consola</b>. 2. Ejecuta cada línea. 3. Anota la respuesta.</p><table class="res"><tr><th>Formato</th><th>Código para la consola</th><th>Respuesta</th></tr>'+COD.map(x=>'<tr><td>'+esc(x.n)+'</td><td><code style="word-break:break-word">'+esc("document.createElement(\"video\").canPlayType('"+x.f+"')")+'</code></td><td><select data-campo="c_'+x.k+'" aria-label="Respuesta para '+esc(x.n)+'"><option value="">—</option>'+RESP.map(q=>'<option value="'+q[0]+'"'+(c["c_"+x.k]===q[0]?" selected":"")+'>'+esc(q[1])+'</option>').join("")+'</select></td></tr>').join("")+'</table><p class="nota">Navegador detectado: <b>'+esc(navegador())+'</b>. Compara después tus respuestas con las de alguien que use otro.</p>'+botones(r,e);}
   else if(r.tipo==="html")h+=selCarpeta(o)+htmlEditor(o)+botones(r,e);
-  else if(r.tipo==="codigo"||r.tipo==="css")h+='<p class="nota">'+(r.tipo==="css"?"Escribe las reglas en la pestaña <code>multimedia.css</code> del editor. El laboratorio abre tu página a las dos anchuras y la mide.":"Se comprueba el código del editor del reto 3.1.")+'</p>'+botones(r,e);
+  else if(r.tipo==="codigo"||r.tipo==="css")h+='<p class="nota">'+(r.tipo==="css"?"Escribe las reglas en la pestaña <code>scss/_multimedia.scss</code> del editor. El laboratorio compila tu <code>scss/estilos.scss</code> con ellas. El laboratorio abre tu página a las dos anchuras y la mide.":"Se comprueba el código del editor del reto 3.1.")+'</p>'+botones(r,e);
   else if(r.tipo==="medir"){
     h+='<p class="nota">Abre tu <code>evento.html</code> con <b>Live Server</b>, entra en el panel <b>Red</b>, marca <b>Inhabilitar caché</b> y recarga. Anota la cifra, baja hasta el mapa y vuelve a mirarla.</p><div class="campos"><label for="mA">Sin desplazarte (MB)</label><input id="mA" data-campo="antes" inputmode="decimal" size="6" value="'+esc(c.antes||"")+'"><label for="mB">Con el mapa visible (MB)</label><input id="mB" data-campo="despues" inputmode="decimal" size="6" value="'+esc(c.despues||"")+'"><label for="mC">Dominios externos</label><input id="mC" data-campo="dominios" inputmode="numeric" size="4" value="'+esc(c.dominios||"")+'"></div>'+
       '<label for="mD"><b>¿Compensa el mapa? ¿Qué has hecho para reducir su coste?</b></label><textarea class="txt" id="mD" data-campo="conclusion">'+esc(c.conclusion||"")+'</textarea>'+botones(r,e);}
@@ -435,7 +470,7 @@ function pintar(){
   $("contenido").innerHTML='<p class="intro">'+b.intro+'</p>'+RETOS.filter(r=>r.b===b.id).map(r=>htmlReto(r,o)).join("");
   if(pestana==="integra")vistaPrevia();
 }
-function vistaPrevia(){const f=$("prev"); if(!f)return; const o=cargar(); f.srcdoc=o.html.trim()?montar(o,"prev"):'<p style="font-family:system-ui;padding:1rem;color:#6b6258">Selecciona tu carpeta festweb para ver la página.</p>';}
+async function vistaPrevia(){const f=$("prev"); if(!f)return; await sassListo; const o=cargar(); f.srcdoc=o.html.trim()?montar(o,"prev"):'<p style="font-family:system-ui;padding:1rem;color:#6b6258">Selecciona tu carpeta festweb-diw para ver la página.</p>';}
 
 /* ================= Acciones ================= */
 const COMP={codecs:compCodecs,trailer:compTrailer,mapa:compMapa,fachada:compFachada,adapta:compAdapta,captions:compCaptions,medir:compMedir};
@@ -455,7 +490,7 @@ function norm(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").re
 function nombrePDF(a){const p=String(a||"").trim().split(/\s+/).filter(Boolean); return p.length<2?null:"A05.01_Laboratorio_"+norm(p[0])+"_"+norm(p.slice(1).join(""))+".pdf";}
 function pintarInforme(){
   const o=cargar(), f=nombrePDF(o.alumno);
-  $("contenido").innerHTML='<div class="informe"><p class="intro">El informe recoge tus respuestas, el código de <code>evento.html</code> y <code>multimedia.css</code>, y tu conclusión.</p>'+
+  $("contenido").innerHTML='<div class="informe"><p class="intro">El informe recoge tus respuestas, el código de <code>evento.html</code> y de <code>scss/_multimedia.scss</code>, y tu conclusión.</p>'+
     '<table class="res"><tr><th>Reto</th><th>Estado</th></tr>'+RETOS.map(r=>{const e=estado(o,r.id); return '<tr><td>'+esc(r.t)+(r.ampliacion?" (ampliación)":"")+'</td><td>'+(e.ok?"✔ Superado":e.n?"En curso":"Sin intentar")+'</td></tr>';}).join("")+'</table>'+
     '<label for="inAlumno">Nombre y apellidos</label><input type="text" id="inAlumno" value="'+esc(o.alumno)+'" placeholder="Nombre Apellido1 Apellido2">'+
     '<div class="nombre-pdf" id="nomPdf">'+esc(f||"A05.01_Laboratorio_Nombre_Apellido.pdf")+'</div><div class="acc"><button class="btn pri" id="btnPdf"'+(f?"":" disabled")+'>Descargar informe (PDF)</button> <button class="btn" id="btnBorrar">Borrar mi progreso</button></div><div id="fbInf" role="status"></div></div>';
@@ -491,7 +526,7 @@ function informe(o){
   t(porId.codecs.t,11,true); COD.forEach(x=>t(x.n+": "+(o.campos["c_"+x.k]==="no"?"cadena vacía":o.campos["c_"+x.k]||"sin responder"),9,false,1)); t("");
   ["trailer","mapa","fachada","adapta","captions"].forEach(id=>{const e=estado(o,id); if(e.ultimo)t(porId[id].t+" · pendiente: "+e.ultimo,9);}); 
   t("evento.html",11,true); String(o.html||"(vacío)").split("\n").forEach(l=>t(l||" ",7,false,1,true)); t("");
-  t("assets/css/multimedia.css",11,true); String(o.css).split("\n").forEach(l=>t(l||" ",7,false,1,true)); t("");
+  t("scss/_multimedia.scss",11,true); String(o.css).split("\n").forEach(l=>t(l||" ",7,false,1,true)); t("");
   t(porId.medir.t,11,true); t("Sin desplazarse: "+(o.campos.antes||"-")+" MB · con el mapa: "+(o.campos.despues||"-")+" MB · dominios externos: "+(o.campos.dominios||"-"),9,false,1); t(o.campos.conclusion||"(sin conclusión)",9,false,1); t("");
   t("Código de comprobación: "+hash(canon.join("|")),9,true);return L;
 }
@@ -509,11 +544,11 @@ document.addEventListener("click",async ev=>{
     upd(o=>{o.quiz[id][i]=v; if(v!==C[i].ok)o.quizFallos[id]=(o.quizFallos[id]||0)+1;});
     const o=cargar(), todo=C.every((c,k)=>o.quiz[id][k]===c.ok); tocar(id,e=>{e.n++; if(todo&&!e.ok){e.ok=true; e.t=ahora();}});
     const n=progreso(); pintarTabs(n); $("reto-"+id).outerHTML=htmlReto(porId[id],n); const g=document.querySelector("#q-"+id+"-"+i+' [data-v="'+v+'"]'); if(g)g.focus(); return;}
-  if(b.dataset.ed){editor=b.dataset.ed; const o=cargar(), e=$("ed"); e.value=editor==="html"?o.html:o.css; e.setAttribute("aria-label","Código de "+(editor==="html"?"evento.html":"multimedia.css")); document.querySelectorAll("[data-ed]").forEach(x=>{const s=x.dataset.ed===editor; x.className=s?"sel":""; x.setAttribute("aria-pressed",s);}); return;}
+  if(b.dataset.ed){editor=b.dataset.ed; const o=cargar(), e=$("ed"); e.value=editor==="html"?o.html:o.css; e.setAttribute("aria-label","Código de "+(editor==="html"?"evento.html":"_multimedia.scss")); document.querySelectorAll("[data-ed]").forEach(x=>{const s=x.dataset.ed===editor; x.className=s?"sel":""; x.setAttribute("aria-pressed",s);}); return;}
   if(b.dataset.ancho){ancho=b.dataset.ancho; $("prev").style.width=ancho; return;}
   if(a==="leer"){await leerCodigo(); pintar(); return;}
   if(a==="bajar-html"){bajar(new Blob([cargar().html],{type:"text/html;charset=utf-8"}),"evento.html"); return;}
-  if(a==="bajar-css"){bajar(new Blob([cargar().css],{type:"text/css;charset=utf-8"}),"multimedia.css"); return;}
+  if(a==="bajar-css"){bajar(new Blob([cargar().css],{type:"text/plain;charset=utf-8"}),"_multimedia.scss"); return;}
   if(b.id==="btnPdf"){descargar(); return;}
   if(b.id==="btnBorrar"){if(b.dataset.seguro){guardar(Object.assign(vacio(),{alumno:cargar().alumno})); mapa={}; pintar();} else {b.dataset.seguro="1"; b.textContent="Pulsa otra vez para confirmar";}}
 });

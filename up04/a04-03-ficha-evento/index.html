@@ -2973,10 +2973,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#la-plantilla-de-festweb" class="md-nav__link">
+  <a href="#la-plantilla-de-la-ficha" class="md-nav__link">
     <span class="md-ellipsis">
       
-        La plantilla de FestWeb
+        La plantilla de la ficha
       
     </span>
   </a>
@@ -5099,10 +5099,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#la-plantilla-de-festweb" class="md-nav__link">
+  <a href="#la-plantilla-de-la-ficha" class="md-nav__link">
     <span class="md-ellipsis">
       
-        La plantilla de FestWeb
+        La plantilla de la ficha
       
     </span>
   </a>
@@ -5279,7 +5279,7 @@
 <p><strong>Duración:</strong> 50 minutos en clase y una tarea posterior<br />
 <strong>Modalidad:</strong> Actividad <strong>calificable</strong><br />
 <strong>Realización:</strong> Sesión síncrona, después de la sesión 3, y tarea posterior individual<br />
-<strong>Entrega:</strong> Informe PDF del laboratorio y ZIP de la carpeta <code>festweb</code>, en Aules, en la fecha indicada en la tarea<br />
+<strong>Entrega:</strong> Informe PDF del laboratorio, ZIP del repositorio <code>festweb-diw</code> y captura de su historial, en Aules, en la fecha indicada en la tarea<br />
 <strong>Criterios evaluados:</strong> CE03-d, CE03-e, CE03-f, CE03-g y CE03-h</p>
 <h2 id="1-objetivo">1. Objetivo</h2>
 <p>Con todo lo preparado en la A04.01 y la A04.02, montaremos la página de detalle del Festival Mediterráneo: una ficha de evento que incorpora la portada, un banner animado, las tarjetas, la entrevista y el tráiler, organizada y lista para publicar.</p>
@@ -5292,7 +5292,7 @@
 <li>Revisado los recursos con la guía de estilo de FestWeb.</li>
 </ul>
 <h2 id="2-punto-de-partida">2. Punto de partida</h2>
-<p>Necesitas las carpetas <code>web</code> de las actividades anteriores:</p>
+<p>Trabaja en tu repositorio <code>festweb-diw</code>, con los archivos que guardaste en la A04.01 y la A04.02:</p>
 <table>
 <thead>
 <tr>
@@ -5312,56 +5312,57 @@
 </tbody>
 </table>
 <p>Si te falta algún archivo, prepáralo antes de empezar: el laboratorio de la actividad correspondiente sigue disponible.</p>
-<h3 id="la-plantilla-de-festweb">La plantilla de FestWeb</h3>
-<p>Descarga la plantilla y descomprímela. Contiene la carpeta <code>festweb</code> con la estructura de la entrega, la página <code>evento.html</code> con los textos y los huecos para tus recursos, y la hoja <code>estilos.css</code>.</p>
-<p><a class="md-button md-button--primary" download="download" href="../../assets/up04/festweb-plantilla-a0403.zip">Descargar la plantilla de FestWeb</a></p>
-<p>La hoja de estilos reúne lo que has visto en el curso:</p>
+<p>Pulsa en SourceTree <strong>Git Flow → Iniciar nueva funcionalidad</strong> con el nombre <code>a04-03-ficha-evento</code>.</p>
+<h3 id="la-plantilla-de-la-ficha">La plantilla de la ficha</h3>
+<p>Descarga la plantilla y descomprímela fuera del repositorio:</p>
+<p><a class="md-button md-button--primary" download="download" href="../../assets/up04/festweb-plantilla-a0403.zip">Descargar la plantilla de la ficha</a></p>
+<p>Contiene dos archivos con el mismo sistema que la portada de la A03.03: Bootstrap como base y estilos propios en Sass.</p>
 <table>
 <thead>
 <tr>
-<th class="table-full-container table-cl-secundario table-bg-principal">Parte de <code>estilos.css</code></th>
-<th class="table-cl-secundario table-bg-principal">De dónde viene</th>
+<th class="table-full-container table-cl-secundario table-bg-principal">Archivo</th>
+<th class="table-cl-secundario table-bg-principal">Qué es</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Propiedades personalizadas: colores, espaciado y esquinas</td>
-<td>Los tokens de la guía de estilo (UP01) llevados a CSS (UP02).</td>
+<td><code>evento.html</code></td>
+<td>La ficha del Festival Mediterráneo, con la cabecera de FestWeb, los textos, las tarjetas del programa y comentarios numerados del 1 al 6 donde van tus recursos.</td>
 </tr>
 <tr>
-<td>Botones, etiquetas, avisos y tarjetas</td>
-<td>Los componentes reutilizables con nombres BEM (UP02).</td>
-</tr>
-<tr>
-<td>Listado de tarjetas con <code>grid</code> y recursos con <code>max-width: 100%</code></td>
-<td>La composición y los recursos adaptables (UP03).</td>
-</tr>
-<tr>
-<td>Estilos del móvil y <code>@media (min-width: 48rem)</code></td>
-<td>La estrategia <em>mobile first</em> (UP03).</td>
+<td><code>scss/_ficha.scss</code></td>
+<td>Los estilos propios de la ficha: portada, banner, audio, vídeo, datos y aviso. Usa tus variables y tu mixin de foco de la A03.03.</td>
 </tr>
 </tbody>
 </table>
-<p>No necesitas cambiar los estilos, pero sí usar sus clases en los recursos que añadas: <code>portada</code>, <code>banner__imagen</code> y <code>tarjeta-evento__imagen</code>.</p>
-<div class="admonition info">
-<p class="admonition-title">La plantilla de todo el curso</p>
-<p>Esta carpeta <code>festweb</code> no se volverá a crear: en la UP05 le añadirás multimedia e interactividad, en la UP06 la harás accesible y en la UP07 la probarás con personas. Guárdala bien.</p>
-</div>
+<p>Incorpóralos a tu repositorio:</p>
+<ol>
+<li>Copia <code>evento.html</code> en la raíz de <code>festweb-diw</code> y <code>_ficha.scss</code> en la carpeta <code>scss</code>.</li>
+<li>En <code>scss/estilos.scss</code>, añade <code>@use "ficha";</code> debajo de <code>@use "componentes";</code>.</li>
+<li>Compila con <code>npx sass scss/estilos.scss assets/css/estilos.css --watch</code> y abre <code>evento.html</code> con Live Server.</li>
+<li>Confirma los cambios con el mensaje «Incorporar la plantilla de la ficha de evento».</li>
+</ol>
+<p>No necesitas cambiar los estilos, pero sí usar sus clases en los recursos que añadas: <code>portada</code>, <code>banner__imagen</code> y <code>tarjeta-evento__imagen card-img-top</code>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Relación intermodular con DWEC</p>
-<p>FestWeb es el mismo proyecto que trabajas en Desarrollo Web en Entorno Cliente, aunque cada asignatura tiene <strong>su propia carpeta</strong>:</p>
+<p>FestWeb es el mismo proyecto que trabajas en Desarrollo Web en Entorno Cliente, aunque cada asignatura tiene <strong>su propio repositorio</strong>:</p>
 <ul>
-<li>En <strong>DWEC</strong> es la aplicación de Vue <code>festweb-vue</code>, con TypeScript y su propio repositorio de Git, donde programas su comportamiento.</li>
-<li>En <strong>DIW</strong> es esta carpeta <code>festweb</code>, con HTML y CSS, donde diseñas la ficha y preparas sus recursos.</li>
+<li>En <strong>DWEC</strong> es la aplicación de Vue <code>festweb-vue</code>, con TypeScript, donde programas su comportamiento.</li>
+<li>En <strong>DIW</strong> es <code>festweb-diw</code>, con HTML, Bootstrap y Sass, donde diseñas la interfaz y preparas sus recursos.</li>
 </ul>
-<p>No mezcles las dos carpetas: cada laboratorio espera su propia estructura. Lo que comparten es el festival, la guía de estilo y los recursos. Si quieres usar en DWEC las imágenes, el audio o el vídeo que prepares aquí, <strong>cópialos</strong> a la carpeta <code>public</code> de <code>festweb-vue</code>, por ejemplo en <code>public/imagenes</code>.</p>
+<p>No mezcles los dos repositorios: cada laboratorio espera su propia estructura. Lo que comparten es el festival, la guía de estilo y los recursos. Si quieres usar en DWEC las imágenes, el audio o el vídeo que prepares aquí, <strong>cópialos</strong> a la carpeta <code>public</code> de <code>festweb-vue</code>, por ejemplo en <code>public/imagenes</code>.</p>
 </div>
-<p>Copia tus archivos en la carpeta de la plantilla, con esta estructura (apartado 7.3):</p>
-<div class="highlight"><pre><span></span><code>festweb/
+<p>Al terminar, tu repositorio tendrá esta estructura (apartado 7.3):</p>
+<div class="highlight"><pre><span></span><code>festweb-diw/
+├── index.html                          ← la portada (UP02 y UP03)
+├── componentes.html
 ├── evento.html                         ← la completas en esta actividad
+├── package.json
+├── scss/
+│   ├── …
+│   └── _ficha.scss                     ← viene en la plantilla
 └── assets/
-    ├── css/
-    │   └── estilos.css                 ← viene en la plantilla
+    ├── css/                            ← estilos.css, generada por Sass
     ├── img/
     │   ├── eventos/                    ← las tres tarjetas
     │   ├── portadas/                   ← la portada (WebP y AVIF o JPEG) y el banner
@@ -5371,8 +5372,8 @@
     └── creditos.txt
 </code></pre></div>
 <div class="admonition warning">
-<p class="admonition-title">Los originales no se entregan</p>
-<p><code>festweb</code> contiene solo lo que se publicaría en la web. Los originales y los proyectos de GIMP o Audacity se quedan fuera.</p>
+<p class="admonition-title">Los originales no se guardan en el repositorio</p>
+<p><code>festweb-diw</code> contiene solo lo que se publicaría en la web y su código. Los originales y los proyectos de GIMP o Audacity se quedan en las carpetas <code>a0401</code>, <code>a0402</code> y <code>a0403</code>, fuera del repositorio.</p>
 </div>
 <h2 id="3-organizacion">3. Organización</h2>
 <h3 id="en-clase-50-minutos">En clase (50 minutos)</h3>
@@ -5386,7 +5387,7 @@
 <tbody>
 <tr>
 <td>5 min</td>
-<td>Presentación, descarga de la plantilla y preparación de la carpeta <code>festweb</code>.</td>
+<td>Presentación, descarga de la plantilla e incorporación al repositorio.</td>
 </tr>
 <tr>
 <td>12 min</td>
@@ -5463,8 +5464,8 @@
 <ol>
 <li>Cada reto indica en el recuadro <strong>«Para superar este reto»</strong> qué se comprueba. Al comprobar, verás cuántas comprobaciones superas: <strong>cuentan para la nota</strong>, así que corrige y vuelve a comprobar.</li>
 <li>Tras dos intentos podrás pedir una pista. Las pistas quedan registradas en el informe, pero no restan nota.</li>
-<li>El progreso y el código de la página se guardan en el navegador; los archivos no. Si recargas, vuelve a seleccionar la carpeta.</li>
-<li>Si ya tienes un <code>evento.html</code> en tu carpeta, como el de la plantilla, el editor lo carga al seleccionarla. Al terminar, descarga el código con <strong>Descargar evento.html</strong> y guárdalo en <code>festweb</code>.</li>
+<li>Selecciona la carpeta de tu repositorio, <code>festweb-diw</code>. El laboratorio no lee <code>node_modules</code> ni las carpetas ocultas, como <code>.git</code>. El progreso y el código de la página se guardan en el navegador; los archivos no. Si recargas, vuelve a seleccionar la carpeta.</li>
+<li>Si ya tienes un <code>evento.html</code> en tu carpeta, como el de la plantilla, el editor lo carga al seleccionarla. Al terminar, descarga el código con <strong>Descargar evento.html</strong> y guárdalo en <code>festweb-diw</code>. La vista previa usa tu <code>assets/css/estilos.css</code>: compila Sass antes de seleccionar la carpeta.</li>
 </ol>
 <h2 id="5-banner-animado">5. Banner animado</h2>
 <p>Sigue la práctica guiada del apartado 6.3:</p>
@@ -5473,7 +5474,7 @@
 <li>Da a cada capa una duración de <code>2000 ms</code> añadiendo <code>(2000ms)</code> al nombre.</li>
 <li>Si quieres, genera fundidos con <strong>Filtros › Animación › Mezclar</strong>.</li>
 <li>Exporta como <code>festival-mediterraneo-banner.webp</code>, marcando <strong>Como animación</strong> y <strong>Bucle infinito</strong>.</li>
-<li>Guárdalo en <code>assets/img/portadas</code>.</li>
+<li>Guárdalo en <code>assets/img/portadas</code>. El proyecto de GIMP (<code>.xcf</code>) se queda en una carpeta <code>a0403</code>, fuera del repositorio.</li>
 </ol>
 <h2 id="6-pagina-de-evento">6. Página de evento</h2>
 <p>Parte del <code>evento.html</code> de la plantilla, en Visual Studio Code o en el editor del laboratorio. Los comentarios numerados del 1 al 6 indican qué falta y los ejemplos del apartado 7.5 muestran cómo hacerlo. Ten en cuenta:</p>
@@ -5492,7 +5493,7 @@
 <p>Con esta preferencia activada, el navegador muestra la foto fija en lugar de la animación. Un botón de pausa necesitaría JavaScript: lo veremos en la UP05.</p>
 </li>
 <li>
-<p><strong>Imágenes:</strong> las de las tarjetas, con la clase <code>tarjeta-evento__imagen</code>, al principio de cada <code>&lt;article&gt;</code>. Todas con <code>alt</code> descriptivo y con <code>width</code> y <code>height</code> reales. Las que van después de la portada, con <code>loading="lazy"</code>.</p>
+<p><strong>Imágenes:</strong> las de las tarjetas, con las clases <code>tarjeta-evento__imagen card-img-top</code>, al principio de cada <code>&lt;article&gt;</code>. Todas con <code>alt</code> descriptivo y con <code>width</code> y <code>height</code> reales. Las que van después de la portada, con <code>loading="lazy"</code>.</p>
 </li>
 <li><strong>Entrevista:</strong> <code>&lt;audio controls&gt;</code> con la versión Opus y la MP3, y un enlace a la transcripción.</li>
 <li><strong>Tráiler:</strong> <code>&lt;video controls&gt;</code> con <code>poster</code>, el MP4 y los subtítulos en <code>&lt;track&gt;</code>.</li>
@@ -5518,10 +5519,17 @@
 <h3 id="revision-de-la-guia-de-estilo">Revisión de la guía de estilo</h3>
 <p>En el bloque 4 del laboratorio, valora cada punto de la lista de coherencia del apartado 8.4 y justifícalo con ejemplos de tus archivos. Si algún punto no se cumple, corrígelo antes de entregar y explica qué has cambiado. Por ejemplo: aclarar una foto más oscura que las demás, o recortar otra vez una imagen en la que se cortaba al artista.</p>
 <h2 id="8-entrega">8. Entrega</h2>
+<p>Antes de entregar, cierra la unidad en tu repositorio:</p>
+<ol>
+<li>Confirma los últimos cambios y pulsa <strong>Git Flow → Finalizar funcionalidad</strong>.</li>
+<li>Pulsa <strong>Git Flow → Iniciar nueva versión</strong> con el nombre <code>up04</code>, comprueba <code>index.html</code> y <code>evento.html</code> con Live Server y pulsa <strong>Git Flow → Finalizar versión</strong> con la etiqueta <code>v0.4.0</code>.</li>
+<li>Haz una captura del gráfico de SourceTree en la que se vean las ramas de la UP04 y las etiquetas de las tres versiones.</li>
+</ol>
 <p>Sube a la tarea de Aules:</p>
 <ol>
 <li>El informe del laboratorio: <code>A04.03_Laboratorio_Nombre_Apellido.pdf</code>.</li>
-<li>Tu carpeta comprimida: <code>A04.03_Nombre_Apellido.zip</code>, con la carpeta <code>festweb</code> dentro.</li>
+<li>Tu repositorio comprimido: <code>A04.03_Nombre_Apellido.zip</code>, con la carpeta <code>festweb-diw</code> dentro. <strong>Borra antes <code>node_modules</code></strong>: pesa mucho y se recupera con <code>npm install</code>.</li>
+<li>La captura del historial.</li>
 </ol>
 <div class="admonition warning">
 <p class="admonition-title">Antes de comprimir</p>
@@ -5581,7 +5589,9 @@
 <li>Poner <code>loading="lazy"</code> en la portada: retrasa la imagen más importante.</li>
 <li>Indicar en <code>width</code> y <code>height</code> unas medidas distintas de las reales: la imagen se deforma.</li>
 <li>Usar <code>kind="captions"</code> sin que el archivo describa también los sonidos: para este tráiler son <code>subtitles</code>.</li>
-<li>Entregar la carpeta <code>originales</code> o archivos de proyecto dentro del ZIP.</li>
+<li>Entregar la carpeta <code>originales</code>, archivos de proyecto o <code>node_modules</code> dentro del ZIP.</li>
+<li>Modificar <code>assets/css/estilos.css</code> a mano: Sass lo sobrescribe en la siguiente compilación. Los cambios van en <code>scss/_ficha.scss</code>.</li>
+<li>Comprobar en el laboratorio sin haber compilado Sass: la vista previa usa el <code>estilos.css</code> generado.</li>
 <li>Olvidar añadir a <code>creditos.txt</code> los archivos nuevos (banner y versiones de 600 px).</li>
 </ul>
 

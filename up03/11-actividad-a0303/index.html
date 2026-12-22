@@ -2575,6 +2575,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#19-guardar-el-trabajo-y-cerrar-la-version-de-la-unidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. Guardar el trabajo y cerrar la versión de la unidad
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -5291,6 +5302,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#19-guardar-el-trabajo-y-cerrar-la-version-de-la-unidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. Guardar el trabajo y cerrar la versión de la unidad
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -5313,7 +5335,7 @@
 <strong>Modalidad:</strong> Trabajo individual guiado, en sesión síncrona<br />
 <strong>Apartados relacionados:</strong> 6 y 7<br />
 <strong>Criterios trabajados:</strong> CE02-i y CE02-j<br />
-<strong>Entrega:</strong> Informe PDF del laboratorio, en Aules</p>
+<strong>Entrega:</strong> Informe PDF del laboratorio y captura del historial del repositorio, en Aules</p>
 <h2 id="1-objetivo">1. Objetivo</h2>
 <p>En esta actividad utilizaremos Bootstrap para reconstruir la distribución responsive de FestWeb y Sass para organizar sus personalizaciones visuales.</p>
 <p>Al finalizar deberemos haber utilizado:</p>
@@ -5329,28 +5351,38 @@
 <li>La compilación de SCSS a CSS.</li>
 </ul>
 <h2 id="2-punto-de-partida">2. Punto de partida</h2>
-<p>Realiza una copia del proyecto anterior y renómbrala:</p>
-<div class="highlight"><pre><span></span><code>A03.03/
-</code></pre></div>
-<p>Conserva una copia del CSS de la actividad anterior con el nombre:</p>
-<div class="highlight"><pre><span></span><code>css/estilos-a0302.css
-</code></pre></div>
-<p>El nuevo archivo <code>css/estilos.css</code> será generado por Sass. No deberá modificarse manualmente.</p>
+<p>Continúa en tu repositorio <code>festweb-diw</code>, con lo que integraste en <code>develop</code> en la A03.02. Pulsa en SourceTree <strong>Git Flow → Iniciar nueva funcionalidad</strong> con el nombre <code>a03-03-bootstrap-sass</code>.</p>
+<p>No hace falta copiar el proyecto para conservar la versión anterior: está guardada en <code>develop</code>, y SourceTree te la muestra cuando quieras.</p>
+<p>A partir de esta actividad, FestWeb se construye <strong>sobre Bootstrap</strong> y sus estilos propios se escriben <strong>en Sass</strong>. Así seguirá hasta el final del curso:</p>
+<ul>
+<li><code>scss/</code> contiene los estilos propios de FestWeb, en parciales. Es lo que editas.</li>
+<li><code>assets/css/estilos.css</code> lo genera Sass. No se modifica a mano, pero <strong>se guarda en el repositorio</strong>: es la hoja que carga el navegador.</li>
+<li><code>node_modules/</code> contiene Sass, instalado con npm. <strong>No se guarda</strong>: ya está en <code>.gitignore</code>, y se recupera con <code>npm install</code>.</li>
+</ul>
+<p>Antes de tocar <code>index.html</code>, haz estos cambios en la carpeta <code>assets/css</code>:</p>
+<ol>
+<li>Renombra <code>estilos.css</code>, la hoja de la UP02, a <code>componentes.css</code>, y cambia el enlace de <code>componentes.html</code> para que la cargue. El catálogo de componentes conserva así su aspecto.</li>
+<li>Borra <code>maquetacion.css</code> y <code>conflictos.css</code>: a partir de ahora la distribución la resuelve Bootstrap. Git conserva su historia en las versiones anteriores.</li>
+</ol>
 <p>La estructura final será:</p>
-<div class="highlight"><pre><span></span><code>A03.03/
+<div class="highlight"><pre><span></span><code>festweb-diw/
+├── .gitignore
 ├── index.html
-├── css/
-│   ├── estilos-a0302.css
-│   └── estilos.css
+├── componentes.html
+├── package.json
+├── package-lock.json
+├── node_modules/          ← no se guarda en Git
 ├── scss/
 │   ├── _variables.scss
 │   ├── _mixins.scss
 │   ├── _componentes.scss
 │   └── estilos.scss
-└── imagenes/
-    ├── evento-musica.webp
-    ├── evento-deporte.webp
-    └── evento-cultura.webp
+└── assets/
+    ├── css/
+    │   ├── componentes.css  ← la hoja de la UP02, para componentes.html
+    │   └── estilos.css      ← generada por Sass
+    └── img/
+        └── eventos/
 </code></pre></div>
 <h2 id="3-organizacion-de-la-sesion">3. Organización de la sesión</h2>
 <table>
@@ -5439,7 +5471,7 @@
 <p>Súbelo a la tarea correspondiente de Aules.</p>
 <h2 id="5-incorporacion-de-bootstrap">5. Incorporación de Bootstrap</h2>
 <p>Utilizaremos <strong>Bootstrap 6</strong> (<code>6.0.0-alpha.2</code>). Si consultas ejemplos en Internet, comprueba que no sean de Bootstrap 5: las clases responsive y la escala de espaciado han cambiado (apartado 6.10 de la teoría).</p>
-<p>Añade la hoja de estilos de Bootstrap dentro de <code>&lt;head&gt;</code>:</p>
+<p>En el <code>&lt;head&gt;</code> de <code>index.html</code>, borra los enlaces a <code>maquetacion.css</code>, <code>estilos.css</code> y <code>conflictos.css</code>, y añade la hoja de estilos de Bootstrap:</p>
 <div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">link</span>
     <span class="na">href</span><span class="o">=</span><span class="s">"https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"</span>
     <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span>
@@ -5447,9 +5479,9 @@
     <span class="na">crossorigin</span><span class="o">=</span><span class="s">"anonymous"</span>
 <span class="p">&gt;</span>
 
-<span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"./css/estilos.css"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"assets/css/estilos.css"</span><span class="p">&gt;</span>
 </code></pre></div>
-<p>Nuestra hoja se carga después de Bootstrap.</p>
+<p>Nuestra hoja se carga después de Bootstrap. Todavía no existe: la generará Sass en el apartado 15.</p>
 <p>Añade también el archivo JavaScript antes de cerrar <code>&lt;/body&gt;</code>. En Bootstrap 6 es un módulo, por eso lleva <code>type="module"</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">script</span>
     <span class="na">type</span><span class="o">=</span><span class="s">"module"</span>
@@ -5562,6 +5594,7 @@
 <span class="s">    "</span>
 <span class="p">&gt;</span>
 </code></pre></div>
+<p>Sustituye también la clase <code>contenedor</code> por <code>container</code> en la sección de eventos, en la del boletín y en el pie, y añade <code>py-7</code> a las secciones de eventos y del boletín para separarlas.</p>
 <p>La cuadrícula mostrará:</p>
 <ul>
 <li>Una tarjeta por fila en móvil.</li>
@@ -5587,10 +5620,10 @@
 <p>La imagen utilizará:</p>
 <div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">img</span>
     <span class="na">class</span><span class="o">=</span><span class="s">"tarjeta-evento__imagen card-img-top"</span>
-    <span class="na">src</span><span class="o">=</span><span class="s">"imagenes/evento-musica.webp"</span>
+    <span class="na">src</span><span class="o">=</span><span class="s">"assets/img/eventos/evento-musica.svg"</span>
     <span class="na">alt</span><span class="o">=</span><span class="s">"Escenario del Festival Mediterráneo"</span>
     <span class="na">width</span><span class="o">=</span><span class="s">"800"</span>
-    <span class="na">height</span><span class="o">=</span><span class="s">"450"</span>
+    <span class="na">height</span><span class="o">=</span><span class="s">"440"</span>
 <span class="p">&gt;</span>
 </code></pre></div>
 <p>El contenido de la tarjeta será:</p>
@@ -5642,12 +5675,13 @@
 </code></pre></div>
 <p>Repite la misma estructura en las tres tarjetas.</p>
 <h2 id="10-instalacion-de-sass">10. Instalación de Sass</h2>
-<p>Abre una terminal dentro de <code>A03.03</code> e instala Sass:</p>
+<p>Abre una terminal en la carpeta <code>festweb-diw</code> e instala Sass:</p>
 <div class="highlight"><pre><span></span><code>npm<span class="w"> </span>install<span class="w"> </span>--save-dev<span class="w"> </span>sass
 </code></pre></div>
 <p>Si el proyecto todavía no dispone de <code>package.json</code>, ejecuta primero:</p>
 <div class="highlight"><pre><span></span><code>npm<span class="w"> </span>init<span class="w"> </span>-y
 </code></pre></div>
+<p>En SourceTree aparecerán <code>package.json</code> y <code>package-lock.json</code>, que sí se guardan, pero no la carpeta <code>node_modules</code>, porque <code>.gitignore</code> la excluye.</p>
 <h2 id="11-variables-de-festweb">11. Variables de FestWeb</h2>
 <p>Crea el archivo:</p>
 <div class="highlight"><pre><span></span><code>scss/_variables.scss
@@ -5741,7 +5775,7 @@
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">¿Por qué <code>height: auto</code>?</p>
-<p>La imagen tiene el atributo <code>height="450"</code> en el HTML y <code>.card-img-top</code> solo ajusta la anchura. Si no indicamos <code>height: auto</code>, la imagen conserva 450 px de alto y <code>aspect-ratio</code> no tiene efecto.</p>
+<p>La imagen tiene el atributo <code>height="440"</code> en el HTML y <code>.card-img-top</code> solo ajusta la anchura. Si no indicamos <code>height: auto</code>, la imagen conserva 440 px de alto y <code>aspect-ratio</code> no tiene efecto.</p>
 </div>
 <h2 id="14-archivo-principal-sass">14. Archivo principal Sass</h2>
 <p>Crea:</p>
@@ -5774,11 +5808,11 @@
 </code></pre></div>
 <h2 id="15-compilacion">15. Compilación</h2>
 <p>Ejecuta Sass en modo observación:</p>
-<div class="highlight"><pre><span></span><code>npx<span class="w"> </span>sass<span class="w"> </span>scss/estilos.scss<span class="w"> </span>css/estilos.css<span class="w"> </span>--watch
+<div class="highlight"><pre><span></span><code>npx<span class="w"> </span>sass<span class="w"> </span>scss/estilos.scss<span class="w"> </span>assets/css/estilos.css<span class="w"> </span>--watch
 </code></pre></div>
 <p>Mantén la terminal abierta mientras trabajas.</p>
 <p>Cada vez que guardes un archivo SCSS, Sass actualizará:</p>
-<div class="highlight"><pre><span></span><code>css/estilos.css
+<div class="highlight"><pre><span></span><code>assets/css/estilos.css
 </code></pre></div>
 <p>No modifiques directamente el archivo generado.</p>
 <h2 id="16-comprobaciones-finales">16. Comprobaciones finales</h2>
@@ -5816,6 +5850,8 @@
 <li>Sass recompila al guardar.</li>
 <li>No aparecen errores en la terminal.</li>
 <li>No existe desplazamiento horizontal.</li>
+<li><code>componentes.html</code> sigue mostrando el catálogo de la UP02.</li>
+<li>SourceTree no muestra ningún archivo de <code>node_modules</code>.</li>
 </ul>
 <h2 id="17-puesta-en-comun">17. Puesta en común</h2>
 <p>Al finalizar, responde oralmente:</p>
@@ -5848,7 +5884,13 @@
 <span class="w">    </span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
-<hr />
+<h2 id="19-guardar-el-trabajo-y-cerrar-la-version-de-la-unidad">19. Guardar el trabajo y cerrar la versión de la unidad</h2>
+<ol>
+<li>En SourceTree, confirma todos los cambios: el renombrado, los archivos borrados, <code>index.html</code>, <code>componentes.html</code>, <code>package.json</code>, <code>package-lock.json</code>, la carpeta <code>scss</code> y el <code>estilos.css</code> generado. Usa un mensaje que explique el cambio, por ejemplo «Reconstruir FestWeb con Bootstrap y Sass».</li>
+<li>Pulsa <strong>Git Flow → Finalizar funcionalidad</strong>.</li>
+<li>Cierra la unidad: pulsa <strong>Git Flow → Iniciar nueva versión</strong> con el nombre <code>up03</code>, comprueba de nuevo <code>index.html</code> en las tres anchuras y pulsa <strong>Git Flow → Finalizar versión</strong> con la etiqueta <code>v0.3.0</code>.</li>
+<li>Haz una captura del gráfico de SourceTree en la que se vean las ramas de la UP03 integradas y las etiquetas <code>v0.2.0</code> y <code>v0.3.0</code>. Súbela a Aules junto con el informe del laboratorio.</li>
+</ol>
 
 
 

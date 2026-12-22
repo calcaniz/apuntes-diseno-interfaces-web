@@ -144,80 +144,102 @@ const HTML_INI=`<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Festival Mediterráneo · FestWeb</title>
   <meta name="description" content="Conciertos, teatro de calle y talleres junto al mar. 14 de julio, Valencia.">
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+    crossorigin="anonymous">
   <link rel="stylesheet" href="assets/css/estilos.css">
 </head>
 <body>
-  <!-- FestWeb · Plantilla de la ficha de evento (DIW, A04.03) -->
+  <!-- FestWeb · Ficha de evento (A04.03). Estilos propios en scss/_ficha.scss -->
   <header class="cabecera">
-    <div class="contenedor">
-      <img src="assets/img/iconos/logo-festweb.svg" alt="FestWeb" width="240" height="80">
+    <div class="container cabecera__contenido d-flex flex-column lg:flex-row align-items-stretch lg:align-items-center gap-5 py-5">
+      <a class="navbar-brand m-0" href="index.html">
+        <img class="cabecera__logo" src="assets/img/iconos/logo-festweb.svg" alt="FestWeb" width="240" height="80">
+      </a>
+
+      <nav class="navegacion d-flex flex-column md:flex-row justify-content-center flex-grow-1 gap-3" aria-label="Navegación principal">
+        <a class="nav-link justify-content-center" href="index.html">Inicio</a>
+        <a class="nav-link justify-content-center" href="index.html#eventos">Eventos</a>
+        <a class="nav-link justify-content-center" href="#">Categorías</a>
+        <a class="nav-link justify-content-center" href="#">Contacto</a>
+      </nav>
+
+      <a class="btn btn-festweb" href="#">Acceder</a>
     </div>
   </header>
 
-  <main class="contenedor">
+  <main class="ficha container py-7">
     <!-- 1. Portada: <picture> con un <source> AVIF o WebP y un <img class="portada"> de reserva.
          Es la primera imagen del contenido: sin loading="lazy" -->
 
-    <h1>Festival Mediterráneo</h1>
+    <h1 class="text-5xl fw-bold mt-7 mb-3">Festival Mediterráneo</h1>
     <p class="datos-evento">14 de julio · Valencia</p>
     <p class="aviso">Últimas entradas</p>
-    <p>Una jornada de conciertos, teatro de calle y talleres junto al mar.</p>
-    <a class="boton boton--principal" href="#programa">Ver el programa</a>
+    <p class="text-lg">Una jornada de conciertos, teatro de calle y talleres junto al mar.</p>
+    <a class="btn btn-festweb" href="#programa">Ver el programa</a>
 
-    <section>
+    <section class="ficha__seccion">
       <h2>Así es el festival</h2>
       <!-- 2. Banner animado (<img class="banner__imagen">), con su alternativa
            para quien prefiere menos movimiento -->
     </section>
 
-    <section id="programa">
+    <section class="ficha__seccion" id="programa">
       <h2>Programa</h2>
-      <div class="listado-eventos">
-        <article class="tarjeta-evento">
-          <!-- 3. Imagen de la tarjeta: <img class="tarjeta-evento__imagen"> -->
-          <div class="tarjeta-evento__contenido">
-            <span class="etiqueta">Música</span>
-            <h3 class="tarjeta-evento__titulo">Concierto inaugural</h3>
-            <p class="tarjeta-evento__datos">19:00 · Escenario Mar</p>
-            <p class="tarjeta-evento__descripcion">Música en directo mientras se pone el sol.</p>
-          </div>
-        </article>
+      <div class="listado-eventos row row-cols-1 md:row-cols-2 lg:row-cols-3 g-7">
+        <div class="col">
+          <article class="tarjeta-evento card h-100">
+            <!-- 3. Imagen de la tarjeta: <img class="tarjeta-evento__imagen card-img-top"> -->
+            <div class="tarjeta-evento__contenido card-body d-flex flex-column">
+              <p class="etiqueta badge align-self-start mb-5">Música</p>
+              <h3 class="tarjeta-evento__titulo h5">Concierto inaugural</h3>
+              <p class="tarjeta-evento__datos small mb-3">19:00 · Escenario Mar</p>
+              <p class="tarjeta-evento__descripcion mb-0">Música en directo mientras se pone el sol.</p>
+            </div>
+          </article>
+        </div>
 
-        <article class="tarjeta-evento">
-          <!-- 3. Imagen de la tarjeta -->
-          <div class="tarjeta-evento__contenido">
-            <span class="etiqueta">Teatro</span>
-            <h3 class="tarjeta-evento__titulo">Teatro de calle</h3>
-            <p class="tarjeta-evento__datos">21:00 · Escenario Faro</p>
-            <p class="tarjeta-evento__descripcion">Un espectáculo en el que participa todo el público.</p>
-          </div>
-        </article>
+        <div class="col">
+          <article class="tarjeta-evento card h-100">
+            <!-- 3. Imagen de la tarjeta -->
+            <div class="tarjeta-evento__contenido card-body d-flex flex-column">
+              <p class="etiqueta badge align-self-start mb-5">Teatro</p>
+              <h3 class="tarjeta-evento__titulo h5">Teatro de calle</h3>
+              <p class="tarjeta-evento__datos small mb-3">21:00 · Escenario Faro</p>
+              <p class="tarjeta-evento__descripcion mb-0">Un espectáculo en el que participa todo el público.</p>
+            </div>
+          </article>
+        </div>
 
-        <article class="tarjeta-evento">
-          <!-- 3. Imagen de la tarjeta -->
-          <div class="tarjeta-evento__contenido">
-            <span class="etiqueta">Música</span>
-            <h3 class="tarjeta-evento__titulo">Taller de guitarra</h3>
-            <p class="tarjeta-evento__datos">17:00 · Zona de carpas</p>
-            <p class="tarjeta-evento__descripcion">Primeros acordes para todas las edades.</p>
-          </div>
-        </article>
+        <div class="col">
+          <article class="tarjeta-evento card h-100">
+            <!-- 3. Imagen de la tarjeta -->
+            <div class="tarjeta-evento__contenido card-body d-flex flex-column">
+              <p class="etiqueta badge align-self-start mb-5">Música</p>
+              <h3 class="tarjeta-evento__titulo h5">Taller de guitarra</h3>
+              <p class="tarjeta-evento__datos small mb-3">17:00 · Zona de carpas</p>
+              <p class="tarjeta-evento__descripcion mb-0">Primeros acordes para todas las edades.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section>
+    <section class="ficha__seccion">
       <h2>Entrevista a la organización</h2>
       <!-- 4. Reproductor de audio con Opus y MP3, y enlace a la transcripción -->
     </section>
 
-    <section>
+    <section class="ficha__seccion">
       <h2>Tráiler</h2>
       <!-- 5. Vídeo con póster y subtítulos -->
     </section>
   </main>
 
   <footer class="pie">
-    <div class="contenedor">
+    <div class="container">
       <!-- 6. Enlace a los créditos (assets/creditos.txt) -->
     </div>
   </footer>
@@ -238,7 +260,7 @@ function ahora(){const d=new Date(),z=n=>(n<10?"0":"")+n; return z(d.getDate())+
 /* ================= Contenido ================= */
 const BLOQUES=[
   {id:"banner",titulo:"1. Banner animado",intro:"Crea con GIMP un banner animado a partir de las tres imágenes de las tarjetas de la A04.01, siguiendo la práctica guiada del apartado 6.3."},
-  {id:"pagina",titulo:"2. Página de evento",intro:"Selecciona tu carpeta <code>festweb</code> y escribe la página <code>evento.html</code> que incorpora todos los recursos de la unidad (apartado 7.5). La vista previa usa tus archivos reales."},
+  {id:"pagina",titulo:"2. Página de evento",intro:"Selecciona la carpeta de tu repositorio, <code>festweb-diw</code>, y escribe la página <code>evento.html</code> que incorpora todos los recursos de la unidad (apartado 7.5). La vista previa usa tus archivos reales."},
   {id:"entrega",titulo:"3. Entrega organizada",intro:"Comprueba que la carpeta que vas a entregar está organizada como en el apartado 7.3, que no contiene originales y que todos los recursos tienen sus créditos."},
   {id:"guia",titulo:"4. Guía de estilo",intro:"<b>Tarea posterior a la sesión.</b> Revisa tus recursos con la lista de coherencia del apartado 8.4 y justifica cada punto. Si alguno no se cumple, corrígelo antes de entregar."}
 ];
@@ -253,8 +275,8 @@ const RETOS=[
    req:["Las tres imágenes de las tarjetas con <code>srcset</code> de al menos <b>dos versiones</b> con descriptor <code>w</code> (por ejemplo, <code>600w</code> y <code>1200w</code>), y con <code>sizes</code>.","Cada versión mide realmente lo que indica su descriptor.","Los archivos de las nuevas versiones están en tu carpeta."],
    pista:"Exporta de nuevo cada tarjeta a 600 × 375 px con un nombre como <code>festival-escenario-tarjeta-600.webp</code>. Ejemplo: <code>srcset=\"…-600.webp 600w, ….webp 1200w\" sizes=\"(min-width: 64em) 33vw, 100vw\"</code> (apartado 7.5)."},
   {id:"carpeta",b:"entrega",t:"3.1. Carpeta de entrega",tipo:"carpeta",peso:20,
-   req:["<code>evento.html</code> en la raíz y las carpetas <code>assets/img/eventos</code>, <code>assets/img/portadas</code>, <code>assets/img/iconos</code>, <code>assets/audio</code> y <code>assets/video</code>, con <code>assets/creditos.txt</code>.","Ningún original ni archivo de proyecto (<code>.wav</code>, <code>.mov</code>, <code>.xcf</code>, <code>.aup3</code>…).","Nombres en minúsculas, con guiones y sin tildes.","Pesos máximos: tarjetas 150 KB, portada 300 KB, banner 800 KB, póster 100 KB, SVG 10 KB. Imágenes sin EXIF.","Una línea en <code>creditos.txt</code> por cada imagen, audio y vídeo, con su procedencia, su permiso y los cambios."],
-   pista:"El banner va en <code>assets/img/portadas</code> y el póster junto al vídeo, en <code>assets/video</code>. Los originales y los proyectos se quedan en tu carpeta <code>originales</code>, fuera de la entrega."},
+   req:["<code>evento.html</code> en la raíz y las carpetas <code>assets/img/eventos</code>, <code>assets/img/portadas</code>, <code>assets/img/iconos</code>, <code>assets/audio</code> y <code>assets/video</code>, con <code>assets/creditos.txt</code>.","Ningún original ni archivo de proyecto (<code>.wav</code>, <code>.mov</code>, <code>.xcf</code>, <code>.aup3</code>…).","Las imágenes, el audio y el vídeo, dentro de <code>assets</code>, con nombres en minúsculas, con guiones y sin tildes.","Pesos máximos: tarjetas 150 KB, portada 300 KB, banner 800 KB, póster 100 KB, SVG 10 KB. Imágenes sin EXIF.","Una línea en <code>creditos.txt</code> por cada imagen, audio y vídeo, con su procedencia, su permiso y los cambios."],
+   pista:"El banner va en <code>assets/img/portadas</code> y el póster junto al vídeo, en <code>assets/video</code>. Los originales y los proyectos se quedan en tus carpetas <code>a0401</code>, <code>a0402</code> y <code>a0403</code>, fuera del repositorio."},
   {id:"guia",b:"guia",t:"4.1. Revisión de la guía de estilo",tipo:"guia",peso:25,post:true,
    req:["Valora los seis puntos de la lista de coherencia.","Justifica cada valoración con al menos una frase completa, refiriéndote a tus archivos concretos.","Indica qué has corregido después de la revisión."],
    pista:"Una buena justificación es concreta: «Las tres tarjetas tienen proporción 16:10 y el mismo brillo; la de público era más oscura y la he aclarado en GIMP»."}
@@ -332,7 +354,7 @@ function problemasNombre(nombre,fmt){
 let mapa={}; /* ruta relativa -> File (solo en esta visita) */
 function rutaRelativa(f){const p=(f.webkitRelativePath||f.name).split("/"); return (p[0]==="assets"?p:p.slice(1)).join("/");}
 async function cargarCarpeta(files){
-  files=Array.from(files).filter(f=>!/(^|\/)(\.|Thumbs\.db$|desktop\.ini$)/i.test(f.webkitRelativePath||f.name));
+  files=Array.from(files).filter(f=>!/(^|\/)(\.|Thumbs\.db$|desktop\.ini$|node_modules\/)/i.test(f.webkitRelativePath||f.name));
   mapa={}; const metas=[];
   for(const f of files){const r=rutaRelativa(f); mapa[r]=f; metas.push(await analizar(f,r));}
   const cred=mapa["assets/creditos.txt"]?await mapa["assets/creditos.txt"].text():null;
@@ -401,12 +423,12 @@ function compHtml(html,o){
   add(!!tr&&tr.getAttribute("kind")==="subtitles"&&!!tr.getAttribute("srclang")&&!!tr.getAttribute("label")&&/\.vtt$/i.test(tr.getAttribute("src")||""),"<track kind=\"subtitles\"> con srclang, label y archivo .vtt",tr?"revisa kind, srclang, label y src":"no hay <track>");
   add([...d.querySelectorAll("a[href]")].some(a=>/creditos\.txt$/i.test(a.getAttribute("href"))),"Enlace a los créditos (assets/creditos.txt)","no hay ningún enlace a creditos.txt");
   if(rutas){const rotas=[...new Set(refs.filter(r=>!rutas.has(r.ruta)).map(r=>r.ruta))]; add(!rotas.length,"Todas las rutas apuntan a archivos de tu carpeta","no existen: "+rotas.join(", "));}
-  else add(false,"Todas las rutas apuntan a archivos de tu carpeta","selecciona antes tu carpeta festweb");
+  else add(false,"Todas las rutas apuntan a archivos de tu carpeta","selecciona antes tu carpeta festweb-diw");
   return L;
 }
 function compSrcset(html,o){
   const L=[]; const add=(ok,desc,obt)=>L.push({ok,desc,obt:obt||""}); const d=parsear(html); const c=o.carpeta;
-  if(!c)return [{ok:false,desc:"Carpeta seleccionada",obt:"selecciona antes tu carpeta festweb"}];
+  if(!c)return [{ok:false,desc:"Carpeta seleccionada",obt:"selecciona antes tu carpeta festweb-diw"}];
   const porRuta={}; c.metas.forEach(m=>porRuta[m.ruta]=m);
   const conSrcset=[...d.querySelectorAll("img[srcset],source[srcset]")].filter(e=>/assets\/img\/eventos\//.test(e.getAttribute("srcset"))&&/\s\d+w/.test(e.getAttribute("srcset")));
   add(conSrcset.length>=3,"Las tres tarjetas con srcset y descriptores w",conSrcset.length+" elemento(s)");
@@ -424,14 +446,14 @@ function compSrcset(html,o){
 }
 function compCarpeta(o){
   const L=[]; const add=(ok,desc,obt)=>L.push({ok,desc,obt:obt||""}); const c=o.carpeta;
-  if(!c)return [{ok:false,desc:"Carpeta seleccionada",obt:"selecciona tu carpeta festweb"}];
+  if(!c)return [{ok:false,desc:"Carpeta seleccionada",obt:"selecciona tu carpeta festweb-diw"}];
   const M=c.metas, hay=p=>M.some(m=>m.ruta===p||m.ruta.startsWith(p+"/"));
   const faltan=["evento.html","assets/img/eventos","assets/img/portadas","assets/img/iconos","assets/audio","assets/video","assets/creditos.txt"].filter(p=>!hay(p));
   add(!faltan.length,"Estructura de carpetas","faltan: "+faltan.join(", "));
-  const fuera=M.filter(m=>!(m.ruta==="evento.html"||m.ruta.startsWith("assets/"))); add(!fuera.length,"Todo dentro de assets, salvo evento.html","sobran: "+fuera.map(m=>m.ruta).join(", "));
+  const fuera=M.filter(m=>!m.ruta.startsWith("assets/")&&/\.(jpe?g|png|webp|avif|gif|svg|mp3|opus|ogg|wav|mp4|webm|mov|vtt)$/i.test(m.nombre)); add(!fuera.length,"Imágenes, audio y vídeo dentro de assets","fuera de assets: "+fuera.map(m=>m.ruta).join(", "));
   const orig=M.filter(m=>/\.(wav|mov|xcf|aup3|aup|mlt|psd|kdenlive|flac|avi)$/i.test(m.nombre)||/original/i.test(m.nombre)||m.formato==="WAV"||m.formato==="MOV");
   add(!orig.length,"Sin originales ni archivos de proyecto",orig.map(m=>m.ruta).join(", "));
-  const malos=M.map(m=>[m,problemasNombre(m.nombre,m.formato)]).filter(x=>x[1].length);
+  const malos=M.filter(m=>/^assets\/(img|audio|video)\//.test(m.ruta)).map(m=>[m,problemasNombre(m.nombre,m.formato)]).filter(x=>x[1].length);
   add(!malos.length,"Nombres correctos",malos.slice(0,4).map(x=>x[0].nombre+": "+x[1].join("; ")).join(" · "));
   const lim=m=>m.ruta.startsWith("assets/img/eventos/")?150:m.ruta.startsWith("assets/img/portadas/")?(m.animado?800:300):m.ruta.startsWith("assets/img/iconos/")?10:(m.ruta.startsWith("assets/video/")&&["WebP","AVIF","JPEG","PNG"].includes(m.formato))?100:null;
   const pesados=M.filter(m=>lim(m)&&m.bytes>lim(m)*1024); add(!pesados.length,"Pesos dentro de los límites",pesados.map(m=>m.nombre+" ("+KB(m.bytes)+" > "+lim(m)+" KB)").join(", "));
@@ -477,7 +499,7 @@ function botones(r,e,extra){
 function tablaCasos(L){return '<table class="casos">'+L.map(x=>'<tr><td class="'+(x.ok?"bien":"mal")+'">'+(x.ok?"✔":"✖")+'</td><td>'+esc(x.desc)+(x.ok||!x.obt?"":'<span class="obt">'+esc(x.obt)+'</span>')+'</td></tr>').join("")+'</table>';}
 function selCarpeta(o){
   const c=o.carpeta, viva=Object.keys(mapa).length>0;
-  return '<div class="subir"><label for="inCarpeta"><b>Carpeta festweb:</b></label> <input type="file" id="inCarpeta" webkitdirectory multiple>'+
+  return '<div class="subir"><label for="inCarpeta"><b>Carpeta festweb-diw:</b></label> <input type="file" id="inCarpeta" webkitdirectory multiple>'+
     (c?'<div class="nota" style="margin:4px 0 0">'+c.metas.length+' archivos analizados el '+esc(c.fecha)+'.'+(viva?'':' <b>Vuelve a seleccionarla</b> para ver la vista previa con tus archivos: el navegador no los guarda entre visitas.')+'</div>':'<div class="nota" style="margin:4px 0 0">Selecciona la carpeta que contiene <code>evento.html</code> y <code>assets</code>. El navegador pedirá confirmación: los archivos no salen de tu ordenador.</div>')+'</div>';
 }
 function arbol(c){return '<div class="arbol">'+c.metas.slice().sort((a,b)=>a.ruta.localeCompare(b.ruta)).map(m=>esc(m.ruta)+"  ·  "+TAM(m.bytes)+(m.w?"  ·  "+m.w+"×"+m.h:"")+(m.animado?"  ·  animado ("+m.fotogramas.length+" fot.)":"")).join("\n")+'</div>';}

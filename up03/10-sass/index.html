@@ -5356,22 +5356,25 @@
 <div class="highlight"><pre><span></span><code>npm<span class="w"> </span>install<span class="w"> </span>--save-dev<span class="w"> </span>sass
 </code></pre></div>
 <p>Organiza el proyecto de esta forma:</p>
-<div class="highlight"><pre><span></span><code>festweb/
+<div class="highlight"><pre><span></span><code>festweb-diw/
 ├── index.html
-├── css/
-│   └── estilos.css
+├── package.json
+├── node_modules/         ← Sass instalado con npm (no se guarda en Git)
 ├── scss/
-│   └── estilos.scss
-└── imagenes/
+│   └── estilos.scss      ← lo que editamos
+└── assets/
+    ├── css/
+    │   └── estilos.css   ← lo que genera Sass y carga el navegador
+    └── img/
 </code></pre></div>
 <p>Para compilar el archivo:</p>
-<div class="highlight"><pre><span></span><code>npx<span class="w"> </span>sass<span class="w"> </span>scss/estilos.scss<span class="w"> </span>css/estilos.css
+<div class="highlight"><pre><span></span><code>npx<span class="w"> </span>sass<span class="w"> </span>scss/estilos.scss<span class="w"> </span>assets/css/estilos.css
 </code></pre></div>
 <p>Para recompilar automáticamente cada vez que guardemos un cambio:</p>
-<div class="highlight"><pre><span></span><code>npx<span class="w"> </span>sass<span class="w"> </span>scss/estilos.scss<span class="w"> </span>css/estilos.css<span class="w"> </span>--watch
+<div class="highlight"><pre><span></span><code>npx<span class="w"> </span>sass<span class="w"> </span>scss/estilos.scss<span class="w"> </span>assets/css/estilos.css<span class="w"> </span>--watch
 </code></pre></div>
 <p>El HTML debe continuar enlazando el archivo CSS generado:</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"./css/estilos.css"</span><span class="p">&gt;</span>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"assets/css/estilos.css"</span><span class="p">&gt;</span>
 </code></pre></div>
 <p>No debemos enlazar directamente el archivo <code>.scss</code>, ya que el navegador no lo interpreta.</p>
 <h2 id="73-variables-sass">7.3. Variables Sass</h2>
@@ -5670,10 +5673,10 @@
 </ul>
 <h2 id="79-compilacion-para-desarrollo-y-produccion">7.9. Compilación para desarrollo y producción</h2>
 <p>Durante el desarrollo utilizaremos:</p>
-<div class="highlight"><pre><span></span><code>npx<span class="w"> </span>sass<span class="w"> </span>scss/estilos.scss<span class="w"> </span>css/estilos.css<span class="w"> </span>--watch
+<div class="highlight"><pre><span></span><code>npx<span class="w"> </span>sass<span class="w"> </span>scss/estilos.scss<span class="w"> </span>assets/css/estilos.css<span class="w"> </span>--watch
 </code></pre></div>
 <p>Para generar una versión comprimida:</p>
-<div class="highlight"><pre><span></span><code>npx<span class="w"> </span>sass<span class="w"> </span>scss/estilos.scss<span class="w"> </span>css/estilos.min.css<span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code>npx<span class="w"> </span>sass<span class="w"> </span>scss/estilos.scss<span class="w"> </span>assets/css/estilos.min.css<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--style<span class="o">=</span>compressed<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--no-source-map
 </code></pre></div>
@@ -5690,7 +5693,7 @@
     <span class="na">href</span><span class="o">=</span><span class="s">"https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"</span>
 <span class="p">&gt;</span>
 
-<span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"./css/estilos.css"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"assets/css/estilos.css"</span><span class="p">&gt;</span>
 </code></pre></div>
 <p>Nuestro archivo <code>estilos.css</code> será generado a partir de:</p>
 <div class="highlight"><pre><span></span><code>scss/estilos.scss
@@ -5779,8 +5782,8 @@
 <p>Un mixin genera un <strong>conjunto de declaraciones</strong> y se aplica con <code>@include</code>. Una función devuelve <strong>un valor</strong> que se usa dentro de una declaración (apartados 7.6 y 7.8).</p>
 </details>
 <details class="question">
-<summary>9. ¿Qué archivo se enlaza desde el HTML: <code>scss/estilos.scss</code> o <code>css/estilos.css</code>? ¿Por qué no se edita el otro?</summary>
-<p>Se enlaza <code>css/estilos.css</code>, porque el navegador no entiende SCSS. Ese archivo no se edita a mano, porque Sass lo vuelve a generar en cada compilación y los cambios se perderían: se edita el <code>.scss</code> (apartados 7.2 y 7.9).</p>
+<summary>9. ¿Qué archivo se enlaza desde el HTML: <code>scss/estilos.scss</code> o <code>assets/css/estilos.css</code>? ¿Por qué no se edita el otro?</summary>
+<p>Se enlaza <code>assets/css/estilos.css</code>, porque el navegador no entiende SCSS. Ese archivo no se edita a mano, porque Sass lo vuelve a generar en cada compilación y los cambios se perderían: se edita el <code>.scss</code> (apartados 7.2 y 7.9).</p>
 </details>
 <div class="admonition salto-pagina-pdf"></div>
 
