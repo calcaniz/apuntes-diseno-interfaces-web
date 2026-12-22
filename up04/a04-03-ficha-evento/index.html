@@ -2969,6 +2969,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="2. Punto de partida">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#la-plantilla-de-festweb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La plantilla de FestWeb
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -5078,6 +5095,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="2. Punto de partida">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#la-plantilla-de-festweb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La plantilla de FestWeb
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -5278,10 +5312,51 @@
 </tbody>
 </table>
 <p>Si te falta algún archivo, prepáralo antes de empezar: el laboratorio de la actividad correspondiente sigue disponible.</p>
-<p>Crea la carpeta de entrega con esta estructura y copia en ella tus archivos (apartado 7.3):</p>
+<h3 id="la-plantilla-de-festweb">La plantilla de FestWeb</h3>
+<p>Descarga la plantilla y descomprímela. Contiene la carpeta <code>festweb</code> con la estructura de la entrega, la página <code>evento.html</code> con los textos y los huecos para tus recursos, y la hoja <code>estilos.css</code>.</p>
+<p><a class="md-button md-button--primary" download="download" href="../../assets/up04/festweb-plantilla-a0403.zip">Descargar la plantilla de FestWeb</a></p>
+<p>La hoja de estilos reúne lo que has visto en el curso:</p>
+<table>
+<thead>
+<tr>
+<th class="table-full-container table-cl-secundario table-bg-principal">Parte de <code>estilos.css</code></th>
+<th class="table-cl-secundario table-bg-principal">De dónde viene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Propiedades personalizadas: colores, espaciado y esquinas</td>
+<td>Los tokens de la guía de estilo (UP01) llevados a CSS (UP02).</td>
+</tr>
+<tr>
+<td>Botones, etiquetas, avisos y tarjetas</td>
+<td>Los componentes reutilizables con nombres BEM (UP02).</td>
+</tr>
+<tr>
+<td>Listado de tarjetas con <code>grid</code> y recursos con <code>max-width: 100%</code></td>
+<td>La composición y los recursos adaptables (UP03).</td>
+</tr>
+<tr>
+<td>Estilos del móvil y <code>@media (min-width: 48rem)</code></td>
+<td>La estrategia <em>mobile first</em> (UP03).</td>
+</tr>
+</tbody>
+</table>
+<p>No necesitas cambiar los estilos, pero sí usar sus clases en los recursos que añadas: <code>portada</code>, <code>banner__imagen</code> y <code>tarjeta-evento__imagen</code>.</p>
+<div class="admonition info">
+<p class="admonition-title">La plantilla de todo el curso</p>
+<p>Esta carpeta <code>festweb</code> no se volverá a crear: en la UP05 le añadirás multimedia e interactividad, en la UP06 la harás accesible y en la UP07 la probarás con personas. Guárdala bien.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Relación intermodular con DWEC</p>
+<p>FestWeb es <strong>el mismo proyecto</strong> que desarrollas en Desarrollo Web en Entorno Cliente. Allí programas su comportamiento con JavaScript; aquí diseñas su interfaz y preparas sus recursos. Las imágenes, el audio y el vídeo de esta unidad, y los colores y componentes de la guía de estilo, sirven para las dos asignaturas.</p>
+</div>
+<p>Copia tus archivos en la carpeta de la plantilla, con esta estructura (apartado 7.3):</p>
 <div class="highlight"><pre><span></span><code>festweb/
-├── evento.html                         ← la escribes en esta actividad
+├── evento.html                         ← la completas en esta actividad
 └── assets/
+    ├── css/
+    │   └── estilos.css                 ← viene en la plantilla
     ├── img/
     │   ├── eventos/                    ← las tres tarjetas
     │   ├── portadas/                   ← la portada (WebP y AVIF o JPEG) y el banner
@@ -5306,7 +5381,7 @@
 <tbody>
 <tr>
 <td>5 min</td>
-<td>Presentación y preparación de la carpeta <code>festweb</code>.</td>
+<td>Presentación, descarga de la plantilla y preparación de la carpeta <code>festweb</code>.</td>
 </tr>
 <tr>
 <td>12 min</td>
@@ -5384,7 +5459,7 @@
 <li>Cada reto indica en el recuadro <strong>«Para superar este reto»</strong> qué se comprueba. Al comprobar, verás cuántas comprobaciones superas: <strong>cuentan para la nota</strong>, así que corrige y vuelve a comprobar.</li>
 <li>Tras dos intentos podrás pedir una pista. Las pistas quedan registradas en el informe, pero no restan nota.</li>
 <li>El progreso y el código de la página se guardan en el navegador; los archivos no. Si recargas, vuelve a seleccionar la carpeta.</li>
-<li>Si ya tienes un <code>evento.html</code> en tu carpeta, el editor lo carga al seleccionarla. Al terminar, descarga el código con <strong>Descargar evento.html</strong> y guárdalo en <code>festweb</code>.</li>
+<li>Si ya tienes un <code>evento.html</code> en tu carpeta, como el de la plantilla, el editor lo carga al seleccionarla. Al terminar, descarga el código con <strong>Descargar evento.html</strong> y guárdalo en <code>festweb</code>.</li>
 </ol>
 <h2 id="5-banner-animado">5. Banner animado</h2>
 <p>Sigue la práctica guiada del apartado 6.3:</p>
@@ -5396,15 +5471,15 @@
 <li>Guárdalo en <code>assets/img/portadas</code>.</li>
 </ol>
 <h2 id="6-pagina-de-evento">6. Página de evento</h2>
-<p>Parte de la plantilla del editor. Cada comentario indica qué falta y los ejemplos del apartado 7.5 muestran cómo hacerlo. Ten en cuenta:</p>
+<p>Parte del <code>evento.html</code> de la plantilla, en Visual Studio Code o en el editor del laboratorio. Los comentarios numerados del 1 al 6 indican qué falta y los ejemplos del apartado 7.5 muestran cómo hacerlo. Ten en cuenta:</p>
 <ul>
-<li><strong>Portada:</strong> <code>&lt;picture&gt;</code> con la versión AVIF o WebP y un <code>&lt;img&gt;</code> de reserva. Es lo primero que se ve, así que no lleva <code>loading="lazy"</code>.</li>
+<li><strong>Portada:</strong> <code>&lt;picture&gt;</code> con la versión AVIF o WebP y un <code>&lt;img class="portada"&gt;</code> de reserva. Es lo primero que se ve, así que no lleva <code>loading="lazy"</code>.</li>
 <li>
 <p><strong>Banner:</strong> como se mueve solo y se repite, necesita una alternativa para quien ha pedido a su sistema menos movimiento (apartado 6.5):</p>
 <div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">picture</span><span class="p">&gt;</span>
   <span class="p">&lt;</span><span class="nt">source</span> <span class="na">srcset</span><span class="o">=</span><span class="s">"assets/img/eventos/festival-escenario-tarjeta.webp"</span>
           <span class="na">media</span><span class="o">=</span><span class="s">"(prefers-reduced-motion: reduce)"</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">"assets/img/portadas/festival-mediterraneo-banner.webp"</span>
+  <span class="p">&lt;</span><span class="nt">img</span> <span class="na">class</span><span class="o">=</span><span class="s">"banner__imagen"</span> <span class="na">src</span><span class="o">=</span><span class="s">"assets/img/portadas/festival-mediterraneo-banner.webp"</span>
        <span class="na">alt</span><span class="o">=</span><span class="s">"Escenario, público y detalles del Festival Mediterráneo"</span>
        <span class="na">width</span><span class="o">=</span><span class="s">"1200"</span> <span class="na">height</span><span class="o">=</span><span class="s">"750"</span> <span class="na">loading</span><span class="o">=</span><span class="s">"lazy"</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">picture</span><span class="p">&gt;</span>
@@ -5412,7 +5487,7 @@
 <p>Con esta preferencia activada, el navegador muestra la foto fija en lugar de la animación. Un botón de pausa necesitaría JavaScript: lo veremos en la UP05.</p>
 </li>
 <li>
-<p><strong>Imágenes:</strong> todas con <code>alt</code> descriptivo y con <code>width</code> y <code>height</code> reales. Las que van después de la portada, con <code>loading="lazy"</code>.</p>
+<p><strong>Imágenes:</strong> las de las tarjetas, con la clase <code>tarjeta-evento__imagen</code>, al principio de cada <code>&lt;article&gt;</code>. Todas con <code>alt</code> descriptivo y con <code>width</code> y <code>height</code> reales. Las que van después de la portada, con <code>loading="lazy"</code>.</p>
 </li>
 <li><strong>Entrevista:</strong> <code>&lt;audio controls&gt;</code> con la versión Opus y la MP3, y un enlace a la transcripción.</li>
 <li><strong>Tráiler:</strong> <code>&lt;video controls&gt;</code> con <code>poster</code>, el MP4 y los subtítulos en <code>&lt;track&gt;</code>.</li>
